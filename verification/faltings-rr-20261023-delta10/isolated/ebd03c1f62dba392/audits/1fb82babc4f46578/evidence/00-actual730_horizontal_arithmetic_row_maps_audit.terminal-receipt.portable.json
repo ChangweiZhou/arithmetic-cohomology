@@ -1,0 +1,78 @@
+{
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "module": "FaltingsRRActualCompatibleArithmeticRowMapsAudit",
+  "status": "ACCEPTED_SOURCE",
+  "source": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRowMapsAudit.lean",
+  "source_sha256": "1fb82babc4f46578ef178741ea687173f92709d3767209ae2aa50b927c27b01b",
+  "source_root": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMapsAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRowMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMaps.olean",
+      "sha256": "1194edab79da61a48108fb740ae99985b6757fd36908143df54f245ebf24f279",
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRowMaps.lean",
+      "source_sha256": "ebd03c1f62dba392069fd180686d71997248d931365c13990dd4b654f2bb9846",
+      "job": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/01-MAPS_JOB.json",
+      "job_sha256": "3c3f52a41725c8ca6ea3dfe7268f46c639d6ce3248b682a975b92e6306451b2c",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual729_horizontal_arithmetic_row_maps/receipt.json",
+      "binding_receipt_sha256": "a18e69671399c75708178c7950eecccda36288ea6c06b73ab18fe486743de7ea",
+      "binding_source_sha256": "ebd03c1f62dba392069fd180686d71997248d931365c13990dd4b654f2bb9846"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRowMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMaps.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRowMaps.lean",
+      "source_sha256": "ebd03c1f62dba392069fd180686d71997248d931365c13990dd4b654f2bb9846",
+      "job": "<temporary-check>/faltings-horizontal-arithmetic-row-map-split10-uncompiled-20261023/01-MAPS_JOB.json",
+      "job_sha256": "3c3f52a41725c8ca6ea3dfe7268f46c639d6ce3248b682a975b92e6306451b2c"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Left",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Middle",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Middle",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_SOURCE_ARTIFACT_RECEIPT_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualCompatibleArithmeticRowMaps"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMapsAudit.olean",
+    "FaltingsRRActualCompatibleArithmeticRowMapsAudit.lean"
+  ],
+  "started_utc": "2026-10-23T20:22:25.217151+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3538972,
+  "elapsed_seconds": 35.87,
+  "finished_utc": "2026-10-23T20:23:01.087264+00:00",
+  "log_sha256": "2b08b20f42f94583ab843e24c8743127178af35ff11897014b1af2972afcc961",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRowMapsAudit.olean",
+      "sha256": "91095b1a826a88199456c3c951fea1a5bd7532561fcb4a9e5378cd23576b83e0",
+      "bytes": 40072
+    }
+  ]
+}

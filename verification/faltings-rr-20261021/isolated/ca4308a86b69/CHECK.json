@@ -1,0 +1,110 @@
+{
+  "module": "FaltingsRRVerticalNativeInverseIso",
+  "source_path": "verification/faltings-rr-20261021/isolated/ca4308a86b69/FaltingsRRVerticalNativeInverseIso.lean",
+  "source_sha256": "ca4308a86b695d8992706b69bf53b8610d2526117b8991417072d2de1fc3f333",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "7a9aa6ab8a17638153d0f18a475fcba9eefef52607b37174b9d24dc02ee884c0",
+  "compiler_log_sha256": "fe8f42064a300114a7d9a2f953d89250dc0632cf0de0c1adc1101863e173cd47",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverseIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 14
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      9,
+      "/-! SOURCE ONLY. An actual pairingToInverseHom application, on the native"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalNativeInverseMapIso",
+    "FaltingsRRVerticalNativeSameFrameInverse",
+    "FaltingsRRActualPrimeInverseEvaluation",
+    "FaltingsRRVerticalNativeFixedIdealInclusion",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist",
+    "RequestProject.SerreLambda.LineInverseCoherence",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 6.674749409954529,
+    "receipt_sha256": "2f9762ca7cf7a19421a8383ac154a3024a5c884df8504ae7f6102122c35d7877",
+    "job_sha256": "8930bedc80ebcd33b961eab491fd7aaecfa6c4f789312fe20849529f30e89f8f",
+    "compiler_log_sha256": "fe8f42064a300114a7d9a2f953d89250dc0632cf0de0c1adc1101863e173cd47",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalNativeInverseMapIso",
+        "sha256": "5608db7c61e9919b4ecc935412af61e3cacf4a99d59e48dc6eb90ab4f44fc4d8",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRVerticalNativeSameFrameInverse",
+        "sha256": "b8f31bcd172a4db0eeca7f6e28bd37ddfb40071ebd411e49fb22560d10be9048",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRActualPrimeInverseEvaluation",
+        "sha256": "ce30bc8d3354d2151f3da0fb53c53ce0105cf2a604a51d7da9536ae9a62f2276",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRVerticalNativeFixedIdealInclusion",
+        "sha256": "96592d89e90edea69f932d22891b7a0b24aa1de94f15aaee9c42770af98a74a7",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist",
+        "sha256": "48eeb674922c3d72bad6f5ee487d6f0b9b25b2220fa08224831a6b9606ce7087",
+        "companions": [
+          {
+            "sha256": "e68b14e2916d883ac5e6f9a9697c62abf8038c99bee79e536871690ab74da094"
+          },
+          {
+            "sha256": "0ecebdc6091078afde3a2ed672dc132c3d0b7a54e9458b673cfc9b0372622dab"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.SerreLambda.LineInverseCoherence",
+        "sha256": "ad4fcd433593511a2d52a5cda2c0f18a51a108767e3a866244298a85320368b1",
+        "companions": [
+          {
+            "sha256": "5f86d248b4fb40ff16c8b242a7b694415144bea17a275ee75e6c15b4c9f0c071"
+          },
+          {
+            "sha256": "e502f8d06385e977f089105a8f3b1f2b0bf9558c42f46746458fdb64a0a26b3f"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

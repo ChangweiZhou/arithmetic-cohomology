@@ -1,0 +1,94 @@
+{
+  "order": 63,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtAtlasRestrictionIsomorphism",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.lean",
+  "source_sha256": "4aa18f3dd48b42524a04d417a1557f94463d62eddc2642434226b250653c469f",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasSourceRestrictionCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestrictionCore.olean",
+      "sha256": "0f7e5db36c9edb240bb5ff87c190d983bb792aee35670f7f3efc04e35a2c4ed8",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 60,
+      "required_successor_source_sha256": "06792e4829135bd58304ec0fc283edb18f0734d572346af0b9d6a1af799ab3a1",
+      "predecessor_artifact_sha256": "0f7e5db36c9edb240bb5ff87c190d983bb792aee35670f7f3efc04e35a2c4ed8",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtSheafRestrictionIsomorphism",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtSheafRestrictionIsomorphism.olean",
+      "sha256": "cdbd83977571715f11049a8e2e1c9e2e65f5351c9f93d8d009d4646068546626",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtAtlasSourceRestrictionCore"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.lean",
+    "sha256": "4aa18f3dd48b42524a04d417a1557f94463d62eddc2642434226b250653c469f",
+    "bytes": 2303
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library327_s3b173_owner_14/receipt.json",
+    "sha256": "72836a359491d104f023b9643932c69fca7d6f93119f74597c31533f0b51a141",
+    "bytes": 4844
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/063_ExtAtlasRestrictionIsomorphism/JOB.json",
+  "job_sha256": "ee875b490daa782ffe259ff3e08956bf5e17099b89ba07ddc0d6e141422a2aa8",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.olean",
+    "RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.lean"
+  ],
+  "started_utc": "2026-10-23T00:41:25.927860+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.65,
+  "finished_utc": "2026-10-23T00:41:28.578283+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.olean.private",
+      "sha256": "9c71ef3f35a9a46ded96af0f7a2379a4cd67c6955ff885c637e9a051f6e26625",
+      "bytes": 29528
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.olean.server",
+      "sha256": "61b0ec2df85cd2fffda5cfee8786b6c295711d08ef4dbe8f357207342bf822cb",
+      "bytes": 3976
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.olean",
+      "sha256": "466179f43d43aed5143aabbe941225b2575ea6f91266fb996058d86d7b654bae",
+      "bytes": 84424
+    }
+  ]
+}

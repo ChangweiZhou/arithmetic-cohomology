@@ -1,0 +1,12 @@
+ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientMap_naturality {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) {L L' : C.X.Modules} (u : L ⟶ L') :
+  (Scheme.Modules.restrictFunctor (complexFibreDirectIso C σ).hom).map
+        ((Scheme.Modules.pullback (pullback.fst C.f (complexArithmeticBaseMap K σ))).map u) ≫
+      ((Scheme.Modules.restrictFunctorIsoPullback (complexFibreDirectIso C σ).hom).app (directComplexLine C σ L') ≪≫
+          complexLineDirectBaseChangeIso C σ L').hom =
+    ((Scheme.Modules.restrictFunctorIsoPullback (complexFibreDirectIso C σ).hom).app (directComplexLine C σ L) ≪≫
+          complexLineDirectBaseChangeIso C σ L).hom ≫
+      (Scheme.Modules.pullback (complexFibreι C σ)).map u
+'_private.FaltingsOriginalCoefficientHomNaturality.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientMap_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,22 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry
+
+/-! SOURCE-ONLY audit request. No acceptance claim before isolated compilation
+and kernel export/import validation of the exact producer and this audit. -/
+
+#check ArithCoh.Faltings.Calculus.originalVerticalHeightOne_generalization_eq
+#check ArithCoh.Faltings.Calculus.originalVerticalFibrePoint_isComponent
+#check ArithCoh.Faltings.Calculus.originalVerticalComponent_isClosedImmersion
+#check ArithCoh.Faltings.Calculus.originalVerticalComponentImmersion_range
+#check ArithCoh.Faltings.Calculus.originalVerticalComponentImmersion_kernel
+#check ArithCoh.Faltings.Calculus.originalVerticalComponent_overBase
+#check ArithCoh.Faltings.Calculus.originalVerticalComponentToResidueField_isProper
+#check ArithCoh.Faltings.Calculus.originalVerticalComponent_isReduced
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalHeightOne_generalization_eq
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibrePoint_isComponent
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_isClosedImmersion
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponentImmersion_range
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponentImmersion_kernel
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_overBase
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponentToResidueField_isProper
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_isReduced

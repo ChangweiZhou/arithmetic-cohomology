@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalLength
+
+#print axioms ArithCoh.Faltings.Calculus.originalLocallyArtinianScheme_stalk_isArtinian
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_isArtinian
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_localLength_finite

@@ -1,0 +1,30 @@
+{
+  "module": "CanonicalRankCechReplayAudit",
+  "source": "<temporary-check>/faltings-canonical-cech-resume09-20261022/source/CanonicalRankCechReplayAudit.lean",
+  "source_sha256": "f3088f3442352947a1deb1627858cc8de7f814570810e7eb49571dc87b7b968f",
+  "manifest_sha256": "a6e0f1cce5cb2f9be2db08b214a33784c640e948be0c2e35bcbd529d91c70403",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "167",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "CanonicalRankCechReplayAudit.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "elapsed_seconds": 6.222,
+  "memory_available_before_bytes": 8035688448,
+  "outputs": [],
+  "log": "<temporary-check>/faltings-canonical-cech-resume09-20261022/logs/cech03/3_CanonicalRankCechReplayAudit.log",
+  "log_sha256": "2f9088d4c823ede98c31e5d18d4f72f2730799b3a489ad25f72c7ab362ddc165",
+  "temporary_bytes_before": 1507328,
+  "temporary_bytes_after": 1511424,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T00:58:04.422117+00:00"
+}

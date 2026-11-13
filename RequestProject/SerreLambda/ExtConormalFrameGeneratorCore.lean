@@ -105,8 +105,8 @@ theorem pullbackFreeIso_unit_generator {S T : Scheme.{0}} (f : S ⟶ T)
     (SheafOfModules.pullbackObjFreeIso f.toRingCatSheafHom (Fin n)).hom.val.app (op ⊤)
       ((((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app
         (SheafOfModules.free (R := T.ringCatSheaf) (Fin n))).app ⊤)
-          ((SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(T, ⊤)))) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(S, ⊤)) := by
+          ((SheafOfModules.ιFree (R := (T).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(T, ⊤)))) =
+      (SheafOfModules.ιFree (R := (S).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(S, ⊤)) := by
   have hn := (Scheme.Modules.pullbackPushforwardAdjunction f).unit.naturality
     (SheafOfModules.ιFree (R := T.ringCatSheaf) b)
   simp only [Functor.id_map, Functor.comp_map] at hn
@@ -148,7 +148,7 @@ theorem tildeFreeIso_generator {R : CommRingCat.{0}} {n : ℕ}
     (((tilde.functor R).mapIso e.toModuleIso ≪≫
       tildeFinsupp (R := R) (Fin n)).hom).val.app (op ⊤)
         ((tilde.isoTop M).hom x) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(Spec R, ⊤)) := by
+      (SheafOfModules.ιFree (R := (Spec R).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(Spec R, ⊤)) := by
   have he := ConcreteCategory.congr_hom
     (tilde.toOpen_map_app e.toModuleIso.hom ⊤) x
   change (tilde.map e.toModuleIso.hom).val.app (op ⊤)
@@ -184,7 +184,7 @@ theorem pullbackTildeFreeIso_chain_generator {R : CommRingCat.{0}} {S : Scheme.{
       SheafOfModules.pullbackObjFreeIso f.toRingCatSheafHom (Fin n)).hom).val.app (op ⊤)
         ((((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (tilde M)).app ⊤)
           ((tilde.isoTop M).hom x)) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(S, ⊤)) := by
+      (SheafOfModules.ιFree (R := (S).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(S, ⊤)) := by
   let q := ((tilde.functor R).mapIso e.toModuleIso ≪≫
     tildeFinsupp (R := R) (Fin n)).hom
   have hn := congrArg (fun k => Scheme.Modules.Hom.app k (⊤ : (Spec R).Opens))
@@ -216,7 +216,7 @@ theorem pullbackTildeFreeIso_generator {R : CommRingCat.{0}} {S : Scheme.{0}}
     q.hom.val.app (op ⊤)
       ((((Scheme.Modules.pullbackPushforwardAdjunction f).unit.app (tilde M)).app ⊤)
         ((tilde.isoTop M).hom x)) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(S, ⊤)) := by
+      (SheafOfModules.ιFree (R := (S).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(S, ⊤)) := by
   rw [hq]
   exact pullbackTildeFreeIso_chain_generator f M e x b hx
 
@@ -389,7 +389,7 @@ theorem conormalSheafFreeIso_class_generator (j : A.ι) (x : A.ideal j)
           (A.quotientConormalSheaf j)).app ⊤)
         ((tilde.isoTop (ModuleCat.of (A.quotientRing j) (A.conormal j))).hom
           ((A.ideal j).toCotangent x))) =
-      (SheafOfModules.ιFree b).val.app (op ⊤)
+      (SheafOfModules.ιFree (R := (i ⁻¹ᵁ A.U j : Scheme.Opens _).toScheme.ringCatSheaf) b).val.app (op ⊤)
         (1 : Γ((i ⁻¹ᵁ A.U j).toScheme, ⊤)) := by
   exact pullbackTildeFreeIso_generator
     (R := A.quotientRing j) (S := (i ⁻¹ᵁ A.U j).toScheme) (n := c)

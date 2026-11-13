@@ -1,0 +1,106 @@
+{
+  "order": 48,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtAtlasRestrictionEquations",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.lean",
+  "source_sha256": "540c7c53fa0545e5440e58c388f2755c4a1cc49d228de325718296ceaaeb277e",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineChartComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartComparison.olean",
+      "sha256": "6dc8518e314b095245005fc2f058fd584f06b7c0417dba06e4bc8f312351a677",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 47,
+      "required_successor_source_sha256": "5b38aed5a6f4da9b171a6cbc3b45654523d08986240ace0cb74b8dbc0aafef63",
+      "predecessor_artifact_sha256": "6dc8518e314b095245005fc2f058fd584f06b7c0417dba06e4bc8f312351a677",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationLocalizationTop",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationTop.olean",
+      "sha256": "2910b2d1a031b6f8511e9f24043788dcff1c69701455fe3dd4ed2f5054a89b9d",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean",
+      "sha256": "0cfdb47eb7b17ac3a5a9ffd34f9d22c0917b00c5feaa503df8e28fbc7e364c19",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.IdealSheaf.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/IdealSheaf/Basic.olean",
+      "sha256": "117d89314a4bc8360d2cd4008de315de408c01d538cdf75b25103ac5907831a5",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtAffineChartComparison"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.lean",
+    "sha256": "540c7c53fa0545e5440e58c388f2755c4a1cc49d228de325718296ceaaeb277e",
+    "bytes": 3778
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b138_extatlasrestrictionequations/receipt.json",
+    "sha256": "c132f1fa7e28b057be52c0e2b45249343f0f2fa3d856041f63a249ae754add2a",
+    "bytes": 3908
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/048_ExtAtlasRestrictionEquations/JOB.json",
+  "job_sha256": "c09b467d10f697e56a1c6f0df8f9771d334b3dedb60f6bd87daa8a6127ba51f2",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean",
+    "RequestProject/SerreLambda/ExtAtlasRestrictionEquations.lean"
+  ],
+  "started_utc": "2026-10-23T00:37:41.305091+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.364,
+  "finished_utc": "2026-10-23T00:37:43.669506+00:00",
+  "log_sha256": "aeae1e0c2c085317b0100a3d03ece397dd784dd9a51c1215b179ecd2b0cc2703",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean.private",
+      "sha256": "57eaad9750f5bf6465f46b503c2561815a30874d30afb33c510b44ecc7f7b341",
+      "bytes": 47808
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean.server",
+      "sha256": "2a3607a36e019bd7a13b30589e182cc2db3e0ab56458ea21eb0d7c106d29d634",
+      "bytes": 5552
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean",
+      "sha256": "e8c49017c317d442609db02a5d28e21cbea115539410b60976f64af33218e65a",
+      "bytes": 96776
+    }
+  ]
+}

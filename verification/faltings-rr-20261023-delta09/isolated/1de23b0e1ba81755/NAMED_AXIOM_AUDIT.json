@@ -1,0 +1,52 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/1de23b0e1ba81755/FaltingsRRActualSmartTruncationConnecting.lean",
+  "verified_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+  "published_source_sha256": "6e19f5e909f1ba3d65ab4db0f254d5884ea8e0c635b0a0c6ccdfe1a8f6fe730e",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual711_horizontal_smart_connecting_overbase",
+      "receipt_role": "primary",
+      "audit_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "compiled_log_sha256": "9f369adb05f6e5a06327c0dc4de910b74abb3d0ca304d39a617ac51c6d72c00b",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "receipt_id": "actual711_horizontal_smart_connecting_overbase",
+      "receipt_role": "primary",
+      "audit_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "compiled_log_sha256": "9f369adb05f6e5a06327c0dc4de910b74abb3d0ca304d39a617ac51c6d72c00b",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": [
+    {
+      "audit_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "primary_source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+      "primary_module": "FaltingsRRActualSmartTruncationConnecting",
+      "imported_primary_artifact_sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f"
+    }
+  ],
+  "required_separate_audit_target_counts": [
+    {
+      "audit_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+      "required_target_count": 2
+    }
+  ]
+}

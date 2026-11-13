@@ -1,0 +1,127 @@
+@ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso : {A R : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : CommRing.{0} R] →
+      [inst_2 : Algebra.{0, 0} Complex A] →
+        [inst_3 : Algebra.{0, 0} Complex R] →
+          (g : AlgHom.{0, 0, 0} Complex A R) →
+            (b : AlgHom.{0, 0, 0} Complex R Complex) →
+              CategoryTheory.Iso.{0, 1}
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                    (AlgebraicGeometry.Spec.map.{0}
+                      (CommRingCat.ofHom.{0}
+                        (AlgHom.toRingHom.{0, 0, 0}
+                          (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSlice.{0, 0} b)))))
+                  (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                    (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                      (AlgebraicGeometry.Spec.map.{0}
+                        (CommRingCat.ofHom.{0}
+                          (AlgHom.toRingHom.{0, 0, 0}
+                            (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient.{0, 0} g)))))))
+                (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                  (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                    (AlgebraicGeometry.Spec.map.{0}
+                      (CommRingCat.ofHom.{0}
+                        (AlgHom.toRingHom.{0, 0, 0}
+                          (ArithCoh.Archimedean.ThetaFamily.GraphSlice.pointEvaluation.{0, 0} g b))))))
+'ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso_inclusion : ∀ {A R : Type}
+  [inst : CommRing.{0} A] [inst_1 : CommRing.{0} R] [inst_2 : Algebra.{0, 0} Complex A]
+  [inst_3 : Algebra.{0, 0} Complex R] (g : AlgHom.{0, 0, 0} Complex A R) (b : AlgHom.{0, 0, 0} Complex R Complex),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso g b))
+      (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+        (AlgebraicGeometry.Scheme.Hom.ker.{0}
+          (AlgebraicGeometry.Spec.map.{0}
+            (CommRingCat.ofHom.{0}
+              (AlgHom.toRingHom.{0, 0, 0} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.pointEvaluation.{0, 0} g b)))))))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+          (AlgebraicGeometry.Spec.map.{0}
+            (CommRingCat.ofHom.{0}
+              (AlgHom.toRingHom.{0, 0, 0} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSlice.{0, 0} b)))))
+        (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+          (AlgebraicGeometry.Scheme.Hom.ker.{0}
+            (AlgebraicGeometry.Spec.map.{0}
+              (CommRingCat.ofHom.{0}
+                (AlgHom.toRingHom.{0, 0, 0} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient.{0, 0} g)))))))
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.RelativeCanonical.pullbackUnitIso
+          (AlgebraicGeometry.Spec.map.{0}
+            (CommRingCat.ofHom.{0}
+              (AlgHom.toRingHom.{0, 0, 0} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSlice.{0, 0} b)))))))
+'ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealPullbackIso : {A R : Type} →
+  [inst : CommRing.{0} A] →
+    [inst_1 : CommRing.{0} R] →
+      [inst_2 : Algebra.{0, 0} Complex A] →
+        [inst_3 : Algebra.{0, 0} Complex R] →
+          (g : AlgHom.{0, 0, 0} Complex A R) →
+            (b : AlgHom.{0, 0, 0} Complex R Complex) →
+              CategoryTheory.Iso.{0, 1}
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                    (AlgebraicGeometry.Spec.map.{0}
+                      (CommRingCat.ofHom.{0}
+                        (AlgHom.toRingHom.{0, 0, 0}
+                          (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSlice.{0, 0} b)))))
+                  (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                    (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                      (AlgebraicGeometry.Spec.map.{0}
+                        (CommRingCat.ofHom.{0}
+                          (AlgHom.toRingHom.{0, 0, 0}
+                            (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient.{0, 0} g)))))))
+                (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                  (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                    (AlgebraicGeometry.Spec.map.{0}
+                      (CommRingCat.ofHom.{0}
+                        (AlgHom.toRingHom.{0, 0, 0}
+                          (ArithCoh.Archimedean.ThetaFamily.GraphSlice.pointEvaluation.{0, 0} g b)))))) :=
+fun {A R} [CommRing.{0} A] [CommRing.{0} R] [Algebra.{0, 0} Complex A] [Algebra.{0, 0} Complex R] g b =>
+  ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso
+    (CommRingCat.ofHom.{0}
+      (AlgHom.toRingHom.{0, 0, 0} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient.{0, 0} g)))
+    (CommRingCat.ofHom.{0}
+      (AlgHom.toRingHom.{0, 0, 0} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSlice.{0, 0} b)))
+    (CommRingCat.ofHom.{0}
+      (AlgHom.toRingHom.{0, 0, 0} (ArithCoh.Archimedean.ThetaFamily.GraphSlice.pointEvaluation.{0, 0} g b)))
+    (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSliceIdealIso g b)
+def ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient.{u_1, u_2} : {A : Type u_1} →
+  {R : Type u_2} →
+    [inst : CommRing.{u_1} A] →
+      [inst_1 : CommRing.{u_2} R] →
+        [inst_2 : Algebra.{0, u_1} Complex A] →
+          [inst_3 : Algebra.{0, u_2} Complex R] →
+            AlgHom.{0, u_1, u_2} Complex A R →
+              AlgHom.{0, max u_2 u_1, u_2} Complex (TensorProduct.{0, u_1, u_2} Complex A R) R :=
+fun {A} {R} [CommRing.{u_1} A] [CommRing.{u_2} R] [Algebra.{0, u_1} Complex A] [Algebra.{0, u_2} Complex R] g =>
+  Algebra.TensorProduct.lift.{0, 0, u_1, u_2, u_2} g (AlgHom.id.{0, u_2} Complex R)
+    (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient._proof_2.{u_2, u_1} g)
+def ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSlice.{u_1, u_2} : {A : Type u_1} →
+  {R : Type u_2} →
+    [inst : CommRing.{u_1} A] →
+      [inst_1 : CommRing.{u_2} R] →
+        [inst_2 : Algebra.{0, u_1} Complex A] →
+          [inst_3 : Algebra.{0, u_2} Complex R] →
+            AlgHom.{0, u_2, 0} Complex R Complex →
+              AlgHom.{0, max u_2 u_1, u_1} Complex (TensorProduct.{0, u_1, u_2} Complex A R) A :=
+fun {A} {R} [CommRing.{u_1} A] [CommRing.{u_2} R] [Algebra.{0, u_1} Complex A] [Algebra.{0, u_2} Complex R] b =>
+  Algebra.TensorProduct.lift.{0, 0, u_1, u_2, u_1} (AlgHom.id.{0, u_1} Complex A)
+    (AlgHom.comp.{0, u_2, 0, u_1} (Algebra.ofId.{0, u_1} Complex A) b)
+    (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphSlice._proof_1.{u_1, u_2} b)
+def ArithCoh.Archimedean.ThetaFamily.GraphSlice.pointEvaluation.{u_1, u_2} : {A : Type u_1} →
+  {R : Type u_2} →
+    [inst : CommRing.{u_1} A] →
+      [inst_1 : CommRing.{u_2} R] →
+        [inst_2 : Algebra.{0, u_1} Complex A] →
+          [inst_3 : Algebra.{0, u_2} Complex R] →
+            AlgHom.{0, u_1, u_2} Complex A R →
+              AlgHom.{0, u_2, 0} Complex R Complex → AlgHom.{0, u_1, 0} Complex A Complex :=
+fun {A} {R} [CommRing.{u_1} A] [CommRing.{u_2} R] [Algebra.{0, u_1} Complex A] [Algebra.{0, u_2} Complex R] g b =>
+  AlgHom.comp.{0, u_1, u_2, 0} b g

@@ -1,0 +1,137 @@
+Lean4.28.0; Mathlib8f9d9cff6bd728b17a24e163c9402775d9e6a365
+Single exclusive compiler lane; -j1 -M6500;180seconds/source; default proof limits.
+Strict gate rejects sorry diagnostics, PANIC, errors and nonstandard audit output. Exact source hashes and receipts accompany this log.
+
+MODULE RequestProject.Archimedean.L2DominatedMeasurePullback
+SHA256 f6de002b5e96aded24dbeeb7dcbd6141c15080325151e45978a868bcb366b41d
+EXIT 0; ELAPSED 2.6221670210070442s; FINISHED 2026-10-11T07:37:06.086160+00:00
+/workspace/shared/faltings-canonical-unit-20261011T0509/RequestProject/Archimedean/L2DominatedMeasurePullback.lean:49:48: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Function.comp_apply, Pi.add_apply,̵ ̵P̵i̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵] at hsum hf hg hout hin
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/shared/faltings-canonical-unit-20261011T0509/RequestProject/Archimedean/L2DominatedMeasurePullback.lean:62:34: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [Function.comp_apply, Pi.a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵ ̵P̵i̵.̵smul_apply] at hsmul hf hout hin
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarAreaChartPullback
+SHA256 fa6d85663085d7f91d89637120143e3e90f9e93de9488854e0d30ff7dc092292
+EXIT 0; ELAPSED 8.691071982990252s; FINISHED 2026-10-11T07:49:12.967194+00:00
+
+
+MODULE RequestProject.Archimedean.L2WeightedMeasureMultiplier
+SHA256 120a3a24549ed4296bb80544ecac1c1d104c993e331c72a3a3986abb02610e3e
+EXIT 0; ELAPSED 3.8248458720045164s; FINISHED 2026-10-11T07:55:35.769169+00:00
+/workspace/shared/faltings-canonical-unit-20261011T0509/RequestProject/Archimedean/L2WeightedMeasureMultiplier.lean:45:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.weightedL2Coefficient_eq_zero`:
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarAreaChartCutoff
+SHA256 d0bb9d80135f36bffda598c32b259fda4ee11f5614510bd4d00affdfd34afbe2
+EXIT 0; ELAPSED 13.656168893008726s; FINISHED 2026-10-11T08:03:44.023665+00:00
+
+
+MODULE RequestProject.Archimedean.ComplexFibreScalarAreaLocalizationComparison
+SHA256 475e3c801918432b86eaef0bb4bbe4e96a4c4c6ce65b71d106d7cfa59f9f40a7
+EXIT 0; ELAPSED 17.410688365998794s; FINISHED 2026-10-11T08:07:46.616333+00:00
+
+
+MODULE RequestProject.Archimedean.ChartWirtingerLaplacian
+SHA256 c75d403f68da9a22e19fbb08de58d49d1407840f5c6adfba16f4b0fd86261b5d
+EXIT 0; ELAPSED 10.541741539011127s; FINISHED 2026-10-11T08:04:09.404139+00:00
+
+
+MODULE RequestProject.Verification.ComplexFibreScalarAreaLocalizationAudit
+SHA256 2d904cde418f344f237b0b9ce7f99dfe86ba0ce16ba3fc9bfb9ff0de7095484a
+EXIT 0; ELAPSED 48.598366755992174s; FINISHED 2026-10-11T08:08:35.215120+00:00
+'ArithCoh.Archimedean.weightedL2Mul_congr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.weightedL2Mul_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.weightedL2MulLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.weightedL2Mul_norm_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.weightedL2MulCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreChartAreaMeasure_eq_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.exists_complexFibreScalarArea_patch_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.exists_complexFibreScalarAreaCutoff_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff_ofSmooth_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartCutoff_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreCanonicalUnitCoefficient_continuousOn_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarUnitChartMultiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaL2Equiv_symm_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineL2FiniteCoordinates_scalar_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineL2FiniteCoordinates_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreLineL2FiniteCoordinates_scalar_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreAdjointScalarCutoff_scalar_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+MODULE RequestProject.Verification.ComplexFibreScalarAreaChartPullbackAudit
+SHA256 8bd9392c54d4bf4a4c5fa7cd8e899f59a6ee0438b50fab89c96f389ee741d739
+EXIT 0; ELAPSED 21.979572058000485s; FINISHED 2026-10-11T07:59:50.973339+00:00
+'ArithCoh.Archimedean.l2DominatedPullback_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.l2DominatedPullbackLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.l2DominatedPullback_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.l2DominatedPullbackCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreChartAreaPushforward_le_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChart_ae_of_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartPullback_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartPullback_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreScalarAreaChartPullback_ofSmooth_ae' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+MODULE RequestProject.Verification.ChartWirtingerLaplacianAudit
+SHA256 8b5bfebc0418bd1f22949bcfc5b9949f4a538dd2d9b761c9f2aa7df39e3b0b5c
+EXIT 0; ELAPSED 8.587939848002861s; FINISHED 2026-10-11T08:08:43.833100+00:00
+'ArithCoh.Archimedean.fderiv_realDirectionalDerivative_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localEuclideanLaplacian_eq_directional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localDbar_fderiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.localDpartial_localDbar_eq_quarter_laplacian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.localDpartial_localDbar_eq_quarter_laplacian_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.localDpartial_localDbar_faltings_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+

@@ -1,0 +1,235 @@
+@ArithCoh.Archimedean.ThetaFamily.abelLocallyHarmonic_eq_base : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (u : ArithCoh.Archimedean.ComplexRationalPoint C σ → ℝ),
+  Continuous u →
+    (∀ (y : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+        ∃ D,
+          y ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D ∧
+            ∃ f,
+              AnalyticOnNhd ℂ f (Metric.ball D.center D.radius) ∧
+                ∀ z ∈ Metric.ball D.center D.radius,
+                  u
+                      (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                              (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm
+                        z) =
+                    (f z).re) →
+      ∀ (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ), u q = u p
+'ArithCoh.Archimedean.ThetaFamily.abelLocallyHarmonic_eq_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_continuous : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (s :
+    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        ⊤)),
+  Continuous (ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar C σ hSmooth s)
+'ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_coefficient : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (s :
+    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        ⊤))
+  (a : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
+  (z :
+    { z //
+      z ∈
+        (ArithCoh.Archimedean.complexFibreOpenLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) ⊤
+            a).target }),
+  ↑s a z =
+    ArithCoh.Archimedean.complexFibreCanonicalUnitCoefficient C σ hSmooth a ↑z *
+      ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar C σ hSmooth s
+        (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) a).symm
+          ↑z)
+'ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_analytic : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ)
+  (s :
+    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        ⊤))
+  (i : ↥D.disks),
+  ArithCoh.Archimedean.ComplexFibreOpenLineZeroHolomorphic C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+      (ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D i)
+      (ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive C σ hSmooth D p χ i -
+        (ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            le_top)
+          s) →
+    ∃ f,
+      AnalyticOnNhd ℂ f (Metric.ball (↑i).outer.center (↑i).outer.radius) ∧
+        ∀ z ∈ Metric.ball (↑i).outer.center (↑i).outer.radius,
+          ∀
+            (hq :
+              ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                        (↑i).outer.chart).symm
+                  z ∈
+                ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D i),
+            f z =
+              ↑(ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential C σ hSmooth D p χ i
+                    ⟨↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                              (SheafOfModules.unit C.X.ringCatSheaf) (↑i).outer.chart).symm
+                        z,
+                      hq⟩) -
+                ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar C σ hSmooth s
+                  (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                          (↑i).outer.chart).symm
+                    z)
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_im_eq : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ)
+  (s :
+    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        ⊤)),
+  (∀ (i : ↥D.disks),
+      ArithCoh.Archimedean.ComplexFibreOpenLineZeroHolomorphic C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D i)
+        (ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive C σ hSmooth D p χ i -
+          (ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              le_top)
+            s)) →
+    ∀ (q : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      (ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar C σ hSmooth s q).im =
+        (ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar C σ hSmooth s p).im
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_im_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_eq_constant : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ)
+  (s :
+    ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        ⊤)),
+  (∀ (i : ↥D.disks),
+      ArithCoh.Archimedean.ComplexFibreOpenLineZeroHolomorphic C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+        (ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D i)
+        (ArithCoh.Archimedean.ThetaFamily.abelCharacterPrimitive C σ hSmooth D p χ i -
+          (ArithCoh.Archimedean.complexFibreOpenLineZeroRestrict C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              le_top)
+            s)) →
+    ∀ (i : ↥D.disks),
+      ∃ c,
+        ∀ (q : ↥(ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D i)),
+          ↑(ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential C σ hSmooth D p χ i q) -
+              ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar C σ hSmooth s ↑q =
+            c
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterResidual_eq_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_coboundary : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ) (i j : ↥D.disks)
+  (q :
+    ↥(ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D i ⊓
+        ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D j)),
+  χ (ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p (↑i).outer (↑j).outer q) =
+    ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential C σ hSmooth D p χ j ⟨↑q, q.property.right⟩ -
+      ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential C σ hSmooth D p χ i ⟨↑q, q.property.left⟩
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterRealPotential_coboundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass_zero_constants : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ),
+  ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass C σ hSmooth D p χ = 0 →
+    ∃ c,
+      ∀ (i j : ↥D.disks)
+        (q :
+          ↥(ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D i ⊓
+              ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover.opens C σ hSmooth D j)),
+        χ (ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p (↑i).outer (↑j).outer q) = c j - c i
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultClass_zero_constants' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacter_eq_zero_of_transition_coboundary : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ) (c : ↥D.disks → ℝ),
+  (∀ (i j : ↥D.disks)
+      (q :
+        ↑(ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (↑i).outer ∩
+            ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth (↑j).outer)),
+      χ (ArithCoh.Archimedean.ThetaFamily.abelPeriodTransition C σ hSmooth p (↑i).outer (↑j).outer q) = c j - c i) →
+    χ = 0
+'ArithCoh.Archimedean.ThetaFamily.abelCharacter_eq_zero_of_transition_coboundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  Function.Injective ⇑(ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap C σ hSmooth D p)
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacterH1Map_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  Function.Injective ⇑(ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacterH1Map C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacterH1Map_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.abelUnitSectionScalar : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineZeroSubmodule C σ hSmooth
+                  (SheafOfModules.unit C.X.ringCatSheaf) ⊤) →
+              ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth s =>
+  ↑((ArithCoh.Archimedean.complexFibreUnitCoreToScalar C σ hSmooth)
+      ((ArithCoh.Archimedean.complexFibreOpenLineZeroTopEquiv C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)) s))
+def ArithCoh.Archimedean.ThetaFamily.abelPeriodCharacterH1Map : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                (↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ) →ₗ[ℝ]
+                  ↑(HomologicalComplex.homology
+                      (ArithCoh.Archimedean.complexFibreLineDolbeaultComplex C σ hSmooth
+                        (SheafOfModules.unit C.X.ringCatSheaf))
+                      1) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] p =>
+  ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultMap C σ hSmooth
+    (ArithCoh.Archimedean.ThetaFamily.abelSmoothDiskCover C σ hSmooth) p

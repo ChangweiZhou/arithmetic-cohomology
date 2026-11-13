@@ -1,0 +1,61 @@
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_card : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N) (q : ℕ),
+  Nat.card (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierQ C hregular hdim x v hx N hN q) =
+    Nat.card
+      (HR (baseHom (originalVerticalComponentToResidueField C x v hx))
+        ((Scheme.Modules.pullback (originalVerticalComponentImmersion C x v hx)).obj N) q)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_logEuler : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N),
+  Real.log ↑(Nat.card (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierQ C hregular hdim x v hx N hN 0)) -
+      Real.log ↑(Nat.card (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierQ C hregular hdim x v hx N hN 1)) =
+    ↑(originalVerticalComponent_anyLine_eulerDimension C x v hx
+          ((Scheme.Modules.pullback (originalVerticalComponentImmersion C x v hx)).obj N) ⋯) *
+      Real.log ↑(Ideal.absNorm v.asIdeal)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_quotient_logEuler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_unit_quotient_logEuler : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (hp : (C.f ↑p).asIdeal ≠ ⊥),
+  Real.log
+        ↑(Nat.card
+            (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierQ C hregular hdim p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯
+              (SheafOfModules.unit C.X.ringCatSheaf) ⋯ 0)) -
+      Real.log
+        ↑(Nat.card
+            (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierQ C hregular hdim p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯
+              (SheafOfModules.unit C.X.ringCatSheaf) ⋯ 1)) =
+    ↑(originalVerticalComponent_anyLine_eulerDimension C p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯
+          (SheafOfModules.unit
+            (originalVerticalComponentScheme C p
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C p hp) ⋯).ringCatSheaf)
+          ⋯) *
+      Real.log ↑(Ideal.absNorm (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁴ C p hp).asIdeal)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_unit_quotient_logEuler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,156 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalNativeHaarComparison",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/2a4e49210eada705/FaltingsRRVerticalNativeHaarComparison.lean",
+  "primary_source_sha256": "6151f3928a0f24bfe7165051f6c2631d660bf74dd7ff815ddb7b0e9a9ea34120",
+  "compiled_original_source_sha256": "2a4e49210eada705f7412a8cac65ab1239801cfe93811450df2736bcf2ed8a2f",
+  "source_bytes": 19508,
+  "compiled_original_source_bytes": 19531,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact400 only: remove concrete readback rw/basechange proof, directly apply abstract original-line receiver to original fA/cohomology maps and accepted390/391. Same theorem and actual maps; finite instances from400 preserved; no new final premise or budget.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual408_native_haar_determinant_receiver",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T07:16:52.048117+00:00",
+      "finished_utc": "2026-10-23T07:19:08.598130+00:00",
+      "elapsed_seconds": 136.55,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/2a4e49210eada705/FaltingsRRVerticalNativeHaarComparison.lean",
+      "verified_source_sha256": "2a4e49210eada705f7412a8cac65ab1239801cfe93811450df2736bcf2ed8a2f",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "6151f3928a0f24bfe7165051f6c2631d660bf74dd7ff815ddb7b0e9a9ea34120",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/2a4e49210eada705/evidence/00-actual408_native_haar_determinant_receiver.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "86bbf211a979f2f3802cebb1df7e2acd277cd16b900901f4455f349179e58518",
+      "portable_receipt_sha256": "f9e82ddfddc7234e0abb593d595a753ba9840b01f508aceb301843f80fadc85d",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/2a4e49210eada705/evidence/00-actual408_native_haar_determinant_receiver.compiler.portable.log",
+      "raw_compiler_log_sha256": "ec076a458c7f7fb02a8db9c6739b58e9f08088c9e95b2850d0352063db4117fa",
+      "portable_compiler_log_sha256": "ec076a458c7f7fb02a8db9c6739b58e9f08088c9e95b2850d0352063db4117fa",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "1b5bc4a217c9beb480ab80a15f24d6e5917520121a75c6545d9a986dea039bbf",
+          "bytes": 2009376
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRVerticalHaarScalarNaturalityReceiver",
+          "artifact_sha256": "4102db8bd86003280706888be4ae7e089314651f9ee8ba44bb89cc4a43536a29",
+          "source_sha256": "2eaa8d0c7341c50cf795ec483d691d94e9f018fc306fe8f58e8fe6ff03ea80b5",
+          "receipt_id": "actual407_haar_scalar_receiver_coercions",
+          "binding": "BIND_SUCCESSFUL_ABSTRACT_RECEIVER_RECEIPT_BEFORE_EXECUTION"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_naturality: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointMap_eq",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointMap_eq: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadTopTransport_symm",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadTopTransport_symm: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadCohomologyTransport_symm",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalNativeHaarComparison.0.ArithCoh.Faltings.RiemannRochConstruction.verticalHeadCohomologyTransport_symm: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointLambda_inverse_unit",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointLambda_inverse_unit: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/2a4e49210eada705/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "2bbb40859338108e7fc420495b3a81de02b63088924d3e822e9c95f002de3b2a",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/2a4e49210eada705/FaltingsRRVerticalNativeHaarComparison.lean",
+    "compiled_original_source_sha256": "2a4e49210eada705f7412a8cac65ab1239801cfe93811450df2736bcf2ed8a2f",
+    "published_source_sha256": "6151f3928a0f24bfe7165051f6c2631d660bf74dd7ff815ddb7b0e9a9ea34120",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/2a4e49210eada705/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "8e58e743db5f86e424540258c9301705b39d48403aa56275aa831c5a893c257c",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "95cbd326963e249e786ea981eac09d8125647fdeb49d490c308109f887c7a660",
+      "published_code_stream_sha256": "95cbd326963e249e786ea981eac09d8125647fdeb49d490c308109f887c7a660",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 3,
+        "before_comment_sha256": "a82d762591ac99e0812c5bb09eeda980739863c73fc0bb67158b943e7bf109de",
+        "after_comment_sha256": "e9fb1fc3c16a68c2155a6de61bedae488d2237daaede81043966e1f5e570ef2d",
+        "before_comment": "/-! UNCOMPILED SOURCE-ONLY exact fixed-native-head application.\nThis uses the original row, original arithmeticPoint maps, the specific existing\nnative/fixed/unit iso, and the actual finite norm-list tail. No arbitrary norm\nfamily, isometry or RR recurrence is a premise. The final fixed-list native/fixed\narithmetic carrier comparison and the canonical/local-intersection readbacks are\nnot asserted by the head arithmetic equality below. -/",
+        "after_comment": "/-! exact fixed-native-head application.\nThis uses the original row, original arithmeticPoint maps, the specific existing\nnative/fixed/unit iso, and the actual finite norm-list tail. No arbitrary norm\nfamily, isometry or RR recurrence is a premise. The final fixed-list native/fixed\narithmetic carrier comparison and the canonical/local-intersection readbacks are\nnot asserted by the head arithmetic equality below. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

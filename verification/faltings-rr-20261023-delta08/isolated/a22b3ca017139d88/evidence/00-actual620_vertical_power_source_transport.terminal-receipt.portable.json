@@ -1,0 +1,66 @@
+{
+  "order": 95,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalPowerSourceTransport",
+  "source": "<temporary-check>/faltings-vertical-power-source-transport135-uncompiled-20261023/source/FaltingsRRVerticalPowerSourceTransport.lean",
+  "source_sha256": "a22b3ca017139d887395b8a47e3a7de4d7a6dd0046ab50c423a119395796bc1a",
+  "source_root": "<temporary-check>/faltings-vertical-power-source-transport135-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-power-source-transport135-uncompiled-20261023/environment.json",
+  "environment_sha256": "ffc5b462711f0b7abcab6151c47ed3816dcae6723c0ad155776f75b7f246bee9",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSourceTransport.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalPowerZeroCoercionReadback",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroCoercionReadback.olean",
+      "sha256": "604798a20a6a2854b62e54135aa78647ba2d3b0ba974e97e5c36f6f8ef6c77c8",
+      "source": "<temporary-check>/faltings-vertical-power-zero-readback78-uncompiled-20261023/source/FaltingsRRVerticalPowerZeroCoercionReadback.lean",
+      "source_sha256": "ab9ada4076be6d5885aa820dd42ec90399951b072671dff1237add8077612c13",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual548_vertical_power_zero_receiver/receipt.json",
+      "receipt_sha256": "95c7a801d9bd24e8ac14fa8f2112f985871181c4309ba01a46dadea8a8d65a10"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_SINGLE_SOURCE_TRANSPORT_WITH_IMMEDIATE_ACTUAL_JOB",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerHaarChi_succ",
+  "reason": "Single source-transport evaluation identity, proved by cases on original sheaf equality and rfl; immediate original actual attachment is job02.",
+  "required_audits": [
+    "verticalPowerSourceTransport_evaluation"
+  ],
+  "source_only_not_kernel_acceptance": true,
+  "no_new_final_premises": true,
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalPowerZeroCoercionReadback"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSourceTransport.olean",
+    "FaltingsRRVerticalPowerSourceTransport.lean"
+  ],
+  "started_utc": "2026-10-23T16:55:01.597944+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3049632,
+  "elapsed_seconds": 51.54,
+  "finished_utc": "2026-10-23T16:55:53.137912+00:00",
+  "log_sha256": "d13ad792638795571d8af405ca0b3122a112b03fed4649748f498fde208c690a",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerSourceTransport.olean",
+      "sha256": "f5af6008c64f999bdb015dadc24fc02ae1d431ec6a383d3ebf3fd632c78b5b15",
+      "bytes": 199432
+    }
+  ]
+}

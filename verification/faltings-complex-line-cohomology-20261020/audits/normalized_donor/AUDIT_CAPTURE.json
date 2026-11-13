@@ -1,0 +1,288 @@
+{
+  "status": "ISOLATED_DERIVED_TRANSPORT_ELEVEN_ENDPOINT_AND_NAMED_INSTANCE_PRINT_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/IsolatedDerivedTransportAudit02.lean",
+    "sha256": "9b514a46c6f7ac23c87f11c02ad693a5f04e603da18bb278ecc67900214c8426",
+    "bytes": 1794
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "ea7412d7950f092a5b14185872bca38f8496e9c96337d7ba02c05dbf0fd573fc",
+    "bytes": 1557
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/run01/audit.log",
+    "sha256": "f0349ce3387d453d04d783647d0b9e6f35a99dad577a8e48e853d0da67dbd938",
+    "bytes": 11357
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic",
+      "full_type": "@ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic.{u_1} : \u2200 {X Y : TopCat.{u_1}}\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y)\n  [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)]\n  (I : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X) [CategoryTheory.Injective.{u_1, u_1 + 1} I] (q : Nat)\n  (U : TopologicalSpace.Opens.{u_1} \u2191Y),\n  Subsingleton.{u_1 + 1}\n    \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n          (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) I)\n        (HAdd.hAdd.{0, 0, 0} q 1) U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.sectionsTypeFunctor",
+      "full_type": "@ArithCoh.ClosedImmersion.sectionsTypeFunctor.{u_1} : {X : TopCat.{u_1}} \u2192\n  TopologicalSpace.Opens.{u_1} \u2191X \u2192\n    CategoryTheory.Functor.{u_1, u_1, u_1 + 1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)\n      (Type u_1)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.sectionsCorepresentable",
+      "full_type": "@ArithCoh.ClosedImmersion.sectionsCorepresentable.{u_1} : {X : TopCat.{u_1}} \u2192\n  (U : TopologicalSpace.Opens.{u_1} \u2191X) \u2192\n    CategoryTheory.Functor.CorepresentableBy.{u_1, u_1, u_1 + 1} (ArithCoh.ClosedImmersion.sectionsTypeFunctor.{u_1} U)\n      (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191X) U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.pullbackFreeYonedaIso",
+      "full_type": "@ArithCoh.ClosedImmersion.pullbackFreeYonedaIso.{u_1} : {X Y : TopCat.{u_1}} \u2192\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    (U : TopologicalSpace.Opens.{u_1} \u2191Y) \u2192\n      CategoryTheory.Iso.{u_1, u_1 + 1}\n        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n          (TopCat.Sheaf.pullback.{u_1, u_1 + 1, u_1} AddCommGrpCat.{u_1} f)\n          (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191Y) U))\n        (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191X)\n          (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv",
+      "full_type": "@ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} : {X Y : TopCat.{u_1}} \u2192\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    Topology.IsClosedEmbedding.{u_1, u_1} \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1} f) \u2192\n      [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)] \u2192\n        [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)] \u2192\n          (F : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X) \u2192\n            (q : Nat) \u2192\n              (U : TopologicalSpace.Opens.{u_1} \u2191Y) \u2192\n                AddEquiv.{u_1, u_1}\n                  \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n                        (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) F)\n                      q U)\n                  \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F q\n                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality",
+      "full_type": "@ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality.{u_1} : \u2200 {X Y : TopCat.{u_1}}\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y)\n  (hf : Topology.IsClosedEmbedding.{u_1, u_1} \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1} f))\n  [inst : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)]\n  [inst_1 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)]\n  {F G : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X} (\u03c6 : Quiver.Hom.{u_1, u_1 + 1} F G) (q : Nat)\n  (U : TopologicalSpace.Opens.{u_1} \u2191Y)\n  (x :\n    \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n          (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) F)\n        q U)),\n  Eq.{u_1 + 1}\n    ((ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} f hf G q U)\n      ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n          (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}\n            (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n              (CategoryTheory.Sheaf.cohomologyPresheafFunctor.{u_1, u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191Y) q)\n              (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n                (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) \u03c6))\n            (Opposite.op.{u_1 + 1} U)))\n        x))\n    ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n        (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}\n          (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n            (CategoryTheory.Sheaf.cohomologyPresheafFunctor.{u_1, u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191X) q) \u03c6)\n          (Opposite.op.{u_1 + 1}\n            (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))))\n      ((ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} f hf F q U) x))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv",
+      "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          AddEquiv.{u_1, u_1}\n            \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n                (ArithCoh.Curves.modAb.{u_1} (ArithCoh.ClosedImmersion.pushforward.{u_1} i M)) q Top.top.{u_1})\n            \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} (ArithCoh.Curves.modAb.{u_1} M) q Top.top.{u_1})",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv",
+      "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          {R : Type u_1} \u2192\n            [inst : CommRing.{u_1} R] \u2192\n              (\u03c6 :\n                  RingHom.{u_1, u_1} R\n                    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n                        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n                          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n                            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} T))))\n                        (Opposite.op.{u_1 + 1} Top.top.{u_1}))) \u2192\n                LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)\n                  (ArithCoh.Curves.HR.{u_1} \u03c6 (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)\n                  (ArithCoh.Curves.HR.{u_1}\n                    (RingHom.comp.{u_1, u_1, u_1}\n                      (CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Scheme.Hom.appTop.{u_1} i)) \u03c6)\n                    M q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv",
+      "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          {R : Type u_1} \u2192\n            [inst : CommRing.{u_1} R] \u2192\n              (pY : Quiver.Hom.{u_1, u_1 + 1} T (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) \u2192\n                LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)\n                  (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pY)\n                    (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)\n                  (ArithCoh.Curves.HR.{u_1}\n                    (ArithCoh.Curves.baseHom.{u_1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} i pY)) M q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul",
+      "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul.{u_1} : \u2200 {S T : AlgebraicGeometry.Scheme.{u_1}}\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) (q : Nat) {R : Type u_1} [inst_1 : CommRing.{u_1} R]\n  (\u03c6 :\n    RingHom.{u_1, u_1} R\n      \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} T))))\n          (Opposite.op.{u_1 + 1} Top.top.{u_1})))\n  (r : R) (x : ArithCoh.Curves.HR.{u_1} \u03c6 (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q),\n  Eq.{u_1 + 1}\n    ((ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} i M q \u03c6) (HSMul.hSMul.{u_1, u_1, u_1} r x))\n    (HSMul.hSMul.{u_1, u_1, u_1} r ((ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} i M q \u03c6) x))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv",
+      "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          {R : Type u_1} \u2192\n            [inst : CommRing.{u_1} R] \u2192\n              (pS : Quiver.Hom.{u_1, u_1 + 1} S (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) \u2192\n                (pT : Quiver.Hom.{u_1, u_1 + 1} T (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) \u2192\n                  Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} i pT) pS \u2192\n                    LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)\n                      (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pT)\n                        (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)\n                      (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pS) M q)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "printed_declarations": [
+    {
+      "declaration": "ArithCoh.ClosedImmersion.derivedTransportAbelianSheaf",
+      "kind": "def",
+      "attributes": [],
+      "full_print": "def ArithCoh.ClosedImmersion.derivedTransportAbelianSheaf.{u} : (X : TopCat.{u}) \u2192\n  CategoryTheory.Abelian.{u, u + 1} (TopCat.Sheaf.{u, u, u + 1} AddCommGrpCat.{u} X) :=\nfun X => CategoryTheory.sheafIsAbelian.{u, u + 1, u, u}",
+      "full_print_sha256": "9153ecadda20890344f7c9975c9081f9aad6da6fee77cca22bd5567f06d1ade5",
+      "full_value_or_proof_present": true
+    }
+  ],
+  "complete_output_validation": {
+    "reports": [
+      {
+        "declaration": "ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic",
+        "full_type": "@ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic.{u_1} : \u2200 {X Y : TopCat.{u_1}}\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y)\n  [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)]\n  (I : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X) [CategoryTheory.Injective.{u_1, u_1 + 1} I] (q : Nat)\n  (U : TopologicalSpace.Opens.{u_1} \u2191Y),\n  Subsingleton.{u_1 + 1}\n    \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n          (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) I)\n        (HAdd.hAdd.{0, 0, 0} q 1) U)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.sectionsTypeFunctor",
+        "full_type": "@ArithCoh.ClosedImmersion.sectionsTypeFunctor.{u_1} : {X : TopCat.{u_1}} \u2192\n  TopologicalSpace.Opens.{u_1} \u2191X \u2192\n    CategoryTheory.Functor.{u_1, u_1, u_1 + 1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)\n      (Type u_1)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.sectionsCorepresentable",
+        "full_type": "@ArithCoh.ClosedImmersion.sectionsCorepresentable.{u_1} : {X : TopCat.{u_1}} \u2192\n  (U : TopologicalSpace.Opens.{u_1} \u2191X) \u2192\n    CategoryTheory.Functor.CorepresentableBy.{u_1, u_1, u_1 + 1} (ArithCoh.ClosedImmersion.sectionsTypeFunctor.{u_1} U)\n      (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191X) U)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.pullbackFreeYonedaIso",
+        "full_type": "@ArithCoh.ClosedImmersion.pullbackFreeYonedaIso.{u_1} : {X Y : TopCat.{u_1}} \u2192\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    (U : TopologicalSpace.Opens.{u_1} \u2191Y) \u2192\n      CategoryTheory.Iso.{u_1, u_1 + 1}\n        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n          (TopCat.Sheaf.pullback.{u_1, u_1 + 1, u_1} AddCommGrpCat.{u_1} f)\n          (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191Y) U))\n        (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191X)\n          (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv",
+        "full_type": "@ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} : {X Y : TopCat.{u_1}} \u2192\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    Topology.IsClosedEmbedding.{u_1, u_1} \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1} f) \u2192\n      [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)] \u2192\n        [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)] \u2192\n          (F : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X) \u2192\n            (q : Nat) \u2192\n              (U : TopologicalSpace.Opens.{u_1} \u2191Y) \u2192\n                AddEquiv.{u_1, u_1}\n                  \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n                        (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) F)\n                      q U)\n                  \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F q\n                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality",
+        "full_type": "@ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality.{u_1} : \u2200 {X Y : TopCat.{u_1}}\n  (f : Quiver.Hom.{u_1, u_1 + 1} X Y)\n  (hf : Topology.IsClosedEmbedding.{u_1, u_1} \u21d1(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1} f))\n  [inst : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)]\n  [inst_1 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)]\n  {F G : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X} (\u03c6 : Quiver.Hom.{u_1, u_1 + 1} F G) (q : Nat)\n  (U : TopologicalSpace.Opens.{u_1} \u2191Y)\n  (x :\n    \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n          (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) F)\n        q U)),\n  Eq.{u_1 + 1}\n    ((ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} f hf G q U)\n      ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n          (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}\n            (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n              (CategoryTheory.Sheaf.cohomologyPresheafFunctor.{u_1, u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191Y) q)\n              (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n                (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) \u03c6))\n            (Opposite.op.{u_1 + 1} U)))\n        x))\n    ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}\n        (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}\n          (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}\n            (CategoryTheory.Sheaf.cohomologyPresheafFunctor.{u_1, u_1, u_1} (Opens.grothendieckTopology.{u_1} \u2191X) q) \u03c6)\n          (Opposite.op.{u_1 + 1}\n            (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))))\n      ((ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} f hf F q U) x))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv",
+        "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          AddEquiv.{u_1, u_1}\n            \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}\n                (ArithCoh.Curves.modAb.{u_1} (ArithCoh.ClosedImmersion.pushforward.{u_1} i M)) q Top.top.{u_1})\n            \u2191(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} (ArithCoh.Curves.modAb.{u_1} M) q Top.top.{u_1})",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv",
+        "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          {R : Type u_1} \u2192\n            [inst : CommRing.{u_1} R] \u2192\n              (\u03c6 :\n                  RingHom.{u_1, u_1} R\n                    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n                        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n                          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n                            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} T))))\n                        (Opposite.op.{u_1 + 1} Top.top.{u_1}))) \u2192\n                LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)\n                  (ArithCoh.Curves.HR.{u_1} \u03c6 (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)\n                  (ArithCoh.Curves.HR.{u_1}\n                    (RingHom.comp.{u_1, u_1, u_1}\n                      (CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Scheme.Hom.appTop.{u_1} i)) \u03c6)\n                    M q)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv",
+        "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          {R : Type u_1} \u2192\n            [inst : CommRing.{u_1} R] \u2192\n              (pY : Quiver.Hom.{u_1, u_1 + 1} T (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) \u2192\n                LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)\n                  (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pY)\n                    (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)\n                  (ArithCoh.Curves.HR.{u_1}\n                    (ArithCoh.Curves.baseHom.{u_1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} i pY)) M q)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul",
+        "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul.{u_1} : \u2200 {S T : AlgebraicGeometry.Scheme.{u_1}}\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) (q : Nat) {R : Type u_1} [inst_1 : CommRing.{u_1} R]\n  (\u03c6 :\n    RingHom.{u_1, u_1} R\n      \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}\n          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}\n            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}\n              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}\n                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} T))))\n          (Opposite.op.{u_1 + 1} Top.top.{u_1})))\n  (r : R) (x : ArithCoh.Curves.HR.{u_1} \u03c6 (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q),\n  Eq.{u_1 + 1}\n    ((ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} i M q \u03c6) (HSMul.hSMul.{u_1, u_1, u_1} r x))\n    (HSMul.hSMul.{u_1, u_1, u_1} r ((ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} i M q \u03c6) x))",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      },
+      {
+        "declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv",
+        "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} S T) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) \u2192\n        (q : Nat) \u2192\n          {R : Type u_1} \u2192\n            [inst : CommRing.{u_1} R] \u2192\n              (pS : Quiver.Hom.{u_1, u_1 + 1} S (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) \u2192\n                (pT : Quiver.Hom.{u_1, u_1 + 1} T (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) \u2192\n                  Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} i pT) pS \u2192\n                    LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)\n                      (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pT)\n                        (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)\n                      (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pS) M q)",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "standard_only": true
+      }
+    ],
+    "printed_declarations": [
+      {
+        "declaration": "ArithCoh.ClosedImmersion.derivedTransportAbelianSheaf",
+        "kind": "def",
+        "attributes": [],
+        "full_print": "def ArithCoh.ClosedImmersion.derivedTransportAbelianSheaf.{u} : (X : TopCat.{u}) \u2192\n  CategoryTheory.Abelian.{u, u + 1} (TopCat.Sheaf.{u, u, u + 1} AddCommGrpCat.{u} X) :=\nfun X => CategoryTheory.sheafIsAbelian.{u, u + 1, u, u}",
+        "full_print_sha256": "9153ecadda20890344f7c9975c9081f9aad6da6fee77cca22bd5567f06d1ade5",
+        "full_value_or_proof_present": true
+      }
+    ],
+    "all_log_text_retained": true,
+    "log_sha256": "f0349ce3387d453d04d783647d0b9e6f35a99dad577a8e48e853d0da67dbd938",
+    "no_unmatched_prefix_or_extra_declaration_headers": true,
+    "full_final_print_tail_retained_for_independent_review": true
+  },
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/run01/IsolatedDerivedTransportAudit.olean",
+      "sha256": "28b26c6fc4744aa18a53c918c5966e2ca1c0c3fc091d75cd14680a93330bdfe6",
+      "bytes": 38608
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/AUDIT_PLAN.json",
+    "sha256": "683218df380c7a2804fbbbe1e037c1f3158d525f08a05c326d89400ee5504d73",
+    "bytes": 3999685
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-derived-transport-audit01/run_audit_once.py",
+    "sha256": "b10a2792153a7a175c6532499a65a6ddf2e8fda35e41497059791b0fd37f4212",
+    "bytes": 6979
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

@@ -1,0 +1,57 @@
+{
+  "module": "RequestProject.FiniteHermitian.HarmonicDeterminant",
+  "run": "current226_requestproject_finitehermitian_harmonicdeterminant",
+  "status": "ORDINARY_KERNEL_CHECKED_EXACT_RECEIPT_SOURCE",
+  "source_scope": "Exact harmonic/cohomology determinant dependencies and current integral-to-exterior comparison; nine-name audit230.",
+  "compiled_original_source_sha256": "a2751e381a562ca3671c842e8871f9b2727711c987f7db18a4a9fe6f6211bff2",
+  "comment_clean_source_evidence_path": "verification/faltings-rr-20261024-current294/exterior-comparison/evidence/current226_requestproject_finitehermitian_harmonicdeterminant/source/HarmonicDeterminant.lean",
+  "original_source_reconstruction_diff": null,
+  "published_source_sha256": "a2751e381a562ca3671c842e8871f9b2727711c987f7db18a4a9fe6f6211bff2",
+  "published_source_path": "verification/faltings-rr-20261024-current294/exterior-comparison/source/a2751e381a562ca3671c842e8871f9b2727711c987f7db18a4a9fe6f6211bff2/HarmonicDeterminant.lean",
+  "receipt_path": "verification/faltings-rr-20261024-current294/exterior-comparison/evidence/current226_requestproject_finitehermitian_harmonicdeterminant/receipt.json",
+  "receipt_sha256": "a8ffd02db63d818376fd5f19b37ce3fc47c74d5cf0f58956117534650f56afca",
+  "log_index_path": "verification/faltings-rr-20261024-current294/exterior-comparison/evidence/current226_requestproject_finitehermitian_harmonicdeterminant/LOG_EXTRACTS.json",
+  "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+  "artifact_sha256_not_included": "a07a9a1f7442047ea0a13741e86e61911abfcc446bb5ace4be1f50759b8f6375",
+  "required_group_audits": [
+    "current230_exteriorcomparisonaudit"
+  ],
+  "exact_importing_audit_linkages": [
+    {
+      "audit_run": "current230_exteriorcomparisonaudit",
+      "named_result_count": 9,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/exterior-comparison/audits/current230-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current230",
+          "module": "RequestProject.DRR.ComplexComparison.ExteriorComparison",
+          "artifact_sha256": "5db0f91c55e5b4b435c681c1dbc7885f48c7b69eee6e742693ce2e38e633e128"
+        },
+        {
+          "consumer_run": "current229",
+          "module": "RequestProject.FiniteHermitian.CohomologyDeterminant",
+          "artifact_sha256": "61b1d550365ccf3ebb7045ddc3c0da490e0061ac46a843aa7c9b89ea565c4041"
+        },
+        {
+          "consumer_run": "current228",
+          "module": "RequestProject.FiniteHermitian.HarmonicDeterminant",
+          "artifact_sha256": "a07a9a1f7442047ea0a13741e86e61911abfcc446bb5ace4be1f50759b8f6375"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    }
+  ],
+  "no_whole_owner_or_project_acceptance_inferred": true,
+  "comment_only_cleanup": {
+    "changed": false,
+    "removed_exact_status_strings": [],
+    "comment_erased_byte_stream_identical": true,
+    "comment_erased_sha256": "325420ffd0040218c2a5ffb8b9f3d1dd0e36a355018f9d7d0938ebfb84a1aa9c",
+    "proof_tokens_changed": false,
+    "diff_path": null,
+    "cleaned_bytes_recompiled": null,
+    "published_source_is_exact_compiled_bytes": true
+  },
+  "original_receipt_sha256": "daca20a6c81e94b7d41e49419fa022e73560d6dc17fbde8aa08b401cb45bc39f",
+  "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+}

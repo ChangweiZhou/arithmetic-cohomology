@@ -1,0 +1,57 @@
+{
+  "module": "FaltingsOriginalCoefficientCompMapStages",
+  "source_sha256": "a88ed31dad6ca5fab7551a525e65a038da74c6c0e95e8689d8f908f76871d17f",
+  "publication_path": "FaltingsOriginalCoefficientCompMapStages.lean",
+  "source_bytes": 2021,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "a323e84f9e080bfc7eec68e1723654d777f32c4dc3f5ba76a5390246334973d8",
+    "original_log_sha256": "d8524db92a254de65c5d1eee15f7f30b0c120fcd17d0fe47cd9ee50513452883",
+    "portable_log": "verification/faltings-rr-20261021/logs/d8524db92a254de65c5d1eee15f7f30b0c120fcd17d0fe47cd9ee50513452883.log",
+    "portable_log_sha256": "d8524db92a254de65c5d1eee15f7f30b0c120fcd17d0fe47cd9ee50513452883",
+    "compiler_source_argument": "FaltingsOriginalCoefficientCompMapStages.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientCompMapStages.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficient_compMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 5
+    },
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientCompMapStages.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficient_compMap_postcomp",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 8
+    },
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientCompMapStages.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficient_compMap_naturality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 11
+    }
+  ],
+  "own_source_endpoint_audit_count": 3,
+  "provenance_notes": [],
+  "scope": "Only staged original Functor.comp_map, exact postcomposition, and transitivity with the checked component square; no whole paste or cohomology naturality",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "FaltingsOriginalCoefficientComponentNaturality"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.SerreLambda.ExtAtlasFrameRestriction",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtAtlasFrameRestriction.lean",
+  "source_sha256": "f6c57a0f6c14ed337786bc99fbd1392a871f4e5d32da53f8f5163fa7210c0d81",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasFrameRestriction.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasSourceRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestriction.olean",
+      "sha256": "8bd272b7168f26f8a9e1673221edd63da4d13cf4db836e03add4bc3eda16f746"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasRestrictionIsomorphism",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionIsomorphism.olean",
+      "sha256": "466179f43d43aed5143aabbe941225b2575ea6f91266fb996058d86d7b654bae"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalFrameGeneratorCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalFrameGeneratorCore.olean",
+      "sha256": "cfb3630b023f1e287adaa1ba9dc15cac57ac6c51944592b672cffa21afa9a348"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtPullbackUnitIsoCoherence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtPullbackUnitIsoCoherence.olean",
+      "sha256": "90bfb9e8434984a5cf98fbb56461e657cd704acc7da0c42b4b357f57d2aafa90"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtCoefficientFrameRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtCoefficientFrameRestriction.olean",
+      "sha256": "983337c77c09e721ec0bc597896d2e23cf2889c245929262639d81ba2d61db24"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasFrameRestriction.olean",
+    "RequestProject/SerreLambda/ExtAtlasFrameRestriction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:59:28.435430+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 10.135,
+  "finished_utc": "2026-10-22T23:59:38.570693+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasFrameRestriction.olean.private",
+      "sha256": "c6eeb13a632bdc9cdbce518ca1703080c91fcba5c72011c708708bf4ef235a49",
+      "bytes": 134768
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasFrameRestriction.olean.server",
+      "sha256": "70573dbf2d147a0b2efcce8f1e7a58ae36ef5b61c7dd338f7e51f31a5a1cb4e4",
+      "bytes": 7592
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasFrameRestriction.olean",
+      "sha256": "f1f08c0520ebfaa27a7b80e369073ab1c7449b894aac325c23e11217606fc530",
+      "bytes": 265144
+    }
+  ]
+}

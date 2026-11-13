@@ -1,0 +1,168 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "RequestProject.PNCohomology.CechSystem",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/89beeb75aaae140e/RequestProject/PNCohomology/CechSystem.lean",
+  "primary_source_sha256": "89beeb75aaae140e5480635d10aaaa2cf37a3cf72bb6e50752cf8d50f85548ca",
+  "compiled_original_source_sha256": "89beeb75aaae140e5480635d10aaaa2cf37a3cf72bb6e50752cf8d50f85548ca",
+  "source_bytes": 12913,
+  "compiled_original_source_bytes": 12913,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "historical_individually_whole_file_checked_snapshot_not_current_library_claim",
+  "work_kind": "checked_required_dependency_or_compatibility_source_not_claimed_new_math",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Existing original CechSystem: restore direct Mathlib sigma-sum owner, unchanged declaration bodies; required S3B canonical-degree cut.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "library220_cechsystem_sigma_import",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-22T18:14:55.320444+00:00",
+      "finished_utc": "2026-10-22T18:14:58.793884+00:00",
+      "elapsed_seconds": 3.473,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/89beeb75aaae140e/RequestProject/PNCohomology/CechSystem.lean",
+      "verified_source_sha256": "89beeb75aaae140e5480635d10aaaa2cf37a3cf72bb6e50752cf8d50f85548ca",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "89beeb75aaae140e5480635d10aaaa2cf37a3cf72bb6e50752cf8d50f85548ca",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/89beeb75aaae140e/evidence/00-library220_cechsystem_sigma_import.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "471ed0fbe85c71edc97b074c6b9322a2ed51ef395c96869ceb754ea006f07d9b",
+      "portable_receipt_sha256": "08ffdc0e775885b9fd11adbb2c9791e75073f23d3af822da5b9bfbf361250dbf",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/89beeb75aaae140e/evidence/00-library220_cechsystem_sigma_import.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "893d0b8f60764cec4489f34c0574598a37928027474d41b96da79dac09b9a9d5",
+          "bytes": 706384
+        },
+        {
+          "sha256": "b2ba419cb82d6ae18224c536ac4574194e04a84322c404793a9c31861bbaf18b",
+          "bytes": 14448
+        },
+        {
+          "sha256": "32e5bd2ee854016bc229bfa645850192bd7c672e5a61e4ba53076c8f999d5ee9",
+          "bytes": 303688
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "Mathlib.LinearAlgebra.Pi",
+          "artifact_sha256": "febbebacbb7ef25d42b753b5e47502c268b1ce94b0dc4202234009108202077a",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+          "artifact_sha256": "6f9581e466e8a19b16bd3621f871633d9bbfdf958a6ff3cd321ed25531470e25",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Data.Finset.Card",
+          "artifact_sha256": "5f80be6bc126b68e9a929ea0d9af4ef3b5ad7fe9d91c0de61fd75dd03ee0022f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Tactic.Convert",
+          "artifact_sha256": "afe60a003a40c94ec911d0822d3bccd21f1d8c34f810108d4b7da28fde227cfc",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "artifact_sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Tactic.Ring",
+          "artifact_sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Tactic.SplitIfs",
+          "artifact_sha256": "b1acbe0c0237f305dcaf84f5dff230702008b6fc211d2c4b9acf1fcebf28cb79",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Lean.Elab.Tactic.Omega",
+          "artifact_sha256": "43395343a4285781fdc7e838ed07ca3f02d2d96da43c320d5d7acf05951b7a28",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Lean.Elab.Tactic.Ext",
+          "artifact_sha256": "60fd1482b6d07642b782ed2608f1372373da83da84dfae21badcd79fd3114361",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+          "artifact_sha256": "16119a1216ba5e6e22078ee5dbac2c9eed5515137269af6cc0bb3404b426742b",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/89beeb75aaae140e/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "fed406054964cbe4605258416ca3f69aae7de9b4994d611e8b0d0abc81383705",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/89beeb75aaae140e/RequestProject/PNCohomology/CechSystem.lean",
+    "compiled_original_source_sha256": "89beeb75aaae140e5480635d10aaaa2cf37a3cf72bb6e50752cf8d50f85548ca",
+    "published_source_sha256": "89beeb75aaae140e5480635d10aaaa2cf37a3cf72bb6e50752cf8d50f85548ca",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "0bdcc456bd8992f3d1c2e42f90addd4f72f4b5d825b6c7d5dd397f57f8d587af",
+      "published_code_stream_sha256": "0bdcc456bd8992f3d1c2e42f90addd4f72f4b5d825b6c7d5dd397f57f8d587af",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

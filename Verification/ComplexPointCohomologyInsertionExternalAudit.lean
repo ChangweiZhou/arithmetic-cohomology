@@ -1,0 +1,34 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion
+
+/-! Focused audit of the actual original-Ext insertion and geometric point factor.
+The endpoint retains only the two actual seed finiteness hypotheses on N.
+No desired determinant map, exactness, fibre coordinate, or H2 premise is supplied. -/
+
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointSequence_shortExact
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_zero_injective
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_restriction_exact
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointRestriction_connecting_exact
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_inclusion_exact
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointConnecting_apply
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointQuotient_H1_subsingleton
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointInclusion_one_surjective
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.complexPointCohomologyInsertion
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.complexPointCohomologyInsertion_tmul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.complexModuleSpecΓ_smul_baseSec
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.geometricFibre_nonempty_linearEquiv
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_restriction
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_finite
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_finrank_one
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientH0FibreEquiv_restriction
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H0_finite
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H1_finite
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion_tmul
+
+#check @ArithCoh.Archimedean.ComplexPointInsertion.supportedH0PointFibre_finite
+#check @ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H0_finite
+#check @ArithCoh.Archimedean.ComplexPointInsertion.pointTwist_H1_finite
+#check @ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion
+

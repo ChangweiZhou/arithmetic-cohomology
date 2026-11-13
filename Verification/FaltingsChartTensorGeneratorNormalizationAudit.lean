@@ -1,0 +1,5 @@
+import RequestProject.RelativeCanonical.ChartTensorGeneratorNormalization
+
+#print axioms ArithCoh.RelativeCanonical.framedTensorToLineIso
+#print axioms ArithCoh.RelativeCanonical.framedTensorToLineIso_coordinate
+#print axioms ArithCoh.RelativeCanonical.framedTensorToLineIso_generator

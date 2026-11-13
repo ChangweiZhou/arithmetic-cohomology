@@ -1,0 +1,64 @@
+{
+  "module": "RequestProject.ProjectiveTwists.PNTwistFurtherRestriction",
+  "source": "<temporary-check>/faltings-s3b-six-shared-owners01-uncompiled-20261022/source/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.lean",
+  "source_sha256": "8e3d5665b275448b7005123f84bf0a34e7b7a0ff7374478f9f1ccb980328fad2",
+  "source_root": "<temporary-check>/faltings-s3b-six-shared-owners01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistIntersection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistIntersection.olean",
+      "sha256": "5d1a9086b6d8dec464614efd1828c15c46f96a65ec862a0dd1c73404907dc63a"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwistFurtherRestrictionCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestrictionCore.olean",
+      "sha256": "17a217e5cbbf07375ecc8df09184eb39625455aa3b03f87153582e97c42e8ee2"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.olean",
+    "RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:30:55.540481+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.333,
+  "finished_utc": "2026-10-22T23:30:59.873658+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.olean.private",
+      "sha256": "1f59650f732f3e2ed584db9f71c7b9e821f8a95c7c516dbb64e485e03b1b77f1",
+      "bytes": 24496
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.olean.server",
+      "sha256": "8754fe0962df7c62aac4ffa80110ce9476e51c7c73e1b4122d3f49f252e9a741",
+      "bytes": 4624
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistFurtherRestriction.olean",
+      "sha256": "ca03db6e603134c2304c2e5c082647c5154f5b5945a7d77b5d0d533826611978",
+      "bytes": 143200
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRHorizontalInsertionCohomologyMapsAudit",
+  "source_role": "audit",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+  "primary_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+  "compiled_original_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+  "source_bytes": 814,
+  "compiled_original_source_bytes": 814,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+  "work_kind": "separate_named_axiom_audit",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "audit",
+      "receipt_id": "actual700_horizontal_insertion_cohomology_maps_audit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T19:11:30.492991+00:00",
+      "finished_utc": "2026-10-23T19:11:37.151885+00:00",
+      "elapsed_seconds": 6.659,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+      "verified_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/evidence/00-actual700_horizontal_insertion_cohomology_maps_audit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "3737ccb41d53c176e2a5d1eb0f8f85fc82a06794a75eeee311520cb1a9de0631",
+      "portable_receipt_sha256": "5b3719ee5fa86b9be7e0c9662e57d02947fc42576d9550c7ede83bb9a4bd8ea4",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/evidence/00-actual700_horizontal_insertion_cohomology_maps_audit.compiler.portable.log",
+      "raw_compiler_log_sha256": "f0f701d80d871c693fe47c6590e7cd67be0b502db8aafcb27207cff0f24e29f9",
+      "portable_compiler_log_sha256": "f0f701d80d871c693fe47c6590e7cd67be0b502db8aafcb27207cff0f24e29f9",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "a0f614ff3fddbcec0655c5de792d9533282b54351c6ef3db030f601be5b44804",
+          "bytes": 39232
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+          "artifact_sha256": "122c8fbc18362c8d599bd32b3bc8c798fe9818b45e047bc5488d20bd5131d045",
+          "source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+          "receipt_id": "actual699_horizontal_insertion_cohomology_maps",
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.DRR.Divisor.acyclicInsertionInjection",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.acyclicInsertionInjection: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.insertionRestrictionOnX",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.insertionRestrictionOnX: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.DRR.Divisor.acyclicInsertionRestriction",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.DRR.Divisor.acyclicInsertionRestriction: [propext, Quot.sound, Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": []
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "0c4e9fff8d9540cf6994d885dce35bef4375ce0042d6902d5f3758f33f4c2153",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+    "primary_module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+    "imported_primary_artifact_sha256": "122c8fbc18362c8d599bd32b3bc8c798fe9818b45e047bc5488d20bd5131d045"
+  },
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+    "compiled_original_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+    "published_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "published_code_stream_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual700_horizontal_insertion_cohomology_maps_audit",
+    "source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+    "outputs": [
+      {
+        "sha256": "a0f614ff3fddbcec0655c5de792d9533282b54351c6ef3db030f601be5b44804",
+        "bytes": 39232,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "a0f614ff3fddbcec0655c5de792d9533282b54351c6ef3db030f601be5b44804"
+  },
+  "transitive_source_provenance_exceptions": [],
+  "required_separate_audit_complete": true
+}

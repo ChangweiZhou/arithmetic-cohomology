@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.PNSerreDuality.MonomialDuality",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/MonomialDuality.lean",
+  "source_sha256": "708c3414bc267393fd1a2217418717010a88962419f0a502c92e00db1966861e",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/MonomialDuality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.Trace",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Trace.olean",
+      "sha256": "94a984d1c30a23ba93556285fbba92f51d7efe7c441aedc7f10e3b7bb5966008"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Basis",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dual/Basis.olean",
+      "sha256": "cea81c7a13c699d8beb17f680d8e493ebe13926b625e422513937982ff84e10a"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/MonomialDuality.olean",
+    "RequestProject/PNSerreDuality/MonomialDuality.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:11:10.268432+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.044,
+  "finished_utc": "2026-10-22T17:11:14.312485+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/MonomialDuality.olean.private",
+      "sha256": "12e8c96adb9390e14ada23fee010382b40a484055c05c16688138bc453ddbe2d",
+      "bytes": 77480
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/MonomialDuality.olean.server",
+      "sha256": "a0824bf828a864d6540c3875a7d4f2ff1ac87a37728df2c7322befdf695a1945",
+      "bytes": 4224
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/MonomialDuality.olean",
+      "sha256": "e850e5fc61e960dbb5522d5760173b329cff1345bf01904d4fd827ba67e3df8b",
+      "bytes": 119968
+    }
+  ]
+}

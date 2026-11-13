@@ -1,0 +1,94 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/82d1d365d5138cd8/audits/c8a0679276d6eec3/FaltingsRRActualFinitePointCohomologyAudit.lean",
+  "verified_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+  "published_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual658_horizontal_finite_point_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+      "compiled_log_sha256": "15279a27922231059d27f9ec698c34319551737ab2a735e1cae22c0a09a84ddd",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual658_horizontal_finite_point_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+      "compiled_log_sha256": "15279a27922231059d27f9ec698c34319551737ab2a735e1cae22c0a09a84ddd",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual658_horizontal_finite_point_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+      "compiled_log_sha256": "15279a27922231059d27f9ec698c34319551737ab2a735e1cae22c0a09a84ddd",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual658_horizontal_finite_point_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "c8a0679276d6eec3eae2b23c9b914c19fab2d57ce3d048a659b0c65b36d6ca0b",
+      "compiled_log_sha256": "15279a27922231059d27f9ec698c34319551737ab2a735e1cae22c0a09a84ddd",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "82d1d365d5138cd8698be5b4fb21c5a60c4c57b76305dad75144a7a02bbf56b3",
+    "primary_module": "FaltingsRRActualFinitePointCohomology",
+    "imported_primary_artifact_sha256": "ca0b3524e61aba8a246853675ff3a3ca3cc191bf9b0e51d0c22b8893a2069ec7"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0",
+      "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1",
+      "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH0_tmul",
+      "ArithCoh.Faltings.RiemannRochConstruction.originalRRFiniteModelPointH1_mk_tmul"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 4,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

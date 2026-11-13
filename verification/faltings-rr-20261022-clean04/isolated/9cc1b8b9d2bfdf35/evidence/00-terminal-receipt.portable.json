@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.ClosedImmersion.ProjectiveChartModules",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/RequestProject/ClosedImmersion/ProjectiveChartModules.lean",
+  "source_sha256": "9cc1b8b9d2bfdf35388b8ffcf2e1b7502c0937dcb3211e6817c0ad9b2cc0effd",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.ChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartModules.olean",
+      "sha256": "0edd09087bcd9c16e37b2f78f79883944d8591185621b6834301d5da6aacf914"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Round4E/ProjectiveCurve.olean",
+      "sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Noetherian",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Noetherian.olean",
+      "sha256": "656625db2f9608250ec5d7e896aeb10df779aef09f2bf7f16c3b341d5bf370b0"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalFixedWordRestrictionDegree -> FaltingsRRHorizontalPrimeRestrictionDegree -> FaltingsRRHorizontalSectionGreen -> FaltingsRRHorizontalSectionDeterminant -> FaltingsRRHorizontalSectionCokernel -> RequestProject.DRR.Divisor.NormLineTensor -> RequestProject.ClosedImmersion.ProjectivePushforward -> RequestProject.ClosedImmersion.ProjectiveChartModules",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+    "RequestProject/ClosedImmersion/ProjectiveChartModules.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:12:36.962184+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 3.035,
+  "finished_utc": "2026-10-22T13:12:39.997264+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean.private",
+      "sha256": "cc9becb851d7b3b8e27302e09d3ea6327db717f46259cb3677065301cee999f5",
+      "bytes": 9992
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean.server",
+      "sha256": "5a83d8cbdbfe82452da0f6ed74c04f0e2bc8f87bef3fba121cecde04e04a1684",
+      "bytes": 4224
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ProjectiveChartModules.olean",
+      "sha256": "c6f38a8f171838d594d659525d9b9f97b6eadd103e758c9c6aa0d43d7a456726",
+      "bytes": 62160
+    }
+  ]
+}

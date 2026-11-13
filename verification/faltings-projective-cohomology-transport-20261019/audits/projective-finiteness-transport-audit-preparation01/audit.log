@@ -1,0 +1,490 @@
+ArithCoh.TwistGeneration.FiniteTwistResolutionStage : (R : Type) → [CommRing.{0} R] → Nat → Nat → Type 1
+'ArithCoh.TwistGeneration.FiniteTwistResolutionStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.finiteTwistResolutionStage : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      [IsNoetherianRing.{0} R] →
+        (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+          [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] →
+            (d : Nat) → ArithCoh.TwistGeneration.FiniteTwistResolutionStage R N d
+'ArithCoh.TwistGeneration.finiteTwistResolutionStage' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.finiteTwistResolution : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      [IsNoetherianRing.{0} R] →
+        (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+          [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] →
+            (d : Nat) →
+              CategoryTheory.ComposableArrows.{0, 1}
+                (AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) (HAdd.hAdd.{0, 0, 0} d 3)
+'ArithCoh.TwistGeneration.finiteTwistResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.finiteTwistResolution_monicFirst : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  [inst_1 : IsNoetherianRing.{0} R] (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (d : Nat),
+  CategoryTheory.Mono.{0, 1}
+    (CategoryTheory.ComposableArrows.map'.{0, 1} (ArithCoh.TwistGeneration.finiteTwistResolution R N F d) 0 1
+      ArithCoh.TwistGeneration.FiniteTwistResolutionStage._proof_2
+      (ArithCoh.TwistGeneration.FiniteTwistResolutionStage._proof_4 d))
+'ArithCoh.TwistGeneration.finiteTwistResolution_monicFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.resolutionKernel : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      [IsNoetherianRing.{0} R] →
+        (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+          [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] →
+            Nat → AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)
+'ArithCoh.TwistGeneration.resolutionKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.resolutionKernel_isFinitePresentation : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  [inst_1 : IsNoetherianRing.{0} R] (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (j : Nat),
+  SheafOfModules.IsFinitePresentation.{0, 0, 0} (ArithCoh.TwistGeneration.resolutionKernel R N F j)
+'ArithCoh.TwistGeneration.resolutionKernel_isFinitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.TwistGeneration.resolutionPresentation : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      [inst_1 : IsNoetherianRing.{0} R] →
+        (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+          [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] →
+            (j : Nat) →
+              ArithCoh.TwistGeneration.FiniteTwistPresentation R N (ArithCoh.TwistGeneration.resolutionKernel R N F j)
+'ArithCoh.TwistGeneration.resolutionPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.resolutionTerm : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      [IsNoetherianRing.{0} R] →
+        (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+          [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] →
+            Nat → AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)
+'ArithCoh.TwistGeneration.resolutionTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.resolutionTerm_isFinitePresentation : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  [inst_1 : IsNoetherianRing.{0} R] (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (j : Nat),
+  SheafOfModules.IsFinitePresentation.{0, 0, 0} (ArithCoh.TwistGeneration.resolutionTerm R N F j)
+'ArithCoh.TwistGeneration.resolutionTerm_isFinitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.TwistGeneration.resolutionπ : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      [inst_1 : IsNoetherianRing.{0} R] →
+        (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+          [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] →
+            (j : Nat) →
+              Quiver.Hom.{0, 1} (ArithCoh.TwistGeneration.resolutionTerm R N F j)
+                (ArithCoh.TwistGeneration.resolutionKernel R N F j)
+'ArithCoh.TwistGeneration.resolutionπ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.resolutionπ_epi : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  [inst_1 : IsNoetherianRing.{0} R] (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (j : Nat),
+  CategoryTheory.Epi.{0, 1} (ArithCoh.TwistGeneration.resolutionπ R N F j)
+'ArithCoh.TwistGeneration.resolutionπ_epi' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.resolutionKernel_zero : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  [inst_1 : IsNoetherianRing.{0} R] (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F],
+  Eq.{2} (ArithCoh.TwistGeneration.resolutionKernel R N F 0) F
+'ArithCoh.TwistGeneration.resolutionKernel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.resolutionKernel_succ : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  [inst_1 : IsNoetherianRing.{0} R] (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (j : Nat),
+  Eq.{2} (ArithCoh.TwistGeneration.resolutionKernel R N F (HAdd.hAdd.{0, 0, 0} j 1))
+    (CategoryTheory.Limits.kernel.{0, 1} (ArithCoh.TwistGeneration.resolutionπ R N F j))
+'ArithCoh.TwistGeneration.resolutionKernel_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistResolutionStage.mk : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N d : Nat} →
+      (arrows :
+          CategoryTheory.ComposableArrows.{0, 1} (AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+            (HAdd.hAdd.{0, 0, 0} d 3)) →
+        CategoryTheory.Mono.{0, 1}
+            (CategoryTheory.ComposableArrows.map'.{0, 1} arrows 0 1
+              ArithCoh.TwistGeneration.FiniteTwistResolutionStage._proof_2
+              (ArithCoh.TwistGeneration.FiniteTwistResolutionStage._proof_4 d)) →
+          SheafOfModules.IsFinitePresentation.{0, 0, 0} (CategoryTheory.ComposableArrows.left.{0, 1} arrows) →
+            ArithCoh.TwistGeneration.FiniteTwistResolutionStage R N d
+'ArithCoh.TwistGeneration.FiniteTwistResolutionStage.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistResolutionStage.arrows : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N d : Nat} →
+      ArithCoh.TwistGeneration.FiniteTwistResolutionStage R N d →
+        CategoryTheory.ComposableArrows.{0, 1} (AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+          (HAdd.hAdd.{0, 0, 0} d 3)
+'ArithCoh.TwistGeneration.FiniteTwistResolutionStage.arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistResolutionStage.monicFirst : ∀ {R : Type} [inst : CommRing.{0} R] {N d : Nat}
+  (self : ArithCoh.TwistGeneration.FiniteTwistResolutionStage R N d),
+  CategoryTheory.Mono.{0, 1}
+    (CategoryTheory.ComposableArrows.map'.{0, 1} (ArithCoh.TwistGeneration.FiniteTwistResolutionStage.arrows self) 0 1
+      ArithCoh.TwistGeneration.FiniteTwistResolutionStage._proof_2
+      (ArithCoh.TwistGeneration.FiniteTwistResolutionStage._proof_4 d))
+'ArithCoh.TwistGeneration.FiniteTwistResolutionStage.monicFirst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistResolutionStage.leftFinitePresentation : ∀ {R : Type} [inst : CommRing.{0} R]
+  {N d : Nat} (self : ArithCoh.TwistGeneration.FiniteTwistResolutionStage R N d),
+  SheafOfModules.IsFinitePresentation.{0, 0, 0}
+    (CategoryTheory.ComposableArrows.left.{0, 1} (ArithCoh.TwistGeneration.FiniteTwistResolutionStage.arrows self))
+'ArithCoh.TwistGeneration.FiniteTwistResolutionStage.leftFinitePresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.ProjectiveFiniteness.resolutionTerm_cohomology_finite : ∀ (R : Type) [inst : CommRing.{0} R]
+  [inst_1 : IsNoetherianRing.{0} R] (N : Nat) (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (j q : Nat),
+  Module.Finite.{0, 0} R
+    (ArithCoh.Curves.HR.{0} (ArithCoh.Curves.baseHom.{0} (ArithCoh.Projective.structureMap R N))
+      (ArithCoh.TwistGeneration.resolutionTerm R N F j) q)
+'ArithCoh.ProjectiveFiniteness.resolutionTerm_cohomology_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.ProjectiveFiniteness.resolutionKernel_cohomology_finite_of_terminal : ∀ (R : Type) [inst : CommRing.{0} R]
+  [inst_1 : IsNoetherianRing.{0} R] (N : Nat) (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [inst_2 : SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (d j q : Nat),
+  Module.Finite.{0, 0} R
+      (ArithCoh.Curves.HR.{0} (ArithCoh.Curves.baseHom.{0} (ArithCoh.Projective.structureMap R N))
+        (ArithCoh.TwistGeneration.resolutionKernel R N F (HAdd.hAdd.{0, 0, 0} j d)) (HAdd.hAdd.{0, 0, 0} q d)) →
+    Module.Finite.{0, 0} R
+      (ArithCoh.Curves.HR.{0} (ArithCoh.Curves.baseHom.{0} (ArithCoh.Projective.structureMap R N))
+        (ArithCoh.TwistGeneration.resolutionKernel R N F j) q)
+'ArithCoh.ProjectiveFiniteness.resolutionKernel_cohomology_finite_of_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite : ∀ (R : Type) [inst : CommRing.{0} R]
+  [IsNoetherianRing.{0} R] (N : Nat) (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (q : Nat),
+  Module.Finite.{0, 0} R
+    (ArithCoh.Curves.HR.{0} (ArithCoh.Curves.baseHom.{0} (ArithCoh.Projective.structureMap R N)) F q)
+'ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.exactAdjunctionOnComplexes.{u_1, u_2, u_3,
+    u_4} : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_1, u_3} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_1, u_3} C] →
+      {D : Type u_4} →
+        [inst_2 : CategoryTheory.Category.{u_2, u_4} D] →
+          [inst_3 : CategoryTheory.Abelian.{u_2, u_4} D] →
+            {L : CategoryTheory.Functor.{u_1, u_2, u_3, u_4} C D} →
+              {R : CategoryTheory.Functor.{u_2, u_1, u_4, u_3} D C} →
+                CategoryTheory.Adjunction.{u_1, u_2, u_3, u_4} L R →
+                  [inst_4 : CategoryTheory.Functor.Additive.{u_1, u_3, u_2, u_4} L] →
+                    [inst_5 : CategoryTheory.Functor.Additive.{u_2, u_4, u_1, u_3} R] →
+                      CategoryTheory.Adjunction.{u_1, u_2, max u_3 u_1, max u_4 u_2}
+                        (CategoryTheory.Functor.mapHomologicalComplex.{0, u_1, u_3, u_2, u_4} L
+                          (ComplexShape.up.{0} Int))
+                        (CategoryTheory.Functor.mapHomologicalComplex.{0, u_2, u_4, u_1, u_3} R
+                          (ComplexShape.up.{0} Int))
+'ArithCoh.ClosedImmersion.exactAdjunctionOnComplexes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.exactAdjunctionOnDerived.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : {C : Type u_3} →
+  [inst : CategoryTheory.Category.{u_1, u_3} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_1, u_3} C] →
+      {D : Type u_4} →
+        [inst_2 : CategoryTheory.Category.{u_2, u_4} D] →
+          [inst_3 : CategoryTheory.Abelian.{u_2, u_4} D] →
+            {L : CategoryTheory.Functor.{u_1, u_2, u_3, u_4} C D} →
+              {R : CategoryTheory.Functor.{u_2, u_1, u_4, u_3} D C} →
+                CategoryTheory.Adjunction.{u_1, u_2, u_3, u_4} L R →
+                  [inst_4 : CategoryTheory.Functor.Additive.{u_1, u_3, u_2, u_4} L] →
+                    [inst_5 : CategoryTheory.Functor.Additive.{u_2, u_4, u_1, u_3} R] →
+                      [inst_6 : CategoryTheory.Limits.PreservesFiniteLimits.{u_1, u_2, u_3, u_4} L] →
+                        [inst_7 : CategoryTheory.Limits.PreservesFiniteColimits.{u_1, u_2, u_3, u_4} L] →
+                          [inst_8 : CategoryTheory.Limits.PreservesFiniteLimits.{u_2, u_1, u_4, u_3} R] →
+                            [inst_9 : CategoryTheory.Limits.PreservesFiniteColimits.{u_2, u_1, u_4, u_3} R] →
+                              [inst_10 : HasDerivedCategory.{u_5, u_1, u_3} C] →
+                                [inst_11 : HasDerivedCategory.{u_6, u_2, u_4} D] →
+                                  CategoryTheory.Adjunction.{u_5, u_6, max u_3 u_1, max u_4 u_2}
+                                    (CategoryTheory.Functor.mapDerivedCategory.{u_5, u_6, u_1, u_2, u_3, u_4} L)
+                                    (CategoryTheory.Functor.mapDerivedCategory.{u_6, u_5, u_2, u_1, u_4, u_3} R)
+'ArithCoh.ClosedImmersion.exactAdjunctionOnDerived' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv.{u_1, u_2, u_3, u_4, u_5, u_6,
+    u_7} : {C : Type u_4} →
+  [inst : CategoryTheory.Category.{u_2, u_4} C] →
+    [inst_1 : CategoryTheory.Abelian.{u_2, u_4} C] →
+      {D : Type u_5} →
+        [inst_2 : CategoryTheory.Category.{u_3, u_5} D] →
+          [inst_3 : CategoryTheory.Abelian.{u_3, u_5} D] →
+            {L : CategoryTheory.Functor.{u_2, u_3, u_4, u_5} C D} →
+              {R : CategoryTheory.Functor.{u_3, u_2, u_5, u_4} D C} →
+                CategoryTheory.Adjunction.{u_2, u_3, u_4, u_5} L R →
+                  [CategoryTheory.Functor.Additive.{u_2, u_4, u_3, u_5} L] →
+                    [CategoryTheory.Functor.Additive.{u_3, u_5, u_2, u_4} R] →
+                      [CategoryTheory.Limits.PreservesFiniteLimits.{u_2, u_3, u_4, u_5} L] →
+                        [CategoryTheory.Limits.PreservesFiniteColimits.{u_2, u_3, u_4, u_5} L] →
+                          [CategoryTheory.Limits.PreservesFiniteLimits.{u_3, u_2, u_5, u_4} R] →
+                            [CategoryTheory.Limits.PreservesFiniteColimits.{u_3, u_2, u_5, u_4} R] →
+                              [HasDerivedCategory.{u_6, u_2, u_4} C] →
+                                [HasDerivedCategory.{u_7, u_3, u_5} D] →
+                                  [inst_12 : CategoryTheory.HasExt.{u_1, u_2, u_4} C] →
+                                    [inst_13 : CategoryTheory.HasExt.{u_1, u_3, u_5} D] →
+                                      (A : C) →
+                                        (B : D) →
+                                          (q : Nat) →
+                                            AddEquiv.{u_1, u_1}
+                                              (CategoryTheory.Abelian.Ext.{u_1, u_3, u_5}
+                                                (CategoryTheory.Functor.obj.{u_2, u_3, u_4, u_5} L A) B q)
+                                              (CategoryTheory.Abelian.Ext.{u_1, u_2, u_4} A
+                                                (CategoryTheory.Functor.obj.{u_3, u_2, u_5, u_4} R B) q)
+'ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_hom.{u_1, u_2, u_3, u_4, u_5, u_6,
+    u_7} : ∀ {C : Type u_4} [inst : CategoryTheory.Category.{u_2, u_4} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_4} C]
+  {D : Type u_5} [inst_2 : CategoryTheory.Category.{u_3, u_5} D] [inst_3 : CategoryTheory.Abelian.{u_3, u_5} D]
+  {L : CategoryTheory.Functor.{u_2, u_3, u_4, u_5} C D} {R : CategoryTheory.Functor.{u_3, u_2, u_5, u_4} D C}
+  (adj : CategoryTheory.Adjunction.{u_2, u_3, u_4, u_5} L R)
+  [inst_4 : CategoryTheory.Functor.Additive.{u_2, u_4, u_3, u_5} L]
+  [inst_5 : CategoryTheory.Functor.Additive.{u_3, u_5, u_2, u_4} R]
+  [inst_6 : CategoryTheory.Limits.PreservesFiniteLimits.{u_2, u_3, u_4, u_5} L]
+  [inst_7 : CategoryTheory.Limits.PreservesFiniteColimits.{u_2, u_3, u_4, u_5} L]
+  [inst_8 : CategoryTheory.Limits.PreservesFiniteLimits.{u_3, u_2, u_5, u_4} R]
+  [inst_9 : CategoryTheory.Limits.PreservesFiniteColimits.{u_3, u_2, u_5, u_4} R]
+  [inst_10 : HasDerivedCategory.{u_6, u_2, u_4} C] [inst_11 : HasDerivedCategory.{u_7, u_3, u_5} D]
+  [inst_12 : CategoryTheory.HasExt.{u_1, u_2, u_4} C] [inst_13 : CategoryTheory.HasExt.{u_1, u_3, u_5} D] (A : C)
+  (B : D) (q : Nat)
+  (x : CategoryTheory.Abelian.Ext.{u_1, u_3, u_5} (CategoryTheory.Functor.obj.{u_2, u_3, u_4, u_5} L A) B q),
+  Eq.{u_6 + 1}
+    (CategoryTheory.Abelian.Ext.hom.{u_6, u_1, u_2, u_4}
+      ((ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} adj A B q) x))
+    (CategoryTheory.CategoryStruct.comp.{u_6, max u_4 u_2}
+      (CategoryTheory.NatTrans.app.{u_6, u_6, max u_4 u_2, max u_4 u_2}
+        (CategoryTheory.Adjunction.unit.{u_6, u_7, max u_4 u_2, max u_5 u_3}
+          (ArithCoh.ClosedImmersion.exactAdjunctionOnDerived.{u_2, u_3, u_4, u_5, u_6, u_7} adj))
+        (CategoryTheory.Functor.obj.{u_2, u_6, u_4, max u_4 u_2} (DerivedCategory.singleFunctor.{u_6, u_2, u_4} C 0) A))
+      (CategoryTheory.CategoryStruct.comp.{u_6, max u_4 u_2}
+        (CategoryTheory.Functor.map.{u_7, u_6, max u_5 u_3, max u_4 u_2}
+          (CategoryTheory.Functor.mapDerivedCategory.{u_7, u_6, u_3, u_2, u_5, u_4} R)
+          (CategoryTheory.CategoryStruct.comp.{u_7, max u_5 u_3}
+            (CategoryTheory.NatTrans.app.{u_2, u_7, u_4, max u_5 u_3}
+              (CategoryTheory.Iso.hom.{max u_4 u_7, max (max (max (max u_4 u_5) u_2) u_3) u_7}
+                (CategoryTheory.Functor.mapDerivedCategorySingleFunctor.{u_6, u_7, u_2, u_3, u_4, u_5} L 0))
+              A)
+            (CategoryTheory.Abelian.Ext.hom.{u_7, u_1, u_3, u_5} x)))
+        (CategoryTheory.CategoryStruct.comp.{u_6, max u_4 u_2}
+          (CategoryTheory.NatTrans.app.{u_7, u_6, max u_5 u_3, max u_4 u_2}
+            (CategoryTheory.Iso.hom.{max (max u_5 u_3) u_6, max (max (max (max (max u_4 u_5) u_2) u_3) u_6) u_7}
+              (CategoryTheory.Functor.CommShift.commShiftIso.{u_7, max u_5 u_3, u_6, max u_4 u_2, 0}
+                (CategoryTheory.Functor.mapDerivedCategory.{u_7, u_6, u_3, u_2, u_5, u_4} R) ↑q))
+            (CategoryTheory.Functor.obj.{u_3, u_7, u_5, max u_5 u_3} (DerivedCategory.singleFunctor.{u_7, u_3, u_5} D 0)
+              B))
+          (CategoryTheory.Functor.map.{u_6, u_6, max u_4 u_2, max u_4 u_2}
+            (CategoryTheory.shiftFunctor.{u_6, max u_4 u_2, 0} (DerivedCategory.{u_6, u_2, u_4} C) ↑q)
+            (CategoryTheory.NatTrans.app.{u_3, u_6, u_5, max u_4 u_2}
+              (CategoryTheory.Iso.hom.{max u_5 u_6, max (max (max (max u_4 u_5) u_2) u_3) u_6}
+                (CategoryTheory.Functor.mapDerivedCategorySingleFunctor.{u_7, u_6, u_3, u_2, u_5, u_4} R 0))
+              B)))))
+'ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_naturality_right.{u_1, u_2, u_3, u_4, u_5, u_6,
+    u_7} : ∀ {C : Type u_4} [inst : CategoryTheory.Category.{u_2, u_4} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_4} C]
+  {D : Type u_5} [inst_2 : CategoryTheory.Category.{u_3, u_5} D] [inst_3 : CategoryTheory.Abelian.{u_3, u_5} D]
+  {L : CategoryTheory.Functor.{u_2, u_3, u_4, u_5} C D} {R : CategoryTheory.Functor.{u_3, u_2, u_5, u_4} D C}
+  (adj : CategoryTheory.Adjunction.{u_2, u_3, u_4, u_5} L R)
+  [inst_4 : CategoryTheory.Functor.Additive.{u_2, u_4, u_3, u_5} L]
+  [inst_5 : CategoryTheory.Functor.Additive.{u_3, u_5, u_2, u_4} R]
+  [inst_6 : CategoryTheory.Limits.PreservesFiniteLimits.{u_2, u_3, u_4, u_5} L]
+  [inst_7 : CategoryTheory.Limits.PreservesFiniteColimits.{u_2, u_3, u_4, u_5} L]
+  [inst_8 : CategoryTheory.Limits.PreservesFiniteLimits.{u_3, u_2, u_5, u_4} R]
+  [inst_9 : CategoryTheory.Limits.PreservesFiniteColimits.{u_3, u_2, u_5, u_4} R]
+  [inst_10 : HasDerivedCategory.{u_6, u_2, u_4} C] [inst_11 : HasDerivedCategory.{u_7, u_3, u_5} D]
+  [inst_12 : CategoryTheory.HasExt.{u_1, u_2, u_4} C] [inst_13 : CategoryTheory.HasExt.{u_1, u_3, u_5} D] (A : C)
+  {B B' : D} (q : Nat)
+  (x : CategoryTheory.Abelian.Ext.{u_1, u_3, u_5} (CategoryTheory.Functor.obj.{u_2, u_3, u_4, u_5} L A) B q)
+  (φ : Quiver.Hom.{u_3, u_5} B B'),
+  Eq.{u_1 + 1}
+    ((ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} adj A B' q)
+      (CategoryTheory.Abelian.Ext.comp.{u_1, u_3, u_5} x (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_3, u_5} φ)
+        (add_zero.{0} q)))
+    (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_4}
+      ((ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} adj A B q) x)
+      (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_2, u_4} (CategoryTheory.Functor.map.{u_3, u_2, u_5, u_4} R φ))
+      (add_zero.{0} q))
+'ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_naturality_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_symm_naturality_right.{u_1, u_2, u_3, u_4, u_5, u_6,
+    u_7} : ∀ {C : Type u_4} [inst : CategoryTheory.Category.{u_2, u_4} C] [inst_1 : CategoryTheory.Abelian.{u_2, u_4} C]
+  {D : Type u_5} [inst_2 : CategoryTheory.Category.{u_3, u_5} D] [inst_3 : CategoryTheory.Abelian.{u_3, u_5} D]
+  {L : CategoryTheory.Functor.{u_2, u_3, u_4, u_5} C D} {R : CategoryTheory.Functor.{u_3, u_2, u_5, u_4} D C}
+  (adj : CategoryTheory.Adjunction.{u_2, u_3, u_4, u_5} L R)
+  [inst_4 : CategoryTheory.Functor.Additive.{u_2, u_4, u_3, u_5} L]
+  [inst_5 : CategoryTheory.Functor.Additive.{u_3, u_5, u_2, u_4} R]
+  [inst_6 : CategoryTheory.Limits.PreservesFiniteLimits.{u_2, u_3, u_4, u_5} L]
+  [inst_7 : CategoryTheory.Limits.PreservesFiniteColimits.{u_2, u_3, u_4, u_5} L]
+  [inst_8 : CategoryTheory.Limits.PreservesFiniteLimits.{u_3, u_2, u_5, u_4} R]
+  [inst_9 : CategoryTheory.Limits.PreservesFiniteColimits.{u_3, u_2, u_5, u_4} R]
+  [inst_10 : HasDerivedCategory.{u_6, u_2, u_4} C] [inst_11 : HasDerivedCategory.{u_7, u_3, u_5} D]
+  [inst_12 : CategoryTheory.HasExt.{u_1, u_2, u_4} C] [inst_13 : CategoryTheory.HasExt.{u_1, u_3, u_5} D] (A : C)
+  {B B' : D} (q : Nat)
+  (x : CategoryTheory.Abelian.Ext.{u_1, u_2, u_4} A (CategoryTheory.Functor.obj.{u_3, u_2, u_5, u_4} R B) q)
+  (φ : Quiver.Hom.{u_3, u_5} B B'),
+  Eq.{u_1 + 1}
+    ((AddEquiv.symm.{u_1, u_1}
+        (ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} adj A B' q))
+      (CategoryTheory.Abelian.Ext.comp.{u_1, u_2, u_4} x
+        (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_2, u_4} (CategoryTheory.Functor.map.{u_3, u_2, u_5, u_4} R φ))
+        (add_zero.{0} q)))
+    (CategoryTheory.Abelian.Ext.comp.{u_1, u_3, u_5}
+      ((AddEquiv.symm.{u_1, u_1}
+          (ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} adj A B q))
+        x)
+      (CategoryTheory.Abelian.Ext.mk₀.{u_1, u_3, u_5} φ) (add_zero.{0} q))
+'ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_symm_naturality_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic.{u_1} : ∀ {X Y : TopCat.{u_1}}
+  (f : Quiver.Hom.{u_1, u_1 + 1} X Y)
+  [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)]
+  (I : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X) [CategoryTheory.Injective.{u_1, u_1 + 1} I] (q : Nat)
+  (U : TopologicalSpace.Opens.{u_1} ↑Y),
+  Subsingleton.{u_1 + 1}
+    ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}
+        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) I)
+        (HAdd.hAdd.{0, 0, 0} q 1) U)
+'ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.sectionsTypeFunctor.{u_1} : {X : TopCat.{u_1}} →
+  TopologicalSpace.Opens.{u_1} ↑X →
+    CategoryTheory.Functor.{u_1, u_1, u_1 + 1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)
+      (Type u_1)
+'ArithCoh.ClosedImmersion.sectionsTypeFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.sectionsCorepresentable.{u_1} : {X : TopCat.{u_1}} →
+  (U : TopologicalSpace.Opens.{u_1} ↑X) →
+    CategoryTheory.Functor.CorepresentableBy.{u_1, u_1, u_1 + 1} (ArithCoh.ClosedImmersion.sectionsTypeFunctor.{u_1} U)
+      (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} ↑X) U)
+'ArithCoh.ClosedImmersion.sectionsCorepresentable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.pullbackFreeYonedaIso.{u_1} : {X Y : TopCat.{u_1}} →
+  (f : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    (U : TopologicalSpace.Opens.{u_1} ↑Y) →
+      CategoryTheory.Iso.{u_1, u_1 + 1}
+        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (TopCat.Sheaf.pullback.{u_1, u_1 + 1, u_1} AddCommGrpCat.{u_1} f)
+          (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} ↑Y) U))
+        (ArithCoh.SheafCoh.freeYoneda.{u_1, u_1} (Opens.grothendieckTopology.{u_1} ↑X)
+          (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))
+'ArithCoh.ClosedImmersion.pullbackFreeYonedaIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} : {X Y : TopCat.{u_1}} →
+  (f : Quiver.Hom.{u_1, u_1 + 1} X Y) →
+    Topology.IsClosedEmbedding.{u_1, u_1} ⇑(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1} f) →
+      [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)] →
+        [CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)] →
+          (F : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X) →
+            (q : Nat) →
+              (U : TopologicalSpace.Opens.{u_1} ↑Y) →
+                AddEquiv.{u_1, u_1}
+                  ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}
+                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}
+                        (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) F)
+                      q U)
+                  ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} F q
+                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))
+'ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality.{u_1} : ∀ {X Y : TopCat.{u_1}}
+  (f : Quiver.Hom.{u_1, u_1 + 1} X Y)
+  (hf : Topology.IsClosedEmbedding.{u_1, u_1} ⇑(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1} f))
+  [inst : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X)]
+  [inst_1 : CategoryTheory.HasExt.{u_1, u_1, u_1 + 1} (TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} Y)]
+  {F G : TopCat.Sheaf.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} X} (φ : Quiver.Hom.{u_1, u_1 + 1} F G) (q : Nat)
+  (U : TopologicalSpace.Opens.{u_1} ↑Y)
+  (x :
+    ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}
+        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) F)
+        q U)),
+  Eq.{u_1 + 1}
+    ((ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} f hf G q U)
+      ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+          (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}
+            (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}
+              (CategoryTheory.Sheaf.cohomologyPresheafFunctor.{u_1, u_1, u_1} (Opens.grothendieckTopology.{u_1} ↑Y) q)
+              (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}
+                (TopCat.Sheaf.pushforward.{u_1, u_1, u_1 + 1} AddCommGrpCat.{u_1} f) φ))
+            (Opposite.op.{u_1 + 1} U)))
+        x))
+    ((CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+        (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}
+          (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1}
+            (CategoryTheory.Sheaf.cohomologyPresheafFunctor.{u_1, u_1, u_1} (Opens.grothendieckTopology.{u_1} ↑X) q) φ)
+          (Opposite.op.{u_1 + 1}
+            (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1} (TopologicalSpace.Opens.map.{u_1} f) U))))
+      ((ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv.{u_1} f hf F q U) x))
+'ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} S T) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) →
+        (q : Nat) →
+          AddEquiv.{u_1, u_1}
+            ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1}
+                (ArithCoh.Curves.modAb.{u_1} (ArithCoh.ClosedImmersion.pushforward.{u_1} i M)) q Top.top.{u_1})
+            ↑(CategoryTheory.Sheaf.H'.{u_1, u_1, u_1} (ArithCoh.Curves.modAb.{u_1} M) q Top.top.{u_1})
+'ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} S T) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) →
+        (q : Nat) →
+          {R : Type u_1} →
+            [inst : CommRing.{u_1} R] →
+              (φ :
+                  RingHom.{u_1, u_1} R
+                    ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+                        (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+                          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} T))))
+                        (Opposite.op.{u_1 + 1} Top.top.{u_1}))) →
+                LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)
+                  (ArithCoh.Curves.HR.{u_1} φ (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)
+                  (ArithCoh.Curves.HR.{u_1}
+                    (RingHom.comp.{u_1, u_1, u_1}
+                      (CommRingCat.Hom.hom.{u_1} (AlgebraicGeometry.Scheme.Hom.appTop.{u_1} i)) φ)
+                    M q)
+'ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} S T) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) →
+        (q : Nat) →
+          {R : Type u_1} →
+            [inst : CommRing.{u_1} R] →
+              (pY : Quiver.Hom.{u_1, u_1 + 1} T (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) →
+                LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)
+                  (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pY)
+                    (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)
+                  (ArithCoh.Curves.HR.{u_1}
+                    (ArithCoh.Curves.baseHom.{u_1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} i pY)) M q)
+'ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul.{u_1} : ∀ {S T : AlgebraicGeometry.Scheme.{u_1}}
+  (i : Quiver.Hom.{u_1, u_1 + 1} S T) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]
+  (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) (q : Nat) {R : Type u_1} [inst_1 : CommRing.{u_1} R]
+  (φ :
+    RingHom.{u_1, u_1} R
+      ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+          (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+              (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} T))))
+          (Opposite.op.{u_1 + 1} Top.top.{u_1})))
+  (r : R) (x : ArithCoh.Curves.HR.{u_1} φ (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q),
+  Eq.{u_1 + 1}
+    ((ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} i M q φ) (HSMul.hSMul.{u_1, u_1, u_1} r x))
+    (HSMul.hSMul.{u_1, u_1, u_1} r ((ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv.{u_1} i M q φ) x))
+'ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv.{u_1} : {S T : AlgebraicGeometry.Scheme.{u_1}} →
+  (i : Quiver.Hom.{u_1, u_1 + 1} S T) →
+    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] →
+      (M : AlgebraicGeometry.Scheme.Modules.{u_1} S) →
+        (q : Nat) →
+          {R : Type u_1} →
+            [inst : CommRing.{u_1} R] →
+              (pS : Quiver.Hom.{u_1, u_1 + 1} S (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) →
+                (pT : Quiver.Hom.{u_1, u_1 + 1} T (AlgebraicGeometry.Spec.{u_1} (CommRingCat.of.{u_1} R))) →
+                  Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} i pT) pS →
+                    LinearEquiv.{u_1, u_1, u_1, u_1} (RingHom.id.{u_1} R)
+                      (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pT)
+                        (ArithCoh.ClosedImmersion.pushforward.{u_1} i M) q)
+                      (ArithCoh.Curves.HR.{u_1} (ArithCoh.Curves.baseHom.{u_1} pS) M q)
+'ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,29 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorGlobalFibreCoordinates
+import RequestProject.Archimedean.ThetaFamily.OriginalPointDivisorFibreCoordinates
+import RequestProject.RelativeCanonical.GeometricComplexPointCoordinatesTransition
+
+/-! Source-only full-type and axiom audit. Imports are source-bound accepted owners.
+Run only after a separate exact gate handoff. This file itself is not yet checked. -/
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.universes true
+set_option pp.fullNames true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorFrameCoordinates
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorFrameCoordinates
+#print ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorFrameCoordinates
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorFrameCoordinates_change
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorFrameCoordinates_change
+
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorFrameCoordinates
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorFrameCoordinates
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorFrameCoordinates
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointDivisorFrameCoordinates_change
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointDivisorFrameCoordinates_change
+
+#check @ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates_transition
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates_transition

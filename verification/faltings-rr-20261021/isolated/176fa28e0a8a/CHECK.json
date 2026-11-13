@@ -1,0 +1,195 @@
+{
+  "module": "RequestProject.Faltings.Calculus.ImmersionIdealStalkLocalization",
+  "source_sha256": "176fa28e0a8a0f102ea6a09f85519000cd73ec1f21eb2147b8154d833ceeaf1b",
+  "publication_path": "verification/faltings-rr-20261021/isolated/176fa28e0a8a/RequestProject/Faltings/Calculus/ImmersionIdealStalkLocalization.lean",
+  "source_bytes": 5130,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private bounded import/prefix compatibility cut of exact revision 868295142f2171d99ca747acc42b32e15d655e9b. Existing declaration bodies are unchanged. SOURCE ONLY until a source-bound receipt records acceptance. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "cc2d4097b0fdff22d74a95fde0295f6bbf28df114703d32ecddb96114529969d",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/176fa28e0a8a/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/ImmersionIdealStalkLocalization.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.ImmersionIdealAffineModule",
+    "RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel",
+    "Mathlib.Algebra.Module.LocalizedModule.Submodule",
+    "Mathlib.Algebra.Module.LocalizedModule.IsLocalization"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/176fa28e0a8a/RequestProject/Faltings/Calculus/ImmersionIdealStalkLocalization.lean",
+  "historical_CHECK_sha256": "e34318278ac710c1e85b66bf915a04c0b100772d66b6aa0b1e49949aa0328463",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/176fa28e0a8a/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 4.112954387033824,
+    "receipt_sha256": "4dd863cd3676cfc2ce9713676d202b8e5d40a22bd418c8698c853968fff39523",
+    "job_sha256": "0e79bad922a65272fe92a372c781c08ec6d1642ae093c4c22e6ff93bca803a6a",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/176fa28e0a8a/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/ImmersionIdealStalkLocalization.lean"
+    ],
+    "cwd": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source",
+    "environment_sha256": "e30431e1ee0f6945c743b7ef0b0d9b4a7955a1ba7cbb402151a41fabb047d525",
+    "context_provenance": {
+      "runner": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/run_one.py",
+      "runner_sha256": "eb25de6c9c23ed696bd7d79a2716721c2166d6055e2f6d3eab56dc4e0e58ca1e",
+      "environment_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/compile-environment.json",
+      "environment_file_sha256": "b66cd46217907dd6196b6a86b5cf190cd43810bbf210346e2c69ebf0e53a6c6d",
+      "binding_file": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/OVERLAY_BINDING.json",
+      "binding_sha256": "e3ec6567ebe469a74edb2d6d11956bcdc22cc64e07dbf0c496973c44b433ad25",
+      "explanation": "Exact original run_one environment input; no overlay builder or runner is invoked. Current direct owners verified below."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.ImmersionIdealAffineModule",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.olean",
+        "sha256": "bb28e5893a701ddb6da2c8df0c4b8d2628b04490a8a75b82804ca2aa68b2a4a0",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/horizontal-green-norm-first-manifest.json",
+          "manifest_sha256": "4b8c2c8312b2a052f483218f335d0d9f84fa2cd3e7c361650d1dc30b78bb82ea"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.olean.private",
+            "sha256": "ee9ac8d45f79ad4fc72f106075c83fdf7b7f79f0c1dfa496931e01cefba36daa"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.olean.server",
+            "sha256": "abfebe5d64098b301e0ff2d12c3e32ad18f680109345047f5625abd681e1fa0c"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ImmersionIdealAffineModule.olean"
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ClosedImmersionAffineOpenStalkKernel.olean",
+        "sha256": "9b85c8d56eff698d2105778a621f7c15065b084b8a16dd727ab85b64334add69",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "6884f8a5367d0d0befe01507492e0858c08a6fc36d488cd94b9cfa4723120032"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ClosedImmersionAffineOpenStalkKernel.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ClosedImmersionAffineOpenStalkKernel.olean.private",
+            "sha256": "04f1ff5e3379c770746120cb23c00450521e8e5c46b0ee9d868b320a374f12cc"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ClosedImmersionAffineOpenStalkKernel.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ClosedImmersionAffineOpenStalkKernel.olean.server",
+            "sha256": "ec9c072453cb0e7a956e87f54290631d87466d58375ca1d106838446bd66d7d4"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/ClosedImmersionAffineOpenStalkKernel.olean"
+      },
+      {
+        "module": "Mathlib.Algebra.Module.LocalizedModule.Submodule",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+        "sha256": "aabb26a21731c573eb28deefbc6dcd41b8802b7015aca7b8181ea5caaa54698e",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean.private",
+            "sha256": "86ba8ac07d7caf2ec54ee082d4ae088557774d7e52d39a122328c5b441b1e8d1"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean.server",
+            "sha256": "ae114564ae6d929d84ffcc449f2dcff15739fcfdd4b986aee72b40704e34525e"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/LocalizedModule/Submodule.olean"
+      },
+      {
+        "module": "Mathlib.Algebra.Module.LocalizedModule.IsLocalization",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+        "sha256": "58732a330057785ba67c39e1084c94a5fe6a9290c35702fd3ae90874cef458d3",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean.private",
+            "sha256": "5b984e1e0337cab9c15bc208cb39250ff0ed7d8f4eb8740f74069faa67e6438b"
+          },
+          {
+            "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean.server",
+            "sha256": "9a72843e20139108bec876327f650252f21d2ddb200f5005ce9bf40601d5e3c4"
+          }
+        ],
+        "path": "<temporary-check>/faltings-vertical-row-cut-20261021/build/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "recorded_unchanged_accepted_dependency_prefix",
+    "declaration_counts": {
+      "def": 3,
+      "theorem": 3
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

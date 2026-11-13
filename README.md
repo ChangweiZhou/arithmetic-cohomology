@@ -6,6 +6,12 @@ Start with [this branch's current status and critical path](docs/BRANCH_STATUS.m
 The dated integration and implementation checkpoints below are preserved as
 historical context; they do not certify later source candidates.
 
+Faltings Riemann–Roch (`rr/`, lake library `FaltingsRR`; merged from
+`claude/gifted-allen-66nogn` on 2026-11-13): start with the
+[Faltings status and proof-boundary index](docs/FALTINGS_BRANCH_STATUS_2026-10-12.md)
+and `rr/README.md`. It records the restored published history, the checked
+Riemann–Roch prerequisites, and the remaining original-metric and insertion gates.
+
 ## Second main integration, 2026-10-10
 
 New Wentworth, Faltings and full degree-one spectral work is integrated and

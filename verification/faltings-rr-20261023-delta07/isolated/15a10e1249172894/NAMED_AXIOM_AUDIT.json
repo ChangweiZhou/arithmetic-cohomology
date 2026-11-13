@@ -1,0 +1,41 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/15a10e1249172894/FaltingsRRVerticalHaarScalarExtensionReadback.lean",
+  "verified_source_sha256": "15a10e12491728945c3ce54aadabca7fc0aa6c1212108b15ecb6dfb190e3b95a",
+  "published_source_sha256": "f7d778a09e9b735cab68bcbc8d140f98bfa5a47740427fab0b8c5bb6a3aa7f72",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual397_haar_scalar_extension_readback",
+      "receipt_role": "primary",
+      "audit_source_sha256": "15a10e12491728945c3ce54aadabca7fc0aa6c1212108b15ecb6dfb190e3b95a",
+      "compiled_log_sha256": "712ba7191a370311637f5c53a3f69603554a30bb24f89731959787ead72c87b9",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_zero: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual397_haar_scalar_extension_readback",
+      "receipt_role": "primary",
+      "audit_source_sha256": "15a10e12491728945c3ce54aadabca7fc0aa6c1212108b15ecb6dfb190e3b95a",
+      "compiled_log_sha256": "712ba7191a370311637f5c53a3f69603554a30bb24f89731959787ead72c87b9",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_one",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadScalarExtension_apply_one: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": []
+}

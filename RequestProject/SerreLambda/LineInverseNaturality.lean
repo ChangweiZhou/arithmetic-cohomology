@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.SerreLambda.LineInversePairing
+public import RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore
 
 /-! Source morphisms act contravariantly on the independently constructed
 inverse lines. The evaluation pairing is the original positive/inverse chart
@@ -37,20 +38,6 @@ theorem chartOneIso_hom_coordinates (i : ι) (W : X.Opens) (hW : W ≤ U i)
   change chartOfFun U (chartCocycleOne U) (fun _ _ => rfl) W (e.hom.app W z) = z at hz
   have hc := congrArg (chartSections (chartCocycleOne U) i hW) hz
   simpa only [chartSections_apply, chartOfFun_apply, resO_resO, resO_refl] using hc
-
-/-- The original positive-line representation retains its original scalar
-coordinate when inverted. -/
-theorem lineFrameIso_inv_coordinates (i : ι) (W : X.Opens) (hW : W ≤ U i)
-    (x : Γ(L, W)) :
-    chartSections (lineFrameCocycle U A) i hW ((lineFrameIso U A hU).inv.app W x) =
-      (A i).e W hW x := by
-  have h := lineFrameMap_coordinates U A hU i W hW
-    ((lineFrameIso U A hU).inv.app W x)
-  have hx := congrArg (fun f : L ⟶ L => f.app W x)
-    (lineFrameIso U A hU).inv_hom_id
-  change (lineFrameMap U A hU).app W ((lineFrameIso U A hU).inv.app W x) = x at hx
-  rw [hx] at h
-  exact h.symm
 
 /-- Actual chart evaluation of the original line with its original inverse.
 This uses the same positive representation, chart multiplication, and

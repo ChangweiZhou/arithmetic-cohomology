@@ -1,0 +1,181 @@
+{
+  "schema": "faltings.original_component_base_residue_finiteness_checked.v1",
+  "parent": "b045e92cffd5d7387f9bd75a4a16631500213d37",
+  "base_tree": "6b0953e0320be4511c4d2a0dacb05c7f75a1527a",
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.lean",
+    "sha256": "9bf32fce56e51e18fa4fa3e26f1efbb8b125fddf91c159c3260b2dbfb96aa429",
+    "bytes": 4832
+  },
+  "audit_source": {
+    "path": "Verification/OriginalComponentCohomologyFiniteAudit.lean",
+    "sha256": "19c0595c9124e51592fd8b866c659af6ad782c86949e4c004d612215a5cacac1",
+    "bytes": 376
+  },
+  "result": "Module.Finite (kappaV v) (HR (baseHom (originalVerticalComponentToResidueField C x v hx)) L q), for every natural q.",
+  "new_theorem": "ArithCoh.Faltings.Calculus.originalVerticalComponent_cohomology_finite_over_baseResidueField",
+  "explicit_hypotheses": [
+    "NumberField K",
+    "ProjectiveFlatRelativeCurve K",
+    "the original height-one point x with stalk ringKrullDim=1",
+    "height-one finite base prime v",
+    "actual vertical equation C.f x=originalFiniteBasePrime v",
+    "module sheaf L on the literal original component",
+    "genuine LocallyRankOne L"
+  ],
+  "not_assumed": [
+    "a finite affine atlas",
+    "cohomology finite generation",
+    "finite cardinality of the generic-point function field",
+    "identification with the intrinsic constant field",
+    "higher-cohomology vanishing"
+  ],
+  "field_distinction": "The theorem is over arithmetic base kappa(v). The component generic-point residue field kappa(x) is a function field, not a finite constant-field input. Future intrinsic-constant comparisons must retain the extension-degree factor.",
+  "now_derived": [
+    "Finite presentation of the component projective pushforward via the existing compactness/local-frames construction",
+    "All-degree O_K-finiteness through the checked projective endpoint and actual closed-immersion transport",
+    "Compatibility of native O_K and actual base-residue cohomology actions",
+    "All-degree finite generation over the actual base residue field kappa(v)"
+  ],
+  "remaining_obligations": [
+    "Higher-cohomology vanishing; the current two-affine route remains blocked by eight missing official Mayer-Vietoris families and the prior extraction/isolation denial.",
+    "Intrinsic component constants H0(D,O_D)=Gamma(D,O_D): its field structure, finite extension of kappa(v), induced cohomology action and degree-weight comparison still need their own bridge.",
+    "No identification of Gamma(D,O_D) with the algebraic constants in the generic function field is made.",
+    "No RR, adjunction, arithmetic degree or metric existence statement follows from this theorem alone."
+  ],
+  "proof_reuse": [
+    "originalVerticalComponent_anyLine_pushforward_isFinitePresentation",
+    "projective_fp_sheaf_cohomology_finite",
+    "closedImmersion_sheafH_over_linearEquiv",
+    "originalVerticalComponent_overBase",
+    "baseHom_comp",
+    "Module.Finite.equiv",
+    "Module.Finite.of_restrictScalars_finite"
+  ],
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalComponentCohomologyFiniteCore.json",
+    "sha256": "a052e9b661d4e4057829e87e92bdbf3ed1fedb49a3e91d0f860592ad3407a525",
+    "bytes": 4675
+  },
+  "artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.ir.hash": "338b33358ff37518597b57d96da049257e0969b733e1a6bb766a9ed31c163ce2",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.olean": "91233bdc0106559838123dc634aa5aba5c523d4529d290cdd47167e868c55576",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.ilean.hash": "07f5b36a93f5edfb355775099d7ec62e5efb9d9eaffe6848a79a305b3bc547f1",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.olean.server.hash": "ab28fd170dcbef59ed9643fc19c21da3e7b652c6647a7c67bc708a16770b5aef",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.ir": "19b22bfaf3ad78049b7f50dd053900e07ee6503159536ae06628c0c8aecee54a",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.olean.hash": "6003a3e8ff1fa0fcf1e6b191c140fb6944f157c9e124b05dc932ab2da83d8317",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.olean.private.hash": "5649837010c05f4548c840745204ad2e0b59fa1653f47e4bee302faf3c7c79e3",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.olean.server": "0dc19d7d9f6a9824932a01977e48e96118eba74ca245001bf8ff8c22fe97d8b8",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.ilean": "dbd396ac3e676de4608ddf92495eedad87ced9846b676e68ba1116c885d6ad46",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.olean.private": "cbc828afb53bbe94074b92848c36d4ddfd8eb0a498fa9f4f7cdd8fa4ccf8b919",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.trace": "e203c53fa411ed4afef173b9162f1f53cb673e1fa8b07b42744e7ffaa7ebf5b5",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.setup.json": "d6c2e7e86c440c1281410949c89af60026d0beb11afc29a0af89cf2919a85c62",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.c.hash": "79f337ae2d210c068f42a21acdee018288f29d4dc3734935386ef02928681253",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalComponentCohomologyFiniteCore.c": "5da6b1a8276b60567e267e400fb9f4ebeb768fec237b8c7f324c0fcb5c8254d7"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "gate_terminal": {
+    "path": "preparation/verify-original-component-finiteness-20261016T1715/PROOF_GATE_TERMINAL.json",
+    "sha256": "32abbfc6a043097f72e8cc10c9294cdba330990577339c89905fe62351877c81",
+    "bytes": 4805
+  },
+  "audit_validation": {
+    "path": "preparation/verify-original-component-finiteness-20261016T1715/AUDIT_VALIDATION.json",
+    "sha256": "7a1d01f356fb5b1f37089020aa1df85fd1e03e1a68ac6e3b5d346829af4ae359",
+    "bytes": 772
+  },
+  "postcheck": {
+    "path": "preparation/verify-original-component-finiteness-20261016T1715/PROOF_POSTCHECK.json",
+    "sha256": "e70dc84090e6edfd5bed8dcee0e86ccd009c3daf194f4f2699fbb45cb6fbb6cf",
+    "bytes": 257
+  },
+  "binding": {
+    "path": "preparation/verify-original-component-finiteness-20261016T1715/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "f0bed83c7606f585a88f327420f655c0ae554197f9263b393b0a0d03d356b48d",
+    "bytes": 46444
+  },
+  "handoff": {
+    "path": "preparation/review-original-component-finiteness-20261016T1713/COMPONENT_ACCEPTED_HANDOFF.json",
+    "sha256": "a0b4a1aa0ab866f9d07bf83c3133b7e9a9bb0fdb39a7531bc9dfed85851a6136",
+    "bytes": 10096
+  },
+  "compiler_evidence": {
+    "verification/faltings-original-component-finiteness1715-1/TERMINAL.json": "ff62bb17610f717e8864ddd3741deb461d70d68f7e00e329dc57ad970e15efb6",
+    "verification/faltings-original-component-finiteness1715-1/setup.log": "7d90f1f8cf622055c3fca50593fac51f7c5c7377c6a943aeb153590ab8219577",
+    "verification/faltings-original-component-finiteness1715-1/setup.stderr": "9b0cb0f4a02d3fe6755c6901ffdc9530857eb0262de241fc79b0d5a014920525",
+    "verification/faltings-original-component-finiteness1715-1/compiler.log": "9393b32b491949a7701ecc340aadf69e2fbd4305ca8da26a53dd01978398cb31",
+    "verification/faltings-original-component-finiteness1715-1/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/faltings-original-component-finiteness1715-1/ACTUAL_IMPORT_ARTIFACTS.json": "bb8531d59c521c5bcb90651cac279108baf483565341fc75124341a955f4c0bd",
+    "verification/faltings-original-component-finiteness1715-1/ACTUAL_COMPILER_EXECUTION.json": "6c1f310cab62136b807d721f7576976b6e3304bf1be6648f0223852337fe7920",
+    "verification/faltings-original-component-finiteness1715-audit/TERMINAL.json": "521218d0a60a2a90a62aa1bba62f812b27f82e9cb6f600908ee0b3dd65b6eb4c",
+    "verification/faltings-original-component-finiteness1715-audit/setup.log": "69a6c08030e44d4365099d07415c37572a7732305140ad12924389d2e6e1c5e0",
+    "verification/faltings-original-component-finiteness1715-audit/setup.stderr": "7cc9773459e302b04c725aa7be52acfcb6dc2a00a6a76c998f568f6e22cc4824",
+    "verification/faltings-original-component-finiteness1715-audit/compiler.log": "00ca36075e2cfcb5ab778b60545b0665557065ee5c4e23e4b34ee544500a58e0",
+    "verification/faltings-original-component-finiteness1715-audit/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/faltings-original-component-finiteness1715-audit/ACTUAL_IMPORT_ARTIFACTS.json": "f7a0639f0b92a3f8038c7021a1e6ea44c22a8df847797e838147de3951317278"
+  },
+  "own_header_import_facet_counts": {
+    "producer": 12390,
+    "audit": 16584
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_pushforward_isFinitePresentation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_cohomology_finite_over_baseResidueField",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "checks": {
+    "producer_exit": 0,
+    "audit_exit": 0,
+    "compiler_stderr_empty": true,
+    "producer_count": 1,
+    "audit_report_count": 3,
+    "completed": "2026-10-16T17:17:45.569397+00:00",
+    "source_body_changed_after_review": false,
+    "sorryAx": false
+  },
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "closure": {
+    "source_count": 148,
+    "new_lean_files": 2,
+    "retained_byte_identical": 146,
+    "missing_sources": [],
+    "comparison": {
+      "path": "preparation/publish-original-component-finiteness-20261016T1718/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "bec14fe2c9d7bbbae03af47f01c4ecf3176d169b675d19b975fd799c7c9d5034",
+      "bytes": 42926
+    },
+    "gate_source_closure_sha256": "ded6b7806ce766004e465b3b0a5398ad2347f54d207060621ea2c12ad40be5f6"
+  },
+  "publication_scope": "Two exact checked Lean sources, this receipt, audit output, note and prepend-only gap update. No other source or facade changes.",
+  "qualification": "H0/H1 finiteness is now derived over the arithmetic base residue field for genuine locally rank-one sheaves on the literal original component, without an atlas premise. Higher vanishing, intrinsic-constant-field extension/action/degree comparison, Euler and full RR remain open. No finite generic function field, degree-one constant normalization or whole-branch/CI claim."
+}

@@ -1,0 +1,125 @@
+{
+  "status": "focused local strict kernel checks and selected recursive axiom audits passed",
+  "checked_at_utc": "2026-10-11T10:24:31.861246+00:00",
+  "base_commit": "897a6a66674278cc25ae15f9596d00d59b783940",
+  "branch": "codex/faltings-branch",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "threads": 1,
+  "memory_mb": 6500,
+  "timeout_seconds_per_source": 180,
+  "strict_checker_sha256": "a2f9a3c54c44884c7de06b86bb30e8048af0e84ec7696e9b7ceef75adad91b68",
+  "source_scan": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedResolventComparison.lean",
+      "sha256": "72a7e6909631a2e513007bbe9b175f2324ae452b4fba7294ecc7c6235784a68d",
+      "git_blob_sha1": "9a1946809c6575bd0323120c494881fc25887b55",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarWeakResolvent.lean",
+      "sha256": "828ef9b624cee1acf34ce70cbdd3d3c34333df859bf417e99b852f7bcfe92fe3",
+      "git_blob_sha1": "b5d2a1128797e49a12d1bef20d4d98d57075604e",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarResolventUniqueness.lean",
+      "sha256": "aff64e683b9db077794c478fb4fbd5e750664f1238aa7863b8fe35dc01325e69",
+      "git_blob_sha1": "632ed5b3fa2324d37220827a855b839adb8672bb",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Verification/ComplexFibreScalarWeakResolventAudit.lean",
+      "sha256": "d1958c0f81968c911280955f7537c898fa4d73b2d9359f06f8e7ca3621738b2c",
+      "git_blob_sha1": "f007ee6151de628e72709521bb6e9f4845668155",
+      "proof_escape_matches": []
+    }
+  ],
+  "checks": [
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedResolventComparison",
+      "source_sha256": "72a7e6909631a2e513007bbe9b175f2324ae452b4fba7294ecc7c6235784a68d",
+      "exit_code": 0,
+      "seconds": 6.232174539996777,
+      "finished_at_utc": "2026-10-11T09:42:49.976564+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarWeakResolvent",
+      "source_sha256": "828ef9b624cee1acf34ce70cbdd3d3c34333df859bf417e99b852f7bcfe92fe3",
+      "exit_code": 0,
+      "seconds": 26.18741918700107,
+      "finished_at_utc": "2026-10-11T10:22:51.917189+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarResolventUniqueness",
+      "source_sha256": "aff64e683b9db077794c478fb4fbd5e750664f1238aa7863b8fe35dc01325e69",
+      "exit_code": 0,
+      "seconds": 13.402479841010063,
+      "finished_at_utc": "2026-10-11T10:23:05.320336+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Verification.ComplexFibreScalarWeakResolventAudit",
+      "source_sha256": "d1958c0f81968c911280955f7537c898fa4d73b2d9359f06f8e7ca3621738b2c",
+      "exit_code": 0,
+      "seconds": 58.82396414899267,
+      "finished_at_utc": "2026-10-11T10:24:04.145091+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "audit_endpoints": 19,
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "A genuine compact self-adjoint injective shifted resolvent for the independently constructed scalar T*T, with actual domain, shifted equation and uniqueness on the full original area L2 space.",
+  "inputs": [
+    "original arithmetic curve and complex embedding",
+    "smooth relative dimension one",
+    "existing genuine finite frame partition P",
+    "existing positive smooth geometric area density A",
+    "constructed canonical unit line metric"
+  ],
+  "not_claimed": [
+    "canonical probability area identification",
+    "partition independence",
+    "full scalar T*T Laplacian identification",
+    "unshifted reduced inverse or integral-zero normalization",
+    "unconditional smooth second-domain membership",
+    "normalized Green kernel or logarithmic regular part",
+    "determinant insertion isometry",
+    "whole-project build",
+    "hosted CI"
+  ],
+  "source_pdf": {
+    "title": "Calculus on arithmetic surfaces",
+    "author": "Gerd Faltings",
+    "year": 1984,
+    "doi": "10.2307/2007043",
+    "pages_visually_verified": [
+      392,
+      393,
+      394
+    ],
+    "sha256": "1b6637e294c1d7de109f1c6180d138e295c66f6768ffd194d5aeac21113623a5"
+  }
+}

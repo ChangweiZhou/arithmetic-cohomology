@@ -1,0 +1,75 @@
+{
+  "module": "FaltingsRRVerticalNativeIdealInferred",
+  "source_path": "verification/faltings-rr-20261021/isolated/c3db2d4061a4/FaltingsRRVerticalNativeIdealInferred.lean",
+  "source_sha256": "c3db2d4061a49a3af24b4a60d870c6e7d9cbaa184be2c93934af67430547b489",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "4de7313b66c024348ac9d03544eaca263330feb632f9546f183a025d0faa4c59",
+  "compiler_log_sha256": "75ae5d006dbe6cb9ae31e1238c975cf6a2ddd4e2d8660f398550f0ba4ce59d39",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRVerticalNativeIdealInferred.0.ArithCoh.Faltings.RiemannRochConstruction.nativeFixedIdealIsoInferred",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRVerticalNativeIdealInferred.0.ArithCoh.Faltings.RiemannRochConstruction.nativeFixedIdealIsoExactType",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 7
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/- SOURCE ONLY. Bisection after the accepted original kernel equality."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRVerticalNativeFixedIdealPrefix",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 8.88447528501274,
+    "receipt_sha256": "3e1402a889368c20527b8061105b24cf9e4ffb5ebd31eb293a92d62046ae693e",
+    "job_sha256": "168faf5a38e9ddc1b4a42bbef0b11d5c40e8352bb305ce1e0c7df690ce482141",
+    "compiler_log_sha256": "75ae5d006dbe6cb9ae31e1238c975cf6a2ddd4e2d8660f398550f0ba4ce59d39",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRVerticalNativeFixedIdealPrefix",
+        "sha256": "f7a245915b93d9595c5fa6dd6325f69d911991bbcb80c743727857a4f817a824",
+        "companions": []
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

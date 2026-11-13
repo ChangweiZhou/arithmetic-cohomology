@@ -1,0 +1,53 @@
+structure ArithCoh.Archimedean.ThetaFamily.AbelChartDisk {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) : Type
+number of parameters: 6
+fields:
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.chart : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ
+      (SheafOfModules.unit C.X.ringCatSheaf)
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.center : ℂ
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.radius : ℝ
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.positive : 0 < self.radius
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.subordinate : Metric.ball self.center self.radius ⊆
+      (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          self.chart).target
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.mk {K : Type} [Field K] [NumberField K]
+    {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+    {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+    (chart : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf))
+    (center : ℂ) (radius : ℝ) (positive : 0 < radius)
+    (subordinate :
+      Metric.ball center radius ⊆
+        (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+            chart).target) :
+    AbelChartDisk C σ hSmooth
+@AbelChartDisk.domain : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            AbelChartDisk C σ hSmooth → Set (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@AbelChartDisk.isOpen_domain : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : AbelChartDisk C σ hSmooth), IsOpen (AbelChartDisk.domain C σ hSmooth D)
+@exists_abelChartDisk_at : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ), ∃ D, p ∈ AbelChartDisk.domain C σ hSmooth D
+@exists_abelPathSubdivision : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  {p q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q),
+  ∃ t n,
+    t 0 = 0 ∧
+      t n = 1 ∧
+        Monotone t ∧ ∀ k < n, ∃ D, Set.MapsTo (⇑γ) (Set.Icc (t k) (t (k + 1))) (AbelChartDisk.domain C σ hSmooth D)
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.isOpen_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.exists_abelChartDisk_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.exists_abelPathSubdivision' depends on axioms: [propext, Classical.choice, Quot.sound]

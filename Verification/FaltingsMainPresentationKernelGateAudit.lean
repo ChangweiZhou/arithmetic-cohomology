@@ -1,0 +1,10 @@
+import RequestProject.TwistGeneration.FinitePresentationConstruction
+import RequestProject.TwistGeneration.KernelClosure
+
+#print axioms ArithCoh.TwistGeneration.exists_finite_common_twist_generators
+#print axioms ArithCoh.TwistGeneration.exists_finite_twist_epimorphism
+#print axioms ArithCoh.TwistGeneration.FiniteTwistPresentation
+#print axioms ArithCoh.TwistGeneration.finiteTwistPresentation
+#print axioms ArithCoh.TwistGeneration.finiteAffineKernelPresentation
+#print axioms ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation
+#print axioms ArithCoh.TwistGeneration.kernel_isFinitePresentation

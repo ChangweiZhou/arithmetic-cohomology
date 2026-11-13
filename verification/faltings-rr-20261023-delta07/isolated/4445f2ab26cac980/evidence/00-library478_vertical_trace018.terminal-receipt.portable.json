@@ -1,0 +1,75 @@
+{
+  "order": 18,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.AffineResolutionHomRowNaturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/AffineResolutionHomRowNaturality.lean",
+  "source_sha256": "4445f2ab26cac980276fc1a554436799e0d557909c37b78ff5b04315d797e809",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionHomRowNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionHomRowMap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionHomRowMap.olean",
+      "sha256": "9930d328e032872fd322d6555d64a5ad70b26d33ea1da1c0c9e58b946b5861d2",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 17,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library477_vertical_trace017/receipt.json",
+      "binding_receipt_sha256": "7bb396602faa4d2cb00f774b9dbddca6847cc974d8359e9ff3dc61dd1917c21b",
+      "binding_source_sha256": "7e56b1de3ddebfce1e190fae260723acdd3bb43ebe8cbe98d7e5b20cbc149935"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.AffineResolutionHomRowMap"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/AffineResolutionHomRowNaturality.lean",
+    "sha256": "4445f2ab26cac980276fc1a554436799e0d557909c37b78ff5b04315d797e809",
+    "bytes": 3390
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionHomRowNaturality.olean",
+    "RequestProject/SerreLambda/AffineResolutionHomRowNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T02:38:31.222506+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.308,
+  "finished_utc": "2026-10-23T02:38:33.530688+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionHomRowNaturality.olean.private",
+      "sha256": "510ed270e14238679919aa7d4bc0419eba564941c0e5a004f8076c2bca5678d3",
+      "bytes": 198376
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionHomRowNaturality.olean.server",
+      "sha256": "872d0423f0ee6ac736cb3917b7f3a6c851b3b2bf8cde1a6ccda58ef4742cb0d8",
+      "bytes": 3616
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionHomRowNaturality.olean",
+      "sha256": "73d507f0bbe1d0d5b155dd15901562f1104b9aeadb299743a5080cf88cc2460d",
+      "bytes": 86696
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+@ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            {U : (ArithCoh.Archimedean.complexFibre C σ).Opens} →
+              (s : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules.presheaf.obj (Opposite.op U))) →
+                ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj (Opposite.op U)) →
+                  AlgebraicGeometry.Scheme.Modules.IsFrameOn s U →
+                    ↑((ArithCoh.Archimedean.ThetaFamily.originalPointDivisorLine C σ p q).presheaf.obj (Opposite.op U))
+'ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+            {U : (ArithCoh.Archimedean.complexFibre C σ).Opens} →
+              (s : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules.presheaf.obj (Opposite.op U))) →
+                ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj (Opposite.op U)) →
+                  AlgebraicGeometry.Scheme.Modules.IsFrameOn s U →
+                    ↑((ArithCoh.Archimedean.ThetaFamily.originalPointDivisorLine C σ p q).presheaf.obj
+                        (Opposite.op U)) :=
+fun {K} [Field K] [NumberField K] C σ p q {U} s t hs =>
+  (ArithCoh.SerreLambda.sheafTensorSection (AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules.dual
+      (AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules U)
+    (AlgebraicGeometry.Scheme.Modules.dualFrame s
+        hs ⊗ₜ[↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op U))]
+      t)
+@ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection_isFrame : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) {U : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+      (s : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules.presheaf.obj (Opposite.op U)))
+      (t : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj (Opposite.op U)))
+      (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s U),
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn t U →
+        AlgebraicGeometry.Scheme.Modules.IsFrameOn
+          (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection C σ p q s t hs) U
+'ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              {U : (ArithCoh.Archimedean.complexFibre C σ).Opens} →
+                (s : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules.presheaf.obj (Opposite.op U))) →
+                  (t : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj (Opposite.op U))) →
+                    AlgebraicGeometry.Scheme.Modules.IsFrameOn s U →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn t U →
+                        ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+                            (Opposite.op (U ⊓ ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p q)))
+'ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              {U : (ArithCoh.Archimedean.complexFibre C σ).Opens} →
+                (s : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules.presheaf.obj (Opposite.op U))) →
+                  (t : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj (Opposite.op U))) →
+                    AlgebraicGeometry.Scheme.Modules.IsFrameOn s U →
+                      AlgebraicGeometry.Scheme.Modules.IsFrameOn t U →
+                        ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+                            (Opposite.op
+                              (U ⊓ ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p q))) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p q {U} s t hs ht =>
+  ((ArithCoh.Archimedean.ThetaFamily.originalSectionCoordinates
+          (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection C σ p q s t hs)
+          (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerSection_isFrame C σ hSmooth p q s t hs ht)).e
+      (U ⊓ ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen C σ p q)
+      (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate._proof_2 C σ p q))
+    ((CategoryTheory.ConcreteCategory.hom
+        ((ArithCoh.Archimedean.ThetaFamily.originalPointDivisorLine C σ p q).presheaf.map
+          (CategoryTheory.homOfLE
+              (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate._proof_3 C σ p q)).op))
+      (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection C σ p q))
+@ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate_mul_fixedEquation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) {U : (ArithCoh.Archimedean.complexFibre C σ).Opens}
+  (s : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑q).toModules.presheaf.obj (Opposite.op U)))
+  (t : ↑((AlgebraicGeometry.Scheme.Hom.ker ↑p).toModules.presheaf.obj (Opposite.op U)))
+  (hs : AlgebraicGeometry.Scheme.Modules.IsFrameOn s U) (ht : AlgebraicGeometry.Scheme.Modules.IsFrameOn t U),
+  ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate C σ hSmooth p q s t hs ht *
+      (CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Archimedean.complexFibre C σ).presheaf.map
+            (CategoryTheory.homOfLE
+                (have this := inf_le_left;
+                this)).op))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.ker ↑p).toModulesι U))
+          t) =
+    (CategoryTheory.ConcreteCategory.hom
+        ((ArithCoh.Archimedean.complexFibre C σ).presheaf.map
+          (CategoryTheory.homOfLE
+              (have this := inf_le_left;
+              this)).op))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app (AlgebraicGeometry.Scheme.Hom.ker ↑q).toModulesι U))
+        s)
+'ArithCoh.Archimedean.ThetaFamily.originalPointDivisorInnerCoordinate_mul_fixedEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

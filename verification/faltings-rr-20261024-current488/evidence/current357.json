@@ -1,0 +1,493 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 357,
+  "module": "FaltingsRRCurrentOriginalMiddleDefiningAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "4d250e338eafcaddbd707e6dfbfc58cd01cb1f945d7da616aabd55439fd7f25a",
+  "original_receipt_bytes": 2975,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current357/FaltingsRRCurrentOriginalMiddleDefiningAudit.lean",
+    "sha256": "ac377f423e505340c883caf8ad7b7d94a9fa48423ed3db165a2a224c65b938ce",
+    "bytes": 5686
+  },
+  "compiled_source_sha256": "ac377f423e505340c883caf8ad7b7d94a9fa48423ed3db165a2a224c65b938ce",
+  "compiled_source_bytes": 5686,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:34:36.523521+00:00",
+  "finished_utc": "2026-10-24T10:35:41.555826+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 65.032,
+  "peak_child_rss_kib": 4298308,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic",
+      "artifact_sha256": "b1119f3b23144ff5595edec54db72206de1216c6e31eeba5f2e248203efc2b4b"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentOriginalMiddleDefiningAudit",
+      "artifact_kind": "olean",
+      "sha256": "c3e85b80f5cc342f981f64d5e1cd51685b0743f0523ebb8e951fe79fa69f0131",
+      "bytes": 40448,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "26f44352075ef8eae6713358edf5540cf931010c6f80643d1b7b0a8b0934abe3",
+    "full_original_log_bytes": 2782245,
+    "full_original_log_lines": 32439,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 249,
+        "end_line_1based": 251,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionAbelianSequence: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1323,
+        "end_line_1based": 1325,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionRestriction_comm: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2059,
+        "end_line_1based": 2061,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionRestriction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2450,
+        "end_line_1based": 2452,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionJsat: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2462,
+        "end_line_1based": 2464,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQ: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2474,
+        "end_line_1based": 2476,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleKfree: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3418,
+        "end_line_1based": 3420,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQ_finite: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 4362,
+        "end_line_1based": 4364,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQ_projective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6236,
+        "end_line_1based": 6238,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleIntegralSplit: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8123,
+        "end_line_1based": 8125,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleGenericSplit: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 9611,
+        "end_line_1based": 9613,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_generic_lattices: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 9623,
+        "end_line_1based": 9625,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleJrank: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 9635,
+        "end_line_1based": 9637,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleKrank: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11420,
+        "end_line_1based": 11422,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleJbasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13340,
+        "end_line_1based": 13342,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleKbasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 15174,
+        "end_line_1based": 15176,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQbasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 15834,
+        "end_line_1based": 15836,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_rank: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17706,
+        "end_line_1based": 17708,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleProductBasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18511,
+        "end_line_1based": 18513,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMatrix: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 20167,
+        "end_line_1based": 20169,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedJ: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 22072,
+        "end_line_1based": 22074,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedK: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 23332,
+        "end_line_1based": 23334,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedQ: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 24672,
+        "end_line_1based": 24674,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedConcat: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 26012,
+        "end_line_1based": 26014,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedSplit: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 27648,
+        "end_line_1based": 27650,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedConcat_integral: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 29284,
+        "end_line_1based": 29286,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedSplit_integral: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 30843,
+        "end_line_1based": 30845,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_mixed_lattice_image: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 32437,
+        "end_line_1based": 32439,
+        "exact_text": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_matrix_jacobian: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionAbelianSequence",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 249,
+      "end_line_1based": 251
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionRestriction_comm",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1323,
+      "end_line_1based": 1325
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionRestriction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2059,
+      "end_line_1based": 2061
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalInsertionJsat",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2450,
+      "end_line_1based": 2452
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQ",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2462,
+      "end_line_1based": 2464
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleKfree",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2474,
+      "end_line_1based": 2476
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQ_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3418,
+      "end_line_1based": 3420
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQ_projective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4362,
+      "end_line_1based": 4364
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleIntegralSplit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6236,
+      "end_line_1based": 6238
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleGenericSplit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8123,
+      "end_line_1based": 8125
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_generic_lattices",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9611,
+      "end_line_1based": 9613
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleJrank",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9623,
+      "end_line_1based": 9625
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleKrank",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9635,
+      "end_line_1based": 9637
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleJbasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 11420,
+      "end_line_1based": 11422
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleKbasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13340,
+      "end_line_1based": 13342
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleQbasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15174,
+      "end_line_1based": 15176
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_rank",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15834,
+      "end_line_1based": 15836
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleProductBasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17706,
+      "end_line_1based": 17708
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMatrix",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18511,
+      "end_line_1based": 18513
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedJ",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 20167,
+      "end_line_1based": 20169
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedK",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 22072,
+      "end_line_1based": 22074
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedQ",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 23332,
+      "end_line_1based": 23334
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedConcat",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 24672,
+      "end_line_1based": 24674
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedSplit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 26012,
+      "end_line_1based": 26014
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedConcat_integral",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 27648,
+      "end_line_1based": 27650
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddleMixedSplit_integral",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 29284,
+      "end_line_1based": 29286
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_mixed_lattice_image",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 30843,
+      "end_line_1based": 30845
+    },
+    {
+      "name": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_matrix_jacobian",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 32437,
+      "end_line_1based": 32439
+    }
+  ],
+  "named_axiom_target_count": 28,
+  "all_recorded_axioms_standard": true
+}

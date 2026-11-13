@@ -8,6 +8,7 @@ public import Mathlib.LinearAlgebra.Basis.Fin
 public import Mathlib.Algebra.Module.PUnit
 
 public import RequestProject.SerreLambda.IntegralConeTransportCore
+public import RequestProject.SerreLambda.IntegralTwoTermDeterminantTransportData
 
 /-!
 # Integral cone splittings and normalized determinant transport

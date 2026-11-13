@@ -1,0 +1,121 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 473,
+  "module": "FaltingsOriginalReceivingQuotientSectionApplication",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "85203aba8dfabd199f14a4c74138a605e0c7ac6c4594f411812a317f843a6a5f",
+  "original_receipt_bytes": 3716,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current473/FaltingsOriginalReceivingQuotientSectionApplication.lean",
+    "sha256": "1a5af6ced4f9a388da081dbe2382d361fed099d5aef7211887029904e9bff753",
+    "bytes": 9051
+  },
+  "compiled_source_sha256": "f8deea8017a5ffe50257df858f522f73b313a4bfef4ab88e4d454778b1a0fb07",
+  "compiled_source_bytes": 9045,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:14:19.690208+00:00",
+  "finished_utc": "2026-10-24T13:14:32.581683+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 12.891,
+  "peak_child_rss_kib": 3872540,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalReceivingQuotientSection",
+      "artifact_sha256": "fe4eeb1a9ac0737d10f4bb9fca7a119514915e3389ff492893fe5bbbe06d4d3a"
+    },
+    {
+      "module": "FaltingsOriginalConnectingDirectRow",
+      "artifact_sha256": "b4d8fcc7636dc7ac0bc4c3e8006376f549683c080a8f0d32dcf5065116acc4b5"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientH0TmulOriginal07Check",
+      "artifact_sha256": "b67b6ccc2ba26551ba873ff24b5b9b43a468b8e99ab4f8b8aa99f855d1d3ed69"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsOriginalReceivingQuotientSectionApplication",
+      "artifact_kind": "olean",
+      "sha256": "9d4233c2442317734df21894204f9a0b3bf6396870242302b674c819793e139e",
+      "bytes": 845832,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      478,
+      473
+    ],
+    [
+      481,
+      479,
+      474,
+      473
+    ],
+    [
+      484,
+      482,
+      480,
+      479,
+      474,
+      473
+    ],
+    [
+      488,
+      486,
+      483,
+      482,
+      480,
+      479,
+      474,
+      473
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "12c0f16364ca442646c34a0a31f6a8cc7bdedcb36bef94c9720b299ba8d91d9c",
+    "full_original_log_bytes": 211,
+    "full_original_log_lines": 3,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 3,
+        "exact_text": "'_private.FaltingsOriginalReceivingQuotientSectionApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalReceivingQuotientSectionApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientSection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 1,
+      "end_line_1based": 3
+    }
+  ],
+  "named_axiom_target_count": 1,
+  "all_recorded_axioms_standard": true
+}

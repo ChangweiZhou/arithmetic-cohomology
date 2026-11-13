@@ -1,0 +1,113 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 425,
+  "module": "FaltingsRROriginalModelDeterminantPointComparison",
+  "role": "checked_primary",
+  "accepted_status": "QUALIFIED_OFFICIAL_WRITER_AND_REQUIRED_AUDIT_ACCEPTED",
+  "original_receipt_status": "DIAGNOSTIC_STANDARD_WRITER_OUTPUT_NOT_ACCEPTED",
+  "original_receipt_sha256": "5d60c1085dd5a321e289899eb89e8a1fd5dd719f7d183828858b63ab494a09af",
+  "original_receipt_bytes": 4296,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current425/FaltingsRROriginalModelDeterminantPointComparison.lean",
+    "sha256": "ab03ea23857f69125780c5578a50b260d14e869928b754eec3d0d39e83987000",
+    "bytes": 18562
+  },
+  "compiled_source_sha256": "09565456fe21860e31b2ad6bd676a71c056d7e913809e976e9e510e9c9cad316",
+  "compiled_source_bytes": 21204,
+  "source_scope": "qualified mathematical prefix",
+  "started_utc": "2026-10-24T12:04:38.797341+00:00",
+  "finished_utc": "2026-10-24T12:15:19.057510+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 640.26,
+  "peak_child_rss_kib": 4529380,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "--profile"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRRActualFinitePointModelComparison",
+      "artifact_sha256": "97b99c93131c05a699482e57bce907471e8747d56684914e04ef93fde0cfa0c9"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminantData",
+      "artifact_sha256": "b99044067986759f82a852eff94a7fe6c0a281037e74bd18c015ff88d6dadace"
+    },
+    {
+      "module": "FaltingsRRActualArithmeticPointDeterminant04",
+      "artifact_sha256": "1187f615cb5f4cce5b9873902f5ce80eaa8260f39237169c63322dfa9c43f7ae"
+    },
+    {
+      "module": "FaltingsRRActualArithmeticPointHelpers06",
+      "artifact_sha256": "9c4a5b9c24e70457b680be1af2a3df99b283677f263d2d99cf3fe2e91d4194dd"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "artifact_kind": "olean",
+      "sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a",
+      "bytes": 2949072,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      426,
+      425
+    ],
+    [
+      427,
+      425
+    ],
+    [
+      436,
+      425
+    ],
+    [
+      439,
+      425
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": "verification/faltings-rr-20261024-current488/provenance/current425.json",
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "dd970409789937371b972097c35492a9eb0383aba126a362f81110306a9b9def",
+    "full_original_log_bytes": 77072,
+    "full_original_log_lines": 1066,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 201,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 629,
+        "end_line_1based": 631,
+        "exact_text": "POINT_WRITER_LIFETIME RETAIN RETURNED\nPOINT_WRITER_LIFETIME ORDINARY_WRITE_MODULE BEGIN\nPANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n"
+      },
+      {
+        "start_line_1based": 735,
+        "end_line_1based": 735,
+        "exact_text": "PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n"
+      },
+      {
+        "start_line_1based": 839,
+        "end_line_1based": 842,
+        "exact_text": "POINT_WRITER_LIFETIME ORDINARY_WRITE_MODULE RETURNED elapsed_ms=295 output_exists=true\nPOINT_WRITER_LIFETIME EXTRA_REFERENCE_RELEASE BEGIN\nPOINT_WRITER_LIFETIME EXTRA_REFERENCE_RELEASE RETURNED elapsed_ms=0\nPOINT_WRITER_LIFETIME DIAGNOSTIC RETURNED; NORMAL_FRONTEND_UNMODIFIED\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [],
+  "named_axiom_target_count": 0,
+  "all_recorded_axioms_standard": true
+}

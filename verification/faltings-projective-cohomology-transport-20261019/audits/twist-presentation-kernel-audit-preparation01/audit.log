@@ -1,0 +1,118 @@
+ArithCoh.TwistGeneration.twistSumDesc_epi_of_span : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat) {A : Type}
+  (n : A → Int) {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}
+  [SheafOfModules.IsQuasicoherent.{0, 0, 0} F]
+  (f : (a : A) → Quiver.Hom.{0, 1} (ArithCoh.Projective.PNTwist R N (n a)) F),
+  (∀ (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+      Eq.{1}
+        (Submodule.span.{0, 0} (↑Γ(ArithCoh.Projective.space R N, ArithCoh.Projective.standardOpen R N i))
+          (Set.range.{0, 1} fun a =>
+            (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (f a) (ArithCoh.Projective.standardOpen R N i)))
+              ((LinearEquiv.symm.{0, 0, 0, 0} (ArithCoh.Projective.twistChartSections R N (n a) i le_rfl.{0})) 1)))
+        Top.top.{0}) →
+    CategoryTheory.Epi.{0, 1} (ArithCoh.TwistGeneration.twistSumDesc R N n f)
+'ArithCoh.TwistGeneration.twistSumDesc_epi_of_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.exists_finite_common_twist_generators : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsFinitePresentation.{0, 0, 0} F],
+  ∃ m r φ,
+    ∀ (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),
+      Eq.{1}
+        (Submodule.span.{0, 0} (↑Γ(ArithCoh.Projective.space R N, ArithCoh.Projective.standardOpen R N i))
+          (Set.range.{0, 1} fun a =>
+            (CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+                (AlgebraicGeometry.Scheme.Modules.Hom.app.{0} (φ a) (ArithCoh.Projective.standardOpen R N i)))
+              ((LinearEquiv.symm.{0, 0, 0, 0}
+                  (ArithCoh.Projective.twistChartSections R N (Neg.neg.{0} ↑m) i le_rfl.{0}))
+                1)))
+        Top.top.{0}
+'ArithCoh.TwistGeneration.exists_finite_common_twist_generators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.TwistGeneration.exists_finite_twist_epimorphism : ∀ (R : Type) [inst : CommRing.{0} R] (N : Nat)
+  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))
+  [SheafOfModules.IsFinitePresentation.{0, 0, 0} F], ∃ m r f, CategoryTheory.Epi.{0, 1} f
+'ArithCoh.TwistGeneration.exists_finite_twist_epimorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.FiniteTwistPresentation : (R : Type) →
+  [inst : CommRing.{0} R] → (N : Nat) → AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N) → Type
+'ArithCoh.TwistGeneration.FiniteTwistPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.TwistGeneration.finiteTwistPresentation : (R : Type) →
+  [inst : CommRing.{0} R] →
+    (N : Nat) →
+      (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)) →
+        [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] → ArithCoh.TwistGeneration.FiniteTwistPresentation R N F
+'ArithCoh.TwistGeneration.finiteTwistPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistPresentation.mk : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} →
+        (degree rank : Nat) →
+          (map : Quiver.Hom.{0, 1} (ArithCoh.TwistGeneration.twistSum R N fun x => Neg.neg.{0} ↑degree) F) →
+            CategoryTheory.Epi.{0, 1} map → ArithCoh.TwistGeneration.FiniteTwistPresentation R N F
+'ArithCoh.TwistGeneration.FiniteTwistPresentation.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistPresentation.degree : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} →
+        ArithCoh.TwistGeneration.FiniteTwistPresentation R N F → Nat
+'ArithCoh.TwistGeneration.FiniteTwistPresentation.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistPresentation.rank : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} →
+        ArithCoh.TwistGeneration.FiniteTwistPresentation R N F → Nat
+'ArithCoh.TwistGeneration.FiniteTwistPresentation.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistPresentation.map : {R : Type} →
+  [inst : CommRing.{0} R] →
+    {N : Nat} →
+      {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)} →
+        (self : ArithCoh.TwistGeneration.FiniteTwistPresentation R N F) →
+          Quiver.Hom.{0, 1}
+            (ArithCoh.TwistGeneration.twistSum R N fun x =>
+              Neg.neg.{0} ↑(ArithCoh.TwistGeneration.FiniteTwistPresentation.degree self))
+            F
+'ArithCoh.TwistGeneration.FiniteTwistPresentation.map' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.FiniteTwistPresentation.epi : ∀ {R : Type} [inst : CommRing.{0} R] {N : Nat}
+  {F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N)}
+  (self : ArithCoh.TwistGeneration.FiniteTwistPresentation R N F),
+  CategoryTheory.Epi.{0, 1} (ArithCoh.TwistGeneration.FiniteTwistPresentation.map self)
+'ArithCoh.TwistGeneration.FiniteTwistPresentation.epi' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.finiteAffineKernelPresentation.{u_1} : {R : CommRingCat.{u_1}} →
+  [IsNoetherianRing.{u_1} ↑R] →
+    {M N : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)} →
+      [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} M] →
+        [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] →
+          [Module.Finite.{u_1, u_1} ↑R
+                ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpecΓFunctor.{u_1}
+                    M)] →
+            (f : Quiver.Hom.{u_1, u_1 + 1} M N) →
+              Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P
+'ArithCoh.TwistGeneration.finiteAffineKernelPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} →
+  [AlgebraicGeometry.IsLocallyNoetherian.{u_1} X] →
+    {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X} →
+      [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M] →
+        [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N] →
+          (f : Quiver.Hom.{u_1, u_1 + 1} M N) →
+            (U : AlgebraicGeometry.Scheme.Opens.{u_1} X) →
+              AlgebraicGeometry.IsAffineOpen.{u_1} U →
+                Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P
+'ArithCoh.TwistGeneration.finiteKernelAffineOverPresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.TwistGeneration.kernel_isFinitePresentation.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  [AlgebraicGeometry.IsLocallyNoetherian.{u_1} X] {M N : AlgebraicGeometry.Scheme.Modules.{u_1} X}
+  [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M] [SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} N]
+  (f : Quiver.Hom.{u_1, u_1 + 1} M N),
+  SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} (CategoryTheory.Limits.kernel.{u_1, u_1 + 1} f)
+'ArithCoh.TwistGeneration.kernel_isFinitePresentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TwistPresentationKernelAudit.presentationOverOfAffineRestrictionFinite.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  (M : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} X)
+  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U)
+  (P :
+    SheafOfModules.Presentation.{u_1, u_1, u_1}
+      (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M (AlgebraicGeometry.IsAffineOpen.fromSpec.{u_1} hU)))
+  [SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P],
+  SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1}
+    (ArithCoh.TwistGeneration.presentationOverOfAffineRestriction.{u_1} M U hU P)
+'TwistPresentationKernelAudit.presentationOverOfAffineRestrictionFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

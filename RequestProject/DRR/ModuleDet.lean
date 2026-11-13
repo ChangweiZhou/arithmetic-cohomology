@@ -1,10 +1,10 @@
 module
 
-public import RequestProject.DRR.FiniteTorsionFreeProjectiveCore
-
 public import RequestProject.DRR.LambdaClass
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.Algebra.Module.FinitePresentation
+public import RequestProject.DRR.FiniteProjectivityCore
+public import RequestProject.DRR.FiniteTorsionFreeProjectiveCore
 
 /-!
 # The determinant class of a finitely generated module over a Dedekind domain
@@ -222,8 +222,6 @@ section Det
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsDedekindDomain R] (K : Type*) [Field K]
   [Algebra R K] [IsFractionRing R K]
-
-/-! The original projectivity lemma is re-exported from FiniteTorsionFreeProjectiveCore. -/
 
 /-- Every finitely generated module over a Dedekind domain has a presentation. -/
 theorem nonempty_presentation (T : Type u) [AddCommGroup T] [Module R T] [Module.Finite R T] :

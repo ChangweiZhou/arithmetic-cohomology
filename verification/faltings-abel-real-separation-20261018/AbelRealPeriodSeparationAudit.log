@@ -1,0 +1,223 @@
+@ArithCoh.Archimedean.ThetaFamily.realAbelPathIntegral_eq_of_zero_periods : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ {q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ δ : Path p q),
+      ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re =
+        ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth δ) ω).re
+@ArithCoh.Archimedean.ThetaFamily.connectedComplexFibre_pathConnectedSpace : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)],
+      PathConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_of_path : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ {q : ArithCoh.Archimedean.ComplexRationalPoint C σ} (γ : Path p q),
+      ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q =
+        ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_base : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω p = 0
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_add_increment : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ {q r : ArithCoh.Archimedean.ComplexRationalPoint C σ} (δ : Path q r),
+      ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω r =
+        ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q +
+          ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth δ) ω).re
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.image_ball_eq_domain : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+  ↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart).symm ''
+      Metric.ball D.center D.radius =
+    ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D
+@ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.isPathConnected_domain : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+  IsPathConnected (ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D)
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_local_formula : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth)
+      {q₀ q : ArithCoh.Archimedean.ComplexRationalPoint C σ},
+      q₀ ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D →
+        q ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D →
+          ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q =
+            ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q₀ +
+              (ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω D.chart D.center
+                    (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                          (SheafOfModules.unit C.X.ringCatSheaf) D.chart)
+                      q) -
+                  ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω D.chart D.center
+                    (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth
+                          (SheafOfModules.unit C.X.ringCatSheaf) D.chart)
+                      q₀)).re
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_continuous : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    Continuous (ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω)
+@ArithCoh.Archimedean.ThetaFamily.realPart_eqOn_of_isMaxOn : ∀ {f : ℂ → ℂ} {c z : ℂ} {r : ℝ},
+  DifferentiableOn ℂ f (Metric.ball c r) →
+    z ∈ Metric.ball c r → IsMaxOn (fun w => (f w).re) (Metric.ball c r) z → ∀ w ∈ Metric.ball c r, (f w).re = (f z).re
+@ArithCoh.Archimedean.ThetaFamily.derivative_eq_zero_of_realPart_isMaxOn : ∀ {f : ℂ → ℂ} {c z f' : ℂ} {r : ℝ},
+  DifferentiableOn ℂ f (Metric.ball c r) →
+    z ∈ Metric.ball c r → IsMaxOn (fun w => (f w).re) (Metric.ball c r) z → HasDerivAt f f' z → f' = 0
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_chart_isMaxOn : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ {q₀ : ArithCoh.Archimedean.ComplexRationalPoint C σ},
+      (∀ (q : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+          ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q ≤
+            ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q₀) →
+        ∀ (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+          q₀ ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D →
+            IsMaxOn
+              (fun z =>
+                (ArithCoh.Archimedean.ThetaFamily.holomorphicFormLocalPrimitive C σ hSmooth ω D.chart D.center z).re)
+              (Metric.ball D.center D.radius)
+              (↑(ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+                    D.chart)
+                q₀)
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_on_disk_of_max : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ {q₀ : ArithCoh.Archimedean.ComplexRationalPoint C σ},
+      (∀ (q : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+          ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q ≤
+            ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q₀) →
+        ∀ (D : ArithCoh.Archimedean.ThetaFamily.AbelChartDisk C σ hSmooth),
+          q₀ ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D →
+            ∀ q ∈ ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.domain C σ hSmooth D,
+              ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q =
+                ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q₀
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_base : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ (q : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q =
+        ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω p
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_zero : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) →
+    ∀ (q : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+      ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive C σ hSmooth p ω q = 0
+@ArithCoh.Archimedean.ThetaFamily.holomorphicForm_eq_zero_of_real_periods : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  (∀ (γ : Path p p), ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re = 0) → ω = 0
+@ArithCoh.Archimedean.ThetaFamily.exists_loop_real_period_ne_zero : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  ω ≠ 0 → ∃ γ, ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth γ) ω).re ≠ 0
+@ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              ArithCoh.Archimedean.ComplexRationalPoint C σ →
+                ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →
+                  ArithCoh.Archimedean.ComplexRationalPoint C σ → ℝ
+'ArithCoh.Archimedean.ThetaFamily.realAbelPathIntegral_eq_of_zero_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.connectedComplexFibre_pathConnectedSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_of_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_add_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.image_ball_eq_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.isPathConnected_domain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_local_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.realPart_eqOn_of_isMaxOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.derivative_eq_zero_of_realPart_isMaxOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_chart_isMaxOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_on_disk_of_max' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.holomorphicForm_eq_zero_of_real_periods' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.exists_loop_real_period_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.abelRealPrimitive : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] →
+              ArithCoh.Archimedean.ComplexRationalPoint C σ →
+                ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth →
+                  ArithCoh.Archimedean.ComplexRationalPoint C σ → ℝ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth [ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)] p ω q =>
+  ((ArithCoh.Archimedean.ThetaFamily.abelPathIntegral C σ hSmooth (PathConnectedSpace.somePath p q)) ω).re

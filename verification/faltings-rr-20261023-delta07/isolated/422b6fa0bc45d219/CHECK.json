@@ -1,0 +1,108 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalNegativeNormPointwise",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/422b6fa0bc45d219/FaltingsRRVerticalNegativeNormPointwise.lean",
+  "primary_source_sha256": "422b6fa0bc45d2199579af488fef95ec46b7fadcf0d8a0d3ee2777f86d52f4cc",
+  "compiled_original_source_sha256": "422b6fa0bc45d2199579af488fef95ec46b7fadcf0d8a0d3ee2777f86d52f4cc",
+  "source_bytes": 6064,
+  "compiled_original_source_bytes": 6064,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact482 all binder/endpoint Meta comparisons succeeded, not kernel acceptance. Infer the original pointwise442 proof type with same data/finite instances/square/norm/point before any explicit hn result or funext. Full printed actual type and fatal standard-only audit required.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual485_negative_norm_pointwise",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T10:02:38.882756+00:00",
+      "finished_utc": "2026-10-23T10:03:28.405084+00:00",
+      "elapsed_seconds": 49.522,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/422b6fa0bc45d219/FaltingsRRVerticalNegativeNormPointwise.lean",
+      "verified_source_sha256": "422b6fa0bc45d2199579af488fef95ec46b7fadcf0d8a0d3ee2777f86d52f4cc",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "422b6fa0bc45d2199579af488fef95ec46b7fadcf0d8a0d3ee2777f86d52f4cc",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/422b6fa0bc45d219/evidence/00-actual485_negative_norm_pointwise.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "d82734417ddba7ca6681c6d742548f155caba4ef425e68513770b2d0a7a38eb2",
+      "portable_receipt_sha256": "dd9dc0134662939e414479812c7345925ff83e98e7868ed821f61cbc972510f7",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/422b6fa0bc45d219/evidence/00-actual485_negative_norm_pointwise.compiler.portable.log",
+      "raw_compiler_log_sha256": "04ec0c754b54c85f07e14f3d10af49dd98250f24c1ca566e34a99ad285bf47fd",
+      "portable_compiler_log_sha256": "04ec0c754b54c85f07e14f3d10af49dd98250f24c1ca566e34a99ad285bf47fd",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "fbb15b4529a0e7b86314d44aef363e28e190f37ee544d394cb5730af2512eab7",
+          "bytes": 972120
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRVerticalPositivePacketIncrement",
+          "artifact_sha256": "69087d2faa16d2b3c4348a4f7241b53838c73c174b9bee1fa3cc73378a92b52c",
+          "source_sha256": "acafe0fade890fe75af268ff7ae3037de4cb0e9fa98abc7bea07fdaa58414be9",
+          "receipt_id": "actual470_vertical_positive_packet_increment",
+          "binding": "ACCEPTED470_EXACT_ACTUAL_POSITIVE_PACKET"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "_private.FaltingsRRVerticalNegativeNormPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNegativePacketNorm_pointwise",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRRVerticalNegativeNormPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNegativePacketNorm_pointwise: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/422b6fa0bc45d219/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "a2c18c74b83315c1f70f12cd2fbc84dec5d322b358410401b7b57caa615a2bed",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/422b6fa0bc45d219/FaltingsRRVerticalNegativeNormPointwise.lean",
+    "compiled_original_source_sha256": "422b6fa0bc45d2199579af488fef95ec46b7fadcf0d8a0d3ee2777f86d52f4cc",
+    "published_source_sha256": "422b6fa0bc45d2199579af488fef95ec46b7fadcf0d8a0d3ee2777f86d52f4cc",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "0a62a472b526bd634ac6f0fa236940dbfa0563ab6eff8816a87985b4c20ec435",
+      "published_code_stream_sha256": "0a62a472b526bd634ac6f0fa236940dbfa0563ab6eff8816a87985b4c20ec435",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

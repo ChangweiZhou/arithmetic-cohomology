@@ -1,0 +1,47 @@
+{
+  "module": "FaltingsRRActualConeFrames",
+  "source": "<temporary-check>/faltings-cone-frames-frame-composition02-20261022/source/FaltingsRRActualConeFrames.lean",
+  "source_sha256": "45db4b8af037d147f66a6fbd9cb515575aef0a552a1d9c82fd1912d3a42109c0",
+  "source_root": "<temporary-check>/faltings-cone-frames-frame-composition02-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeFrames.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualConeCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeCohomology.olean",
+      "sha256": "e1d4603faface0313578769c676fdf04a22e440b8599a97b8ff6285e4fec1f6c"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Normalize only the first determinantScalar_trans equality h before the existing frame-composition simplification. Exact original bases, maps, scalar and all other proof bodies are unchanged; source-only successor to failed actual182.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeFrames.olean",
+    "FaltingsRRActualConeFrames.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T20:00:20.548251+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.494,
+  "finished_utc": "2026-10-22T20:00:25.042081+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualConeFrames.olean",
+      "sha256": "92d3c4bd99ed4fe9c0b275637248710ed6568b65372e1ab6d34c2f2765f7e870",
+      "bytes": 411520
+    }
+  ]
+}

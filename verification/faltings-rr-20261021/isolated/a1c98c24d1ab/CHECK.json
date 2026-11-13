@@ -1,0 +1,97 @@
+{
+  "module": "FaltingsRRActualHorizontalPrimeFields",
+  "source_path": "verification/faltings-rr-20261021/isolated/a1c98c24d1ab/FaltingsRRActualHorizontalPrimeFields.lean",
+  "source_sha256": "a1c98c24d1ab74c82a4ef1e35215a57c22dc6045e25926b99da9285c3719d5c2",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "b76a18cd748d18e0550be508cc603788db06c4c1180c48f90bba027c24a61b4a",
+  "compiler_log_sha256": "4d28bb31ef9ac15e56670e9d2dec765117846c791eb6d6d0171fe2f274f56f1f",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalPrimeFields.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalPrime_isFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalPrimeFields.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime_stalkKernel_prime_height",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalPrimeFields.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeClosure_isIntegral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalPrimeFields.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalPrime_flat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalPrimeFields.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeIdeal_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalPrimeFields.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalCartier",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      9,
+      "/-! PRIVATE actual horizontal closure finite/flat/Cartier field binding. SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentNativeLocalRankOne",
+    "Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant",
+    "Mathlib.RingTheory.Flat.TorsionFree",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+    "Mathlib.AlgebraicGeometry.ZariskisMainTheorem",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "after_rejected_publication": true,
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 25.908,
+    "receipt_sha256": "c8ed1efdc3f3cf41ee333282360da514c25ce93190aa800fa32cad0f85928bbf",
+    "compiler_log_sha256": "4d28bb31ef9ac15e56670e9d2dec765117846c791eb6d6d0171fe2f274f56f1f",
+    "same_source_bytes": true,
+    "same_original_label_lines": true,
+    "original_import_artifacts_unchanged": true,
+    "proof_source_modified": false
+  }
+}

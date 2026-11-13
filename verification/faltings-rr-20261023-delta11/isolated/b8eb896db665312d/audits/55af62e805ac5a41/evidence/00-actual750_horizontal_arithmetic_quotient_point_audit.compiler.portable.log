@@ -1,0 +1,80 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0 : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ArithCoh.RelativeCanonical.LocallyRankOne N →
+              (σ : K →+* ℂ) →
+                ArithCoh.DRR.ComplexComparison.complexTerm
+                    ↥(ArithCoh.TwoTermH0
+                        (ArithCoh.SerreLambda.commonCechTruncation C.toProjectiveFlatRelativeCurve
+                          (ArithCoh.DRR.Divisor.restrictQuot E.ι N))) ≃ₗ[ℂ]
+                  ArithCoh.Curves.HR
+                    (ArithCoh.Curves.baseHom (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ))
+                    (ArithCoh.DRR.Divisor.restrictQuot
+                      (ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportInclusion
+                        C.toProjectiveFlatRelativeCurve σ E)
+                      (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ N))
+                    0
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              (σ : K →+* ℂ) →
+                TensorProduct (NumberField.RingOfIntegers K) ℂ
+                    ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                            hN).lattice ≃ₗ[ℂ]
+                  ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                      (ArithCoh.Curves.HR
+                        (ArithCoh.Curves.baseHom
+                          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ))
+                        (ArithCoh.DRR.Divisor.restrictQuot
+                          (ArithCoh.Faltings.RiemannRochConstruction.arithmeticComplexSupportInclusion
+                            C.toProjectiveFlatRelativeCurve σ E)
+                          (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ N))
+                        0))
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0_pullback : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (σ : K →+* ℂ),
+  ArithCoh.DRR.baseChangeEquiv
+        (ArithCoh.DRR.baseChangeEquiv
+          (ArithCoh.DRR.Divisor.curveInsertionQuotientH0 C.toProjectiveFlatRelativeCurve E N).symm) ≪≫ₗ
+      ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0 C E N hN σ =
+    ArithCoh.Faltings.RiemannRochConstruction.originalSupportedCanonicalPointScalarExtension
+      C.toProjectiveFlatRelativeCurve E N hN σ
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0_pullback: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPoint_basis : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (σ : K →+* ℂ),
+  (ArithCoh.DRR.ComplexComparison.complexTermBasis
+          (ArithCoh.DRR.Divisor.curveInsertionQuotientData C.toProjectiveFlatRelativeCurve E N hN)).map
+      (ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0 C E N hN σ) =
+    ArithCoh.Faltings.RiemannRochConstruction.originalSupportedCanonicalPointBasis C.toProjectiveFlatRelativeCurve E N
+      hN σ
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPoint_basis: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) (σ : K →+* ℂ) (z : ℂ)
+  (b : ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N hN).lattice),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior C E N hN σ)
+      (z ⊗ₜ[NumberField.RingOfIntegers K] b) =
+    (z * σ ↑b) •
+      ArithCoh.Archimedean.ComplexPointInsertion.topDetVector
+        (ArithCoh.Faltings.RiemannRochConstruction.originalSupportedCanonicalPointBasis C.toProjectiveFlatRelativeCurve
+          E N hN σ)
+ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior_tmul: [propext,
+ Quot.sound,
+ Classical.choice]

@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.SerreLambda.LineInverseFrames
+public import RequestProject.RelativeCanonical.OriginalRelativeAdjunctionLineCore
 public import RequestProject.RelativeCanonical.ArithmeticAdjunctionLine
 
 /-! The actual geometric Serre target is fixed independently of the S3B

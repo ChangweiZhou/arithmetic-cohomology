@@ -1,0 +1,107 @@
+{
+  "status": "focused local strict kernel checks and selected recursive axiom audits passed",
+  "checked_at_utc": "2026-10-11T09:31:14.187011+00:00",
+  "base_commit": "80521458128596242752bd043c1268779f998776",
+  "branch": "codex/faltings-branch",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "threads": 1,
+  "memory_mb": 6500,
+  "timeout_seconds_per_source": 180,
+  "strict_checker_sha256": "a2f9a3c54c44884c7de06b86bb30e8048af0e84ec7696e9b7ceef75adad91b68",
+  "source_scan": [
+    {
+      "path": "RequestProject/Archimedean/ChartWeakDbarCompactHolomorphicMultiplier.lean",
+      "sha256": "f532c54f6fa6939bfa670fb16d2a602b472a79abe4e634fe8b3e6720f4f2b161",
+      "git_blob_sha1": "f8d3ab433a811b33d95e0a00e940e5e67a67cdb7",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarForwardWeakPDE.lean",
+      "sha256": "850e19c5716ae6935c3a109a1f8fe0e1cbba8f12fd72bacd96c19086915babb3",
+      "git_blob_sha1": "96ea5dab9c7ecb8af9a8d295697c6ac66cb02725",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Verification/ComplexFibreScalarForwardWeakPDEAudit.lean",
+      "sha256": "456fc5d4d8f3cf97c486a5da6c361bd3ed66a6df99907e38b0cef18729d85ac2",
+      "git_blob_sha1": "8a832edf954a27b8d80c8abd7031aca95c681453",
+      "proof_escape_matches": []
+    }
+  ],
+  "checks": [
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ChartWeakDbarCompactHolomorphicMultiplier",
+      "source_sha256": "f532c54f6fa6939bfa670fb16d2a602b472a79abe4e634fe8b3e6720f4f2b161",
+      "exit_code": 0,
+      "seconds": 2.722955318997265,
+      "finished_at_utc": "2026-10-11T09:15:17.213235+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarForwardWeakPDE",
+      "source_sha256": "850e19c5716ae6935c3a109a1f8fe0e1cbba8f12fd72bacd96c19086915babb3",
+      "exit_code": 0,
+      "seconds": 28.54970156100171,
+      "finished_at_utc": "2026-10-11T09:20:20.977952+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Verification.ComplexFibreScalarForwardWeakPDEAudit",
+      "source_sha256": "456fc5d4d8f3cf97c486a5da6c361bd3ed66a6df99907e38b0cef18729d85ac2",
+      "exit_code": 0,
+      "seconds": 54.12422092599445,
+      "finished_at_utc": "2026-10-11T09:29:18.301469+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "audit_endpoints": 16,
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "The full actual closed scalar dbar graph satisfies the literal weak cutoff equation, with bounded reciprocal-unit error map and its actual scalar representative.",
+  "inputs": [
+    "original arithmetic curve and complex embedding",
+    "smooth relative dimension one",
+    "existing genuine finite frame partition P",
+    "existing positive smooth geometric area density A",
+    "constructed canonical unit line metric"
+  ],
+  "not_claimed": [
+    "canonical probability area identification",
+    "partition independence",
+    "full scalar T*T Laplacian identification",
+    "unshifted normalized Green inverse",
+    "unconditional smooth second-domain membership",
+    "normalized Green kernel or logarithmic regular part",
+    "determinant insertion isometry",
+    "whole-project build",
+    "hosted CI"
+  ],
+  "source_pdf": {
+    "title": "Calculus on arithmetic surfaces",
+    "author": "Gerd Faltings",
+    "year": 1984,
+    "doi": "10.2307/2007043",
+    "pages_visually_verified": [
+      392,
+      393,
+      394
+    ],
+    "sha256": "1b6637e294c1d7de109f1c6180d138e295c66f6768ffd194d5aeac21113623a5"
+  }
+}

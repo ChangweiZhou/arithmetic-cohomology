@@ -1,0 +1,62 @@
+{
+  "module": "FaltingsDirectMapTransportCheck",
+  "source_sha256": "cafefd949bf820c1a6ee2d3d42a1197175647d66f2a7d7201af3262b2f0630de",
+  "publication_path": "verification/faltings-rr-20261021/isolated/cafefd949bf8/FaltingsDirectMapTransportCheck.lean",
+  "source_bytes": 2993,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "2267385cff005f553ca7f299cdbfb67aa50e5d04af6c6cb0b5aa58468a8b33fe",
+    "original_log_sha256": "cf468427dddb326dee041e3e1f96026f899ee3f632655f222d2de4873fad1fc7",
+    "portable_log": "verification/faltings-rr-20261021/logs/cf468427dddb326dee041e3e1f96026f899ee3f632655f222d2de4873fad1fc7.log",
+    "portable_log_sha256": "cf468427dddb326dee041e3e1f96026f899ee3f632655f222d2de4873fad1fc7",
+    "compiler_source_argument": null
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsDirectMapTransportCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalClosedImmersionTransport_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsDirectMapTransportCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleCohomologySquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsDirectMapTransportCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalModulePushforwardToAb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "own_source_endpoint_audit_count": 3,
+  "provenance_notes": [
+    "Compiler command was not included in the original receipt; exact source hash and successful compiler exit are recorded.",
+    "Preserved runner hash verified: b0922519a8dc447ec5cddaf9c74c063dcff19480383b9268bc6b3c375a79ba04; it invokes Lean on this whole source file."
+  ],
+  "scope": "Only three exact local map-transport/composition applications; no whole direct-fibre naturality claim",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRiemannRochBaseChange",
+  "imports": [
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.ClosedImmersion.DerivedTransport",
+    "RequestProject.PNCohomology.CohomologyIsoCore"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,135 @@
+'ArithCoh.Archimedean.complexFibreUnitLine_locallyRankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreCanonicalUnitPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreUnitCorrectedHolomorphicOneFormSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitCorrection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreUnitCorrectionInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreUnitCorrectionInverse_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitCorrection_normSq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitConjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryUnitConjugate_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormConjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormConjugate_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormConjugate_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreSupportedHolomorphicOneFormPairingDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreSupportedHolomorphicOneFormPairingDensity_eq_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreSupportedHolomorphicOneFormPairingDensity_integrable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing_eq_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormToUnitL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormToUnitL2_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing_eq_unitInner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing_partition_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormInnerProductCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreHolomorphicOneFormEnergySection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySectionAddCommGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySectionModule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySectionNormedAddCommGroup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySectionInnerProductSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySectionOfForms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreHolomorphicOneFormEnergySection_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexFibreComplementaryHolomorphicSections C σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf) ≃ₗ[ℂ]
+              ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormConjugate_coefficient : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ (SheafOfModules.unit C.X.ringCatSheaf)) (z : ℂ),
+  ArithCoh.Archimedean.complexFibreOriginalScalarFormCoefficient C σ hSmooth
+      ((ArithCoh.Archimedean.complexFibreHolomorphicOneFormConjugate C σ hSmooth) ω) i z =
+    (starRingEnd ℂ) (↑ω i z)
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing_partition_independent : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (P Q : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (ω ψ : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing C σ hSmooth P ω ψ =
+    ArithCoh.Archimedean.complexFibreHolomorphicOneFormPairing C σ hSmooth Q ω ψ
+@ArithCoh.Archimedean.complexFibreHolomorphicOneFormInnerProductCore : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) →
+              InnerProductSpace.Core ℂ (ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth)
+@ArithCoh.Archimedean.complexFibreCanonicalUnitPartition : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)

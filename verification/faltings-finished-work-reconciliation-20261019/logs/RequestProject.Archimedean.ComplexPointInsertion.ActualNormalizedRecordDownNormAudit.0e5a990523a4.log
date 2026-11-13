@@ -1,0 +1,110 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualNormalizedRecordDownNorm.first_downNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualNormalizedRecordDownNorm.first_downNorm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [inst_4 :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  [inst_5 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_6 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  (ν :
+    ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+        (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) →
+      ℝ)
+  (κ :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p) →
+      ℝ),
+  (∀ (c : ℂ)
+      (w :
+        ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N)),
+      ν (c • w) = ‖c‖ * ν w) →
+    (∀ (c : ℂ)
+        (w :
+          ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+        κ (c • w) = ‖c‖ * κ w) →
+      (∀
+          (w :
+            ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) ↑p)),
+          w ≠ 0 → 0 < κ w) →
+        ∀
+          (z :
+            ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.source C σ p q N))
+          (u :
+            ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0))),
+          have D := ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq;
+          ν
+              ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion D.f D.q1 D.δ1 D.h D.hf D.hfq1 D.hex1
+                  D.hexH D.hh)
+                (z ⊗ₜ[ℂ] u)) =
+            ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ p
+                (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq ν κ z *
+              κ
+                ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ p
+                    (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq)
+                  u)
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualNormalizedRecordDownNorm.second_downNorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualNormalizedRecordDownNorm.second_downNorm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [inst_3 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [inst_4 :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  [inst_5 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 0)]
+  [inst_6 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ N 1)]
+  (ν : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N → ℝ)
+  (κ : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q) → ℝ),
+  (∀ (c : ℂ) (w : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ N), ν (c • w) = ‖c‖ * ν w) →
+    (∀ (c : ℂ) (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q)), κ (c • w) = ‖c‖ * κ w) →
+      (∀ (w : ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre N ↑q)), w ≠ 0 → 0 < κ w) →
+        ∀
+          (z :
+            ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+              (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+          (u :
+            ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+                (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+                  (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q2 C σ q N) 0))),
+          have D := ArithCoh.Archimedean.ComplexPointInsertion.ActualOriginalDiagram.actualDiagram C σ p q N hN hMq;
+          ν
+              ((ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion D.i D.q2 D.δ2 D.g D.hi D.hiq2 D.hex2
+                  D.hexG D.hg)
+                (z ⊗ₜ[ℂ] u)) =
+            ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm C σ q N hN ν κ z *
+              κ ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ q N hN) u)

@@ -1,0 +1,26 @@
+BEGIN ORIGINAL QUOTIENT H_I AND ACCEPTED490 PREFIX
+ORIGINAL QUOTIENT H_I AND ACCEPTED490 DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientGlobalPointProofs : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+          (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)) →
+            ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal✝ C p q z =
+                ⋯ ▸
+                  RingHom.ker
+                    (CommRingCat.Hom.hom
+                      (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q)
+                        ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q))
+                          z))) →
+              ↑(C.X.presheaf.stalk
+                      ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q) z)) ⧸
+                  ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingFirstStalkIdeal✝ C p q z ⊔
+                    ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal✝¹ C p q z ≃+*
+                ↑((pullback (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C p)
+                          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C q)).presheaf.stalk
+                    z)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientGlobalPointProofs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

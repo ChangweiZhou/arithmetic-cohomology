@@ -1,0 +1,121 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRROriginalQuotientLengthCore",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/daa61c9a81030332/FaltingsRROriginalQuotientLengthCore.lean",
+  "primary_source_sha256": "daa61c9a81030332011646f1acb2060bc23ee11f21653cf0a839d6d6c13e6cbe",
+  "compiled_original_source_sha256": "daa61c9a81030332011646f1acb2060bc23ee11f21653cf0a839d6d6c13e6cbe",
+  "source_bytes": 1842,
+  "compiled_original_source_bytes": 1842,
+  "source_bytes_unchanged": true,
+  "published_source_was_itself_compiled": true,
+  "published_source_compilation_status": "EXACT_COMPILED_SOURCE_BYTES_UNCHANGED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact original generic quotient-length proof declaration cut only; name made public for direct ownership.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual546_original_quotient_length_core",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T12:07:14.614213+00:00",
+      "finished_utc": "2026-10-23T12:07:18.417791+00:00",
+      "elapsed_seconds": 3.803,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/daa61c9a81030332/FaltingsRROriginalQuotientLengthCore.lean",
+      "verified_source_sha256": "daa61c9a81030332011646f1acb2060bc23ee11f21653cf0a839d6d6c13e6cbe",
+      "verified_source_path_relation": "Published path is the exact compiled source.",
+      "published_source_sha256": "daa61c9a81030332011646f1acb2060bc23ee11f21653cf0a839d6d6c13e6cbe",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": true,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/daa61c9a81030332/evidence/00-actual546_original_quotient_length_core.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "0087f846e15658d2d3f11c6ea82c02f0c19672add69f3e506b678e1d04c0d3fa",
+      "portable_receipt_sha256": "7f4f0503b354c5967ded09212ddf7659020ed1b265a73605799cfca24d5716c8",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/daa61c9a81030332/evidence/00-actual546_original_quotient_length_core.compiler.portable.log",
+      "raw_compiler_log_sha256": "89a5726051a00e7918b0f49d5483fe511305cacd775834b609e572cbc4b3df53",
+      "portable_compiler_log_sha256": "89a5726051a00e7918b0f49d5483fe511305cacd775834b609e572cbc4b3df53",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "d7e8b2718f20ca2743c8dbf7d1e5c81286560a3c8db1496d15c0eb97171108a3",
+          "bytes": 87488
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "Mathlib.RingTheory.Length",
+          "artifact_sha256": "c636145b16d789de4ab154d450fc0eecc0b6c7abc42a9b9e4e8a2e8e1f4392df",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "Mathlib.Algebra.Module.Submodule.Map",
+          "artifact_sha256": "e0c2593f66c827e1c40d6c3ad42e28b894ae74bab232f487e0bb4d6ffaebb64d",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_LIBRARY_ARTIFACT_UNCHANGED"
+        },
+        {
+          "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+          "artifact_sha256": "ec57902d4edbd8322c9adc3d405c4d674d8ef6d65b45fe1bdca925b46c1cf8b8",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": "EXISTING_LIBRARY_ARTIFACT_UNCHANGED"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalQuotientLength_ringEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "exact_output": "'ArithCoh.Faltings.Calculus.originalQuotientLength_ringEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/daa61c9a81030332/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "02e34167a41bfcf6305bd918c9122f3b904d7568af62335db1519d4e929c80f8",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/daa61c9a81030332/FaltingsRROriginalQuotientLengthCore.lean",
+    "compiled_original_source_sha256": "daa61c9a81030332011646f1acb2060bc23ee11f21653cf0a839d6d6c13e6cbe",
+    "published_source_sha256": "daa61c9a81030332011646f1acb2060bc23ee11f21653cf0a839d6d6c13e6cbe",
+    "comment_status_cleanup_applied": false,
+    "published_source_was_itself_compiled": true,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": false,
+    "comment_only_diff_path": null,
+    "comment_only_diff_sha256": null,
+    "obsolete_status_passages_removed": 0,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "fae6da032a177b86dbfcbccf1c9de6c8a6b27d31819442ce30222368778597a1",
+      "published_code_stream_sha256": "fae6da032a177b86dbfcbccf1c9de6c8a6b27d31819442ce30222368778597a1",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": []
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

@@ -1,0 +1,584 @@
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : @NumberField.{0} K inst]
+  (C : @ArithCoh.Curves.ProjectiveFlatRelativeCurve K inst inst_1)
+  (σ :
+    @RingHom.{0, 0} K Complex
+      (@Semiring.toNonAssocSemiring.{0} K
+        (@DivisionSemiring.toSemiring.{0} K (@Semifield.toDivisionSemiring.{0} K (@Field.toSemifield.{0} K inst))))
+      (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+  (hSmooth :
+    @AlgebraicGeometry.SmoothOfRelativeDimension.{0} (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@ArithCoh.Archimedean.genericFibre K inst inst_1 C)
+      (AlgebraicGeometry.Spec.{0}
+        (@CommRingCat.of.{0} K (@EuclideanDomain.toCommRing.{0} K (@Field.toEuclideanDomain.{0} K inst))))
+      (@ArithCoh.Archimedean.genericFibreMap K inst inst_1 C))
+  (r : Real) (q : Complex)
+  (hq :
+    @LT.lt.{0} Real Real.instLT (@Norm.norm.{0} Complex Complex.instNorm q)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r
+        (@OfNat.ofNat.{0} Real (nat_lit 4)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))),
+  @ContMDiff.{0, 0, 0, 0, 0, 0, 0} Complex
+    (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+    Complex.instNormedAddCommGroup
+    (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+      (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+    Complex
+    (@UniformSpace.toTopologicalSpace.{0} Complex
+      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+        (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+    (@modelWithCornersSelf.{0, 0} Complex
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+    (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+    (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+    (@ArithCoh.Archimedean.complexFibreChartedSpace K inst inst_1 C σ hSmooth) (Prod.{0, 0} Complex Complex)
+    (@Prod.normedAddCommGroup.{0, 0} Complex Complex Complex.instNormedAddCommGroup Complex.instNormedAddCommGroup)
+    (@Prod.normedSpace.{0, 0, 0} Complex Complex Complex
+      (@NontriviallyNormedField.toNormedField.{0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField))
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+      (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+      (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+    (ModelProd.{0, 0} Complex Complex)
+    (@instTopologicalSpaceModelProd.{0, 0} Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+      Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)))))
+    (@ModelWithCorners.prod.{0, 0, 0, 0, 0} Complex
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+      (@modelWithCornersSelf.{0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+      Complex Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+      (@modelWithCornersSelf.{0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+    (↑(@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct K inst inst_1 C σ r))
+    (@instTopologicalSpaceProd.{0, 0} (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+      (↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r))
+      (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+      (@instTopologicalSpaceSubtype.{0} Complex
+        (fun x =>
+          @Membership.mem.{0, 0} Complex
+            (@TopologicalSpace.Opens.{0} Complex
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+            (@SetLike.instMembership.{0, 0}
+              (@TopologicalSpace.Opens.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+              Complex
+              (@TopologicalSpace.Opens.instSetLike.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+            (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r) x)
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+    (@prodChartedSpace.{0, 0, 0, 0} Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+      (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+      (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+      (@ArithCoh.Archimedean.complexFibreChartedSpace K inst inst_1 C σ hSmooth) Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+      (↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r))
+      (@instTopologicalSpaceSubtype.{0} Complex
+        (fun x =>
+          @Membership.mem.{0, 0} Complex
+            (@TopologicalSpace.Opens.{0} Complex
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+            (@SetLike.instMembership.{0, 0}
+              (@TopologicalSpace.Opens.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+              Complex
+              (@TopologicalSpace.Opens.instSetLike.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+            (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r) x)
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+      (@TopologicalSpace.Opens.instChartedSpace.{0, 0} Complex Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+        (@chartedSpaceSelf.{0} Complex
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)))))
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r)))
+    (@Top.top.{0} (WithTop.{0} ENat) (@WithTop.top.{0} ENat))
+    (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice K inst inst_1 C σ r q hq)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : @NumberField.{0} K inst]
+  (C : @ArithCoh.Curves.ProjectiveFlatRelativeCurve K inst inst_1)
+  (σ :
+    @RingHom.{0, 0} K Complex
+      (@Semiring.toNonAssocSemiring.{0} K
+        (@DivisionSemiring.toSemiring.{0} K (@Semifield.toDivisionSemiring.{0} K (@Field.toSemifield.{0} K inst))))
+      (@Semiring.toNonAssocSemiring.{0} Complex Complex.instSemiring))
+  (hSmooth :
+    @AlgebraicGeometry.SmoothOfRelativeDimension.{0} (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+      (@ArithCoh.Archimedean.genericFibre K inst inst_1 C)
+      (AlgebraicGeometry.Spec.{0}
+        (@CommRingCat.of.{0} K (@EuclideanDomain.toCommRing.{0} K (@Field.toEuclideanDomain.{0} K inst))))
+      (@ArithCoh.Archimedean.genericFibreMap K inst inst_1 C))
+  (r : Real) (q : Complex)
+  (hq :
+    @LT.lt.{0} Real Real.instLT (@Norm.norm.{0} Complex Complex.instNorm q)
+      (@HDiv.hDiv.{0, 0, 0} Real Real Real (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) r
+        (@OfNat.ofNat.{0} Real (nat_lit 4)
+          (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))),
+  @ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves
+    (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct K inst inst_1 C σ r)
+    (@TopCat.of.{0} (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+      (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ))
+    (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice K inst inst_1 C σ r q hq)
+    (@ContMDiff.continuous.{0, 0, 0, 0, 0, 0, 0} Complex
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+      Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      Complex
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+      (@modelWithCornersSelf.{0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+      (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+      (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+      (@ArithCoh.Archimedean.complexFibreChartedSpace K inst inst_1 C σ hSmooth) (Prod.{0, 0} Complex Complex)
+      (@Prod.normedAddCommGroup.{0, 0} Complex Complex Complex.instNormedAddCommGroup Complex.instNormedAddCommGroup)
+      (@Prod.normedSpace.{0, 0, 0} Complex Complex Complex
+        (@NontriviallyNormedField.toNormedField.{0} Complex
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+      (ModelProd.{0, 0} Complex Complex)
+      (@instTopologicalSpaceModelProd.{0, 0} Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)))))
+      (@ModelWithCorners.prod.{0, 0, 0, 0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@modelWithCornersSelf.{0, 0} Complex
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+          Complex.instNormedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+            (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+        Complex Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@modelWithCornersSelf.{0, 0} Complex
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+          Complex.instNormedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+            (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+      (↑(@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct K inst inst_1 C σ r))
+      (@instTopologicalSpaceProd.{0, 0} (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+        (↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r))
+        (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+        (@instTopologicalSpaceSubtype.{0} Complex
+          (fun x =>
+            @Membership.mem.{0, 0} Complex
+              (@TopologicalSpace.Opens.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+              (@SetLike.instMembership.{0, 0}
+                (@TopologicalSpace.Opens.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                Complex
+                (@TopologicalSpace.Opens.instSetLike.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+              (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r) x)
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+      (@prodChartedSpace.{0, 0, 0, 0} Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+        (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+        (@ArithCoh.Archimedean.complexFibreChartedSpace K inst inst_1 C σ hSmooth) Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r))
+        (@instTopologicalSpaceSubtype.{0} Complex
+          (fun x =>
+            @Membership.mem.{0, 0} Complex
+              (@TopologicalSpace.Opens.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+              (@SetLike.instMembership.{0, 0}
+                (@TopologicalSpace.Opens.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                Complex
+                (@TopologicalSpace.Opens.instSetLike.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+              (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r) x)
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+        (@TopologicalSpace.Opens.instChartedSpace.{0, 0} Complex Complex
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+          (@chartedSpaceSelf.{0} Complex
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)))))
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r)))
+      (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice K inst inst_1 C σ r q hq)
+      (@Top.top.{0} (WithTop.{0} ENat) (@WithTop.top.{0} ENat))
+      (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff K inst inst_1 C σ
+        hSmooth r q hq))
+    (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (Prod.{0, 0} Complex Complex)
+      (ModelProd.{0, 0} Complex Complex)
+      (↑(@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct K inst inst_1 C σ r))
+      (@Prod.normedAddCommGroup.{0, 0} Complex Complex Complex.instNormedAddCommGroup Complex.instNormedAddCommGroup)
+      (@Prod.normedSpace.{0, 0, 0} Complex Complex Complex
+        (@NontriviallyNormedField.toNormedField.{0} Complex
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField))
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+      (@instTopologicalSpaceModelProd.{0, 0} Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)))))
+      (@instTopologicalSpaceProd.{0, 0} (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+        (↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r))
+        (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+        (@instTopologicalSpaceSubtype.{0} Complex
+          (fun x =>
+            @Membership.mem.{0, 0} Complex
+              (@TopologicalSpace.Opens.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+              (@SetLike.instMembership.{0, 0}
+                (@TopologicalSpace.Opens.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                Complex
+                (@TopologicalSpace.Opens.instSetLike.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+              (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r) x)
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+      (@prodChartedSpace.{0, 0, 0, 0} Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ)
+        (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+        (@ArithCoh.Archimedean.complexFibreChartedSpace K inst inst_1 C σ hSmooth) Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r))
+        (@instTopologicalSpaceSubtype.{0} Complex
+          (fun x =>
+            @Membership.mem.{0, 0} Complex
+              (@TopologicalSpace.Opens.{0} Complex
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+              (@SetLike.instMembership.{0, 0}
+                (@TopologicalSpace.Opens.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                Complex
+                (@TopologicalSpace.Opens.instSetLike.{0} Complex
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+              (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r) x)
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+        (@TopologicalSpace.Opens.instChartedSpace.{0, 0} Complex Complex
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+          (@UniformSpace.toTopologicalSpace.{0} Complex
+            (@PseudoMetricSpace.toUniformSpace.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))
+          (@chartedSpaceSelf.{0} Complex
+            (@UniformSpace.toTopologicalSpace.{0} Complex
+              (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)))))
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r)))
+      (@ModelWithCorners.prod.{0, 0, 0, 0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@modelWithCornersSelf.{0, 0} Complex
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+          Complex.instNormedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+            (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))
+        Complex Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+        Complex
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+              (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+        (@modelWithCornersSelf.{0, 0} Complex
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+          Complex.instNormedAddCommGroup
+          (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+            (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike)))))
+    (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms Complex Complex
+      (@ArithCoh.Archimedean.ComplexRationalPoint K inst inst_1 C σ) Complex.instNormedAddCommGroup
+      (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+        (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+        (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))
+      (@UniformSpace.toTopologicalSpace.{0} Complex
+        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Complex
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup))))
+      (@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveTopology K inst inst_1 C σ)
+      (@ArithCoh.Archimedean.complexFibreChartedSpace K inst inst_1 C σ hSmooth)
+      (@modelWithCornersSelf.{0, 0} Complex
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Complex Complex.instDenselyNormedField) Complex
+        Complex.instNormedAddCommGroup
+        (@InnerProductSpace.toNormedSpace.{0, 0} Complex Complex Complex.instRCLike
+          (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Complex Complex.instNormedAddCommGroup)
+          (@RCLike.innerProductSpace.{0} Complex Complex.instRCLike))))
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

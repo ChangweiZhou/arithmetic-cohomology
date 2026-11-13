@@ -1,0 +1,59 @@
+{
+  "module": "RequestProject.SerreLambda.ArithmeticS3BComparison",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ArithmeticS3BComparison.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "2f485707e6cc4bb4fd1cb1980ce59f83ac3b8b9c0d0642dc5888051dd4ab97b7",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticS3BComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechFiniteModel.olean",
+      "sha256": "51fed8203b94728f096b15bbbb5550c448c796160b9246aa79402ddfac6cc771"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BProjectiveComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BProjectiveComparison.olean",
+      "sha256": "16887ae50744854354e459eee42ba9fc17f79d13069a8eb9739d26ed6b6aafc5"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LCIAtlas",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/LCIAtlas.olean",
+      "sha256": "73384843816babec13836cd1339863cc03cdd75fe5a8ed8ffb33e8e851399b72"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary original S3B final-consumer closure: three actual duplicate owners reused; eleven dependent bodies unchanged. AffineQuasicoherent explicitly fixes existing Prop instance, not a new hypothesis. Final original consumer must accept.",
+  "queue_manifest": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/RECOMPILE_JOBS.json",
+  "queue_manifest_sha256": "269c945fd737eebd9b650f42bfbab6fc206912cad619bb3771c41e7838eba983",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticS3BComparison.olean",
+    "RequestProject/SerreLambda/ArithmeticS3BComparison.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:31:41.073447+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 5.849,
+  "finished_utc": "2026-10-22T22:31:46.922371+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticS3BComparison.olean",
+      "sha256": "64c7e7c907100f80bac9a7a404d58faf807bd92e0fedf02c1c99298bf8d7769f",
+      "bytes": 200512
+    }
+  ]
+}

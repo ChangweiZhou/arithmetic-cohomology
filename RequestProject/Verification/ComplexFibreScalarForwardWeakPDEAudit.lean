@@ -1,0 +1,20 @@
+import RequestProject.Archimedean.ComplexFibreScalarForwardWeakPDE
+
+/-! Direct trust audit of the actual scalar forward-domain weak equation. -/
+
+#print axioms ArithCoh.Archimedean.chartConj_neg_dbar
+#print axioms ArithCoh.Archimedean.ChartHasWeakDbar.conj
+#print axioms ArithCoh.Archimedean.ChartHasWeakDbar.compact_holomorphic
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalUnitCoefficient_inv_analyticOnNhd
+#print axioms ArithCoh.Archimedean.complexFibreInverseUnitChartMultiplier
+#print axioms ArithCoh.Archimedean.complexFibreInverseUnitChartMultiplier_ae
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalUnitCoefficient_inv_eq_conjugate_metric
+#print axioms ArithCoh.Archimedean.complexFibreFormL2FiniteCoordinates_inverse_unit
+#print axioms ArithCoh.Archimedean.complexFibreLineL2FiniteCoordinates_inverse_unit
+#print axioms ArithCoh.Archimedean.complexFibreLineL2DbarError_scalar_support
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaDbarCutoffError
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaDbarCutoffError_apply
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaDbarCutoffError_ae
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaDbarCutoffError_support
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarGraph_hasWeakDbar
+#print axioms ArithCoh.Archimedean.complexFibreScalarClosedDbar_hasWeakDbar

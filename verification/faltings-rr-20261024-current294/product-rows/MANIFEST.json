@@ -1,0 +1,125 @@
+{
+  "scope": "Exact original product-contraction rows helper with mandatory one-name type/fatal-axiom audit288.",
+  "limits": [],
+  "cutoff": 294,
+  "runs": [
+    {
+      "run": "current286_original_product_contraction_rows",
+      "number": 286,
+      "module": "FaltingsRROriginalProductContractionRows",
+      "role": "checked_primary",
+      "receipt_path": "verification/faltings-rr-20261024-current294/product-rows/evidence/current286_original_product_contraction_rows/receipt.json",
+      "receipt_sha256": "73a3ebb75705723a9950529dd36e2641cf783ca39aaa3084f167c8db907f7b23",
+      "source_path": "verification/faltings-rr-20261024-current294/product-rows/evidence/current286_original_product_contraction_rows/source/FaltingsRROriginalProductContractionRows.lean",
+      "source_sha256": "f7619f997b4f640914629b5d37d6b0e12defc432fc70d3b6b8292be1490cb9d1",
+      "source_bytes": 4214,
+      "published_evidence_source_sha256": "6ecac13e81f27c5afee1fd556ba61bc2ecd4ffc7b1481f87873aaff227549e83",
+      "original_source_reconstruction_diff": "verification/faltings-rr-20261024-current294/product-rows/evidence/current286_original_product_contraction_rows/ORIGINAL_SOURCE_RECONSTRUCTION.diff",
+      "log_index_path": "verification/faltings-rr-20261024-current294/product-rows/evidence/current286_original_product_contraction_rows/LOG_EXTRACTS.json",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "FaltingsRRActualCompatiblePointContraction",
+          "path_origin_filename": "FaltingsRRActualCompatiblePointContraction.olean",
+          "path_private_path_omitted": true,
+          "sha256": "150cc5a987f61dd79d1dea768d801f61f741ff395cbbacadb64a589631e02c3c"
+        },
+        {
+          "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorRowNaturality",
+          "path_origin_filename": "ExteriorRowNaturality.olean",
+          "path_private_path_omitted": true,
+          "sha256": "f95c06a058a85ca0013426f0bb123a62f34e0ada7bd1f7394e46360ecc50586a"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRROriginalProductContractionRows.olean",
+          "path_private_path_omitted": true,
+          "sha256": "272d8b688201d223c237a4c76e168b4d4f0b0819de140a673bd915f57186c138",
+          "bytes": 658448
+        }
+      ],
+      "original_receipt_sha256": "8c363fdad9504288747477f11cf2fd1f3324706c324bacf0d327c3eb72a57bce",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    },
+    {
+      "run": "current288_product_rows_fatal_audit",
+      "number": 288,
+      "module": "FaltingsRRCurrentProductContractionRowsAudit",
+      "role": "mandatory_fatal_audit",
+      "receipt_path": "verification/faltings-rr-20261024-current294/product-rows/evidence/current288_product_rows_fatal_audit/receipt.json",
+      "receipt_sha256": "e9f3068235e5901114730375db0cbf9b271854f08d91b31d055a8e3774af0a4c",
+      "source_path": "verification/faltings-rr-20261024-current294/product-rows/evidence/current288_product_rows_fatal_audit/source/FaltingsRRCurrentProductContractionRowsAudit.lean",
+      "source_sha256": "abf6bdaccb1e7b9bc1e0f11b68cf8e9f5b6e6bb3331423d8b783f0b709f1107b",
+      "source_bytes": 1194,
+      "published_evidence_source_sha256": "abf6bdaccb1e7b9bc1e0f11b68cf8e9f5b6e6bb3331423d8b783f0b709f1107b",
+      "original_source_reconstruction_diff": null,
+      "log_index_path": "verification/faltings-rr-20261024-current294/product-rows/evidence/current288_product_rows_fatal_audit/LOG_EXTRACTS.json",
+      "log_sha256": "139c6b77b83ec03b8ffd54ab0ea89626a57f6a8e5da2eb5462be3bd198900f29",
+      "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+      "environment_sha256": "9098003ac8ac444edca7c57937eafdfe280acdcbc87a59ae3c9edc8cf6830345",
+      "exit_code": 0,
+      "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+      "imports": [
+        {
+          "module": "FaltingsRROriginalProductContractionRows",
+          "path_origin_filename": "FaltingsRROriginalProductContractionRows.olean",
+          "path_private_path_omitted": true,
+          "sha256": "272d8b688201d223c237a4c76e168b4d4f0b0819de140a673bd915f57186c138"
+        },
+        {
+          "module": "Lean",
+          "path_origin_filename": "Lean.olean",
+          "path_private_path_omitted": true,
+          "sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+        }
+      ],
+      "outputs": [
+        {
+          "path_origin_filename": "FaltingsRRCurrentProductContractionRowsAudit.olean",
+          "path_private_path_omitted": true,
+          "sha256": "c999fb9737e4618940116dae81b1a5893fc0896876b76d2082616f598ca73847",
+          "bytes": 40040
+        }
+      ],
+      "original_receipt_sha256": "7788e8a2733be93b88081db5fa619d5a142a44643298943c873abb314c591d1f",
+      "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL",
+      "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+      "environment_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+    }
+  ],
+  "primaries": [
+    {
+      "number": 286,
+      "module": "FaltingsRROriginalProductContractionRows",
+      "check_path": "verification/faltings-rr-20261024-current294/product-rows/source/f7619f997b4f640914629b5d37d6b0e12defc432fc70d3b6b8292be1490cb9d1/CHECK.json",
+      "source_path": "verification/faltings-rr-20261024-current294/product-rows/source/f7619f997b4f640914629b5d37d6b0e12defc432fc70d3b6b8292be1490cb9d1/FaltingsRROriginalProductContractionRows.lean",
+      "source_sha256": "6ecac13e81f27c5afee1fd556ba61bc2ecd4ffc7b1481f87873aaff227549e83",
+      "compiled_original_source_sha256": "f7619f997b4f640914629b5d37d6b0e12defc432fc70d3b6b8292be1490cb9d1",
+      "comment_cleanup_applied": true
+    }
+  ],
+  "audits": [
+    {
+      "run": "current288_product_rows_fatal_audit",
+      "path": "verification/faltings-rr-20261024-current294/product-rows/audits/current288-NAMED_AXIOM_AUDIT.json",
+      "named_result_count": 1
+    }
+  ],
+  "scope_rule": "Every source is accepted only at its exact recorded snapshot. An audited prefix, selected declaration or compatibility facade does not certify omitted portions of a historical owner. Different historical owner branches are not asserted to form one compiled union.",
+  "joint_from_source_whole_project_build": false,
+  "historical_BaseChange14_source_unavailable_exception_preserved": true,
+  "full_RR_accepted": false,
+  "full_horizontal_insertion_accepted": false,
+  "vertical_chi_successor_accepted": false,
+  "all_compiled_artifacts_excluded": true,
+  "public_receipts_and_environments_are_portable_summaries": true,
+  "raw_original_hashes_retained": true,
+  "private_absolute_paths_omitted": true
+}

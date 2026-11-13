@@ -3,6 +3,7 @@ module
 public import RequestProject.Arith.ProjectiveTwoTermLiftingCore
 public import RequestProject.SerreLambda.IntegralConeSplittingCore
 public import RequestProject.SerreLambda.IntegralReversalDualCore
+public import RequestProject.SerreLambda.ProjectiveQuasiIsoHomotopyData
 
 @[expose] public section
 noncomputable section
@@ -69,17 +70,6 @@ def dualHomotopyEquiv (e : TwoTermHomotopyEquiv dP dQ) :
     simpa only [dualHom_comp, dualHom_id] using dualHomotopy e.homInvId
 
 variable [Module.Projective R P1] [Module.Projective R Q0] [Module.Projective R Q1]
-
-/-- A projective two-term quasi-isomorphism has an actual two-sided inverse
-up to homotopy. The second inverse equation is deduced from uniqueness of
-lifts through the original quasi-isomorphism. -/
-def projectiveQuasiIsoHomotopyEquiv (f : TwoTermHom dP dQ) (hf : IsQuasiIso f) :
-    TwoTermHomotopyEquiv dP dQ := by
-  let u := (exists_lift_of_quasiIso (TwoTermHom.id dQ) f hf).choose
-  let H := (exists_lift_of_quasiIso (TwoTermHom.id dQ) f hf).choose_spec.some
-  have HH : TwoTermHomotopy (f.comp (u.comp f)) (f.comp (TwoTermHom.id dP)) :=
-    H.compRight (e := f)
-  exact ⟨f, u, (homotopy_of_comp_homotopy hf (u.comp f) (TwoTermHom.id dP) HH).some, H⟩
 
 @[simp] theorem projectiveQuasiIsoHomotopyEquiv_hom
     (f : TwoTermHom dP dQ) (hf : IsQuasiIso f) :

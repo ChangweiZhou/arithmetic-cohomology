@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ExteriorOppositeRows
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.oppositeRowSection
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.oppositeRowSection'
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.oppositeRow_split
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_opposite_tmul
+#check ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_opposite_tmul

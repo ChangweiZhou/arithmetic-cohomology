@@ -6,6 +6,8 @@ public import RequestProject.BaseLinear.CechLinearCore
 public import RequestProject.BaseLinear.CechNaturality
 public import RequestProject.SheafCohomology.CoeffLinear
 public import RequestProject.Arith.TwoTermQuasiIso
+public import RequestProject.BaseLinear.SectionModuleCore
+public import FaltingsRRSectionRestrictionCompatibility
 
 /-!
 # Round 4D (II–III): base-ring actions on sections, Čech cochains and sheaf cohomology

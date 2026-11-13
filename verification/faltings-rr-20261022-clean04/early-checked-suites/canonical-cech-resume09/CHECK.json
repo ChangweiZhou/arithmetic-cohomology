@@ -1,0 +1,200 @@
+{
+  "schema": "faltings-complete-checked-source-suite-v1",
+  "suite": "canonical-cech-resume09",
+  "primary_sources": [
+    {
+      "module": "RequestProject.BaseLinear.OKModel",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/source/RequestProject/BaseLinear/OKModel.lean",
+      "source_sha256": "b7355e7b432e6313537587511e7c618f96e73b8f7911edcbd60f9135f6e83207",
+      "source_role": "primary_source",
+      "bytes": 5391,
+      "compiled_original_source_sha256": "b7355e7b432e6313537587511e7c618f96e73b8f7911edcbd60f9135f6e83207"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeAction",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/source/RequestProject/BaseLinear/SchemeAction.lean",
+      "source_sha256": "6cde64902f46104a5e5ccdc4ea937582f00644c656eb6a18af0bc5dc6275345c",
+      "source_role": "primary_source",
+      "bytes": 2031,
+      "compiled_original_source_sha256": "6cde64902f46104a5e5ccdc4ea937582f00644c656eb6a18af0bc5dc6275345c"
+    },
+    {
+      "module": "RequestProject.Curves.LineBundleCech",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/source/RequestProject/Curves/LineBundleCech.lean",
+      "source_sha256": "fc41d10a5e52b22a5d33255c261424bd41a64e53de4cbcba05cf6a41a9e77a39",
+      "source_role": "primary_source",
+      "bytes": 704,
+      "compiled_original_source_sha256": "fc41d10a5e52b22a5d33255c261424bd41a64e53de4cbcba05cf6a41a9e77a39"
+    }
+  ],
+  "separate_named_audit_sources": [
+    {
+      "module": "CanonicalRankCechReplayAudit",
+      "source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/audits/CanonicalRankCechReplayAudit.lean",
+      "source_sha256": "f3088f3442352947a1deb1627858cc8de7f814570810e7eb49571dc87b7b968f",
+      "source_role": "separate_named_audit_source",
+      "bytes": 799,
+      "compiled_original_source_sha256": "f3088f3442352947a1deb1627858cc8de7f814570810e7eb49571dc87b7b968f"
+    }
+  ],
+  "atomicity": "All primary source files and the separate named audit source/log/receipt are uploaded together as one complete suite; the audit hash is never confused with a primary-source hash.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "separate_named_audit_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/audits/CanonicalRankCechReplayAudit.lean",
+      "receipt_source_sha256": "f3088f3442352947a1deb1627858cc8de7f814570810e7eb49571dc87b7b968f",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:58:04.422117+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/CanonicalRankCechReplayAudit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "58faf3cef833cd61e92112f09ed916dfd89c853067afd0e15a315f456fb2d895",
+      "published_portable_receipt_sha256": "9b7e712d742a3bcd63a8d379165beec63f5267b2018db855ce04defa2026cfee",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/CanonicalRankCechReplayAudit.compiler.portable.log",
+      "raw_compiler_log_sha256": "2f9088d4c823ede98c31e5d18d4f72f2730799b3a489ad25f72c7ab362ddc165",
+      "published_portable_compiler_log_sha256": "2f9088d4c823ede98c31e5d18d4f72f2730799b3a489ad25f72c7ab362ddc165",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "a6e0f1cce5cb2f9be2db08b214a33784c640e948be0c2e35bcbd529d91c70403",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": null,
+      "artifacts_recorded_not_uploaded": [],
+      "named_audit_output": [
+        "CANONICAL_RANK_CECH_AUDIT ArithCoh.SheafCoh.cechD0ZR: [Quot.sound, propext, Classical.choice]",
+        "CANONICAL_RANK_CECH_AUDIT ArithCoh.SheafCoh.cechH0_linearEquiv: [Quot.sound, propext, Classical.choice]",
+        "CANONICAL_RANK_CECH_AUDIT ArithCoh.SheafCoh.cechH1_linearEquiv: [Quot.sound, propext, Classical.choice]",
+        "CANONICAL_RANK_CECH_AUDIT ArithCoh.Curves.frameC0R: [propext, Quot.sound, Classical.choice]",
+        "CANONICAL_RANK_CECH_AUDIT ArithCoh.Curves.flat_ΓR_of_flat: [propext, Quot.sound, Classical.choice]",
+        "CANONICAL_RANK_CECH_AUDIT ArithCoh.Curves.cechComplexR_H0_torsionFree: [propext, Quot.sound, Classical.choice]",
+        "CANONICAL_RANK_CECH_SIX_AUDITS_ACCEPTED"
+      ]
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/source/RequestProject/BaseLinear/OKModel.lean",
+      "receipt_source_sha256": "b7355e7b432e6313537587511e7c618f96e73b8f7911edcbd60f9135f6e83207",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:57:58.067642+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/RequestProject_BaseLinear_OKModel.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "d10bfa4f61e89063fcc32971dfeb682d5f07267b926ebfac3e64160bc831ac2b",
+      "published_portable_receipt_sha256": "ce2f2666b11a19479e52f0b5a6f40a0860045900a4b13f6a8c313aa473c7371f",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/RequestProject_BaseLinear_OKModel.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "a6e0f1cce5cb2f9be2db08b214a33784c640e948be0c2e35bcbd529d91c70403",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "d00a0a205d9d9f042ff9c542d3f04b1d29ba782f47a11dd6ddbb42a9ae920259",
+          "bytes": 1648
+        },
+        {
+          "sha256": "c76555f504094fc655e393a1ef4c725ccb85483065b14d543b04673d6e179285",
+          "bytes": 104184
+        },
+        {
+          "sha256": "99f1583557354007a6b26395023e499f4c1f52a9ed40571d37d52a3fd2369a49",
+          "bytes": 86856
+        },
+        {
+          "sha256": "e99673145e1e236e1dd96001c8165a7e212318e2d4c6d4224a13424998025f32",
+          "bytes": 7040
+        }
+      ],
+      "named_audit_output": []
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/source/RequestProject/BaseLinear/SchemeAction.lean",
+      "receipt_source_sha256": "6cde64902f46104a5e5ccdc4ea937582f00644c656eb6a18af0bc5dc6275345c",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:57:54.570615+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/RequestProject_BaseLinear_SchemeAction.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "8a9e3c6d6fa3fb937f708715a96cdb2cc9fcef15fe54c5ddf9ee7f322012ee16",
+      "published_portable_receipt_sha256": "a9b462d634cdb0ffad3a1ebe6e66be7061b0ed211bdcefaced971620a6e346f3",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/RequestProject_BaseLinear_SchemeAction.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "a6e0f1cce5cb2f9be2db08b214a33784c640e948be0c2e35bcbd529d91c70403",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "bf3d54e2cce44432322ea225d09d7abdc0aff8bdfc99d228d9b5d2994655cbc5",
+          "bytes": 7512
+        },
+        {
+          "sha256": "91f457d7d8eddbf6e292dc3129c3a1eed5649c0a21f0379c6ad70aa601326125",
+          "bytes": 168752
+        },
+        {
+          "sha256": "42a6e9986f1fddc7b7273ace7d2ec253632a2d93dec3f748ebbc475ca524b44b",
+          "bytes": 71216
+        },
+        {
+          "sha256": "bdb1087633c201e1c2c5e3163b8bc70f845368144a53b593b44be737d02eadbc",
+          "bytes": 4912
+        }
+      ],
+      "named_audit_output": []
+    },
+    {
+      "evidence_role": "terminal_whole_source_execution_receipt",
+      "compiled_source_role": "primary_source",
+      "compiled_source_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/source/RequestProject/Curves/LineBundleCech.lean",
+      "receipt_source_sha256": "fc41d10a5e52b22a5d33255c261424bd41a64e53de4cbcba05cf6a41a9e77a39",
+      "source_matches_receipt": true,
+      "exit_code": 0,
+      "finished_utc": "2026-10-22T00:57:49.863103+00:00",
+      "receipt_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/RequestProject_Curves_LineBundleCech.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "7be535bece95551aa41fabc98bdeac60d76e33a52a42a733aa69a59feb815941",
+      "published_portable_receipt_sha256": "a4a3f114ac3f428d41aa2739d88c77d1c8db0c73528952f9d02d2df35826eb8e",
+      "compiler_log_path": "verification/faltings-rr-20261022-clean04/early-checked-suites/canonical-cech-resume09/evidence/RequestProject_Curves_LineBundleCech.compiler.portable.log",
+      "raw_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_portable_compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+      "pre_execution_manifest_sha256": "a6e0f1cce5cb2f9be2db08b214a33784c640e948be0c2e35bcbd529d91c70403",
+      "pre_execution_manifest_role": "Frozen job input only, not acceptance evidence.",
+      "current_artifacts_match_recorded_hashes": true,
+      "artifacts_recorded_not_uploaded": [
+        {
+          "sha256": "cce739d83e5f93fa0622a259ab47f5a51316fc41eaa85866ae38ad67f56ea72f",
+          "bytes": 968
+        },
+        {
+          "sha256": "695b743bf45e4cab13cda35dcbbac73ebae2f8f3908bd63dc88a0cb63f2724fd",
+          "bytes": 61128
+        },
+        {
+          "sha256": "46eecaedd154aaa01dd8b0c34cfb6b1acfcd00680b0538435ad7f9fe647fc6b6",
+          "bytes": 4248
+        },
+        {
+          "sha256": "848160a643ae414465c6c4dfd742738c2bfc2200070244d7b5b0494c7dd0a510",
+          "bytes": 3096
+        }
+      ],
+      "named_audit_output": []
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "historical_comments_preserved": true,
+  "historical_comments_rule": "Stale source-only or pending comments are preserved verbatim. Exact later terminal receipts establish only the complete-source acceptance explicitly identified here.",
+  "audit_scope": "Only the six declarations explicitly named in each audit source and compiler log. An audit of imported declarations is not a blanket audit of every primary source in this suite.",
+  "work_kind": "Finished original dependency and module-boundary compatibility checks; not claimed as new mathematical theorems.",
+  "acceptance_scope": "Individually whole-source checked snapshots in their recorded views; not a joint build with later source owners.",
+  "not_claimed": [
+    "joint current library build",
+    "full geometric increments",
+    "actualFaltingsRiemannRoch kernel acceptance"
+  ],
+  "comment_cleanup": "No obsolete-status comment matched this suite; every source remains exact compiled bytes.",
+  "original_frozen_check_sha256": "6e04d73c7cfe8ddf27e13d7551a4b520dc576a029714ef78821245b5308c44f9",
+  "no_new_compiler_run_performed": true
+}

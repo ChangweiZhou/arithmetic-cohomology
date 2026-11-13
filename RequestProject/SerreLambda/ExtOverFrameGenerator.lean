@@ -1,5 +1,6 @@
 module
 public import RequestProject.RelativeCanonical.ModuleRankFrames
+public import RequestProject.RelativeCanonical.OriginalFreeFrameProjectionNaturality
 
 /-! Generator computation for the existing restriction-to-over frame. -/
 @[expose] public section
@@ -14,17 +15,6 @@ variable {C : Type} [Category.{0} C] {J : GrothendieckTopology C}
   [J.HasSheafCompose (forget₂ RingCat.{0} AddCommGrpCat.{0})]
 local instance : HasFiniteBiproducts (SheafOfModules.{0} R) :=
   HasFiniteBiproducts.of_hasFiniteProducts
-
-lemma ιFree_freeSheafProjection (n : ℕ) (b j : Fin n) :
-    SheafOfModules.ιFree b ≫ freeSheafProjection R n j =
-      if b = j then 𝟙 (SheafOfModules.unit R) else 0 := by
-  classical
-  let f := fun _ : Fin n => SheafOfModules.unit R
-  change Sigma.ι f b ≫ ((biproduct.isoCoproduct f).inv ≫
-    (biproduct.isoProduct f).hom) ≫ Pi.π f j = _
-  simp only [biproduct.isoCoproduct_inv, biproduct.isoProduct_hom,
-    Category.assoc, Pi.lift_π, Sigma.ι_desc_assoc]
-  simpa using biproduct.ι_π f b j
 
 lemma freeSheafEvaluationIso_ιFree (n : ℕ) (b : Fin n) (Q : Cᵒᵖ) :
     (freeSheafEvaluationIso R n Q).hom
@@ -88,7 +78,7 @@ theorem moduleRankFrameOfRestrictionIso_generator {n : ℕ}
     (t : F.restrict U.ι ≅ SheafOfModules.free (R := U.toScheme.ringCatSheaf) (Fin n))
     (b : Fin n) (s : Γ(F, U))
     (h : t.hom.val.app (op ⊤) (F.presheaf.map (eqToHom U.ι_image_top).op s) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤))) :
+      (SheafOfModules.ιFree (R := U.toScheme.ringCatSheaf) b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤))) :
     (moduleRankFrameOfRestrictionIso t).e U le_rfl s = Pi.single b 1 := by
   classical
   let E := Scheme.Modules.overEquiv U
@@ -97,7 +87,7 @@ theorem moduleRankFrameOfRestrictionIso_generator {n : ℕ}
   let g : V ⟶ ⊤ := homOfLE le_top
   let k : U.ι ''ᵁ V ⟶ U := U.ι.opensFunctor.map g ≫ eqToHom U.ι_image_top
   have hV : t.hom.val.app (op V) (F.presheaf.map k.op s) =
-      (SheafOfModules.ιFree b).val.app (op V) (1 : Γ(U.toScheme, V)) := by
+      (SheafOfModules.ιFree (R := U.toScheme.ringCatSheaf) b).val.app (op V) (1 : Γ(U.toScheme, V)) := by
     have hn := PresheafOfModules.naturality_apply t.hom.val g.op
       (F.presheaf.map (eqToHom U.ι_image_top).op s)
     rw [h] at hn
@@ -114,7 +104,7 @@ theorem moduleRankFrameOfRestrictionIso_generator {n : ℕ}
         (1 : Γ(U.toScheme, V)) := by
     change t.hom.val.app (op V)
       (F.presheaf.map (U.overEquivalence.unitInv.app Q.unop).left.op s) =
-        (SheafOfModules.ιFree b).val.app (op V) (1 : Γ(U.toScheme, V))
+        (SheafOfModules.ιFree (R := U.toScheme.ringCatSheaf) b).val.app (op V) (1 : Γ(U.toScheme, V))
     have hk : (U.overEquivalence.unitInv.app Q.unop).left = k := Subsingleton.elim _ _
     rw [hk]
     exact hV
@@ -133,7 +123,7 @@ theorem moduleRankFrameOfRestrictionIso_generator {n : ℕ}
     rw [map_ι_comp_inv_sigmaComparison_assoc, Sigma.ι_map]
     rfl
   have hgen : (overFreeIsoOfRestrictIso t).hom.val.app Q s =
-      (SheafOfModules.ιFree b).val.app Q
+      (SheafOfModules.ιFree (R := X.ringCatSheaf.over U) b).val.app Q
         (1 : (X.ringCatSheaf.over U).val.obj Q) := by
     change p.hom.val.app Q (a.val.app Q s) = _
     rw [ha]
@@ -142,7 +132,7 @@ theorem moduleRankFrameOfRestrictionIso_generator {n : ℕ}
       (1 : Γ(U.toScheme, V))
     change p.hom.val.app Q
       ((E.inverse.map (SheafOfModules.ιFree b)).val.app Q (1 : Γ(U.toScheme, V))) =
-      (SheafOfModules.ιFree b).val.app Q
+      (SheafOfModules.ιFree (R := X.ringCatSheaf.over U) b).val.app Q
         ((U.sheafOfModulesEquivOverInverseUnit X.ringCatSheaf).hom.val.app Q
           (1 : Γ(U.toScheme, V))) at hp'
     rw [overEquivInverseUnit_hom_one] at hp'

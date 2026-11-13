@@ -2,6 +2,7 @@ module
 
 public import RequestProject.SheafCohomology.CechCriterion
 public import RequestProject.SheafCohomology.FlasqueCore
+public import RequestProject.SheafCohomology.InjectiveFlasqueCore
 
 /-!
 # Injective abelian sheaves are flasque; flasque sheaves have trivial Čech `H¹` on finite covers

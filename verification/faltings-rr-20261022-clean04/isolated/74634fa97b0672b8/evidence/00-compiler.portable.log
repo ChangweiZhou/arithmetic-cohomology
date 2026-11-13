@@ -1,0 +1,19 @@
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingQuotientH0Class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_cech' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalDeltaSquare_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@arithmeticOriginalDeltaSquare_tmul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (z : ℂ) (x : HR (baseHom C.f) (restrictQuot E.ι N) 0),
+  let qσ := arithmeticComplexSupportInclusion C σ E;
+  let M := complexLine C σ N;
+  have hS₀ := ⋯;
+  have hS := ⋯;
+  (cohomologyLinearMap (baseHom (complexFibreMap C σ)) (arithmeticOriginalKernelSheafMap C σ E N) 1)
+      ((«arithmeticPointH1» C σ (twistDown E.ι N) ⋯) (z ⊗ₜ[𝓞 K] Ext.comp x hS₀.extClass ⋯)) =
+    Ext.comp ((arithmeticOriginalQuotientH0 C σ E N hN) (z ⊗ₜ[𝓞 K] x)) hS.extClass ⋯

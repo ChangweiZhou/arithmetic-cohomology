@@ -1,0 +1,76 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalInsertionCohomologyMapsAudit",
+  "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+  "source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+  "source_root": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalInsertionCohomologyMapsAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionCohomologyMaps.olean",
+      "sha256": "122c8fbc18362c8d599bd32b3bc8c798fe9818b45e047bc5488d20bd5131d045",
+      "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionCohomologyMaps.lean",
+      "source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+      "job": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "e0ddb75e0696ba27ecfbc06401fe58c99c855f4a414c6d414f2431d77a9ef433",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual699_horizontal_insertion_cohomology_maps/receipt.json",
+      "binding_receipt_sha256": "c7055ac75fc6e7bef88c9031190802b1d23e2e3d37428de6959e22f5cc6f3603",
+      "binding_source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionCohomologyMaps.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionCohomologyMaps.lean",
+      "source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+      "job": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "e0ddb75e0696ba27ecfbc06401fe58c99c855f4a414c6d414f2431d77a9ef433"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.acyclicInsertionInjection",
+    "ArithCoh.DRR.Divisor.insertionRestrictionOnX",
+    "ArithCoh.DRR.Divisor.acyclicInsertionRestriction"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.InsertionCohomologyMaps"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalInsertionCohomologyMapsAudit.olean",
+    "FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean"
+  ],
+  "started_utc": "2026-10-23T19:11:30.492991+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3381844,
+  "elapsed_seconds": 6.659,
+  "finished_utc": "2026-10-23T19:11:37.151885+00:00",
+  "log_sha256": "f0f701d80d871c693fe47c6590e7cd67be0b502db8aafcb27207cff0f24e29f9",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalInsertionCohomologyMapsAudit.olean",
+      "sha256": "a0f614ff3fddbcec0655c5de792d9533282b54351c6ef3db030f601be5b44804",
+      "bytes": 39232
+    }
+  ]
+}

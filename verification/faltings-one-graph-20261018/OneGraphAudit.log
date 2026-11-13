@@ -1,0 +1,164 @@
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphRestrictionIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSupportedCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphQuotientIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphQuotientIso_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphQuotientPointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphPointInsertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.oneGraphPointInsertion_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@oneGraphQuotientIso : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    [AlgebraicGeometry.IsSeparated f] →
+      (E : X.Modules) → ArithCoh.RelativeCanonical.LocallyRankOne E → (oneGraphQuotient f E ≅ E)
+@oneGraphQuotientIso_projection : ∀ {X : AlgebraicGeometry.Scheme}
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+  [inst : AlgebraicGeometry.IsSeparated f] (E : X.Modules) (hE : ArithCoh.RelativeCanonical.LocallyRankOne E),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (oneGraphProjection f)).map
+        (CategoryTheory.Limits.cokernel.π
+          (ArithCoh.DRR.Divisor.insertionSequence (oneGraphSection f) (oneGraphCoefficient f E)).f))
+      (oneGraphQuotientIso f E hE).hom =
+    CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (oneGraphProjection f)).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction (oneGraphSection f)).unit.app
+          (oneGraphCoefficient f E)))
+      (CategoryTheory.CategoryStruct.comp (oneGraphSupportedCancel f E).hom (oneGraphRestrictionIso f E).hom)
+@oneGraphQuotientPointEquiv : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    [AlgebraicGeometry.IsSeparated f] →
+      (E : X.Modules) →
+        ArithCoh.RelativeCanonical.LocallyRankOne E →
+          (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ X) →
+            ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre (oneGraphQuotient f E) p) ≃ₗ[ℂ]
+              ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre E p)
+@oneGraphPointInsertion : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          [hExtX :
+              CategoryTheory.HasExt
+                (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ))
+                  AddCommGrpCat)] →
+            [hExtP :
+                CategoryTheory.HasExt
+                  (CategoryTheory.Sheaf
+                    (Opens.grothendieckTopology
+                      ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+                    AddCommGrpCat)] →
+              [hInjP :
+                  CategoryTheory.EnoughInjectives
+                    (CategoryTheory.Sheaf
+                      (Opens.grothendieckTopology
+                        ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+                      AddCommGrpCat)] →
+                (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                  (E : (ArithCoh.Archimedean.complexFibre C σ).Modules) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne E →
+                      [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 0)] →
+                        [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 1)] →
+                          TensorProduct ℂ
+                              (ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+                                (ArithCoh.DRR.Divisor.twistDown (↑p) E))
+                              ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                                  (oneGraphQuotient (ArithCoh.Archimedean.complexFibreMap C σ) E) ↑p) ≃ₗ[ℂ]
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ E
+@oneGraphPointInsertion_tmul : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [hExtX :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  [hExtP :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  [hInjP :
+    CategoryTheory.EnoughInjectives
+      (CategoryTheory.Sheaf
+        (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+        AddCommGrpCat)]
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (E : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (hE : ArithCoh.RelativeCanonical.LocallyRankOne E)
+  [inst_2 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 0)]
+  [inst_3 : FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 1)]
+  (x : ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ (ArithCoh.DRR.Divisor.twistDown (↑p) E))
+  (q :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+        (oneGraphQuotient (ArithCoh.Archimedean.complexFibreMap C σ) E) ↑p)),
+  (oneGraphPointInsertion C σ p E hE) (x ⊗ₜ[ℂ] q) =
+    (ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion C σ p E hE)
+      (x ⊗ₜ[ℂ] (oneGraphQuotientPointEquiv (ArithCoh.Archimedean.complexFibreMap C σ) E hE ↑p) q)
+def ArithCoh.Archimedean.ThetaFamily.oneGraphQuotient : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) → X.Modules → X.Modules :=
+fun {X} f E =>
+  (AlgebraicGeometry.Scheme.Modules.pushforward (oneGraphProjection f)).obj
+    (CategoryTheory.Limits.cokernel
+      (ArithCoh.DRR.Divisor.insertionSequence (oneGraphSection f) (oneGraphCoefficient f E)).f)
+def ArithCoh.Archimedean.ThetaFamily.oneGraphQuotientIso : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    [AlgebraicGeometry.IsSeparated f] →
+      (E : X.Modules) → ArithCoh.RelativeCanonical.LocallyRankOne E → (oneGraphQuotient f E ≅ E) :=
+fun {X} f [AlgebraicGeometry.IsSeparated f] E hE =>
+  (AlgebraicGeometry.Scheme.Modules.pushforward (oneGraphProjection f)).mapIso
+      (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso (oneGraphSection f) (oneGraphCoefficient f E)
+        (oneGraphQuotientIso._proof_1 f E hE)) ≪≫
+    oneGraphSupportedCancel f E ≪≫ oneGraphRestrictionIso f E
+def ArithCoh.Archimedean.ThetaFamily.oneGraphPointInsertion : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          [hExtX :
+              CategoryTheory.HasExt
+                (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ))
+                  AddCommGrpCat)] →
+            [hExtP :
+                CategoryTheory.HasExt
+                  (CategoryTheory.Sheaf
+                    (Opens.grothendieckTopology
+                      ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+                    AddCommGrpCat)] →
+              [hInjP :
+                  CategoryTheory.EnoughInjectives
+                    (CategoryTheory.Sheaf
+                      (Opens.grothendieckTopology
+                        ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+                      AddCommGrpCat)] →
+                (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+                  (E : (ArithCoh.Archimedean.complexFibre C σ).Modules) →
+                    ArithCoh.RelativeCanonical.LocallyRankOne E →
+                      [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 0)] →
+                        [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 1)] →
+                          TensorProduct ℂ
+                              (ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ
+                                (ArithCoh.DRR.Divisor.twistDown (↑p) E))
+                              ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                                  (oneGraphQuotient (ArithCoh.Archimedean.complexFibreMap C σ) E) ↑p) ≃ₗ[ℂ]
+                            ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ E :=
+fun {K} [Field K] [NumberField K] C σ
+    [CategoryTheory.HasExt
+        (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+    [CategoryTheory.HasExt
+        (CategoryTheory.Sheaf
+          (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+          AddCommGrpCat)]
+    [CategoryTheory.EnoughInjectives
+        (CategoryTheory.Sheaf
+          (Opens.grothendieckTopology ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+          AddCommGrpCat)]
+    p E hE [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 0)]
+    [FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ E 1)] =>
+  TensorProduct.congr
+      (LinearEquiv.refl ℂ
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointLambda C σ (ArithCoh.DRR.Divisor.twistDown (↑p) E)))
+      (oneGraphQuotientPointEquiv (ArithCoh.Archimedean.complexFibreMap C σ) E hE ↑p) ≪≫ₗ
+    ArithCoh.Archimedean.ComplexPointInsertion.complexPointGeometricInsertion C σ p E hE

@@ -1,0 +1,739 @@
+{
+  "status": "Checked canonical global ideal map, inclusion normalization, uniqueness and adjoint native one-tensor compatibility; global IsIso remains open.",
+  "date": "2026-10-17",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "a3ddcb24861e5d7f0835f8a554c4e95293bddfa0",
+  "base_tree": "14a60a3fb983f360c8ed2c532b6df86cb0d19b90",
+  "source": "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean",
+  "source_sha256": "464c03f05c8851dc07b6d20456a4d407c12beffca4aba1508347339aba897e31",
+  "audit": "Verification/OriginalIdealBaseChangeMapAudit.lean",
+  "audit_sha256": "f2a70ee1fdcea23b961e5ad99588065b2e8097654d07e078bcb1a853e1875e82",
+  "gate_terminal_sha256": "567a54d7459b1b8a6f5e0ad114eef6602d539647a94cb0b0e9dc0713f69a278e",
+  "postcheck_sha256": "0832af26f16bc955c3cd2e0f30a948ace51cbb88300ba7bda53c5fb9e7593abf",
+  "audit_validation_sha256": "eeaeb00cf8b33e34e84e0cdf3ce714fd53c9a5d4960d9983a1c0bafd40af5fcb",
+  "control_sha256": "62c8a357573bb59feedc97ff81754b3f526bffadab826d8d43692d2dc36be51b",
+  "binding_sha256": "2d91971892617bfa8506976d9dcb9186654d103bfdfc08f8ef4c498245919d0c",
+  "source_closure_sha256": "c8dad726f449de8eb7b84416ed7c4c1a5a854dcd3641e073c9710ba7a61e7af8",
+  "accepted_receipt_sha256": "0c056e121cbe00cd6e2b177784f890f571d4c99ff7b4cd329c4bc8a5a18818e1",
+  "configuration_pins": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "producer_artifact_hashes_reverified": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.olean.private.hash": "3d75f4984bdcea6657159c74a1b7e8ae5fac50e2614ab5997d00887c7249e518",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.olean.server": "f154b9f62eb2bd7fbdcb62254fb8f5965dfd863db2e324854eb435d1e78138e2",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.ir": "edd8f130c236b1a023a6baa35de2d7ed6b30233fdbf795793b9b2f3886360d4d",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.olean.hash": "684435c1ebe3aa28f52379d2fa60cad99e7e6c4d59475db6f267e5d9c8a8133c",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.ilean.hash": "af6b283fee7fe2ae501c9220d327ec6b0aa19cf6ca8d96aa33f4dde3283fd416",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.olean": "d68fa646d261489c9bb7a914c8b106a47ea12bcc4147467e6309b2c46cdd91b4",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.olean.server.hash": "b4adf658aa7e20051e6a704e023375ae38e2b71341ae70eed17c6756f50361da",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.olean.private": "45e205d12ec5931fd3543c0043353b98495a9d06b6c764f1d31fa87a447867c3",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.ir.hash": "4aae2c179d84fd9d15c777b2197ccc154e9f453633b27b03019a06c2ecae9393",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.ilean": "2f7ee53bce362af677df096e0324b040c2d0b84a61aedc3b6fe183dced787d88",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.trace": "de45d0e069d49204b0140795705f0e90cf3cdd645f071507edba18accb6e23d8",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.c": "86761da4a538f60c8b11573d7cb78543bb2181b160ef36aee6d83da25489146e",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.c.hash": "26f4b0269d535d0d76566032cd38d48bb9d7a6e0387d915d54e0f482d1f01a0e",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.setup.json": "bbbe7fd7fe77942f959c6bc770379ec41356c80d075b8dfa38d8e2769f4694c8"
+  },
+  "direct_official_imports": [
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+    "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels"
+  ],
+  "direct_official_facets_reverified": 8,
+  "executions": [
+    {
+      "attempt": "faltings-canonical-ideal-map0106-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean",
+      "source_sha256": "464c03f05c8851dc07b6d20456a4d407c12beffca4aba1508347339aba897e31",
+      "terminal_sha256": "34cf59a1410fc19a713f4633843f34216b9966c97ad3eafdb2a0411fafeb3e8a",
+      "completed": "2026-10-17T01:08:12.360115+00:00",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5262056789943017,
+          "terminal": "2026-10-17T01:07:59.058961+00:00",
+          "log": "verification/faltings-canonical-ideal-map0106-1/setup.log",
+          "log_sha256": "f02c79d082a453a810473bac21f70a056b400ef2b9ce3f7732c3452631bd6edc",
+          "stderr": "verification/faltings-canonical-ideal-map0106-1/setup.stderr",
+          "stderr_sha256": "19f005728ee140839ae39d6b26de045613135562198a0e9661c40e4ecc2305da"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Faltings.Calculus.OriginalIdealBaseChangeMapCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 11.95715775998542,
+          "terminal": "2026-10-17T01:08:12.346870+00:00",
+          "log": "verification/faltings-canonical-ideal-map0106-1/compiler.log",
+          "log_sha256": "b0f8506af8bf4f728daa25f663aab2c92f65a98b0c2634dbffffb8ffc13edbc0",
+          "stderr": "verification/faltings-canonical-ideal-map0106-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "actual_imports_sha256": "7c7dda3a5e02b72412833663c273af8bd34c0cdddb786e23d2b062b898f53085",
+      "actual_compiler_execution_sha256": "998f593286876b0d83b453629a1e6e7047b12c598cf79953273be391acd378bb",
+      "owned_cleanup": {
+        "sid": 16,
+        "started": "2026-10-17T01:08:14.371730+00:00",
+        "signals": [],
+        "errors": [],
+        "direct_child_reaped": true,
+        "remaining": [],
+        "no_live_owned_processes": true,
+        "completed": "2026-10-17T01:08:14.391229+00:00"
+      }
+    },
+    {
+      "attempt": "faltings-canonical-ideal-map0106-audit",
+      "source": "Verification/OriginalIdealBaseChangeMapAudit.lean",
+      "source_sha256": "f2a70ee1fdcea23b961e5ad99588065b2e8097654d07e078bcb1a853e1875e82",
+      "terminal_sha256": "5326687f547ba20512a13cdda2465fa5f391a48d18f84f03338e9db2194dd96f",
+      "completed": "2026-10-17T01:08:27.638055+00:00",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/OriginalIdealBaseChangeMapAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5085340910009108,
+          "terminal": "2026-10-17T01:08:17.831955+00:00",
+          "log": "verification/faltings-canonical-ideal-map0106-audit/setup.log",
+          "log_sha256": "51748d7e41989d187bed7a000c2b500f1224f2300b71af2b72af1505387f7083",
+          "stderr": "verification/faltings-canonical-ideal-map0106-audit/setup.stderr",
+          "stderr_sha256": "49528beba45460c15573fe218f6dfae4f716fa7418a51e594264b631b555008a"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "verification/faltings-canonical-ideal-map0106-audit/setup.log",
+            "Verification/OriginalIdealBaseChangeMapAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.2173997510108165,
+          "terminal": "2026-10-17T01:08:27.632547+00:00",
+          "log": "verification/faltings-canonical-ideal-map0106-audit/compiler.log",
+          "log_sha256": "690bae2fe7fcdc6de157e333dc7df60aa268a505a04fc34d18a752d97d2afcd2",
+          "stderr": "verification/faltings-canonical-ideal-map0106-audit/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "actual_imports_sha256": "ea77d583b06cac18f4e134fb6eb9d2acccf2b67c707fcb16f74f2cc97fe8d2b1",
+      "actual_compiler_execution_sha256": null,
+      "owned_cleanup": {
+        "sid": 134,
+        "started": "2026-10-17T01:08:30.470285+00:00",
+        "signals": [],
+        "errors": [],
+        "direct_child_reaped": true,
+        "remaining": [],
+        "no_live_owned_processes": true,
+        "completed": "2026-10-17T01:08:30.501081+00:00"
+      }
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.idealSquarePullbackMap_comp_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.idealSquarePullbackMap_unique",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.originalHorizontalVerticalMeeting_idealPullbackMap_comp_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.originalMeeting_adjoint_native_one_tmul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audit_log_sha256": "690bae2fe7fcdc6de157e333dc7df60aa268a505a04fc34d18a752d97d2afcd2",
+  "failure_chain": [
+    {
+      "gate": "verify-original-ideal-base-change-map-20261017T0032",
+      "control_sha256": "9f873009d39fbe73b7e7db7b9515be580175d982da830059ed81652ec90d3410",
+      "terminal_sha256": "124c808d071f61e1df9a56fbecbc293e43e1eca4f0f1974ec16ccc141f6cfadc",
+      "postcheck_sha256": "f4a135c6b976c44d40872ea45879a135bd989abdaf31685a69dbc1451b2e2614",
+      "failed_source_sha256": "129d700fae7a4d2ecd8f2e56eff70241b0a3895c3cfee419eb150841f925142c",
+      "executions": [
+        {
+          "attempt": "faltings-canonical-ideal-map0032-1",
+          "terminal_sha256": "031f8f9a899831962f892135d107b97120209daf6b8af620db475a57e54f72e8",
+          "source_sha256": "129d700fae7a4d2ecd8f2e56eff70241b0a3895c3cfee419eb150841f925142c",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.5566944460151717,
+              "terminal": "2026-10-17T00:50:47.206406+00:00",
+              "log": "verification/faltings-canonical-ideal-map0032-1/setup.log",
+              "log_sha256": "f02c79d082a453a810473bac21f70a056b400ef2b9ce3f7732c3452631bd6edc",
+              "stderr": "verification/faltings-canonical-ideal-map0032-1/setup.stderr",
+              "stderr_sha256": "19f005728ee140839ae39d6b26de045613135562198a0e9661c40e4ecc2305da"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Faltings.Calculus.OriginalIdealBaseChangeMapCore:leanArts"
+              ],
+              "exit_code": 1,
+              "elapsed_seconds": 8.478514032962266,
+              "terminal": "2026-10-17T00:50:57.015105+00:00",
+              "log": "verification/faltings-canonical-ideal-map0032-1/compiler.log",
+              "log_sha256": "d38e3397b214377912b11826dccce5cdfcd488ccbf58fc8d8efa2074a027a284",
+              "stderr": "verification/faltings-canonical-ideal-map0032-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      ],
+      "preserved_previous_failed_files": [],
+      "source_patch_sha256": null
+    },
+    {
+      "gate": "verify-original-ideal-base-change-map-repair-20261017T0053",
+      "control_sha256": "30eeab815b6204b6eb7dbc05773508a689c1498f571ea60761e1920fccca046f",
+      "terminal_sha256": "7444f615e1bc260674b60c1dd7ca428b902a4236c4827ac7e03cfbe1d98d5f92",
+      "postcheck_sha256": "9cf842262ac541f8dfa403bef08412d3b795877ebb312c6cf21fa5611ce97b08",
+      "failed_source_sha256": "91799e7aa395b80cc88950df69232680c20027e942fedae751621405817ea668",
+      "executions": [
+        {
+          "attempt": "faltings-canonical-ideal-map0053-1",
+          "terminal_sha256": "7d1f781b86de54438c6bae27d5db9231134a034e15c8da0cb4f83c562a201aca",
+          "source_sha256": "91799e7aa395b80cc88950df69232680c20027e942fedae751621405817ea668",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.5106050319736823,
+              "terminal": "2026-10-17T00:57:19.033412+00:00",
+              "log": "verification/faltings-canonical-ideal-map0053-1/setup.log",
+              "log_sha256": "f02c79d082a453a810473bac21f70a056b400ef2b9ce3f7732c3452631bd6edc",
+              "stderr": "verification/faltings-canonical-ideal-map0053-1/setup.stderr",
+              "stderr_sha256": "19f005728ee140839ae39d6b26de045613135562198a0e9661c40e4ecc2305da"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Faltings.Calculus.OriginalIdealBaseChangeMapCore:leanArts"
+              ],
+              "exit_code": 1,
+              "elapsed_seconds": 9.013928013970144,
+              "terminal": "2026-10-17T00:57:29.346507+00:00",
+              "log": "verification/faltings-canonical-ideal-map0053-1/compiler.log",
+              "log_sha256": "3f09e8fb63e7a9040efe1ebc9eae9222ce5d12651dd80011b1d8783be8b0bcf3",
+              "stderr": "verification/faltings-canonical-ideal-map0053-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      ],
+      "preserved_previous_failed_files": [
+        {
+          "original": "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean",
+          "archive": "verification/faltings-canonical-ideal-map0053-preserved-failure/OriginalIdealBaseChangeMapCore.lean",
+          "sha256": "129d700fae7a4d2ecd8f2e56eff70241b0a3895c3cfee419eb150841f925142c"
+        },
+        {
+          "original": ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.setup.json",
+          "archive": "verification/faltings-canonical-ideal-map0053-preserved-failure/OriginalIdealBaseChangeMapCore.setup.json",
+          "sha256": "bbbe7fd7fe77942f959c6bc770379ec41356c80d075b8dfa38d8e2769f4694c8"
+        }
+      ],
+      "source_patch_sha256": "c640d1f01d7c6c7a8b4a6fdfea58d047d84a9fe1fffb22baa5ef61d9aefc95ba"
+    },
+    {
+      "gate": "verify-original-ideal-base-change-map-final-repair-20261017T0059",
+      "control_sha256": "5a50d69d488bdeebe19fc0eef3c67ad56b1d565ab7e16358c145801d8584a36b",
+      "terminal_sha256": "31f605fb1770f2a482340d9643cbd2c7ec6bd764eb5343cbad5429baac3f2bc2",
+      "postcheck_sha256": "a4de539a7bec4b30ca6ff95b7d161b2445f86d65f4fd30cf139e9c70aa72e6e1",
+      "failed_source_sha256": "f07fb34622a9d4e545a58cd8cc80fde01295c8620224de8de2607c173f843447",
+      "executions": [
+        {
+          "attempt": "faltings-canonical-ideal-map0059-1",
+          "terminal_sha256": "288a9c6976035f670cbd7a3569b0d4ba0a4e344727ed9cadd202f56cd8aae7ce",
+          "source_sha256": "f07fb34622a9d4e545a58cd8cc80fde01295c8620224de8de2607c173f843447",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.477586187014822,
+              "terminal": "2026-10-17T01:00:49.936374+00:00",
+              "log": "verification/faltings-canonical-ideal-map0059-1/setup.log",
+              "log_sha256": "f02c79d082a453a810473bac21f70a056b400ef2b9ce3f7732c3452631bd6edc",
+              "stderr": "verification/faltings-canonical-ideal-map0059-1/setup.stderr",
+              "stderr_sha256": "19f005728ee140839ae39d6b26de045613135562198a0e9661c40e4ecc2305da"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Faltings.Calculus.OriginalIdealBaseChangeMapCore:leanArts"
+              ],
+              "exit_code": 1,
+              "elapsed_seconds": 9.508441946003586,
+              "terminal": "2026-10-17T01:01:00.708073+00:00",
+              "log": "verification/faltings-canonical-ideal-map0059-1/compiler.log",
+              "log_sha256": "9abe87d8b4cb051956160e8fd831fa13098b28f74dc86c69551e80d19f4992cf",
+              "stderr": "verification/faltings-canonical-ideal-map0059-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      ],
+      "preserved_previous_failed_files": [
+        {
+          "original": "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean",
+          "archive": "verification/faltings-canonical-ideal-map0059-preserved-failure/OriginalIdealBaseChangeMapCore.lean",
+          "sha256": "91799e7aa395b80cc88950df69232680c20027e942fedae751621405817ea668"
+        },
+        {
+          "original": ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.setup.json",
+          "archive": "verification/faltings-canonical-ideal-map0059-preserved-failure/OriginalIdealBaseChangeMapCore.setup.json",
+          "sha256": "bbbe7fd7fe77942f959c6bc770379ec41356c80d075b8dfa38d8e2769f4694c8"
+        }
+      ],
+      "source_patch_sha256": "f4d814ae83c29e78ca0543f79a33f03729bae2c4ddee4d2fbcef6b79b2ec909b"
+    },
+    {
+      "gate": "verify-original-ideal-base-change-map-typed-repair-20261017T0103",
+      "control_sha256": "cac3c30414b3210d79d950f85ad538bd64fc183336dfbe766928d86806ffcfa0",
+      "terminal_sha256": "4d9e99a4a107474838cea02498feb1673e97d0ec290f592416b8c91d7bd3849b",
+      "postcheck_sha256": "f2636a2da366e4e47edcd36f43e4d31d363fed45fe578eda66fb04bf22eaa6a7",
+      "failed_source_sha256": "721040f0cf3443a9317171c3eabc895aac61e4e2fc35d8cfd928155083d61fc9",
+      "executions": [
+        {
+          "attempt": "faltings-canonical-ideal-map0103-1",
+          "terminal_sha256": "e7c416bd39528f2457c180b735185637b16aaf4d11da158af5199ae4fcb32484",
+          "source_sha256": "721040f0cf3443a9317171c3eabc895aac61e4e2fc35d8cfd928155083d61fc9",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.647600558004342,
+              "terminal": "2026-10-17T01:05:00.901223+00:00",
+              "log": "verification/faltings-canonical-ideal-map0103-1/setup.log",
+              "log_sha256": "f02c79d082a453a810473bac21f70a056b400ef2b9ce3f7732c3452631bd6edc",
+              "stderr": "verification/faltings-canonical-ideal-map0103-1/setup.stderr",
+              "stderr_sha256": "19f005728ee140839ae39d6b26de045613135562198a0e9661c40e4ecc2305da"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Faltings.Calculus.OriginalIdealBaseChangeMapCore:leanArts"
+              ],
+              "exit_code": 1,
+              "elapsed_seconds": 9.965049809019547,
+              "terminal": "2026-10-17T01:05:12.206271+00:00",
+              "log": "verification/faltings-canonical-ideal-map0103-1/compiler.log",
+              "log_sha256": "3517c6db89c8aeec953169f9719e550c1dd23887186c05010d85fe99cf9225a3",
+              "stderr": "verification/faltings-canonical-ideal-map0103-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      ],
+      "preserved_previous_failed_files": [
+        {
+          "original": "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean",
+          "archive": "verification/faltings-canonical-ideal-map0103-preserved-failure/OriginalIdealBaseChangeMapCore.lean",
+          "sha256": "f07fb34622a9d4e545a58cd8cc80fde01295c8620224de8de2607c173f843447"
+        },
+        {
+          "original": ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.setup.json",
+          "archive": "verification/faltings-canonical-ideal-map0103-preserved-failure/OriginalIdealBaseChangeMapCore.setup.json",
+          "sha256": "bbbe7fd7fe77942f959c6bc770379ec41356c80d075b8dfa38d8e2769f4694c8"
+        }
+      ],
+      "source_patch_sha256": "6b7facbede6d8aedb22a4453c46bee55aa5f0666b72063f0a32fef1ad93b9b73"
+    }
+  ],
+  "last_preserved_failed_files": [
+    {
+      "original": "RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.lean",
+      "archive": "verification/faltings-canonical-ideal-map0106-preserved-failure/OriginalIdealBaseChangeMapCore.lean",
+      "sha256": "721040f0cf3443a9317171c3eabc895aac61e4e2fc35d8cfd928155083d61fc9"
+    },
+    {
+      "original": ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalIdealBaseChangeMapCore.setup.json",
+      "archive": "verification/faltings-canonical-ideal-map0106-preserved-failure/OriginalIdealBaseChangeMapCore.setup.json",
+      "sha256": "bbbe7fd7fe77942f959c6bc770379ec41356c80d075b8dfa38d8e2769f4694c8"
+    }
+  ],
+  "retained_failure_evidence_location": "Paths under preparation/ and verification/ identify retained local evidence. Failed sources, large setup/compiler logs and compiled artifacts are not copied into this publication.",
+  "remote_project_closure": [
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingAffineKernelCore.lean",
+      "sha256": "cdfbe6ac81d3b92dfa8595adc1024b5e495d320f5f23d25412a86e9a21e8f540",
+      "git_blob": "acb04e3bb9bc6ebe6025ac94b9ea52660446bab9",
+      "remote_git_blob": "acb04e3bb9bc6ebe6025ac94b9ea52660446bab9",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalMeetingCartesianCore.lean",
+      "sha256": "0c5b6be2265ed838a4433e51f40622abb5a0116d571c89347c2700eb6c0f10c6",
+      "git_blob": "359779c1b035af1b99c240b8c3cca4d740ab3baa",
+      "remote_git_blob": "359779c1b035af1b99c240b8c3cca4d740ab3baa",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalLocalCore.lean",
+      "sha256": "b250abd075dce4461d07d512a6fa07e1d2bade2978e5b07cf4da1f5863a4172e",
+      "git_blob": "43be5d793b5b82079651a17c5ea20af9e8a0cbb5",
+      "remote_git_blob": "43be5d793b5b82079651a17c5ea20af9e8a0cbb5",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "git_blob": "469c47b92927df902d12029d6840804be5223320",
+      "remote_git_blob": "469c47b92927df902d12029d6840804be5223320",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "git_blob": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "remote_git_blob": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "git_blob": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "remote_git_blob": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/RelativeCartierCore.lean",
+      "sha256": "f9d18eb0541da9593d1c5302dc49503b7af2152b978341d685a2aed022cd62d9",
+      "git_blob": "713b3c8ed548521f1f5cb2491ee49c176da3436b",
+      "remote_git_blob": "713b3c8ed548521f1f5cb2491ee49c176da3436b",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "git_blob": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "remote_git_blob": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "git_blob": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "remote_git_blob": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "git_blob": "fdf56442e927983544d604d460014213dc137d5d",
+      "remote_git_blob": "fdf56442e927983544d604d460014213dc137d5d",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/OriginalRelativeConormalFramesCore.lean",
+      "sha256": "37ef530fe2d73a3495c5f911195a81e621912a052f74c069e48a6f02d06ea6d5",
+      "git_blob": "c3b405132aed5d6384964fcf4afbc4663887839f",
+      "remote_git_blob": "c3b405132aed5d6384964fcf4afbc4663887839f",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ConormalChartFrameCore.lean",
+      "sha256": "3cccded11335ee398599ead2da9ee88b4f071b7d4a1851ae05e89b79c7c58a55",
+      "git_blob": "f6bba4983894e41ff50556e994a7997427436f77",
+      "remote_git_blob": "f6bba4983894e41ff50556e994a7997427436f77",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/RegularImmersionConormalChartsCore.lean",
+      "sha256": "dc77d162a0abf1e074d1fcc1422db4881375910cbfa3236e10e2859d191f63d9",
+      "git_blob": "2232f44990d776eca2622e21359f9f5153742fc0",
+      "remote_git_blob": "2232f44990d776eca2622e21359f9f5153742fc0",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LCIAtlasCore.lean",
+      "sha256": "024f18bd3381fe3165d466c0dda1b93b75310fd1d40f7ab872b37e8a98872a63",
+      "git_blob": "7630ab9fc9cb0f22917777adbd7cdf36a51a83c1",
+      "remote_git_blob": "7630ab9fc9cb0f22917777adbd7cdf36a51a83c1",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ListConormalBasis.lean",
+      "sha256": "232a102b191a8bb2a680f97d24980f2c08e238d66c2ee1f538e0eaf09ace2a00",
+      "git_blob": "4ff39d6d0e45ae43aa6cbf3e4d07108513cb00e5",
+      "remote_git_blob": "4ff39d6d0e45ae43aa6cbf3e4d07108513cb00e5",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ConormalBasis.lean",
+      "sha256": "00a506a728286cda1d1d552456d0650ba70ba23095c3fff4b5fed1cc588fb8cd",
+      "git_blob": "ce2cd02e2c722e7ed8af02e811e6544090e4b078",
+      "remote_git_blob": "ce2cd02e2c722e7ed8af02e811e6544090e4b078",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/RegularRelations.lean",
+      "sha256": "b5a8905047ecb7930f23ce8a4802cc8cf8ebd90352958c4fa7e54bf4c52deaff",
+      "git_blob": "bfc8d0bc6f303c6daa048710e33d4ee419c9af85",
+      "remote_git_blob": "bfc8d0bc6f303c6daa048710e33d4ee419c9af85",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/RegularSequenceBridge.lean",
+      "sha256": "b5eaba5ba7dd4a64b2b39d0dff52f2a2c605b2a1fdbac0ca86128caf0e54d00f",
+      "git_blob": "58c39dbb5a3b7c911ad095cdb91ef28cf6dd3cfe",
+      "remote_git_blob": "58c39dbb5a3b7c911ad095cdb91ef28cf6dd3cfe",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/AffineSourceConormal.lean",
+      "sha256": "04c7cf8778aec5057eb61f77cb77f84622b96a1b3d77a53cce0db53c13f8e660",
+      "git_blob": "22e963d9b4c0b6823bee48ad9c19758b8310320c",
+      "remote_git_blob": "22e963d9b4c0b6823bee48ad9c19758b8310320c",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/AffineConormalComparison.lean",
+      "sha256": "b9374e4c5a8ea12ea2822d6d8eb5507709cb10b91558d2662391a281928543c4",
+      "git_blob": "f2e4a4f4394957097c81a0b03a7ce7ecf56e7884",
+      "remote_git_blob": "f2e4a4f4394957097c81a0b03a7ce7ecf56e7884",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/AffinePullback.lean",
+      "sha256": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+      "git_blob": "387062c933c12bd980617c444a9dd013deb2e675",
+      "remote_git_blob": "387062c933c12bd980617c444a9dd013deb2e675",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+      "git_blob": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+      "remote_git_blob": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "git_blob": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "remote_git_blob": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "git_blob": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "remote_git_blob": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "git_blob": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "remote_git_blob": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "git_blob": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "remote_git_blob": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "git_blob": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "remote_git_blob": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "git_blob": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "remote_git_blob": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ConormalBaseChange.lean",
+      "sha256": "1a8a067195011668396736b741ad277d1d1870344ab5ecc0f0374e0382516c8a",
+      "git_blob": "dada36aeaaf2a2de004fb579870e523dda3f22aa",
+      "remote_git_blob": "dada36aeaaf2a2de004fb579870e523dda3f22aa",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/ClosedImmersionPushforwardQuasicoherentCore.lean",
+      "sha256": "266de60a940f5ace3a47005de820f9d6a82d16afdb412a61ab9430b5c1116ee4",
+      "git_blob": "719e42dddd89b0d72ded3309ce1f16021339a2e0",
+      "remote_git_blob": "719e42dddd89b0d72ded3309ce1f16021339a2e0",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineBaseChange.lean",
+      "sha256": "41183b8a218b9c7d063a298411abc217b0a09e0c1cf5114dadf47625a34486b4",
+      "git_blob": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+      "remote_git_blob": "d2238812b2e375a7cdffdc09dcf66f7a206bc253",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+      "sha256": "410a1f982b0f02b0d1261a00079e8ad25638f52af3b1a1ebe292b37c7261fa71",
+      "git_blob": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+      "remote_git_blob": "4dd29eaaeff2b3c424faf612d9972a48c95e10b2",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/TwistGeneration/KernelQuasicoherentCore.lean",
+      "sha256": "6bda1357130d0544c84bde4da3f18c683d1ee1f37722a6fc5c3d700931e98e6d",
+      "git_blob": "18ec72ab53a52575f31e89801fadd14c41f1ffc6",
+      "remote_git_blob": "18ec72ab53a52575f31e89801fadd14c41f1ffc6",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineKernelPresentationCore.lean",
+      "sha256": "fd32053dc419d20baf6cdf29171b8264c294ef8f6217f68b35c564aa230ee262",
+      "git_blob": "011ef97f09e3cc082add246e8b8f8d13b55c6fab",
+      "remote_git_blob": "011ef97f09e3cc082add246e8b8f8d13b55c6fab",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineKernels.lean",
+      "sha256": "e1994859a312d64931b202130790df296f6a7774e23b356038529d203acd8a37",
+      "git_blob": "c162e78ffc05a533428c867a100324a0f4614d75",
+      "remote_git_blob": "c162e78ffc05a533428c867a100324a0f4614d75",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "sha256": "af755ff5b51b7aa5d92c8d202c7154140d466421568d95e5e024ecbb5c3bcc3a",
+      "git_blob": "937d062106409bcdf689f223db94ee62933f1250",
+      "remote_git_blob": "937d062106409bcdf689f223db94ee62933f1250",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "git_blob": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "remote_git_blob": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/TwistGeneration/RestrictionKernelsCore.lean",
+      "sha256": "48e4732811c726850e78e16c6c9bfd5ba4ad32e27f924367c98d524a13317b47",
+      "git_blob": "67f065dda5db68e28209a2881abf60db3459dd2a",
+      "remote_git_blob": "67f065dda5db68e28209a2881abf60db3459dd2a",
+      "matches": true
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineOpenSectionsCore.lean",
+      "sha256": "0930cac49af64918670647f2b31dc9aae157fa62f9b1fc3a5e94410db3bfab3a",
+      "git_blob": "da9b1fddcf8ec16869347c11990c47d085dead51",
+      "remote_git_blob": "da9b1fddcf8ec16869347c11990c47d085dead51",
+      "matches": true
+    }
+  ],
+  "root_independent_acceptance": "2026-10-17 01:09 UTC; exact source/audit, four-name standard-axiom report, successful terminal/postcheck, all call logs/stderr,14 artifact hashes and failure archives checked.",
+  "scope_limits": [
+    "No global IsIso for the canonical ideal map.",
+    "Adjoint native one-tensor compatibility still requires transport to the restricted pullback sheaf.",
+    "Original-surface Cartier positive-twist identification remains open.",
+    "Individual-component/cycle comparisons, actual-H0/canonical volume and full arithmetic RR remain open."
+  ],
+  "protected_memo": {
+    "path": "docs/FALTINGS_HOSTILE_BISECTION_GAPS_2026-10-16.md",
+    "git_blob": "60ac80608bd8a4be09bb86bc0cb904bdb96957fd"
+  },
+  "previous_gap_sha256": "9d6be6c8cbe565f6f066dfb51d6b0db86bd60e8446177142518951c8d9be7877",
+  "publication_tree_cap_bytes": 1048576,
+  "current_F_cap_bytes": 939524096,
+  "current_ledger_sha256": "73784ce60c52922210f14ffe8819590d92cea76c6889378beefcccaaae8af4d7",
+  "capacity": {
+    "captured": "2026-10-17T01:08:34.196093+00:00",
+    "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261017T0053.json",
+    "ledger_sha256": "73784ce60c52922210f14ffe8819590d92cea76c6889378beefcccaaae8af4d7",
+    "F_actual_used": 936968192,
+    "F_remaining": 2555904,
+    "other_frozen_remaining": 552513536,
+    "free_bytes": 5868167168,
+    "required_free_bytes": 823504896,
+    "projected_reserve": 5313097728,
+    "reserve_floor": 268435456,
+    "allowed": true,
+    "charged_paths": 8817,
+    "gate_phase": "receipt-persisted",
+    "gate_allocation_delta": 27201536
+  },
+  "publication_capacity_helper_sha256": "db52ab6406ef7fc9645671ced6fea6d37ada8105b25fd6b1daa880fa1723c6a0"
+}

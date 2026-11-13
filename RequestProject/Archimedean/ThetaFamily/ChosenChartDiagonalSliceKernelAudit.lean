@@ -1,0 +1,58 @@
+import RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalSliceKernel
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceKernelSectionAlgebra
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceKernelSectionAlgebra
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterAlgebra
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterAlgebra
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterSMul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterSMul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterModule
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterModule
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterBaseTower
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterBaseTower
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientAlgebra
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientAlgebra
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientTower
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceParameterQuotientTower
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_square
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceBaseChangeAlgebraEquiv_square
+#check @ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso
+#check @ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.flatKernelModuleIso_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceFlatKernelIso_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv_one_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceExtensionAlongEquiv_one_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceEqToIso_one_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceEqToIso_one_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtension_one_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtension_one_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso_one_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.sliceCompositeExtensionIso_one_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealData
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealData
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso_one_tmul
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso_one_tmul
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_apply
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_apply
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_bijective
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceKernelTransport_bijective

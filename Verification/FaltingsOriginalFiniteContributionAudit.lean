@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.OriginalHorizontalVerticalFiniteContribution
+
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_finite
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_localQuotient_zeroDim_actual
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_finiteContribution_actual

@@ -1,0 +1,8 @@
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportLastCompComponent {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules) :
+  (Scheme.Modules.pullback (arithmeticComplexSupportInclusion C σ E ≫ complexFibreι C σ)).obj N ⟶
+    (Scheme.Modules.pullback (arithmeticComplexSupportInclusion C σ E)).obj
+      ((Scheme.Modules.pullback (complexFibreι C σ)).obj N)
+'_private.FaltingsRROriginalQuotientLastCompBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportLastCompComponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

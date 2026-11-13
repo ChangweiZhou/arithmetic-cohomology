@@ -1,10 +1,10 @@
 module
 
+public import RequestProject.BaseLinear.SheafAction
+public import RequestProject.PNCohomology.LESFinitenessCore
 public import RequestProject.PNCohomology.SheafLinearLESCore
 public import RequestProject.SheafCohomology.SheafActionCohomologyCore
 public import RequestProject.PNCohomology.ModuleFiniteExactCore
-
-public import RequestProject.BaseLinear.SheafAction
 
 /-!
 # Iteration 3 (item 6, abstract part): finiteness through the long exact sequence
@@ -33,10 +33,14 @@ namespace ArithCoh.SheafCoh
 
 variable {X : TopCat.{u}} {R : Type u} [CommRing R]
 
-/-! The original finite-module argument is re-exported from its pure core. -/
-
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 
+section Maps
+
+variable {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
+  (ρF : SheafRAction R F) (ρG : SheafRAction R G)
+
+end Maps
 
 section ShortExact
 

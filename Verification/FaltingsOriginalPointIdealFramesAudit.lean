@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPointIdealFrames
+
+#print axioms ArithCoh.Archimedean.smoothCurveSection_idealIsInvertible
+#print axioms ArithCoh.Archimedean.invertibleIdeal_toModules_locallyRankOne
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointIdeal_isInvertible
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointIdeal_locallyRankOne

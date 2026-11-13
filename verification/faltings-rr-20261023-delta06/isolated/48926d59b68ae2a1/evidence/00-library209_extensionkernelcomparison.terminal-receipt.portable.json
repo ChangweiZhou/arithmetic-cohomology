@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.DRR.InsertionMaps.ExtensionKernelComparison",
+  "source": "<temporary-check>/faltings-compatible-kernel-unchanged-closure01-20261022/source/RequestProject/DRR/InsertionMaps/ExtensionKernelComparison.lean",
+  "source_sha256": "48926d59b68ae2a141a6ce344866458d2efb5b10c6c8be2233b564136f662cbc",
+  "source_root": "<temporary-check>/faltings-compatible-kernel-unchanged-closure01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionKernelComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionLiftComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionLiftComparison.olean",
+      "sha256": "6675eb46e2fbea8ddd6b7112e235f3e50ddb59cb479d44b107042d2a6541a1db"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged accepted original kernel-coordinate producer, exact necessary import for actual compatibleInsertion scalar-extension consumer.",
+  "queue_manifest": "<temporary-check>/faltings-compatible-kernel-unchanged-closure01-20261022/manifest.json",
+  "queue_manifest_sha256": "f57667001e1709428531bea52f88568cc3a6586220d21b97612f99cc5e0af9d2",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionKernelComparison.olean",
+    "RequestProject/DRR/InsertionMaps/ExtensionKernelComparison.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:40:41.147133+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 10.081,
+  "finished_utc": "2026-10-22T17:40:51.227998+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionKernelComparison.olean.private",
+      "sha256": "9d5e3537d0ce662e72a7ca70aff988e399c7230b5b66f15643ffd62ac1499a10",
+      "bytes": 658760
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionKernelComparison.olean.server",
+      "sha256": "7196803f6ffb899c81a4178ec3e2f0d7bfaf56463131062064242e31b8dbe73b",
+      "bytes": 7312
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExtensionKernelComparison.olean",
+      "sha256": "c0f9f9764a749450b0d559d1fbb1c0825664d53267ffeb659eb1fbb3aa0d4328",
+      "bytes": 343440
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPoleHermitian
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPole_principal_range
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPole_normCoefficient_pos
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPoleHermitianCore_norm

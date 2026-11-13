@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentActualCycleH0Degree
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_affineCycle_degree
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_affineCycle_supportedH0_finrank_eq_degree
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_cartierAffineInsertion_euler_eq_degree

@@ -1,0 +1,53 @@
+{
+  "module": "RequestProject.FiniteHermitian.HarmonicDecomposition",
+  "run": "current217_requestproject_finitehermitian_harmonicdecomposition",
+  "status": "ORDINARY_KERNEL_CHECKED_EXACT_RECEIPT_SOURCE",
+  "source_scope": "Exact cone scalar extension, harmonic decomposition dependency and compatible product L2 result; audits216 and219 have their explicitly named scopes.",
+  "compiled_original_source_sha256": "61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d",
+  "comment_clean_source_evidence_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current217_requestproject_finitehermitian_harmonicdecomposition/source/HarmonicDecomposition.lean",
+  "original_source_reconstruction_diff": null,
+  "published_source_sha256": "61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d",
+  "published_source_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/source/61749656a2d61e3d02d73aecf5e2a8c02d3cc3560ac56c4b53b8d0999ae88e4d/HarmonicDecomposition.lean",
+  "receipt_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current217_requestproject_finitehermitian_harmonicdecomposition/receipt.json",
+  "receipt_sha256": "7c02c00cc8d3d3f95050e362c77102d1fd1cd192f32f3aed0a2e3e37e23268af",
+  "log_index_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/evidence/current217_requestproject_finitehermitian_harmonicdecomposition/LOG_EXTRACTS.json",
+  "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+  "artifact_sha256_not_included": "d9ffb88571301b06d4c2a86c26e23372287d540ad20593daabd669e119ecc76c",
+  "required_group_audits": [
+    "current216_conescalarextensionaudit",
+    "current219_productl2audit"
+  ],
+  "exact_importing_audit_linkages": [
+    {
+      "audit_run": "current219_productl2audit",
+      "named_result_count": 1,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/cone-scalar-product-l2/audits/current219-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current219",
+          "module": "FaltingsRRActualCompatibleProductL2",
+          "artifact_sha256": "6eeb148a0a8bcea9ff5c38d9807b9a4073d374c3d3d34edd49c28d7fde5ced05"
+        },
+        {
+          "consumer_run": "current218",
+          "module": "RequestProject.FiniteHermitian.HarmonicDecomposition",
+          "artifact_sha256": "d9ffb88571301b06d4c2a86c26e23372287d540ad20593daabd669e119ecc76c"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    }
+  ],
+  "no_whole_owner_or_project_acceptance_inferred": true,
+  "comment_only_cleanup": {
+    "changed": false,
+    "removed_exact_status_strings": [],
+    "comment_erased_byte_stream_identical": true,
+    "comment_erased_sha256": "bd6d84de9bfc9c4bb0ad08a2fbec738f0b79cce23121bfc15fdb0c95712216a3",
+    "proof_tokens_changed": false,
+    "diff_path": null,
+    "cleaned_bytes_recompiled": null,
+    "published_source_is_exact_compiled_bytes": true
+  },
+  "original_receipt_sha256": "c6a4e8e9f8e1a90f615b7f9680306336a327d675b011465d687ff144c6f859e4",
+  "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+}

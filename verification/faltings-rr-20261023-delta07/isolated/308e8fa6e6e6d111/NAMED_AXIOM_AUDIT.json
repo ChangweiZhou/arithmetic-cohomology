@@ -1,0 +1,41 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/308e8fa6e6e6d111/FaltingsRRVerticalNativeGeneratorPairing.lean",
+  "verified_source_sha256": "308e8fa6e6e6d1110db455a83d2a69c7fe1964ca3e1e1cad7b756db3dd1b88d2",
+  "published_source_sha256": "b4067ba79fb179c682b3b2f58089ad3fd1ec3956d05cbaace8e1c06a6e76af85",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual300_vertical_pairing_cancel_paste",
+      "receipt_role": "primary",
+      "audit_source_sha256": "308e8fa6e6e6d1110db455a83d2a69c7fe1964ca3e1e1cad7b756db3dd1b88d2",
+      "compiled_log_sha256": "d1f1acadc6f40a1420a1a7f330ce7a9d32534b2b35f9927e507169bd1c630dbe",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual300_vertical_pairing_cancel_paste",
+      "receipt_role": "primary",
+      "audit_source_sha256": "308e8fa6e6e6d1110db455a83d2a69c7fe1964ca3e1e1cad7b756db3dd1b88d2",
+      "compiled_log_sha256": "d1f1acadc6f40a1420a1a7f330ce7a9d32534b2b35f9927e507169bd1c630dbe",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverse_generator_pairing",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedInverse_generator_pairing: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": []
+}

@@ -1,0 +1,77 @@
+{
+  "module": "RequestProject.PNCohomology.SheafCech",
+  "source": "<temporary-check>/faltings-sheafcech-owner-compat01-uncompiled-20261022/source/RequestProject/PNCohomology/SheafCech.lean",
+  "source_sha256": "b3a897ed95b0a57ec952090771d31fb90122aede741c3473f8591b9021622356",
+  "source_root": "<temporary-check>/faltings-sheafcech-owner-compat01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.CechSystemCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystemCore.olean",
+      "sha256": "bec7742cf9c926f33d2658f1f4020eb27f7ad487fcb5420f2a4fafa23fb313a5"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafOpenSystemCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafOpenSystemCore.olean",
+      "sha256": "e7d5cb1e5f271772116a12158c2f4f14ce3f09997828f85d26f374b08d1afb50"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystemPairCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystemPairCore.olean",
+      "sha256": "03127b05e0e354ad58fd44b170c593670f09811e9dcacac8f4e589064fef2ba0"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystemExactnessCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystemExactnessCore.olean",
+      "sha256": "d3f8c20c6fc7498616e9516a42a4f3b766909997ef2895b8474a486cdb618f8b"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.Flasque",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/Flasque.olean",
+      "sha256": "536b304adb2aa3a2b6ae14213c8248dbb646e4dcbb29e13899fa9951f9d461b3"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Eliminate duplicate byte-identical OpenSys owner in final theorem FullCech dependency; all nonduplicated declaration bodies unchanged",
+  "compatibility_evidence": "<temporary-check>/faltings-sheafcech-owner-compat01-uncompiled-20261022/compatibility-audit.json",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean",
+    "RequestProject/PNCohomology/SheafCech.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:43:18.300223+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 6.721,
+  "finished_utc": "2026-10-22T11:43:25.020993+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean.private",
+      "sha256": "a1b60915914d94eae4f4572cac6131678bda0a453707423dae50ec79ce5e4b2e",
+      "bytes": 944488
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean.server",
+      "sha256": "50ef1778b550761ecd7c28019482bf2c162e40b717dcae376892462b6deaadc8",
+      "bytes": 8416
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean",
+      "sha256": "00cec7e2d0a11a9029ab0fe82f69306609ac428a4cb69c7c9140e35019883a06",
+      "bytes": 138032
+    }
+  ]
+}

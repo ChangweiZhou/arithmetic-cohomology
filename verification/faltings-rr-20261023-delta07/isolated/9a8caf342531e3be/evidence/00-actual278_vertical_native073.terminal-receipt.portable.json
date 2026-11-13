@@ -1,0 +1,88 @@
+{
+  "order": 73,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalAmbientTorsion",
+  "source": "<temporary-check>/faltings-vertical-ambient-torsion-fields08-uncompiled-20261023/source/FaltingsRRVerticalAmbientTorsion.lean",
+  "source_sha256": "9a8caf342531e3be8aa4efa3a046e35e5888ab7f1a71e392c521d548f75aa899",
+  "source_root": "<temporary-check>/faltings-vertical-ambient-torsion-fields08-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-ambient-torsion-fields08-uncompiled-20261023/environment.json",
+  "environment_sha256": "29d603cc1c00379ce1f98565ef147d0048b47170f05be787b8672fa7be158983",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientTorsion.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualDualBoundaryIndex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndex.olean",
+      "sha256": "45982a75a5b50657ce7193233a6680ce6fc87847b9f5274ff2d6ef03ab9736ab",
+      "bytes": 719664,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-dual-boundary-explicit-frame03-20261023/source/FaltingsRRActualDualBoundaryIndex.lean",
+      "source_sha256": "c226be8af99892ad7a79c025356f8a7d03ed4db0d7bc0f1cde701b17be47cc6f",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual234_vertical_dual_boundary_frame/receipt.json",
+      "receipt_sha256": "8d97a59bd9928ae788e4c301a0ab2706663bb6fbae178970abe0e64015c01af3"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ArithmeticSerreModelGeometry",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ArithmeticSerreModelGeometry.olean",
+      "sha256": "3163ac8f495a8704b9aa11eb399c2de14db3e0eefb41c5cfdf5e87dc41dc3816",
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/ArithmeticSerreModelGeometry.lean",
+      "source_sha256": "b571d7546d921e49a8175bf9865b1fb30fa8c45020bd90f715326be436a0f443",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library527_vertical_trace055/receipt.json",
+      "receipt_sha256": "1179163d46a2bd78c2e5c6c458cb369894142402bf2e9518dbcca178ef9bd8d4"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact276 constructor hole-order mismatch. Put each unchanged torsion-membership and inverse/additive/scalar proof directly in its named LinearEquiv field, matching accepted actualIsoTorsion pattern.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalAmbientTorsion.lean",
+    "sha256": "8e8df353561ee850abed04133f4bbd51ca6105383a3a47d1449eba45c2a7f035",
+    "bytes": 3817
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualAmbientTorsionEquiv",
+    "actualArithmeticSerreH1Torsion_card"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-native-index-preflight07-uncompiled-20261023/source/FaltingsRRVerticalAmbientTorsion.lean",
+  "supersedes_uncompiled_source_sha256": "064feddfb168d10a3bd338748fb704b5d7519869033560e3a612fc9834db62b7",
+  "proof_only_variable_inclusions": {},
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual276_vertical_ambient_torsion/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientTorsion.olean",
+    "FaltingsRRVerticalAmbientTorsion.lean"
+  ],
+  "started_utc": "2026-10-23T03:09:26.005210+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 24.267,
+  "finished_utc": "2026-10-23T03:09:50.271966+00:00",
+  "log_sha256": "ec0cf1336693e27ab72d84a0234aea68176a2d41da4c18f63ed7e72afcd0a6b5",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientTorsion.olean",
+      "sha256": "7c380a4c9b15de2dfe0cc4eb01af8677dcfaff9b1580ff2c2c8b2e4c96792b5c",
+      "bytes": 724312
+    }
+  ]
+}

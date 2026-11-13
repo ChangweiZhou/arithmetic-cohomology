@@ -1,0 +1,87 @@
+{
+  "order": 107,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalRestrictionFiniteRingCard",
+  "source": "<temporary-check>/faltings-vertical-restriction-artinian-implicit01-uncompiled-20261023/source/FaltingsRROriginalRestrictionFiniteRingCard.lean",
+  "source_sha256": "25d6ba592154a4fc60b684a9d320d42b3038f8b3793e3f037bc9b31cff57b2b7",
+  "source_root": "<temporary-check>/faltings-vertical-restriction-artinian-implicit01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-restriction-artinian-implicit01-uncompiled-20261023/environment.json",
+  "environment_sha256": "5fe93ca347cd368f0b15c749d083bfede90764c20b15431168a1861de3c75f96",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRestrictionFiniteRingCard.olean",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalRestrictionFiniteCard",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRestrictionFiniteCard.olean",
+      "sha256": "ddcfdfb364753f34d966f09e00d874e18a6366d3f17a958cd2157886ed25c73f",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 106,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual341_vertical_restriction_quotient_length/receipt.json",
+      "binding_receipt_sha256": "90c1a8884cb07426a422f7870031f26ef0be3621b3daf26f550a763cfab7b6e0",
+      "binding_source_sha256": "1414e2872156c9ad1579408c21c75d015641b18fd6982b4451a64c04be28fc19"
+    },
+    {
+      "module": "Mathlib.RingTheory.Spectrum.Prime.Noetherian",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Spectrum/Prime/Noetherian.olean",
+      "sha256": "8f8d9c1e3e180c8c18caf6ee065e004269828ade46d799f96f4ac1eb1155dc7e",
+      "bytes": 61416,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.RingTheory.Artinian.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Artinian/Ring.olean",
+      "sha256": "3203a73e30470e3bf8dd1e72d89a1e0f1bcf0c134c6e6e9ebf9987bab7dfebc8",
+      "bytes": 62240,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRROriginalRestrictionFiniteCard"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact342: isArtinian_of_finite has implicit R/M arguments in pinned mathlib. Correct those applications only; original finite-ring localization and length/cardinality proofs unchanged.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalRestrictionFiniteRingCard.lean",
+    "sha256": "d98b5dd5e8b285eae0a7af09d6751d29165fb7f50d905b91e7073384868af2e8",
+    "bytes": 4312
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "originalRestrictionFiniteRingLocalizationEquiv",
+    "originalRestrictionFiniteRingLocalization_finite",
+    "originalRestrictionFiniteRing_card",
+    "originalRestrictionFiniteRing_log_card"
+  ],
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual342_vertical_restriction_finite_ring_card/receipt.json",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRestrictionFiniteRingCard.olean",
+    "FaltingsRROriginalRestrictionFiniteRingCard.lean"
+  ],
+  "started_utc": "2026-10-23T05:05:04.022153+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.49,
+  "finished_utc": "2026-10-23T05:05:08.512368+00:00",
+  "log_sha256": "49de7b4b3452ca9d2f3986265bbd1018a7d4d022041711fe0a19de368925db04",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRestrictionFiniteRingCard.olean",
+      "sha256": "12a990eec734f45a525475be90958e28bb16138f907fbf201323c810bb0ef88e",
+      "bytes": 111128
+    }
+  ]
+}

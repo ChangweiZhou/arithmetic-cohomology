@@ -1,4 +1,7 @@
 module
+public import RequestProject.TwistGeneration.StandardGeneratorsCore
+public import RequestProject.TwistGeneration.CommonTwistMapsCore
+public import RequestProject.TwistGeneration.TwistSumEpimorphismsCore
 public import RequestProject.TwistGeneration.StandardGenerators
 public import RequestProject.TwistGeneration.CommonTwist
 public import RequestProject.TwistGeneration.TwistSumEpimorphisms

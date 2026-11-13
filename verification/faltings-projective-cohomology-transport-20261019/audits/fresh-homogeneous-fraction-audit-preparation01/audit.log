@@ -1,0 +1,303 @@
+@ArithCoh.PN.powSub.{u_1} : {A : Type u_1} → [inst : CommRing.{u_1} A] → (f : A) → Nat → ↥(Submonoid.powers.{u_1} f)
+'ArithCoh.PN.powSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.powSub_mul.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] (f : A) (k l : Nat),
+  Eq.{u_1 + 1} (HMul.hMul.{u_1, u_1, u_1} (ArithCoh.PN.powSub.{u_1} f k) (ArithCoh.PN.powSub.{u_1} f l))
+    (ArithCoh.PN.powSub.{u_1} f (HAdd.hAdd.{0, 0, 0} k l))
+'ArithCoh.PN.powSub_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.AwayDeg.{u_1,
+    u_2} : {R : Type u_1} →
+  {A : Type u_2} →
+    [inst : CommRing.{u_1} R] →
+      [inst_1 : CommRing.{u_2} A] →
+        [inst_2 : Algebra.{u_1, u_2} R A] →
+          {𝒜 : Nat → Submodule.{u_1, u_2} R A} →
+            [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜] →
+              {f : A} →
+                {d : Nat} →
+                  Membership.mem.{u_2, u_2} (𝒜 d) f →
+                    LT.lt.{0} 0 d →
+                      Int →
+                        Submodule.{u_2, u_2} (HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f)
+                          (Localization.Away.{u_2} f)
+'ArithCoh.PN.AwayDeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.AwayDeg.mk_mem.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {n : Int} {k m : Nat} {a : A},
+  Membership.mem.{u_2, u_2} (𝒜 m) a →
+    Eq.{1} (↑m) (HAdd.hAdd.{0, 0, 0} n (HMul.hMul.{0, 0, 0} ↑k ↑d)) →
+      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)
+        (Localization.mk.{u_2} a (ArithCoh.PN.powSub.{u_2} f k))
+'ArithCoh.PN.AwayDeg.mk_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.AwayDeg.mul_mem.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {n n' : Int}
+  {x y : Localization.Away.{u_2} f},
+  Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n) x →
+    Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n') y →
+      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd (HAdd.hAdd.{0, 0, 0} n n'))
+        (HMul.hMul.{u_2, u_2, u_2} x y)
+'ArithCoh.PN.AwayDeg.mul_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.powSub_zero.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] (f : A),
+  Eq.{u_1 + 1} (ArithCoh.PN.powSub.{u_1} f 0) 1
+'ArithCoh.PN.powSub_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.AwayDeg.one_mem.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d),
+  Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd 0) 1
+'ArithCoh.PN.AwayDeg.one_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.AwayDeg.mem_zero_iff.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) (x : Localization.Away.{u_2} f),
+  Iff (Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd 0) x)
+    (∃ z, Eq.{u_2 + 1} (HomogeneousLocalization.val.{0, u_2, u_2} z) x)
+'ArithCoh.PN.AwayDeg.mem_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.AwayDeg.algebraMap_mem.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {m : Nat} {a : A},
+  Membership.mem.{u_2, u_2} (𝒜 m) a →
+    Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd ↑m)
+      ((algebraMap.{u_2, u_2} A (Localization.Away.{u_2} f)) a)
+'ArithCoh.PN.AwayDeg.algebraMap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.isUnit_frame.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {f h g : A},
+  Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g) →
+    IsUnit.{u_1} ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} f)) h)
+'ArithCoh.PN.isUnit_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.frameUnit.{u_1} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {f h g : A} → Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g) → Units.{u_1} (Localization.Away.{u_1} f)
+'ArithCoh.PN.frameUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.frameUnit_val.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {f h g : A}
+  (hfhg : Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g)),
+  Eq.{u_1 + 1} (↑(ArithCoh.PN.frameUnit.{u_1} hfhg)) ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} f)) h)
+'ArithCoh.PN.frameUnit_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.frameUnit_inv_val.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {f h g : A}
+  (hfhg : Eq.{u_1 + 1} f (HMul.hMul.{u_1, u_1, u_1} h g)),
+  Eq.{u_1 + 1} (↑(Inv.inv.{u_1} (ArithCoh.PN.frameUnit.{u_1} hfhg)))
+    (Localization.mk.{u_1} g (ArithCoh.PN.powSub.{u_1} f 1))
+'ArithCoh.PN.frameUnit_inv_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.frameUnit_mem_one.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {h g : A},
+  Membership.mem.{u_2, u_2} (𝒜 1) h →
+    ∀ (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)),
+      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd 1) ↑(ArithCoh.PN.frameUnit.{u_2} hfhg)
+'ArithCoh.PN.frameUnit_mem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.frameUnit_inv_mem.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {h g : A},
+  Membership.mem.{u_2, u_2} (𝒜 (HSub.hSub.{0, 0, 0} d 1)) g →
+    ∀ (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)),
+      Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd (-1))
+        ↑(Inv.inv.{u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg))
+'ArithCoh.PN.frameUnit_inv_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.frameUnit_zpow_mem.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {h g : A},
+  Membership.mem.{u_2, u_2} (𝒜 1) h →
+    Membership.mem.{u_2, u_2} (𝒜 (HSub.hSub.{0, 0, 0} d 1)) g →
+      ∀ (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int),
+        Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)
+          ↑(HPow.hPow.{u_2, 0, u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg) n)
+'ArithCoh.PN.frameUnit_zpow_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegFrameMap.{u_1,
+    u_2} : {R : Type u_1} →
+  {A : Type u_2} →
+    [inst : CommRing.{u_1} R] →
+      [inst_1 : CommRing.{u_2} A] →
+        [inst_2 : Algebra.{u_1, u_2} R A] →
+          {𝒜 : Nat → Submodule.{u_1, u_2} R A} →
+            [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜] →
+              {f : A} →
+                {d : Nat} →
+                  (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) →
+                    (hd : LT.lt.{0} 0 d) →
+                      {h g : A} →
+                        Membership.mem.{u_2, u_2} (𝒜 1) h →
+                          Membership.mem.{u_2, u_2} (𝒜 (HSub.hSub.{0, 0, 0} d 1)) g →
+                            Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g) →
+                              (n : Int) →
+                                LinearMap.{u_2, u_2, u_2, u_2}
+                                  (RingHom.id.{u_2} (HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f))
+                                  (HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f)
+                                  ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)
+'ArithCoh.PN.awayDegFrameMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegFrameMap_val.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {h g : A}
+  (hh : Membership.mem.{u_2, u_2} (𝒜 1) h) (hg : Membership.mem.{u_2, u_2} (𝒜 (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int)
+  (z : HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f),
+  Eq.{u_2 + 1} (↑((ArithCoh.PN.awayDegFrameMap.{u_1, u_2} hf hd hh hg hfhg n) z))
+    (HMul.hMul.{u_2, u_2, u_2} (HomogeneousLocalization.val.{0, u_2, u_2} z)
+      ↑(HPow.hPow.{u_2, 0, u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg) n))
+'ArithCoh.PN.awayDegFrameMap_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegFrameMap_bijective.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {h g : A}
+  (hh : Membership.mem.{u_2, u_2} (𝒜 1) h) (hg : Membership.mem.{u_2, u_2} (𝒜 (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int),
+  Function.Bijective.{u_2 + 1, u_2 + 1} ⇑(ArithCoh.PN.awayDegFrameMap.{u_1, u_2} hf hd hh hg hfhg n)
+'ArithCoh.PN.awayDegFrameMap_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegFrameEquiv.{u_1,
+    u_2} : {R : Type u_1} →
+  {A : Type u_2} →
+    [inst : CommRing.{u_1} R] →
+      [inst_1 : CommRing.{u_2} A] →
+        [inst_2 : Algebra.{u_1, u_2} R A] →
+          {𝒜 : Nat → Submodule.{u_1, u_2} R A} →
+            [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜] →
+              {f : A} →
+                {d : Nat} →
+                  (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) →
+                    (hd : LT.lt.{0} 0 d) →
+                      {h g : A} →
+                        Membership.mem.{u_2, u_2} (𝒜 1) h →
+                          Membership.mem.{u_2, u_2} (𝒜 (HSub.hSub.{0, 0, 0} d 1)) g →
+                            Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g) →
+                              (n : Int) →
+                                LinearEquiv.{u_2, u_2, u_2, u_2}
+                                  (RingHom.id.{u_2} (HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f))
+                                  (HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f)
+                                  ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)
+'ArithCoh.PN.awayDegFrameEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegFrameEquiv_val.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {h g : A}
+  (hh : Membership.mem.{u_2, u_2} (𝒜 1) h) (hg : Membership.mem.{u_2, u_2} (𝒜 (HSub.hSub.{0, 0, 0} d 1)) g)
+  (hfhg : Eq.{u_2 + 1} f (HMul.hMul.{u_2, u_2, u_2} h g)) (n : Int)
+  (z : HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f),
+  Eq.{u_2 + 1} (↑((ArithCoh.PN.awayDegFrameEquiv.{u_1, u_2} hf hd hh hg hfhg n) z))
+    (HMul.hMul.{u_2, u_2, u_2} (HomogeneousLocalization.val.{0, u_2, u_2} z)
+      ↑(HPow.hPow.{u_2, 0, u_2} (ArithCoh.PN.frameUnit.{u_2} hfhg) n))
+'ArithCoh.PN.awayDegFrameEquiv_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.locMap.{u_1} : {A : Type u_1} →
+  [inst : CommRing.{u_1} A] →
+    {f x : A} → Dvd.dvd.{u_1} f x → RingHom.{u_1, u_1} (Localization.Away.{u_1} f) (Localization.Away.{u_1} x)
+'ArithCoh.PN.locMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.locMap_algebraMap.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {f x : A} (hdvd : Dvd.dvd.{u_1} f x)
+  (a : A),
+  Eq.{u_1 + 1} ((ArithCoh.PN.locMap.{u_1} hdvd) ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} f)) a))
+    ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} x)) a)
+'ArithCoh.PN.locMap_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.locMap_comp.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {f x y : A} (h1 : Dvd.dvd.{u_1} f x)
+  (h2 : Dvd.dvd.{u_1} x y),
+  Eq.{u_1 + 1} (RingHom.comp.{u_1, u_1, u_1} (ArithCoh.PN.locMap.{u_1} h2) (ArithCoh.PN.locMap.{u_1} h1))
+    (ArithCoh.PN.locMap.{u_1} (Dvd.dvd.trans.{u_1} h1 h2))
+'ArithCoh.PN.locMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.locMap_self.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {f : A},
+  Eq.{u_1 + 1} (ArithCoh.PN.locMap.{u_1} (dvd_refl.{u_1} f)) (RingHom.id.{u_1} (Localization.Away.{u_1} f))
+'ArithCoh.PN.locMap_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.locMap_mk.{u_1} : ∀ {A : Type u_1} [inst : CommRing.{u_1} A] {f x : A} (hdvd : Dvd.dvd.{u_1} f x) (a : A)
+  (k : Nat),
+  Eq.{u_1 + 1}
+    (HMul.hMul.{u_1, u_1, u_1}
+      ((ArithCoh.PN.locMap.{u_1} hdvd) (Localization.mk.{u_1} a (ArithCoh.PN.powSub.{u_1} f k)))
+      (HPow.hPow.{u_1, 0, u_1} ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} x)) f) k))
+    ((algebraMap.{u_1, u_1} A (Localization.Away.{u_1} x)) a)
+'ArithCoh.PN.locMap_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.val_awayMap_eq_locMap.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {e : Nat} {g x : A} (hg : Membership.mem.{u_2, u_2} (𝒜 e) g)
+  (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) (z : HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f),
+  Eq.{u_2 + 1} (HomogeneousLocalization.val.{0, u_2, u_2} ((HomogeneousLocalization.awayMap.{0, u_2, u_2} 𝒜 hg hx) z))
+    ((ArithCoh.PN.locMap.{u_2} (Exists.intro.{u_2 + 1} g hx)) (HomogeneousLocalization.val.{0, u_2, u_2} z))
+'ArithCoh.PN.val_awayMap_eq_locMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.mul_mem_x.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [GradedAlgebra.{0, u_1, u_2} 𝒜] {f : A}
+  {d : Nat},
+  Membership.mem.{u_2, u_2} (𝒜 d) f →
+    ∀ {e : Nat} {g x : A},
+      Membership.mem.{u_2, u_2} (𝒜 e) g →
+        Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g) → Membership.mem.{u_2, u_2} (𝒜 (HAdd.hAdd.{0, 0, 0} d e)) x
+'ArithCoh.PN.mul_mem_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.locMap_mem.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {e : Nat} {g x : A}
+  (hg : Membership.mem.{u_2, u_2} (𝒜 e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) {n : Int}
+  {y : Localization.Away.{u_2} f},
+  Membership.mem.{u_2, u_2} (ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n) y →
+    Membership.mem.{u_2, u_2}
+      (ArithCoh.PN.AwayDeg.{u_1, u_2} (ArithCoh.PN.mul_mem_x.{u_1, u_2} hf hg hx) (ArithCoh.PN.locMap_mem._proof_2 hd)
+        n)
+      ((ArithCoh.PN.locMap.{u_2} (Exists.intro.{u_2 + 1} g hx)) y)
+'ArithCoh.PN.locMap_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegMap.{u_1,
+    u_2} : {R : Type u_1} →
+  {A : Type u_2} →
+    [inst : CommRing.{u_1} R] →
+      [inst_1 : CommRing.{u_2} A] →
+        [inst_2 : Algebra.{u_1, u_2} R A] →
+          {𝒜 : Nat → Submodule.{u_1, u_2} R A} →
+            [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜] →
+              {f : A} →
+                {d : Nat} →
+                  (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) →
+                    (hd : LT.lt.{0} 0 d) →
+                      {e : Nat} →
+                        {g x : A} →
+                          (hg : Membership.mem.{u_2, u_2} (𝒜 e) g) →
+                            (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) →
+                              (n : Int) →
+                                AddMonoidHom.{u_2, u_2} ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)
+                                  ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} (ArithCoh.PN.mul_mem_x.{u_1, u_2} hf hg hx)
+                                      (ArithCoh.PN.locMap_mem._proof_2 hd) n)
+'ArithCoh.PN.awayDegMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegMap_val.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {e : Nat} {g x : A}
+  (hg : Membership.mem.{u_2, u_2} (𝒜 e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) (n : Int)
+  (y : ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),
+  Eq.{u_2 + 1} (↑((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) y))
+    ((ArithCoh.PN.locMap.{u_2} (Exists.intro.{u_2 + 1} g hx)) ↑y)
+'ArithCoh.PN.awayDegMap_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegMap_smul.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) {e : Nat} {g x : A}
+  (hg : Membership.mem.{u_2, u_2} (𝒜 e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g)) (n : Int)
+  (z : HomogeneousLocalization.Away.{0, u_2, u_2} 𝒜 f) (y : ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),
+  Eq.{u_2 + 1} ((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) (HSMul.hSMul.{u_2, u_2, u_2} z y))
+    (HSMul.hSMul.{u_2, u_2, u_2} ((HomogeneousLocalization.awayMap.{0, u_2, u_2} 𝒜 hg hx) z)
+      ((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) y))
+'ArithCoh.PN.awayDegMap_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegMap_one.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {f : A} {d : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d) f) (hd : LT.lt.{0} 0 d) (n : Int)
+  (y : ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),
+  Eq.{u_2 + 1}
+    ↑((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd SetLike.GradedOne.one_mem.{0, u_2, u_2}
+          (Eq.symm.{u_2 + 1} (mul_one.{u_2} f)) n)
+        y)
+    ↑y
+'ArithCoh.PN.awayDegMap_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.PN.awayDegMap_comp.{u_1,
+    u_2} : ∀ {R : Type u_1} {A : Type u_2} [inst : CommRing.{u_1} R] [inst_1 : CommRing.{u_2} A]
+  [inst_2 : Algebra.{u_1, u_2} R A] {𝒜 : Nat → Submodule.{u_1, u_2} R A} [inst_3 : GradedAlgebra.{0, u_1, u_2} 𝒜]
+  {d : Nat} {f : A} {d_1 e e' : Nat} (hf : Membership.mem.{u_2, u_2} (𝒜 d_1) f) (hd : LT.lt.{0} 0 d_1) {g g' x y : A}
+  (hg : Membership.mem.{u_2, u_2} (𝒜 e) g) (hx : Eq.{u_2 + 1} x (HMul.hMul.{u_2, u_2, u_2} f g))
+  (hg' : Membership.mem.{u_2, u_2} (𝒜 e') g') (hy : Eq.{u_2 + 1} y (HMul.hMul.{u_2, u_2, u_2} x g')) (n : Int)
+  (s : ↥(ArithCoh.PN.AwayDeg.{u_1, u_2} hf hd n)),
+  Eq.{u_2 + 1}
+    (↑((ArithCoh.PN.awayDegMap.{u_1, u_2} (ArithCoh.PN.mul_mem_x.{u_1, u_2} hf hg hx)
+          (ArithCoh.PN.awayDegMap_comp._proof_2 hd) hg' hy n)
+        ((ArithCoh.PN.awayDegMap.{u_1, u_2} hf hd hg hx n) s)))
+    ((ArithCoh.PN.locMap.{u_2}
+        (Exists.intro.{u_2 + 1} (HMul.hMul.{u_2, u_2, u_2} g g') (ArithCoh.PN.awayDegMap_comp._proof_3.{u_2} hx hy)))
+      ↑s)
+'ArithCoh.PN.awayDegMap_comp' depends on axioms: [propext, Classical.choice, Quot.sound]

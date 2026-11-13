@@ -1,0 +1,64 @@
+{
+  "module": "RequestProject.SerreLambda.EquationYonedaNaturality",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/EquationYonedaNaturality.lean",
+  "source_sha256": "cfc053e5b53c0c29fb5139044a9682a7a3f7b9cf4368caab4fc9deda95bbf2e6",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceTopExt",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceTopExt.olean",
+      "sha256": "61ec2a7e4bbe1c8f1dd73a446d036fbb4632ac579ccfe445077bfc6d855cf4de"
+    },
+    {
+      "module": "RequestProject.BaseLinear.CechNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/CechNaturality.olean",
+      "sha256": "f0f56b8c88cf2dd637406370831bbe42bc1704e71f9fc63a8a6d5d99ec55e5b8"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaNaturality.olean",
+    "RequestProject/SerreLambda/EquationYonedaNaturality.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:21:52.059771+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.138,
+  "finished_utc": "2026-10-22T23:21:56.197781+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaNaturality.olean.private",
+      "sha256": "02954d5c66e1cbeb16591df282aa0bd1ddd296a38de4a4d7dfd188cb7099bf2c",
+      "bytes": 226680
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaNaturality.olean.server",
+      "sha256": "8fa6ee7d4b2ec9fbf96cf5a3f08a9dd2b8c68925c6450b89b64c3f492fe9e9f7",
+      "bytes": 8272
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaNaturality.olean",
+      "sha256": "9cc9ecc9d040e30647900c3e5249e29a79b6f8db687e7154fddfa02f276f92a6",
+      "bytes": 236760
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "module": "FaltingsOriginalCoefficientHomRules",
+  "source_sha256": "99177603f65de32c400f2de1105fab60c6602cc88e1bfdf87b2047d84e6ead29",
+  "publication_path": "FaltingsOriginalCoefficientHomRules.lean",
+  "source_bytes": 1929,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "2a80062f488e7eeb2ee0ff8643c8f21e8012c04e279161a59510fe24535695a7",
+    "original_log_sha256": "c5b4cdfe39b44f17cde9dd5f01ec0d0f173c50663654beabc62ca5c39d8d87f8",
+    "portable_log": "verification/faltings-rr-20261021/logs/c5b4cdfe39b44f17cde9dd5f01ec0d0f173c50663654beabc62ca5c39d8d87f8.log",
+    "portable_log_sha256": "c5b4cdfe39b44f17cde9dd5f01ec0d0f173c50663654beabc62ca5c39d8d87f8",
+    "compiler_source_argument": "FaltingsOriginalCoefficientHomRules.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientHomRules.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientObjectHom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientHomRules.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientBaseChangeHom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsOriginalCoefficientHomRules.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientDirect_components",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "own_source_endpoint_audit_count": 3,
+  "provenance_notes": [],
+  "scope": "Only inferred existing Iso.trans_hom applications and their exact direct-wrapper composition, without a large equality target. No naturality or delta acceptance",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "FaltingsOriginalCoefficientAssocTerms"
+  ],
+  "joint_final_RR_checked": false
+}

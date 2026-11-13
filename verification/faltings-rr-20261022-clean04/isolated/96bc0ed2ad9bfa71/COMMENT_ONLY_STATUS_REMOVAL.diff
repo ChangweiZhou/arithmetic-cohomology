@@ -1,0 +1,11 @@
+--- compiled-original/FaltingsOriginalReceivingAugmented.lean
++++ comment-cleaned/FaltingsOriginalReceivingAugmented.lean
+@@ -27,7 +27,7 @@
+ namespace ArithCoh.Faltings.RiemannRochConstruction
+ variable {K : Type} [Field K] [NumberField K]
+   (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+-/- SOURCE-ONLY: append after the actual arithmeticDirectInsertionRowMorphism
++/- append after the actual arithmeticDirectInsertionRowMorphism
+ owner, importing the original positive tensor lift cache. This constructs the
+ literal receiving positive lifts; it does not assert the augmented q equation
+ or the final arithmetic connecting square. -/

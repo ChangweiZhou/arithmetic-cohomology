@@ -1,0 +1,95 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalPrimeMeetingCachedPointTransport",
+  "source": "<temporary-check>/faltings-vertical-quotient-upstream-point104-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingCachedPointTransport.lean",
+  "source_sha256": "09b4f6c3a10b00b635adb83859d1947fbbffd821e8eb5c9bc9c467aaca085a0d",
+  "source_root": "<temporary-check>/faltings-vertical-quotient-upstream-point104-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-quotient-upstream-point104-uncompiled-20261023/FaltingsRROriginalPrimeMeetingCachedPointTransport.environment.json",
+  "environment_sha256": "721be5c083fe6fb1c549e209cf480b29d358de4861a24cf336bfb4ea38bd3e30",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingCachedPointTransport.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRStalkLiteralMotiveTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRStalkLiteralMotiveTransport.olean",
+      "sha256": "70230b0555d143f86adfeffe9effb3396f826f42365f90f1df438eacf4080a99",
+      "source": "<temporary-check>/faltings-vertical-stalk-literal-motive59-uncompiled-20261023/source/FaltingsRRStalkLiteralMotiveTransport.lean",
+      "source_sha256": "80444825fd41be060f4e76126f8a8a4e4b55d6fcdfde09965578e0ae306ae768",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual393_stalk_literal_motive_transport/receipt.json",
+      "accepted_receipt_sha256": "8dd08472e8e19eb786a8b2833cb35effb4a7c45657e3059fb841cc685ca36be1"
+    },
+    {
+      "module": "FaltingsRROriginalPrimeMeetingQuotientPointEquality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingQuotientPointEquality.olean",
+      "sha256": "05d3048332fb2aff942f0d92aa037ce575b33f5009705bb7a471b6b8480ee0f9",
+      "source": "<temporary-check>/faltings-vertical-quotient-point-equality96-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingQuotientPointEquality.lean",
+      "source_sha256": "1da1f93a9dffde4b4e94908aaab79d4156dee4e2328ccc45359bbaed954752c7",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual490_original_quotient_point_value/receipt.json",
+      "accepted_receipt_sha256": "d794aa0dc6a7798c0600819fca4113e49ebc3730857c524a94cfec6e2fc9054c"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Reuse accepted394 original literal transport with output point-proof parameter490 before actual substitution; accepted395-style named readback trans, then499. Only output proof representation changes; no new law, geometry, input, ideal or endpoint premise.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRPrimeMeeting_secondIdeal_cachedPointTransport"
+  ],
+  "suborder": 1,
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "fatal_axiom_gate": true,
+  "inferred_result_type_requires_review": true,
+  "direct_import_coverage_verified": [
+    "FaltingsRRStalkLiteralMotiveTransport",
+    "FaltingsRROriginalPrimeMeetingQuotientPointEquality"
+  ],
+  "body_bytes_unchanged": false,
+  "split_body_arguments_unchanged": true,
+  "direct_source_imports_verified": [
+    "FaltingsRRStalkLiteralMotiveTransport",
+    "FaltingsRROriginalPrimeMeetingQuotientPointEquality"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingCachedPointTransport.olean",
+    "FaltingsRROriginalPrimeMeetingCachedPointTransport.lean"
+  ],
+  "started_utc": "2026-10-23T10:53:27.321427+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3330652,
+  "elapsed_seconds": 11.821,
+  "finished_utc": "2026-10-23T10:53:39.142273+00:00",
+  "log_sha256": "d0bf78a4d20eed3e791e888d02313f4ba2e9c944e3ddf9451338a7f39498b084",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingCachedPointTransport.olean",
+      "sha256": "8c80c91a2ac2b08020792cee167bc2644dc9073dfd8882d4deff75160fc7d574",
+      "bytes": 370256
+    }
+  ]
+}

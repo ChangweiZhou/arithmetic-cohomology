@@ -1,0 +1,25 @@
+import RequestProject.Faltings.Calculus.ForwardVerticalFibreStalkArtinian
+
+/-!
+# Focused Faltings forward H×V stalk / Cartier base-change audit
+
+Run with the PINNED Lean toolchain, per-file, before reporting any
+of these as compiler/kernel verified. This file is a CHECK DRIVER,
+not a successful verification receipt. No full Faltings umbrella
+or already-imported main analytic theory is rebuilt here.
+-/
+
+#check ArithCoh.Faltings.Calculus.originalLocallyArtinianScheme_stalk_isArtinian
+#check ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_isArtinian
+#check ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeetingToHorizontal_isClosedImmersion
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_kernelBaseChangeCondition
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_horizontalQuotientEquivFibreStalk
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreStalk
+#check ArithCoh.Faltings.Calculus.originalHorizontalVertical_localLength_finite_of_fibreKernel
+
+#print axioms ArithCoh.Faltings.Calculus.originalLocallyArtinianScheme_stalk_isArtinian
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_stalk_isArtinian
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeetingToHorizontal_isClosedImmersion
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_horizontalQuotientEquivFibreStalk
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_surfaceQuotientEquivFibreStalk
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVertical_localLength_finite_of_fibreKernel

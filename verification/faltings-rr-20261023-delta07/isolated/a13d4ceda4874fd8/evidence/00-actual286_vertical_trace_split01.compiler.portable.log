@@ -1,0 +1,104 @@
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalImmersion
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalIdeal
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalUnit
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalIdeal_rankOne
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalIdealModel
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalUnitModel
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalSerreIdealModel
+BEGIN FaltingsRRVerticalNativeCanonicalModels.nativeCanonicalSerreUnitModel
+BODY COMPLETE FaltingsRRVerticalNativeCanonicalModels
+@Faltings.RiemannRochConstruction.nativeCanonicalImmersion : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+          (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+            (hx : C.f ↑x = originalFiniteBasePrime v) →
+              originalVerticalComponentScheme C.toProjectiveFlatRelativeCurve x v hx ⟶ C.X
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalIdeal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+          (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) → C.f ↑x = originalFiniteBasePrime v → C.X.Modules
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalUnit : {K : Type} →
+  [inst : Field K] → [inst_1 : NumberField K] → (C : LCIProjectiveFlatRelativeCurve K) → SheafOfModules C.X.ringCatSheaf
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalIdeal_rankOne : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X],
+  (∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y)) →
+    (∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+      ∀ (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+        (hx : C.f ↑x = originalFiniteBasePrime v),
+        LocallyRankOne (Faltings.RiemannRochConstruction.nativeCanonicalIdeal C x v hx)
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalIdeal_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalIdealModel : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [AlgebraicGeometry.IsIntegral C.X] →
+          (∀ (y : ↥C.X),
+              ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+                (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx : C.f ↑x = originalFiniteBasePrime v) →
+                    FiniteProjectiveModel (𝓞 K)
+                      (commonCechTruncation C.toProjectiveFlatRelativeCurve
+                        (Faltings.RiemannRochConstruction.nativeCanonicalIdeal C x v hx))
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalIdealModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalUnitModel : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        FiniteProjectiveModel (𝓞 K)
+          (commonCechTruncation C.toProjectiveFlatRelativeCurve
+            (Faltings.RiemannRochConstruction.nativeCanonicalUnit C))
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalUnitModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalSerreIdealModel : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(SubAUDIT COMPLETE FaltingsRRVerticalNativeCanonicalModels
+module.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+                (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx : C.f ↑x = originalFiniteBasePrime v) →
+                    FiniteProjectiveModel (𝓞 K)
+                      (commonCechTruncation C.toProjectiveFlatRelativeCurve
+                        (arithmeticSerreTarget C (Faltings.RiemannRochConstruction.nativeCanonicalIdeal C x v hx) ⋯))
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalSerreIdealModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalSerreUnitModel : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        FiniteProjectiveModel (𝓞 K)
+          (commonCechTruncation C.toProjectiveFlatRelativeCurve
+            (arithmeticSerreTarget C (Faltings.RiemannRochConstruction.nativeCanonicalUnit C) ⋯))
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalSerreUnitModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

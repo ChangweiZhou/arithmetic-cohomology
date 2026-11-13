@@ -1,0 +1,9 @@
+# Original dual-sheaf point-fibre comparison
+
+The actual pullback fibre of the original dual module sheaf now has a linear equivalence to the linear dual of the original module's point fibre. The construction uses an actual local frame and its genuine dual section. Its evaluation on every pair of original local sections equals the literal original sheaf evaluation followed by the original scheme point. The scalar compatibility of the original pullback-adjunction section is also proved.
+
+This is an original-object input for the Green metric on O(p), on the Riemann–Roch route in Faltings, *Calculus on Arithmetic Surfaces* (1984), printed pages 395–397. It does not define the comparison by the desired value on a chosen scalar model. The sheaf and both point-pullback carriers are independently constructed; the literal evaluation identity is derived.
+
+The [source-bound receipt](../verification/faltings-original-point-dual-20261012/receipt.json) records twelve successful exact-source checks, the twenty-six-source project closure, and five ordinary recursive axiom reports. Seven unchanged published local-Hom/dual-frame inputs are included with their original repository and commit provenance. All reports contain only propext, Classical.choice and Quot.sound. Limits remain 180 seconds, 6500 MiB virtual memory and one compiler thread per source.
+
+This checkpoint retains the chosen frame explicitly. Frame/open independence, the canonical global O(p) section attachment, smooth intrinsic Green metric descent, original determinant insertion coherence and theta descent are subsequent steps. It does not prove Faltings Riemann–Roch, Noether's theorem or the arithmetic divisor-zeta theorems. The source-cited [full-paper gap tree](FALTINGS_END_TO_END_GAP_TREE_2026-10-12.md) remains the roadmap.

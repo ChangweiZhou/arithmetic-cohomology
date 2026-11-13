@@ -1,0 +1,51 @@
+@ArithCoh.Archimedean.ThetaFamily.oneGraphTotal : {X : AlgebraicGeometry.Scheme.{0}} →
+  Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) → AlgebraicGeometry.Scheme.{0}
+'ArithCoh.Archimedean.ThetaFamily.oneGraphTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def ArithCoh.Archimedean.ThetaFamily.oneGraphTotal : {X : AlgebraicGeometry.Scheme.{0}} →
+  Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) → AlgebraicGeometry.Scheme.{0} :=
+fun {X} f => CategoryTheory.Limits.pullback.{0, 1} f f
+@ArithCoh.Archimedean.ThetaFamily.oneGraphProjection : {X : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))) →
+    Quiver.Hom.{0, 1} (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal f) X
+'ArithCoh.Archimedean.ThetaFamily.oneGraphProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def ArithCoh.Archimedean.ThetaFamily.oneGraphProjection : {X : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))) →
+    Quiver.Hom.{0, 1} (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal f) X :=
+fun {X} f => CategoryTheory.Limits.pullback.snd.{0, 1} f f
+@ArithCoh.Archimedean.ThetaFamily.oneGraphFirst : {X : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))) →
+    Quiver.Hom.{0, 1} (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal f) X
+'ArithCoh.Archimedean.ThetaFamily.oneGraphFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def ArithCoh.Archimedean.ThetaFamily.oneGraphFirst : {X : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))) →
+    Quiver.Hom.{0, 1} (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal f) X :=
+fun {X} f => CategoryTheory.Limits.pullback.fst.{0, 1} f f
+@ArithCoh.Archimedean.ThetaFamily.oneGraphSection : {X : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))) →
+    Quiver.Hom.{0, 1} X (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal f)
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.oneGraphSection : {X : AlgebraicGeometry.Scheme.{0}} →
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))) →
+    Quiver.Hom.{0, 1} X (ArithCoh.Archimedean.ThetaFamily.oneGraphTotal f) :=
+fun {X} f =>
+  CategoryTheory.Limits.pullback.lift.{0, 1} (CategoryTheory.CategoryStruct.id.{0, 1} X)
+    (CategoryTheory.CategoryStruct.id.{0, 1} X) (ArithCoh.Archimedean.ThetaFamily.oneGraphSection._proof_1 f)
+@ArithCoh.Archimedean.ThetaFamily.oneGraphSection_first : ∀ {X : AlgebraicGeometry.Scheme.{0}}
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.ThetaFamily.oneGraphSection f)
+      (ArithCoh.Archimedean.ThetaFamily.oneGraphFirst f))
+    (CategoryTheory.CategoryStruct.id.{0, 1} X)
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.oneGraphSection_projection : ∀ {X : AlgebraicGeometry.Scheme.{0}}
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.ThetaFamily.oneGraphSection f)
+      (ArithCoh.Archimedean.ThetaFamily.oneGraphProjection f))
+    (CategoryTheory.CategoryStruct.id.{0, 1} X)
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.oneGraphSection_isClosed : ∀ {X : AlgebraicGeometry.Scheme.{0}}
+  (f : Quiver.Hom.{0, 1} X (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))
+  [AlgebraicGeometry.IsSeparated.{0} f],
+  AlgebraicGeometry.IsClosedImmersion.{0} (ArithCoh.Archimedean.ThetaFamily.oneGraphSection f)
+'ArithCoh.Archimedean.ThetaFamily.oneGraphSection_isClosed' depends on axioms: [propext, Classical.choice, Quot.sound]

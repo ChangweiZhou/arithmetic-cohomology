@@ -1,0 +1,35 @@
+BEGIN verticalNativeNegativeUnit_section
+UNIT NEG: cached predecessor for sections bound typeHash=3262549693
+UNIT NEG: argument begin W
+UNIT NEG: argument elaborated W termHash=243287142 typeHash=2223919519 typeHead=(some AlgebraicGeometry.Scheme.Opens)
+UNIT NEG: argument applied W appHash=2082455696 typeHash=2644264645 typeHead=none
+UNIT NEG: argument begin g
+UNIT NEG: argument elaborated g termHash=1717102373 typeHash=765027799 typeHead=(some AddCommGrpCat.carrier)
+UNIT NEG: argument applied g appHash=1773058465 typeHash=3089032164 typeHead=(some Eq)
+UNIT NEG: returning exact W/g application with inferred result type
+UNIT NEG: verticalNativeNegativeUnit_section declaration boundary reached
+AUDIT COMPLETE FaltingsRRVerticalNativeNegativeUnitSection
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_section : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X]
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (σ : K →+* ℂ)
+  (W : C.X.Opens) (g : ↑Γ(immersionIdealSheaf (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝ C p hp), W)),
+  (ConcreteCategory.hom
+        (Scheme.Modules.Hom.app (ArithCoh.Faltings.RiemannRochConstruction.vNegativeUnit✝ C p hp σ).hom
+          (complexFibreι C σ ⁻¹ᵁ W)))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            ((Scheme.Modules.pullbackPushforwardAdjunction (complexFibreι C σ)).unit.app
+              (ArithCoh.Faltings.RiemannRochConstruction.vNegative✝ C p))
+            W))
+        ((ConcreteCategory.hom
+            (Scheme.Modules.Hom.app (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso C p hp).hom
+              W))
+          g)) =
+    (ConcreteCategory.hom (Scheme.Hom.app (complexFibreι C σ) W))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            (immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝¹ C p hp)) W))
+        g)
+_private.FaltingsRRVerticalNativeNegativeUnitSection.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_section: [propext,
+ Quot.sound,
+ Classical.choice]

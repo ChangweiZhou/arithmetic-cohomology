@@ -1,0 +1,50 @@
+{
+  "status": "FLASQUE_RELATIVE_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/unchanged-flasque-relative-audit01/FlasqueCechRelativeAudit.lean",
+    "sha256": "5b563902e0e04389ce20ff77a19bd1ea96f8dde28c7470efe6e59a47f030f4b0",
+    "bytes": 345
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/unchanged-flasque-relative-audit01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "d552bc34db6de5d75ba0374637f9168069e01ef927c3d32587c3bd68b73e8434",
+    "bytes": 1550
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/unchanged-flasque-relative-audit01/run01/audit.log",
+    "sha256": "d6235cee910414cbe244f49ea570010c47d6c00284febe1091b780512290a602",
+    "bytes": 1499
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.SheafCech.flasque_exact_rel",
+      "full_type": "@ArithCoh.SheafCech.flasque_exact_rel.{u_1,\n    u_2} : \u2200 {X : TopCat.{u_1}} {\u03b9 : Type u_2} [inst : LinearOrder.{u_2} \u03b9]\n  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} \u2191X) AddCommGrpCat.{u_1}),\n  ArithCoh.SheafCech.Flasque.{u_1} F \u2192\n    \u2200 (T : Finset.{u_2} \u03b9) (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X \u03b9) (q : Nat)\n      (c : ArithCoh.CechSys.System.Cochain.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)),\n      ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) (HAdd.hAdd.{0, 0, 0} q 1) c \u2192\n        ArithCoh.CechSys.System.Supp.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) T c \u2192\n          (\u2200 (J : Finset.{u_2} \u03b9),\n              HasSubset.Subset.{u_2} J T \u2192\n                Eq.{u_1 + 1} ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) c J)\n                  0) \u2192\n            \u2203 b,\n              And (ArithCoh.CechSys.System.Conc.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) q b)\n                (And (ArithCoh.CechSys.System.Supp.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) T b)\n                  (\u2200 (J : Finset.{u_2} \u03b9),\n                    HasSubset.Subset.{u_2} J T \u2192\n                      Eq.{u_1 + 1}\n                        ((ArithCoh.CechSys.System.d.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O)) b J) (c J)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/unchanged-flasque-relative-audit01/run01/FlasqueCechRelativeAudit.olean",
+      "sha256": "28755e99c1ff10d8fdcf218a8dc9e4bea11e8e921d70e5eb6a88e62b85f05051",
+      "bytes": 37992
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/unchanged-flasque-relative-audit01/AUDIT_PLAN.json",
+    "sha256": "1fb11cbb5e1faab0fddb9cc279f02b2a38d7a9ea436510e1b12d39c742afb7bf",
+    "bytes": 45528
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/unchanged-flasque-relative-audit01/run_audit_once.py",
+    "sha256": "7e85c6311c0d933eb310d421c9170f267b472844bcddfc4405339e5e43125762",
+    "bytes": 5178
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

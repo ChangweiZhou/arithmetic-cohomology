@@ -1,6 +1,11 @@
 module
 
-public import Mathlib
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
+public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Algebra.Polynomial.Laurent
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Ring
 
 /-!
 # The projective line `ℙ¹_R = Proj R[X₀, X₁]` and its standard affine charts (ring level)

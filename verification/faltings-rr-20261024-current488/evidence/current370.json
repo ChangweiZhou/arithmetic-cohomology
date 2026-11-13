@@ -1,0 +1,128 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 370,
+  "module": "FaltingsRROriginalQuotientH0Construction07Check",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "6f088a5731356dee063c8329e109a50b0da434aab9031065856e991f574fc5ac",
+  "original_receipt_bytes": 4573,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current370/FaltingsRROriginalQuotientH0Construction07Check.lean",
+    "sha256": "892952a661e38bc11cdc165ef47a6b74f1e09cf63bfbf733fabf3e1e9ab2d379",
+    "bytes": 15057
+  },
+  "compiled_source_sha256": "892952a661e38bc11cdc165ef47a6b74f1e09cf63bfbf733fabf3e1e9ab2d379",
+  "compiled_source_bytes": 15057,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:43:54.672675+00:00",
+  "finished_utc": "2026-10-24T10:44:16.210590+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 21.538,
+  "peak_child_rss_kib": 3848028,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalQuotientDefinitions",
+      "artifact_sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "artifact_sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+      "artifact_sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "artifact_sha256": "9e3f46c4ed2a61197db929932e6513eab8570c2a5a571593bad4cab7d0da017b"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "artifact_sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+      "artifact_sha256": "a2116ccb6d541f38debf9a0cf4e6ebd9eeb388ddcbaa9d1be3010d60a981c7f6"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "artifact_sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalQuotientH0Construction07Check",
+      "artifact_kind": "olean",
+      "sha256": "2a47e68e6a0e943366f5a078623a53e1fbee3ad7a06fdc5547b1b5f8b778bf98",
+      "bytes": 645424,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      371,
+      370
+    ],
+    [
+      379,
+      378,
+      370
+    ],
+    [
+      393,
+      378,
+      370
+    ],
+    [
+      397,
+      378,
+      370
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "35dd866489ae2b0e04098d16f4e75d52e88c9d4c5a034d3c2f41d997ff13136e",
+    "full_original_log_bytes": 1795,
+    "full_original_log_lines": 35,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 35,
+        "exact_text": "RR coefficient sections: statement elaborated\nRR coefficient sections: exact sheaf Iso argument accepted\nRR coefficient sections: exact evaluation Iso accepted\nFaltingsRROriginalQuotientH0Construction07Check.lean:51:8: warning: unused variable `Dσ`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFaltingsRROriginalQuotientH0Construction07Check.lean:177:2: warning: 'run_tac\n  do\n    let err ← IO.getStderr\n    err.putStrLn \"RR coefficient sections: statement elaborated\"\n    err.flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientH0Construction07Check.lean:193:2: warning: 'run_tac\n  do\n    let err ← IO.getStderr\n    err.putStrLn \"RR coefficient sections: exact sheaf Iso argument accepted\"\n    err.flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nFaltingsRROriginalQuotientH0Construction07Check.lean:201:2: warning: 'run_tac\n  do\n    let err ← IO.getStderr\n    err.putStrLn \"RR coefficient sections: exact evaluation Iso accepted\"\n    err.flush' tactic does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0 {K : Type} [Field K] [NumberField K]\n  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)\n  (hN : LocallyRankOne N) :\n  ℂ ⊗[𝓞 K] HR (baseHom C.f) (restrictQuot E.ι N) 0 ≃ₗ[ℂ]\n    HR (baseHom (complexFibreMap C σ)) (restrictQuot (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)) 0\n'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientH0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 33,
+      "end_line_1based": 35
+    }
+  ],
+  "named_axiom_target_count": 1,
+  "all_recorded_axioms_standard": true
+}

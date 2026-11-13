@@ -1,0 +1,26 @@
+BEGIN FaltingsRRVerticalNativeCanonicalTraceHomotopy.nativeCanonicalTraceHomotopy
+BODY COMPLETE FaltingsRRVerticalNativeCanonicalTraceHomotopy
+AUDIT COMPLETE FaltingsRRVerticalNativeCanonicalTraceHomotopy
+@Faltings.RiemannRochConstruction.nativeCanonicalTraceHomotopy : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+                (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx : C.f ↑x = originalFiniteBasePrime v) →
+                    TwoTermHomotopy
+                      ((Faltings.RiemannRochConstruction.nativeCanonicalIdealTrace C hregular hdim x v hx).comp
+                        (Faltings.RiemannRochConstruction.nativeCanonicalTargetModelMap C hregular hdim x v hx))
+                      ((dualHom
+                            (Faltings.RiemannRochConstruction.nativeCanonicalSourceModelMap C hregular hdim x v
+                              hx)).comp
+                        (Faltings.RiemannRochConstruction.nativeCanonicalUnitTrace C))
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalTraceHomotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

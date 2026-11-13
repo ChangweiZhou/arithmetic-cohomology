@@ -1,0 +1,32 @@
+BEGIN ORIGINAL QUOTIENT FIRST IDEAL RFL ONLY
+ORIGINAL QUOTIENT FIRST IDEAL RFL DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientFirstIdeal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+          (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)) →
+            (e :
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q)
+                    ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)
+                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q))
+                      z) =
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q) z) →
+              ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal✝ C p q z =
+                  e ▸
+                    RingHom.ker
+                      (CommRingCat.Hom.hom
+                        (Scheme.Hom.stalkMap (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝³ C q)
+                          ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁴ C p)
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁵ C q))
+                            z))) →
+                ↑(C.X.presheaf.stalk
+                        ((ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝¹ C p q) z)) ⧸
+                    ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingFirstStalkIdeal✝ C p q z ⊔
+                      ArithCoh.Faltings.RiemannRochConstruction.actualRRMeetingSecondStalkIdeal✝¹ C p q z ≃+*
+                  ↑((pullback (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁶ C p)
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝⁷ C q)).presheaf.stalk
+                      z)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientFirstIdeal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

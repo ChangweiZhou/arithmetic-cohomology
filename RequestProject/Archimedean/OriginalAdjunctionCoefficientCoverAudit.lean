@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.OriginalAdjunctionCoefficientCover
+
+set_option pp.proofs true
+set_option pp.maxSteps 1000000
+
+#print axioms ArithCoh.Archimedean.OriginalAdjunctionCoefficientCover.exists_originalFrameCoefficient
+#check @ArithCoh.Archimedean.OriginalAdjunctionCoefficientCover.exists_originalFrameCoefficient

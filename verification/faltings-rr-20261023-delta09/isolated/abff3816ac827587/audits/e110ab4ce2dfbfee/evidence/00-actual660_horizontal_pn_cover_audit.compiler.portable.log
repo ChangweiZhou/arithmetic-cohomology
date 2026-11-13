@@ -1,0 +1,101 @@
+ArithCoh.PNCoh.Xprod : (R : Type) → [inst : CommRing R] → (N : ℕ) → Finset (Fin (N + 1)) → MvPolynomial (Fin (N + 1)) R
+@ArithCoh.PNCoh.Xprod_mem : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (I : Finset (Fin (N + 1))),
+  ArithCoh.PNCoh.Xprod R N I ∈ ArithCoh.Projective.grading R N I.card
+ArithCoh.PNCoh.stdInter : (R : Type) →
+  [inst : CommRing R] → (N : ℕ) → Finset (Fin (N + 1)) → (ArithCoh.Projective.space R N).Opens
+@ArithCoh.PNCoh.stdInter_eq_basicOpen : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (I : Finset (Fin (N + 1))),
+  ArithCoh.PNCoh.stdInter R N I =
+    AlgebraicGeometry.Proj.basicOpen (ArithCoh.Projective.grading R N) (ArithCoh.PNCoh.Xprod R N I)
+@ArithCoh.PNCoh.isAffineOpen_stdInter : ∀ {R : Type} [inst : CommRing R] {N : ℕ} {I : Finset (Fin (N + 1))},
+  I.Nonempty → AlgebraicGeometry.IsAffineOpen (ArithCoh.PNCoh.stdInter R N I)
+@ArithCoh.PNCoh.twistTrivialOn : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      (n : ℤ) →
+        (i : Fin (N + 1)) →
+          {U : (ArithCoh.Projective.space R N).Opens} →
+            U ≤ ArithCoh.Projective.stdOpen R N i →
+              ArithCoh.Curves.ModuleTrivialOn (ArithCoh.Projective.PNTwist R N n) U
+@ArithCoh.PNCoh.PNTwist_localizesOn : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (n : ℤ) {I : Finset (Fin (N + 1))},
+  I.Nonempty → ArithCoh.Projective.LocalizesOn (ArithCoh.Projective.PNTwist R N n) (ArithCoh.PNCoh.stdInter R N I)
+@ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (n : ℤ)
+  {I : Finset (Fin (N + 1))},
+  I.Nonempty →
+    ∀ (q : ℕ),
+      0 < q →
+        Subsingleton ↑((ArithCoh.Curves.modAb (ArithCoh.Projective.PNTwist R N n)).H' q (ArithCoh.PNCoh.stdInter R N I))
+ArithCoh.PNCoh.pnSys : (R : Type) →
+  [inst : CommRing R] → (N : ℕ) → ArithCoh.SheafCech.OpenSys (ArithCoh.Projective.space R N).toTopCat (Fin (N + 1))
+@ArithCoh.PNCoh.pnSys_O : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (I : Finset (Fin (N + 1))),
+  (ArithCoh.PNCoh.pnSys R N).O I = ArithCoh.PNCoh.stdInter R N I
+@ArithCoh.PNCoh.pnSys_empty : ∀ {R : Type} [inst : CommRing R] {N : ℕ}, (ArithCoh.PNCoh.pnSys R N).O ∅ = ⊤
+@ArithCoh.PNCoh.pnSys_cov : ∀ {R : Type} [inst : CommRing R] {N : ℕ},
+  (ArithCoh.PNCoh.pnSys R N).O ∅ ≤ ⨆ i, (ArithCoh.PNCoh.pnSys R N).O {i}
+ArithCoh.PNCoh.twistAbN : (R : Type) →
+  [inst : CommRing R] →
+    (N : ℕ) →
+      ℤ → CategoryTheory.Sheaf (Opens.grothendieckTopology ↑(ArithCoh.Projective.space R N).toTopCat) AddCommGrpCat
+@ArithCoh.PNCoh.pn_acyclic : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (n : ℤ) (I : Finset (Fin (N + 1))),
+  I.Nonempty → ∀ (j : ℕ), 0 < j → Subsingleton ↑((ArithCoh.PNCoh.twistAbN R N n).H' j ((ArithCoh.PNCoh.pnSys R N).O I))
+@ArithCoh.PNCoh.pnCechClass : {R : Type} →
+  [inst : CommRing R] →
+    {N : ℕ} →
+      (n : ℤ) →
+        (m : ℕ) →
+          (c : (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).Cochain) →
+            (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).Conc (m + 2) c →
+              (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).d c = 0 →
+                ↑((ArithCoh.PNCoh.twistAbN R N n).H' (m + 1) ⊤)
+@ArithCoh.PNCoh.pn_cechClass_surjective : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (n : ℤ) (m : ℕ)
+  (x : ↑((ArithCoh.PNCoh.twistAbN R N n).H' (m + 1) ⊤)),
+  ∃ c,
+    ∃ (hc : (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).Conc (m + 2) c) (hdc :
+      (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).d c = 0),
+      ArithCoh.PNCoh.pnCechClass n m c hc hdc = x
+@ArithCoh.PNCoh.pn_cechClass_eq_zero_iff : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (n : ℤ) (m : ℕ)
+  (c : (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).Cochain)
+  (hc : (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).Conc (m + 2) c)
+  (hdc : (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).d c = 0),
+  ArithCoh.PNCoh.pnCechClass n m c hc hdc = 0 ↔
+    ∃ b,
+      (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).Conc (m + 1) b ∧
+        (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).d b = c
+@ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt : ∀ {R : Type} [inst : CommRing R] {N : ℕ} (n : ℤ) (m : ℕ),
+  (ArithCoh.SheafCech.sys (ArithCoh.PNCoh.twistAbN R N n) (ArithCoh.PNCoh.pnSys R N)).ExactAt (m + 1) →
+    Subsingleton ↑((ArithCoh.PNCoh.twistAbN R N n).H' (m + 1) ⊤)
+'ArithCoh.PNCoh.Xprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.Xprod_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.stdInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.stdInter_eq_basicOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.isAffineOpen_stdInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.twistTrivialOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.PNTwist_localizesOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pnSys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pnSys_O' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pnSys_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pnSys_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.twistAbN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pn_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pnCechClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pn_cechClass_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pn_cechClass_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.PNCoh.Xprod: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.Xprod_mem: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.stdInter: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.stdInter_eq_basicOpen: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.isAffineOpen_stdInter: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.twistTrivialOn: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.PNTwist_localizesOn: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.PNTwist_Hq_stdInter_subsingleton: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.pnSys: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.pnSys_O: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.pnSys_empty: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.pnSys_cov: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.twistAbN: [Quot.sound, propext, Classical.choice]
+ArithCoh.PNCoh.pn_acyclic: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.pnCechClass: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.pn_cechClass_surjective: [Quot.sound, propext, Classical.choice]
+ArithCoh.PNCoh.pn_cechClass_eq_zero_iff: [propext, Quot.sound, Classical.choice]
+ArithCoh.PNCoh.pn_Hsucc_subsingleton_of_exactAt: [propext, Quot.sound, Classical.choice]

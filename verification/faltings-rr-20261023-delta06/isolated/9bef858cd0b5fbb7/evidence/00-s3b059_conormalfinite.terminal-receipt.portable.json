@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.RelativeCanonical.ConormalFinite",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/ConormalFinite.lean",
+  "source_sha256": "9bef858cd0b5fbb75cf38d0ed1b34200d62caff8e47a992d0dead262b3eb0f3e",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalFinite.olean",
+  "imports": [
+    {
+      "module": "Mathlib.RingTheory.Ideal.Cotangent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Cotangent.olean",
+      "sha256": "655597c785bd74abf273414b8f3769150890fd1959e2448d502a8d9434ad96c2"
+    },
+    {
+      "module": "Mathlib.RingTheory.Finiteness.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Finiteness/Basic.olean",
+      "sha256": "26c330e1869d9b352babd785fe2f72fad8f70d7e22c9399f512be1e5f9a5d628"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalFinite.olean",
+    "RequestProject/RelativeCanonical/ConormalFinite.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:55:30.901283+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 1.678,
+  "finished_utc": "2026-10-22T18:55:32.579810+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalFinite.olean.private",
+      "sha256": "5a86ef20c2963a3e4efa162693110215f51038bda5644d9a1dd76419da613f68",
+      "bytes": 18408
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalFinite.olean.server",
+      "sha256": "42e1b529cfb1b2a4e7a225227b6e0b90f9737c1f7556df6326de488f62cd9e38",
+      "bytes": 2872
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ConormalFinite.olean",
+      "sha256": "de8798ace209de524f620a6b5f246dd36819e556c94a1fc0fbd4192a9119ce40",
+      "bytes": 43184
+    }
+  ]
+}

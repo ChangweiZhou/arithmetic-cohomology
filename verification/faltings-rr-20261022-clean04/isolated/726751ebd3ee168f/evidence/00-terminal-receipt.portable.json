@@ -1,0 +1,63 @@
+{
+  "module": "FaltingsRRActualCompatibleExtensionOrders",
+  "source": "<temporary-check>/faltings-compatible-orders-repair02-20261022/source/FaltingsRRActualCompatibleExtensionOrders.lean",
+  "source_sha256": "726751ebd3ee168fbd13537e06388f56f1eaf8941522b68c28f39d9c43cca544",
+  "source_root": "<temporary-check>/faltings-compatible-orders-repair02-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionOrders.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleProductL2",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductL2.olean",
+      "sha256": "6eeb148a0a8bcea9ff5c38d9807b9a4073d374c3d3d34edd49c28d7fde5ced05"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleExtensionContraction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionContraction.olean",
+      "sha256": "fac8f7484f96856ed033b435ebb0d5c63dc13a12f1bd2435d56a983dd4d48a1a"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiltration",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ExteriorFiltration.olean",
+      "sha256": "042ba477d11a0134c4abe2f03f78733fc1313e430e52ac330e4856daae0a2f90"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantCoordinatesCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantCoordinatesCore.olean",
+      "sha256": "0dba1124d899ab0232a1c00063929d35a943822df071d441ed841752b0cc43e7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Required exact ordered extension frames for original point contraction and horizontal adjunction scalar; existing auxiliary product L2 scope only",
+  "repair_manifest": "<temporary-check>/faltings-compatible-orders-repair02-20261022/provenance.json",
+  "predecessor_source_sha256": "10634e92a1798cecfca85c2f17b8c5ef076695b7499b283b6b8285cc60f46012",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionOrders.olean",
+    "FaltingsRRActualCompatibleExtensionOrders.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T12:38:55.242352+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 23.592,
+  "finished_utc": "2026-10-22T12:39:18.834365+00:00",
+  "log_sha256": "59368cac757cf2b472253538197f1c38c7a4fd4f74cd7902ff33aaeed3309a14",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionOrders.olean",
+      "sha256": "9ec2723d2dde2afc8cbecc2ac5267d3c831796c546162baab6579620fe3343c7",
+      "bytes": 1109816
+    }
+  ]
+}

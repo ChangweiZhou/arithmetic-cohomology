@@ -1,0 +1,80 @@
+{
+  "order": 85,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalNativeNegativeUnitDataApplication",
+  "source": "<temporary-check>/faltings-vertical-negative-section-data-split16-uncompiled-20261023/source/FaltingsRRVerticalNativeNegativeUnitDataApplication.lean",
+  "source_sha256": "4124abcd1e8efee95cb1c899e72cb2214c0cf61905845d329f2c90d873a7f75e",
+  "source_root": "<temporary-check>/faltings-vertical-negative-section-data-split16-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-negative-section-data-split16-uncompiled-20261023/environment.json",
+  "environment_sha256": "d316f2408933dff69982eea71d53809b2059fdc46d05b1015b7485192b714a52",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeNegativeUnitDataApplication.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeMatePrecompHomSection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeMatePrecompHomSection.olean",
+      "sha256": "b6a127718650cc45ec495fd6eb2e62d5d2085a77a6126dcc045e9a3ce234cc39",
+      "binding": "ACCEPTED_EXACT352_RECEIPT",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual352_vertical_negative_abstract_hom/receipt.json",
+      "accepted_receipt_sha256": "99d694ce2cd3a23303a5157ee328349aaccf3e5573ca781f9f955d363ec88bd6",
+      "accepted_source_sha256": "d6c098b8b38a6cfbc3ccbbf4472c445cbfda0048ed11b4b92d2e85fff1730e1b"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_REVIEW_INFERRED_ACTUAL_TYPE_AND_FATAL_AXIOM_AUDIT",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Actual355 timed out after inferred full application returned, with 3.64GB peak child RSS. Cache only the original f/N/M/J/psi/phi/iM/iN partial application first; the original-name continuation then supplies exactly hom/mate/square/W/g. This isolates original argument kernel checking, with no data/equality/premise changes or budget escalation.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalNativeUnitArrow.lean",
+    "sha256": "ed3351309c545eaea8c7ee8e5137b83cf3e66204ae8761f0606c18c0ca3ced1a",
+    "bytes": 18847
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "verticalNativeNegativeUnit_dataApplication"
+  ],
+  "supersedes_uncompiled_source": null,
+  "supersedes_uncompiled_source_sha256": null,
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual355_vertical_negative_inferred/receipt.json",
+  "suborder": 1,
+  "diagnostic_evidence_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/diagnostic346_vertical_negative_application/receipt.json",
+  "diagnostic_evidence_receipt_sha256": "ed4da0e691ac9333d0867382a2a2bc07cc5ea7572a3ca43aa0aa98229fc37ad8",
+  "failure_receipt_sha256": "881efcae456dacbad48de523e7711a4c1a9add113afca40b5abf3c99f22a81dd",
+  "inferred_result_type_requires_review": true,
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeNegativeUnitDataApplication.olean",
+    "FaltingsRRVerticalNativeNegativeUnitDataApplication.lean"
+  ],
+  "started_utc": "2026-10-23T05:34:24.652911+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4034476,
+  "elapsed_seconds": 19.054,
+  "finished_utc": "2026-10-23T05:34:43.707351+00:00",
+  "log_sha256": "d63bc2820393e9fddfa14f6f5f370dbec3dbbcebed1f75cde7b396c348245430",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeNegativeUnitDataApplication.olean",
+      "sha256": "0e3688a935d340231fa187e55a040d5f441b661960658d97c54177adbe95ca7b",
+      "bytes": 1037192
+    }
+  ]
+}

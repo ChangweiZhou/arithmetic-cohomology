@@ -1,0 +1,74 @@
+{
+  "module": "RequestProject.SerreLambda.ExtAtlasRestrictionEquations",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.lean",
+  "source_sha256": "540c7c53fa0545e5440e58c388f2755c4a1cc49d228de325718296ceaaeb277e",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtAffineChartComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAffineChartComparison.olean",
+      "sha256": "6dc8518e314b095245005fc2f058fd584f06b7c0417dba06e4bc8f312351a677"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationLocalizationTop",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationTop.olean",
+      "sha256": "2910b2d1a031b6f8511e9f24043788dcff1c69701455fe3dd4ed2f5054a89b9d"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean",
+      "sha256": "0cfdb47eb7b17ac3a5a9ffd34f9d22c0917b00c5feaa503df8e28fbc7e364c19"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.IdealSheaf.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/IdealSheaf/Basic.olean",
+      "sha256": "117d89314a4bc8360d2cd4008de315de408c01d538cdf75b25103ac5907831a5"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean",
+    "RequestProject/SerreLambda/ExtAtlasRestrictionEquations.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:46:07.109705+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.753,
+  "finished_utc": "2026-10-22T23:46:09.863303+00:00",
+  "log_sha256": "aeae1e0c2c085317b0100a3d03ece397dd784dd9a51c1215b179ecd2b0cc2703",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean.private",
+      "sha256": "57eaad9750f5bf6465f46b503c2561815a30874d30afb33c510b44ecc7f7b341",
+      "bytes": 47808
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean.server",
+      "sha256": "2a3607a36e019bd7a13b30589e182cc2db3e0ab56458ea21eb0d7c106d29d634",
+      "bytes": 5552
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasRestrictionEquations.olean",
+      "sha256": "e8c49017c317d442609db02a5d28e21cbea115539410b60976f64af33218e65a",
+      "bytes": 96776
+    }
+  ]
+}

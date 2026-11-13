@@ -1,0 +1,101 @@
+FaltingsRRActualFreeDualIndex.lean:52:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRActualFreeDualIndex.0.ArithCoh.Faltings.RiemannRochConstruction.actualFullBoundary_range`:
+  [NumberField K]
+  [Module.Finite (𝓞 K) N]
+  [Module.Projective (𝓞 K) N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [Module.Finite (𝓞 K) N] [Module.Projective (𝓞 K) N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveTorsionCokernel_dual_card : ∀ {K M N : Type}
+  [inst : Field K] [NumberField K] [inst_2 : AddCommGroup M] [inst_3 : Module (𝓞 K) M] [inst_4 : AddCommGroup N]
+  [inst_5 : Module (𝓞 K) N] [Module.Finite (𝓞 K) N] [Module.Projective (𝓞 K) N] (f : M →ₗ[𝓞 K] N),
+  Function.Injective ⇑f →
+    Module.IsTorsion (𝓞 K) (N ⧸ f.range) → Nat.card (Module.Dual (𝓞 K) M ⧸ f.dualMap.range) = Nat.card (N ⧸ f.range) :=
+fun {K M N} [Field K] [NumberField K] [AddCommGroup M] [Module (𝓞 K) M] [AddCommGroup N] [Module (𝓞 K) N]
+    [Module.Finite (𝓞 K) N] [Module.Projective (𝓞 K) N] f hf hT =>
+  let eB := ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveRangeEquiv f hf;
+  let eS := ArithCoh.Faltings.RiemannRochConstruction.actualFiniteSaturationEquiv f hT;
+  let c :=
+    ArithCoh.Faltings.RiemannRochConstruction.actualCokernelEquivOfSquare f (actualBoundaryInclusion f) eB eS.symm
+      fun x =>
+      LinearEquiv.injective eS
+        (Eq.mpr
+          (id
+            (congrArg (fun _a => _a = eS ((actualBoundaryInclusion f) (eB x))) (LinearEquiv.apply_symm_apply eS (f x))))
+          (Eq.refl (f x)));
+  let cD :=
+    ArithCoh.Faltings.RiemannRochConstruction.actualCokernelEquivOfSquare (actualBoundaryInclusion f).dualMap f.dualMap
+      eS.dualMap.symm eB.dualMap fun φ =>
+      LinearMap.ext fun x =>
+        id
+          (eq_of_heq
+            ((fun F F' e_1 =>
+                Eq.ndrec (motive := fun F' =>
+                  ∀ (α α' : Type),
+                    α = α' →
+                      ∀ (β : α → Type) (β' : α' → Type),
+                        β ≍ β' →
+                          ∀ (self : DFunLike F α β) (self' : DFunLike F' α' β'),
+                            self ≍ self' →
+                              ∀ (a : F) (a' : F'), a ≍ a' → ∀ (a_1 : α) (a'_1 : α'), a_1 ≍ a'_1 → a a_1 ≍ a' a'_1)
+                  (fun α α' e_2 =>
+                    Eq.ndrec (motive := fun α' =>
+                      ∀ (β : α → Type) (β' : α' → Type),
+                        β ≍ β' →
+                          ∀ (self : DFunLike F α β) (self' : DFunLike F α' β'),
+                            self ≍ self' → ∀ (a a' : F), a ≍ a' → ∀ (a_1 : α) (a'_1 : α'), a_1 ≍ a'_1 → a a_1 ≍ a' a'_1)
+                      (fun β β' e_3 =>
+                        Eq.ndrec (motive := fun β' =>
+                          ∀ (self : DFunLike F α β) (self' : DFunLike F α β'),
+                            self ≍ self' → ∀ (a a' : F), a ≍ a' → ∀ (a_1 a'_1 : α), a_1 ≍ a'_1 → a a_1 ≍ a' a'_1)
+                          (fun self self' e_4 =>
+                            Eq.ndrec (motive := fun self' =>
+                              ∀ (a a' : F), a ≍ a' → ∀ (a_1 a'_1 : α), a_1 ≍ a'_1 → a a_1 ≍ a' a'_1)
+                              (fun a a' e_5 =>
+                                Eq.ndrec (motive := fun a' => ∀ (a_1 a'_1 : α), a_1 ≍ a'_1 → a a_1 ≍ a' a'_1)
+                                  (fun a_1 a' e_6 => eq_of_heq e_6 ▸ HEq.refl (a a_1)) (eq_of_heq e_5))
+                              (eq_of_heq e_4))
+                          (eq_of_heq e_3))
+                      e_2)
+                  e_1)
+              (Module.Dual (𝓞 K) ↥(saturatedBoundaries f)) (Module.Dual (𝓞 K) ↥(saturatedBoundaries f))
+              (Eq.refl (Module.Dual (𝓞 K) ↥(saturatedBoundaries f))) (↥(saturatedBoundaries f))
+              (↥(saturatedBoundaries f)) (Eq.refl ↥(saturatedBoundaries f)) (fun x => 𝓞 K) (fun x => 𝓞 K)
+              (heq_of_eq (Eq.refl fun x => 𝓞 K)) LinearMap.instFunLike LinearMap.instFunLike
+              (heq_of_eq (Eq.refl LinearMap.instFunLike)) φ φ (heq_of_eq (Eq.refl φ))
+              ((actualBoundaryInclusion f) (eB x)) (eS.symm (f x))
+              (heq_of_eq
+                (LinearEquiv.injective eS
+                  (Eq.mpr
+                    (id
+                      (congrArg (fun _a => eS ((actualBoundaryInclusion f) (eB x)) = _a)
+                        (LinearEquiv.apply_symm_apply eS (f x))))
+                    (Eq.refl (eS ((actualBoundaryInclusion f) (eB x)))))))));
+  Trans.trans
+    (Trans.trans
+      (Trans.trans (Eq.symm (Nat.card_congr cD.toEquiv))
+        (ArithCoh.Faltings.RiemannRochConstruction.actualBoundary_dual_card_eq f))
+      (Eq.mpr
+        (id
+          (congrArg
+            (fun _a =>
+              Nat.card (↥(saturatedBoundaries f) ⧸ boundariesInsideSaturation f) =
+                Nat.card (↥(saturatedBoundaries f) ⧸ _a))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualFullBoundary_range f)))
+        (Eq.refl (Nat.card (↥(saturatedBoundaries f) ⧸ boundariesInsideSaturation f)))))
+    (Eq.symm (Nat.card_congr c.toEquiv))
+'ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveTorsionCokernel_dual_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveFiniteCokernel_dual_card : ∀ {K M N : Type}
+  [inst : Field K] [NumberField K] [inst_2 : AddCommGroup M] [inst_3 : Module (𝓞 K) M] [inst_4 : AddCommGroup N]
+  [inst_5 : Module (𝓞 K) N] [Module.Finite (𝓞 K) N] [Module.Projective (𝓞 K) N] (f : M →ₗ[𝓞 K] N),
+  Function.Injective ⇑f →
+    ∀ [Finite (N ⧸ f.range)], Nat.card (Module.Dual (𝓞 K) M ⧸ f.dualMap.range) = Nat.card (N ⧸ f.range) :=
+fun {K M N} [Field K] [NumberField K] [AddCommGroup M] [Module (𝓞 K) M] [AddCommGroup N] [Module (𝓞 K) N]
+    [Module.Finite (𝓞 K) N] [Module.Projective (𝓞 K) N] f hf [Finite (N ⧸ f.range)] =>
+  ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveTorsionCokernel_dual_card f hf
+    ArithCoh.Faltings.RiemannRochConstruction.actualFiniteModule_isTorsion
+'ArithCoh.Faltings.RiemannRochConstruction.actualInjectiveFiniteCokernel_dual_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

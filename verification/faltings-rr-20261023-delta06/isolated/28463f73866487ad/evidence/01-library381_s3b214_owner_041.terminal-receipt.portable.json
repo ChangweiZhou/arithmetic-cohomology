@@ -1,0 +1,100 @@
+{
+  "order": 41,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.ExtConormalSourceRestriction",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/ExtConormalSourceRestriction.lean",
+  "source_sha256": "28463f73866487ad0797120a7a821a432590dc0ae9494d18d1dc2492043db799",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalTensorRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalTensorRestriction.olean",
+      "sha256": "a89c4bbd9c1f0249a1ca6fdf792e04ffa9e475419745853906f946fa93c48ead",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 40,
+      "required_successor_source_sha256": "be0e3183286e72590689ec9ab7159a8669d6fbb9a51f26c4723673da5e61f229",
+      "predecessor_artifact_sha256": "b79d4b8a8ccadd9461cf09532384b91e1f47bc5961f30df9873ce7a71cac4bf4",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineSourceConormal",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineSourceConormal.olean",
+      "sha256": "11327833e170167b87088d4f8dd6852458ae4652c4a403e3ab11d35f24789be7",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean",
+      "sha256": "0a7076851f300a4d0cc9b3288c38b295cb42fa85924b89c95faeb55346c86077",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.ExtConormalTensorRestriction"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtConormalSourceRestriction.lean",
+    "sha256": "28463f73866487ad0797120a7a821a432590dc0ae9494d18d1dc2492043db799",
+    "bytes": 3699
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b123_extconormalsourcerestriction/receipt.json",
+    "sha256": "a26efc10623d9045cbc8424908158508a26e0f3d69c1b4f38fdf498ad60bb69b",
+    "bytes": 3659
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/041_ExtConormalSourceRestriction/JOB.json",
+  "job_sha256": "58d716d3c4309103a9569ae0e09e8e2658b1606a9b494c7730d906895fdd7630",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+    "RequestProject/SerreLambda/ExtConormalSourceRestriction.lean"
+  ],
+  "started_utc": "2026-10-23T00:36:22.586971+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.994,
+  "finished_utc": "2026-10-23T00:36:26.581559+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean.private",
+      "sha256": "80cd15ab5628401fda21b0a87d159f0f5dbd4bbaebca4e0804be50f2e4a2ca30",
+      "bytes": 342400
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean.server",
+      "sha256": "d4a467f0f56540751f7df8925bae92cc8c27de25467216f3375312f4452912d9",
+      "bytes": 4952
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+      "sha256": "37bfab2631160070d3d23a3525aa6e1b07cf4faae081499763ac856f4402fb3c",
+      "bytes": 163656
+    }
+  ]
+}

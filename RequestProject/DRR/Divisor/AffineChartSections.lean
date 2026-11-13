@@ -1,12 +1,11 @@
 module
 
-public import RequestProject.DRR.Divisor.AffineChartSectionsCore
-
 public import RequestProject.DRR.Divisor.PositiveTwist
-public import RequestProject.DRR.Divisor.H0LinearSectionsCore
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.RingTheory.LocalProperties.Exactness
 public import Mathlib.RingTheory.Localization.BaseChange
+public import RequestProject.DRR.Divisor.AffineChartSectionsCore
+public import RequestProject.DRR.Divisor.H0LinearSectionsCore
 
 /-!
 # Global sections of chart line bundles on an affine scheme
@@ -37,4 +36,33 @@ vanishing and extension lemmas for the structure sheaf and the local-global prin
 `bijective_of_isLocalized_span`.
 -/
 
-/-! All original affine chart-section declarations are re-exported from AffineChartSectionsCore. This broad compatibility facade is uncompiled. -/
+@[expose] public section
+
+noncomputable section
+
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open ArithCoh.Geom ArithCoh.RelativeCanonical
+
+namespace ArithCoh.DRR.Divisor
+
+variable {Y : Scheme.{0}} {ι : Type} {V : ι → Y.Opens} (k : ChartCocycle V)
+  (r : Γ(Y, ⊤)) (l₀ : ι) (hr : Y.basicOpen r ≤ V l₀)
+
+section Mul
+
+open scoped TensorProduct
+
+variable {Y : Scheme.{0}} {ι : Type} {V : ι → Y.Opens}
+  {k₁ k₂ k : ChartCocycle V}
+  (hk : ∀ i j, k.transition i j = k₁.transition i j * k₂.transition i j)
+
+end Mul
+
+
+section Invertible
+
+open scoped TensorProduct
+
+end Invertible
+
+end ArithCoh.DRR.Divisor

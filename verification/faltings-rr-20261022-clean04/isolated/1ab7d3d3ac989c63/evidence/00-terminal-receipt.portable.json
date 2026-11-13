@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.PNCohomology.CechResolution",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source/RequestProject/PNCohomology/CechResolution.lean",
+  "source_sha256": "1ab7d3d3ac989c639c33879d369f924cc839329249c2ac950e36baf1b162c6e1",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechResolution.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.ExtResolution",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/ExtResolution.olean",
+      "sha256": "bf21094089b5d5b5eb2922b94d8a1ba1cb50765f58f1133be4732bd8483cdd14"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean",
+      "sha256": "0d634aa1c43dc06bafe6bde033afe125fea83835d466c919e1dc6458665c5d01"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0Sections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/H0Sections.olean",
+      "sha256": "116957c1c486c33fd55d2d1595fe5a5c12629eb752d967e2ad6233eef81b5573"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/MayerVietorisNaturality.olean",
+      "sha256": "e0d165dc264b6cc5b7a69d90d0d6144342346d7c0ac5f0973384966111dda357"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.TwoTermCochainExtraction -> RequestProject.SerreLambda.TwoTermCochainMaps -> RequestProject.SerreLambda.FullCechTruncation -> RequestProject.SerreLambda.FullCechCohomology -> RequestProject.PNSerreDuality.CechCohomology -> RequestProject.PNCohomology.CechResolution",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "35e26192b5046d8589d05ece04d370743cf39d1278d5201606b9dbbf0b1d518b",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechResolution.olean",
+    "RequestProject/PNCohomology/CechResolution.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:32:12.963710+00:00",
+  "environment_sha256": "ef4c885b2fff82b3bfc3a17a05a3b0624a36677745daa0431f77d39f13ecf954",
+  "exit_code": 0,
+  "elapsed_seconds": 22.568,
+  "finished_utc": "2026-10-22T11:32:35.531971+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechResolution.olean.private",
+      "sha256": "9673a4001d11328ed83fa782db541a92bb076d1647f5c9aad67cc89d98e582fd",
+      "bytes": 794968
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechResolution.olean.server",
+      "sha256": "7262334f0b3ec38022c7e0d0df658a0c85b6974418180b7edb2ace331c7c475a",
+      "bytes": 15152
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechResolution.olean",
+      "sha256": "6401e398db29936e6811a2be115362ba2aed921855f8dbaa4e74ab27ce403cee",
+      "bytes": 336832
+    }
+  ]
+}

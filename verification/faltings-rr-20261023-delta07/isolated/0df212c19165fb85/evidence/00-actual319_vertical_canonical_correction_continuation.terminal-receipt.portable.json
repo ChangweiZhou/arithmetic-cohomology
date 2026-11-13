@@ -1,0 +1,81 @@
+{
+  "order": 92,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalCanonicalCorrection",
+  "source": "<temporary-check>/faltings-vertical-canonical-card-split26-uncompiled-20261023/source/FaltingsRRVerticalCanonicalCorrection.lean",
+  "source_sha256": "0df212c19165fb8580e93b81d4cad706f75559e649df6703d22b7abe2dddefbe",
+  "source_root": "<temporary-check>/faltings-vertical-canonical-card-split26-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-canonical-card-split26-uncompiled-20261023/FaltingsRRVerticalCanonicalCorrection.environment.json",
+  "environment_sha256": "c285d3fef43b5ae5be457a9c885b745e780d4660cd86df0b682d9c2adab1a6b9",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCorrection.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalCanonicalCardProduct",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCardProduct.olean",
+      "sha256": "0bbe1dc202de18518b128eaadf704c2e570e8cf2c88517bb6231e34bc7575e48",
+      "binding": "BIND_SUCCESSFUL_EARLIER_SPLIT_JOB_RECEIPT",
+      "pending_split_suborder": 1,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual318_vertical_canonical_card_product/receipt.json",
+      "binding_receipt_sha256": "1c26e963f66c406694e648bcf5414413155761342055faceb05624a2c6e68108",
+      "binding_source_sha256": "75917a25e5428772d50292868d07e7380aea806cb497e89e9430a894e58aa467"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalCanonicalCardProduct"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SPLIT_PREDECESSOR_RECEIPT_THEN_CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact316 declaration boundary split: card product has measured in-proof stages; continuation explicitly normalizes existing native degree/Euler identity and applies original canonical Euler theorem. No new hypotheses or numerical identities supplied.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalCanonicalCorrection.lean",
+    "sha256": "e836ccb0837b411338d4fac022314c5603c1485f186f78af26ab0b2b31bf592d",
+    "bytes": 9244
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "nativeCanonicalCartier_logEuler_neg",
+    "nativeCanonicalRestriction_euler",
+    "nativeCanonicalRestriction_geometricDegree"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-immediate-synchronous25-uncompiled-20261023/source/FaltingsRRVerticalCanonicalCorrection.lean",
+  "supersedes_uncompiled_source_sha256": "7847c67717e2f69b2a13152b36bfa43066ed84c8659bc11cddf1053f3c1711fe",
+  "suborder": 2,
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual316_vertical_canonical_correction/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCorrection.olean",
+    "FaltingsRRVerticalCanonicalCorrection.lean"
+  ],
+  "started_utc": "2026-10-23T04:30:10.731237+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 41.345,
+  "finished_utc": "2026-10-23T04:30:52.076285+00:00",
+  "log_sha256": "ff5aee21db8ab6ee3795b3849189267504fca382dcaca01c0fa14336d61a6471",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCorrection.olean",
+      "sha256": "5cebe9ff606d556537d91b3903be0005be0bb557b9bb3d0fac814255b330c0de",
+      "bytes": 1113304
+    }
+  ]
+}

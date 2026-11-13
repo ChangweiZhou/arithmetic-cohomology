@@ -1,0 +1,77 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0 : {R : Type u_1} →
+  {K : Type u_2} →
+    [inst : CommRing R] →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          [inst_3 : Algebra K ℂ] →
+            [inst_4 : Algebra R ℂ] →
+              [IsScalarTower R K ℂ] →
+                {P0 : Type u_3} →
+                  {P1 : Type u_4} →
+                    [inst_6 : AddCommGroup P0] →
+                      [inst_7 : _root_.Module R P0] →
+                        [inst_8 : AddCommGroup P1] →
+                          [inst_9 : _root_.Module R P1] →
+                            [Module.Flat R K] →
+                              (d : P0 →ₗ[R] P1) →
+                                ↥(ArithCoh.TwoTermH0 (ArithCoh.DRR.ComplexComparison.complexDifferential d)) ≃ₗ[ℂ]
+                                  TensorProduct R ℂ ↥(ArithCoh.TwoTermH0 d)
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1 : {R : Type u_1} →
+  {K : Type u_2} →
+    [inst : CommRing R] →
+      [inst_1 : Field K] →
+        [inst_2 : Algebra R K] →
+          [inst_3 : Algebra K ℂ] →
+            [inst_4 : Algebra R ℂ] →
+              [IsScalarTower R K ℂ] →
+                {P0 : Type u_3} →
+                  {P1 : Type u_4} →
+                    [inst_6 : AddCommGroup P0] →
+                      [inst_7 : _root_.Module R P0] →
+                        [inst_8 : AddCommGroup P1] →
+                          [inst_9 : _root_.Module R P1] →
+                            (d : P0 →ₗ[R] P1) →
+                              ArithCoh.TwoTermH1 (ArithCoh.DRR.ComplexComparison.complexDifferential d) ≃ₗ[ℂ]
+                                TensorProduct R ℂ (ArithCoh.TwoTermH1 d)
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_tmul : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] {P0 : Type u_3} {P1 : Type u_4} [inst_6 : AddCommGroup P0]
+  [inst_7 : _root_.Module R P0] [inst_8 : AddCommGroup P1] [inst_9 : _root_.Module R P1] [inst_10 : Module.Flat R K]
+  (d : P0 →ₗ[R] P1) (z : ℂ) (a : K) (x : ↥(ArithCoh.TwoTermH0 d)),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0 d)
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalFiniteH0BaseChange (LinearMap.baseChange K d))
+        (z ⊗ₜ[K] (ArithCoh.Faltings.RiemannRochConstruction.originalFiniteH0BaseChange d) (a ⊗ₜ[R] x))) =
+    ((algebraMap K ℂ) a * z) ⊗ₜ[R] x
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_tmul: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_mk_tmul : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] {P0 : Type u_3} {P1 : Type u_4} [inst_6 : AddCommGroup P0]
+  [inst_7 : _root_.Module R P0] [inst_8 : AddCommGroup P1] [inst_9 : _root_.Module R P1] (d : P0 →ₗ[R] P1) (z : ℂ)
+  (a : K) (x : P1),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1 d) (Submodule.Quotient.mk (z ⊗ₜ[K] (a ⊗ₜ[R] x))) =
+    ((algebraMap K ℂ) a * z) ⊗ₜ[R] Submodule.Quotient.mk x
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_mk_tmul: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_naturality : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] {P0 : Type u_3} {P1 : Type u_4} {Q0 : Type u_5} {Q1 : Type u_6}
+  [inst_6 : AddCommGroup P0] [inst_7 : _root_.Module R P0] [inst_8 : AddCommGroup P1] [inst_9 : _root_.Module R P1]
+  [inst_10 : AddCommGroup Q0] [inst_11 : _root_.Module R Q0] [inst_12 : AddCommGroup Q1] [inst_13 : _root_.Module R Q1]
+  [inst_14 : Module.Flat R K] {d : P0 →ₗ[R] P1} {d' : Q0 →ₗ[R] Q1} (f : ArithCoh.TwoTermHom d d')
+  (x : ↥(ArithCoh.TwoTermH0 (ArithCoh.DRR.ComplexComparison.complexDifferential d))),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0 d')
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalComplexConeHom f).H0map x) =
+    (LinearMap.baseChange ℂ f.H0map) ((ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0 d) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_naturality: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_naturality : ∀ {R : Type u_1} {K : Type u_2}
+  [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ] [inst_4 : Algebra R ℂ]
+  [inst_5 : IsScalarTower R K ℂ] {P0 : Type u_3} {P1 : Type u_4} {Q0 : Type u_5} {Q1 : Type u_6}
+  [inst_6 : AddCommGroup P0] [inst_7 : _root_.Module R P0] [inst_8 : AddCommGroup P1] [inst_9 : _root_.Module R P1]
+  [inst_10 : AddCommGroup Q0] [inst_11 : _root_.Module R Q0] [inst_12 : AddCommGroup Q1] [inst_13 : _root_.Module R Q1]
+  {d : P0 →ₗ[R] P1} {d' : Q0 →ₗ[R] Q1} (f : ArithCoh.TwoTermHom d d')
+  (x : ArithCoh.TwoTermH1 (ArithCoh.DRR.ComplexComparison.complexDifferential d)),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1 d')
+      ((ArithCoh.Faltings.RiemannRochConstruction.originalComplexConeHom f).H1map x) =
+    (LinearMap.baseChange ℂ f.H1map) ((ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1 d) x)
+ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_naturality: [propext, Quot.sound, Classical.choice]

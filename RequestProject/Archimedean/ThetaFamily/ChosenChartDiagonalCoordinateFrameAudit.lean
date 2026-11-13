@@ -1,0 +1,58 @@
+import RequestProject.Archimedean.ThetaFamily.ChosenChartDiagonalModuleFrame
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorProjection_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorProjection_eq
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_eq
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_eq
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorProjection_structure
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorProjection_structure
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_structure
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_structure
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineStructure_smoothOne
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineStructure_smoothOne
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorProjection_smoothOne
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorProjection_smoothOne
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorGlobalSection_diagonalEquation_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorGlobalSection_diagonalEquation_mem
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_cartierEquation
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_cartierEquation
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.TensorRing
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineScheme
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineStructure
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorStructure
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorProjection
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineCenter
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorGlobalSection
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_diagonal
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_diagonal
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_zero
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint_zero
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal_tensorGlobalSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationGlobal_tensorGlobalSection
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain_zero
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalDomain_zero
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_cartier_zero
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_cartier_zero
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_factor
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_factor
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_multiplier_ne_zero
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.principalEvaluation_multiplier_ne_zero
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_normalizedEquation
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_normalizedEquation
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection_regular_generator
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection_regular_generator
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_coordinateFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_coordinateFrame
+#print ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_projection
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_projection
+#check @ArithCoh.Archimedean.section_cartier_equation_in_affine_chart
+#print axioms ArithCoh.Archimedean.section_cartier_equation_in_affine_chart
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_moduleFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_exists_moduleFrame

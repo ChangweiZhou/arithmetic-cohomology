@@ -1,0 +1,52 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "af27bf28c8d869094eaaa0df0e0dd43b98b5d6c4ac190f202207f7da128a3502",
+  "original_receipt_bytes": 2972,
+  "module": "FaltingsRRCurrentAssociatorInputsAudit",
+  "original_source_sha256": "14d6a8eb3ffd8702e3746d46b7e932fe5235d045fb22094727317e2c847cd6db",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:36:19.989396+00:00",
+  "finished_utc": "2026-10-23T23:36:33.579307+00:00",
+  "elapsed_seconds": 13.59,
+  "full_original_log_sha256": "48b8eedbe69bc312dc3c357957506649a23aa602950ab98ef2623e18a5b460a0",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalSignedNormCore",
+      "artifact_sha256": "fc110406c9e3e322b7414cda7014147c23345fab406a019d630747a372b4963e"
+    },
+    {
+      "module": "FaltingsRRVerticalDeterminantComposition",
+      "artifact_sha256": "fb727b2dcd901d246763cfc9184aa8be001543b906034ff527d6b559f2ccc52d"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentAssociatorInputsAudit",
+      "artifact_format": ".olean",
+      "sha256": "1d7f3899fb7abe92f94401e9a7f9304566acc20a207dc44e74081534d580cf8a",
+      "bytes": 40240
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

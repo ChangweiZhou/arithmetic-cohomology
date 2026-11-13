@@ -1,0 +1,464 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 363,
+  "module": "FaltingsRRCurrentOriginalImageGenericRowsAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "07469c4c7e8f99469a1e3b880d18ecb56280ad5fe5284e16a3bad2e320979f86",
+  "original_receipt_bytes": 2720,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current363/FaltingsRRCurrentOriginalImageGenericRowsAudit.lean",
+    "sha256": "bfd0610ed99d491fe1d98e1f8585d6e5d69f3d5239d3b37f67b2059077945dda",
+    "bytes": 3468
+  },
+  "compiled_source_sha256": "bfd0610ed99d491fe1d98e1f8585d6e5d69f3d5239d3b37f67b2059077945dda",
+  "compiled_source_bytes": 3468,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:38:07.169329+00:00",
+  "finished_utc": "2026-10-24T10:39:00.897969+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 53.728,
+  "peak_child_rss_kib": 4315440,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "FaltingsOriginalImageGenericRows",
+      "artifact_sha256": "a034b885e50e5d6219b546770082a2c0d157692d1bcb360560c6755681cef0e0"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentOriginalImageGenericRowsAudit",
+      "artifact_kind": "olean",
+      "sha256": "760c88ffe1a8f3e64948c5b2cac8f5f818408f0c6fc6d1db845710ca92974add",
+      "bytes": 40248,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "ea7c2bd6c9037d3394ed50a1011c45e206f1cb010996c872e8324cd0a25ebb08",
+    "full_original_log_bytes": 27389,
+    "full_original_log_lines": 336,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 78,
+        "exact_text": "ORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageRestriction\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageRestriction\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageRestriction\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageConnecting\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageConnecting\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageConnecting\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageJ\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageJ\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageJ\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageJsat\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageJsat\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageJsat\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageKfree\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageKfree\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageKfree\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJ\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJ\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJ\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericT\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericT\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericT\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRange_mem\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRange_mem\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRange_mem\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_injective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_injective\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_injective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_surjective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_surjective\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_surjective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSatEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSatEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSatEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSat_range\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSat_range\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSat_range\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_surjective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_surjective\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_surjective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_ker\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_ker\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_ker\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericKFreeEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericKFreeEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericKFreeEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageInclusion\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageInclusion\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageInclusion\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_injective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_injective\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_injective\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_exact\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_exact\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_exact\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelMap\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelMap\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED _private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelMap\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelEquiv\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralRow\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralRow\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralRow\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSection\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSection\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSection\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSplit\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSplit\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSplit\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstGenericSplit\nORIGINAL_IMAGE_GENERIC_AUDIT TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstGenericSplit\nORIGINAL_IMAGE_GENERIC_AUDIT FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstGenericSplit\n"
+      },
+      {
+        "start_line_1based": 87,
+        "end_line_1based": 87,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageRestriction: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 98,
+        "end_line_1based": 98,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageConnecting: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 107,
+        "end_line_1based": 107,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageJ: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 116,
+        "end_line_1based": 116,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageJsat: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 122,
+        "end_line_1based": 122,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageKfree: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 132,
+        "end_line_1based": 132,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJ: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 143,
+        "end_line_1based": 143,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericT: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 151,
+        "end_line_1based": 153,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRange_mem: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 163,
+        "end_line_1based": 165,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 170,
+        "end_line_1based": 172,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_injective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 177,
+        "end_line_1based": 179,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_surjective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 189,
+        "end_line_1based": 189,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeEquiv: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 199,
+        "end_line_1based": 199,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSatEquiv: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 205,
+        "end_line_1based": 207,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSat_range: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 215,
+        "end_line_1based": 217,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_surjective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 226,
+        "end_line_1based": 228,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_ker: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 239,
+        "end_line_1based": 239,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericKFreeEquiv: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 250,
+        "end_line_1based": 250,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageInclusion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 256,
+        "end_line_1based": 258,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_injective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 265,
+        "end_line_1based": 267,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_exact: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 278,
+        "end_line_1based": 280,
+        "exact_text": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelMap: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 291,
+        "end_line_1based": 291,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelEquiv: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 303,
+        "end_line_1based": 303,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 312,
+        "end_line_1based": 312,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 323,
+        "end_line_1based": 323,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSplit: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 336,
+        "end_line_1based": 336,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstGenericSplit: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageRestriction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 87,
+      "end_line_1based": 87
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageConnecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 98,
+      "end_line_1based": 98
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageJ",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 107,
+      "end_line_1based": 107
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageJsat",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 116,
+      "end_line_1based": 116
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageKfree",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 122,
+      "end_line_1based": 122
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJ",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 132,
+      "end_line_1based": 132
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericT",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 143,
+      "end_line_1based": 143
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRange_mem",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 151,
+      "end_line_1based": 153
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 163,
+      "end_line_1based": 165
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 170,
+      "end_line_1based": 172
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeMap_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 177,
+      "end_line_1based": 179
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageTensorRangeEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 189,
+      "end_line_1based": 189
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSatEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 199,
+      "end_line_1based": 199
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericJSat_range",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 205,
+      "end_line_1based": 207
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 215,
+      "end_line_1based": 217
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericFreeProjection_ker",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 226,
+      "end_line_1based": 228
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageGenericKFreeEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 239,
+      "end_line_1based": 239
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageInclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 250,
+      "end_line_1based": 250
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 256,
+      "end_line_1based": 258
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 265,
+      "end_line_1based": 267
+    },
+    {
+      "name": "_private.FaltingsOriginalImageGenericRows.0.ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 278,
+      "end_line_1based": 280
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageH0KernelEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 291,
+      "end_line_1based": 291
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 303,
+      "end_line_1based": 303
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 312,
+      "end_line_1based": 312
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstIntegralSplit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 323,
+      "end_line_1based": 323
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalImageFirstGenericSplit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 336,
+      "end_line_1based": 336
+    }
+  ],
+  "named_axiom_target_count": 26,
+  "all_recorded_axioms_standard": true
+}

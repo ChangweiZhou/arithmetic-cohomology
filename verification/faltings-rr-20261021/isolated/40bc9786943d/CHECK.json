@@ -1,0 +1,108 @@
+{
+  "module": "FaltingsRRPointEquationCofactors",
+  "source_path": "verification/faltings-rr-20261021/isolated/40bc9786943d/FaltingsRRPointEquationCofactors.lean",
+  "source_sha256": "40bc9786943d22aa44b9633afeefc7b581717bfe755e92e10145c5e5e6949734",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "ae1b4776889b651ef79e3ca31cb373b033668b9e0b453f89a2a7719331f114c6",
+  "compiler_log_sha256": "5293e43b21536d2605775d802deb569d49ef1f72f6fd4b5106165d379a09b5d4",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRPointLaurent.pointEquationMatrix_cofactor",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 8
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RRPointLaurent.pointEquationMatrix_topCoefficient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 9
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      6,
+      "/-! SOURCE ONLY. The finite affine-point matrix belonging to the literal"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "Mathlib.LinearAlgebra.Matrix.Adjugate",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.Nat.Choose.Basic",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 3.4959305499796756,
+    "receipt_sha256": "5926f6285c2a0b92bf888a7471218f2aae19983726dba1e4101d5a34fe735ea9",
+    "job_sha256": "2810a061c1e730d8a67df8afd4826f96f04c5eabcc0e707a247733c269a9eb78",
+    "compiler_log_sha256": "5293e43b21536d2605775d802deb569d49ef1f72f6fd4b5106165d379a09b5d4",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "Mathlib.LinearAlgebra.Matrix.Adjugate",
+        "sha256": "312eb438eaccce9ea01965e65021294b328020805d5b929f0c0f131153bf777a",
+        "companions": [
+          {
+            "sha256": "1689b1c89884ce80159b93acccc09640b990bbe86252b84226f80666d95fa24d"
+          },
+          {
+            "sha256": "9cffa848ba66f677783655a7904a0f5bd53076c2f6f91e0f492aac1db7ed9c43"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Data.Finset.Sort",
+        "sha256": "f6d447eaf7065de1ff25437a780664c5867ea985988f88d9665c3dd5e3abe0ba",
+        "companions": [
+          {
+            "sha256": "1cd1aeeddde87376ad250f2b9d380b0a6308ede089fc0e8c6a174d8eca0cc572"
+          },
+          {
+            "sha256": "d616ff255b7d27b835cffd0cefeb1cb0088ad6d378d296dacbda6d80a2b135a0"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Data.Nat.Choose.Basic",
+        "sha256": "82c028e330b45fc7a52e896566f3ecfe4a666aa76e2594982843b10a97ecf65b",
+        "companions": [
+          {
+            "sha256": "59530d866521983c9b4feabaa9a90275caf255f647c93624ba7caf7ca2c55d6b"
+          },
+          {
+            "sha256": "c0d0d47b1771eb516076877fc8c7fabbaa078b0e61e20a97f576af81279d4fd2"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

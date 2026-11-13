@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.SerreLambda.SerreEvaluationHomologyComparison
+public import RequestProject.PNCohomology.PNMain
 
 /-! The one-way evaluation comparison preserves the canonical homology
 class of each actual outgoing-kernel section. This is the precise link from

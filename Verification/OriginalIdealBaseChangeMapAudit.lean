@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalIdealBaseChangeMapCore
+
+#print axioms ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.idealSquarePullbackMap_comp_inclusion
+#print axioms ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.idealSquarePullbackMap_unique
+#print axioms ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.originalHorizontalVerticalMeeting_idealPullbackMap_comp_inclusion
+#print axioms ArithCoh.Faltings.Calculus.OriginalIdealBaseChangeMapCore.originalMeeting_adjoint_native_one_tmul

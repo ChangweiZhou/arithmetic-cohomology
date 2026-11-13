@@ -1,0 +1,75 @@
+{
+  "order": 12,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.PolyTotalTraceNaturality",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/PolyTotalTraceNaturality.lean",
+  "source_sha256": "a4f4b66631f6b8884a826ec06e7110dafb5178ce876fc3bbe9d9c925c823857d",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/PolyTotalTraceNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.PolyTotalMorphism",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/PolyTotalMorphism.olean",
+      "sha256": "4b09321be9870bd5ccd8fda4ed250fe9044da4ccfd5843f95c6c87d54352f618",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 9,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library468_vertical_trace009/receipt.json",
+      "binding_receipt_sha256": "65abdcaaec59c96a17f60e416657d1df222092ddf58678d470c895b9aa44caea",
+      "binding_source_sha256": "93a9e3f724bc8ea6945cdd2b754db1fbd8961f0635aadc66879fee81f4a59be8"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.PolyTotalMorphism"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/PolyTotalTraceNaturality.lean",
+    "sha256": "a4f4b66631f6b8884a826ec06e7110dafb5178ce876fc3bbe9d9c925c823857d",
+    "bytes": 3545
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/PolyTotalTraceNaturality.olean",
+    "RequestProject/SerreLambda/PolyTotalTraceNaturality.lean"
+  ],
+  "started_utc": "2026-10-23T02:36:48.500558+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.53,
+  "finished_utc": "2026-10-23T02:36:52.031138+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/PolyTotalTraceNaturality.olean.private",
+      "sha256": "452030a95480931af5733e195a4e640ea8d9a54c4d615d376721a13972bd275a",
+      "bytes": 102672
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/PolyTotalTraceNaturality.olean.server",
+      "sha256": "ac4b1ee3b3a54d192bd3344c0017fa51ee619099b287926d6d853737fee54eb7",
+      "bytes": 4248
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/PolyTotalTraceNaturality.olean",
+      "sha256": "5165d2224af199cbabf0c9481b46c7bcc0d19844ad73d0546c709b4fd22ef847",
+      "bytes": 124696
+    }
+  ]
+}

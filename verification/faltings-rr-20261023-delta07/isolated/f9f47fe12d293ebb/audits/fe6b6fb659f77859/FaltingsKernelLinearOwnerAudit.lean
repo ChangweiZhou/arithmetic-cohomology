@@ -1,0 +1,25 @@
+import RequestProject.TwistGeneration.KernelLinearSequences
+
+/- Plain importing audit: required full theorem types and transitive axioms. -/
+#print ArithCoh.TwistGeneration.module_baseAct_naturality
+#print axioms ArithCoh.TwistGeneration.module_baseAct_naturality
+#print ArithCoh.TwistGeneration.cohomologyLinearMapOn
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMapOn
+#print ArithCoh.TwistGeneration.cohomologyLinearMap
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMap
+#print ArithCoh.TwistGeneration.cohomologyLinearMap_apply
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMap_apply
+#print ArithCoh.TwistGeneration.abelianKernelScalar
+#print axioms ArithCoh.TwistGeneration.abelianKernelScalar
+#print ArithCoh.TwistGeneration.kernelConnectingLinearMapOn
+#print axioms ArithCoh.TwistGeneration.kernelConnectingLinearMapOn
+#print ArithCoh.TwistGeneration.kernelConnectingLinearMap
+#print axioms ArithCoh.TwistGeneration.kernelConnectingLinearMap
+#print ArithCoh.TwistGeneration.kernelConnectingLinearMap_apply
+#print axioms ArithCoh.TwistGeneration.kernelConnectingLinearMap_apply
+#print ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+#print ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget
+#print ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact

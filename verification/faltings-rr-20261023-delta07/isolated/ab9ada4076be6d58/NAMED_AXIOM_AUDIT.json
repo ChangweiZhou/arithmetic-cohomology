@@ -1,0 +1,27 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "primary",
+  "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/ab9ada4076be6d58/FaltingsRRVerticalPowerZeroCoercionReadback.lean",
+  "verified_source_sha256": "ab9ada4076be6d5885aa820dd42ec90399951b072671dff1237add8077612c13",
+  "published_source_sha256": "ab9ada4076be6d5885aa820dd42ec90399951b072671dff1237add8077612c13",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual548_vertical_power_zero_receiver",
+      "receipt_role": "primary",
+      "audit_source_sha256": "ab9ada4076be6d5885aa820dd42ec90399951b072671dff1237add8077612c13",
+      "compiled_log_sha256": "4fb432247c4935564809b5d5fcc927f0ffdf8abe001649e16201d11a99993a1b",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.verticalPowerZeroCoercion_hasExt_readback",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.verticalPowerZeroCoercion_hasExt_readback: [propext,\n Quot.sound,\n Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_audits_attached_to_this_primary": []
+}

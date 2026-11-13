@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ExteriorTransportNormalization
+
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport_refl
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_refl
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.detLineMap_degreeTransport
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_eq_determinantEquiv
+#check @ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_eq_determinantEquiv

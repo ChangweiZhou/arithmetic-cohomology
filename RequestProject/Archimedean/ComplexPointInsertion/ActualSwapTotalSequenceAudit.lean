@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ActualSwapTotalSequence
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapTotalSequence.quotientSwap
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapTotalSequence.quotientSwap_projection
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.ActualSwapTotalSequence.sequenceSwap

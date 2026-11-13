@@ -1,0 +1,25 @@
+import RequestProject.Archimedean.ThetaFamily.MovingDivisorOuterJointRegularity
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient
+#print ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_slice
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_slice
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_apply_of_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_apply_of_mem
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_zero_off_compact
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_zero_off_compact
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_contDiffOn_joint
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_contDiffOn_joint
+
+#check @ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_analyticOnNhd_parameter
+#print axioms ArithCoh.Archimedean.ThetaFamily.movingDivisorOuterUnitCoefficient_analyticOnNhd_parameter
+

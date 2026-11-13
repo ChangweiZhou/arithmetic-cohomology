@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.DRR.InsertionMaps.TermIsomorphism",
+  "source": "<temporary-check>/faltings-compatible-kernel-unchanged-closure01-20261022/source/RequestProject/DRR/InsertionMaps/TermIsomorphism.lean",
+  "source_sha256": "c8ad2f0f2ac180d72116bf83dbe8b64e6b8386cadd04efac07775ee1601044a5",
+  "source_root": "<temporary-check>/faltings-compatible-kernel-unchanged-closure01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/TermIsomorphism.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/Naturality.olean",
+      "sha256": "1e72b9e00d1b01332197bb3f32acbf13a1ca5e58926f6b1b9f4e6af1d5c92425"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelDeterminant.olean",
+      "sha256": "e243e18528581c6d4c744fe0fa87ec8b3aaf80717060a0134b66419302a5d0e7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged accepted original kernel-coordinate producer, exact necessary import for actual compatibleInsertion scalar-extension consumer.",
+  "queue_manifest": "<temporary-check>/faltings-compatible-kernel-unchanged-closure01-20261022/manifest.json",
+  "queue_manifest_sha256": "f57667001e1709428531bea52f88568cc3a6586220d21b97612f99cc5e0af9d2",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/TermIsomorphism.olean",
+    "RequestProject/DRR/InsertionMaps/TermIsomorphism.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:40:51.263650+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 7.683,
+  "finished_utc": "2026-10-22T17:40:58.946676+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/TermIsomorphism.olean.private",
+      "sha256": "b118d8c1d263f087fffcfaa50c5e8225670b99329d3a23e8507e1e4bb2ccd608",
+      "bytes": 450504
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/TermIsomorphism.olean.server",
+      "sha256": "138c98fe94893d0f0b349f4f60387f497b3a131c2c21b92f51e50c6756a9066a",
+      "bytes": 6720
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/TermIsomorphism.olean",
+      "sha256": "2a02343f92cfd7b2aed64726fc7f302a5712d88455ece650c285276d23c868f7",
+      "bytes": 222832
+    }
+  ]
+}

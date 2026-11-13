@@ -1,9 +1,10 @@
 module
 
-public import RequestProject.ClosedImmersion.ProjectiveSpaceNoetherianCore
 public import RequestProject.ClosedImmersion.ChartModules
 public import RequestProject.Round4E.ProjectiveCurve
 public import Mathlib.AlgebraicGeometry.Noetherian
+public import RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore
+public import RequestProject.ClosedImmersion.ProjectiveSpaceNoetherianCore
 
 /-! Actual finite-presentation modules on the canonical standard projective charts. -/
 
@@ -15,8 +16,6 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 namespace ArithCoh.ClosedImmersion
 open ArithCoh.Curves ArithCoh.Projective
 variable (R : Type) [CommRing R] (N : ℕ)
-
-/-! Projective-space local Noetherianity is re-exported from its checked core. -/
 
 variable {R N} {X : Scheme} (i : X ⟶ space R N) [IsClosedImmersion i]
   (L : X.Modules)

@@ -1,0 +1,95 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalPrimeMeetingStalkUncastReadback",
+  "source": "<temporary-check>/faltings-vertical-stalk-cast-heq80-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkUncastReadback.lean",
+  "source_sha256": "d979fdc708cc73cfc44d96c26d4d1e202d8f8c921e3f2628b9090b250e374dd2",
+  "source_root": "<temporary-check>/faltings-vertical-stalk-cast-heq80-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-stalk-cast-heq80-uncompiled-20261023/FaltingsRROriginalPrimeMeetingStalkUncastReadback.environment.json",
+  "environment_sha256": "1f345d7c69b003fc12de25fcc752acd1860c877af7ab596b9d9fe08db72068e7",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkUncastReadback.olean",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalPrimeMeetingStalkCastHEq",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkCastHEq.olean",
+      "sha256": "0c35102abcd1e06cc1db61ca727a2eae154a704123728c6990de4fa2aaf04f3a",
+      "binding": "BIND_SUCCESSFUL_EXACT_SOURCE_RECEIPT_BEFORE_EXECUTION",
+      "source": "<temporary-check>/faltings-vertical-stalk-cast-heq80-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkCastHEq.lean",
+      "source_sha256": "239139ac0bb404ef8e81d14a20faf4c3ee0b6fd826b854597adeb867b5306a7c",
+      "pending_job": "<temporary-check>/faltings-vertical-stalk-cast-heq80-uncompiled-20261023/02-FaltingsRROriginalPrimeMeetingStalkCastHEq.JOB.json",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual466_stalk_original_cast_heq/receipt.json",
+      "binding_receipt_sha256": "0a0e008fdd83acf6d9a7877041a167f00c9c334f42a2b39dd528f57f94dc94e1",
+      "binding_source_sha256": "239139ac0bb404ef8e81d14a20faf4c3ee0b6fd826b854597adeb867b5306a7c"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRROriginalPrimeMeetingStalkCastHEq"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact459 costly actual cast normalization. Preserve435 exported proposition verbatim as input; eliminate its map-identity cast on abstract schemes to HEq, then inferred eq_of_heq and immediate accepted454/403 consumers. No new pullback witness, map, geometry or endpoint premise.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRPrimeMeeting_secondIdeal_uncastReadback"
+  ],
+  "suborder": 3,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-stalk-named-composite68-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkCompositeReadback.lean",
+  "supersedes_uncompiled_source_sha256": "24b084e2acf13b5ef44abca45ff967db6f9f42875a28bcce5af1138f131ffd63",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual426_stalk_named_composite_explicit_schemes/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "failure_receipt_sha256": "0f0358f3817256ee3a9cb16bab8ecee0a92306e2306789abc972408ffb1efcf6",
+  "fatal_axiom_gate": true,
+  "inferred_result_type_requires_review": true,
+  "diagnostic_evidence_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual445_stalk_inner_domain_spine/receipt.json",
+  "diagnostic_evidence_receipt_sha256": "e21519fc528fdb32e910d9a5b95f3d759fc6d1f148cd25024eab94cbd56c44cb",
+  "predecessor_job": "<temporary-check>/faltings-vertical-stalk-witness-map76-uncompiled-20261023/07-FaltingsRROriginalPrimeMeetingStalkWitnessReadback.JOB.json",
+  "predecessor_job_sha256": "f5f4576be2a4c76687e09001c35e76278eec797eb6281861c67d18e092ff7d6a",
+  "direct_import_coverage_verified": [
+    "FaltingsRROriginalPrimeMeetingStalkCastHEq"
+  ],
+  "direct_source_imports_verified": [
+    "FaltingsRROriginalPrimeMeetingStalkCastHEq"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkUncastReadback.olean",
+    "FaltingsRROriginalPrimeMeetingStalkUncastReadback.lean"
+  ],
+  "started_utc": "2026-10-23T09:13:04.949583+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3688488,
+  "elapsed_seconds": 5.497,
+  "finished_utc": "2026-10-23T09:13:10.447241+00:00",
+  "log_sha256": "a93e69490e54c9b18078d38ba71ee925e33e5a03b2458dcfc0fc18ec2b0d8a83",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkUncastReadback.olean",
+      "sha256": "3882c0b5bb50c45ea0c6e255a026c7ad23b7e38b056d5c31bf50cafeb6fed445",
+      "bytes": 353816
+    }
+  ]
+}

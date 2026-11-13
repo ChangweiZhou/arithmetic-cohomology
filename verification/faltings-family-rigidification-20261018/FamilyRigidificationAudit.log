@@ -1,0 +1,114 @@
+'ArithCoh.Archimedean.ThetaFamily.lineTensorPullbackIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.sectionPullbackBaseIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.familyBaseLine_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.rigidifiedFamily_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.rigidifiedFamily_trivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.orderedBasePointSection_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.orderedLineFamily_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.orderedRigidifiedFamily_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.orderedRigidifiedFamily_trivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rigidifiedFamily_trivialization : {X S : AlgebraicGeometry.Scheme.{0}} →
+  (π : Quiver.Hom.{0, 1} X S) →
+    (z : Quiver.Hom.{0, 1} S X) →
+      Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} z π) (CategoryTheory.CategoryStruct.id.{0, 1} S) →
+        (N : AlgebraicGeometry.Scheme.Modules.{0} X) →
+          (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+            CategoryTheory.Iso.{0, 1}
+              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} z)
+                (rigidifiedFamily π z N hN))
+              (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} S))
+@orderedLineFamily_locallyRankOne : ∀ {K : Type} [inst : Field.{0} K] [inst_1 : NumberField.{0} K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex) (r : Nat),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)),
+      ArithCoh.RelativeCanonical.LocallyRankOne E →
+        ArithCoh.RelativeCanonical.LocallyRankOne (orderedLineFamily C σ r E)
+@orderedRigidifiedFamily_trivialization : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+                (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)) →
+                  (hE : ArithCoh.RelativeCanonical.LocallyRankOne E) →
+                    CategoryTheory.Iso.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (orderedBasePointSection C σ r p))
+                        (orderedRigidifiedFamily C σ r p hSmooth E hE))
+                      (SheafOfModules.unit.{0, 0, 0}
+                        (AlgebraicGeometry.Scheme.ringCatSheaf.{0}
+                          (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                            (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r))))
+def ArithCoh.Archimedean.ThetaFamily.rigidifiedFamily : {X S : AlgebraicGeometry.Scheme.{0}} →
+  Quiver.Hom.{0, 1} X S →
+    Quiver.Hom.{0, 1} S X →
+      (N : AlgebraicGeometry.Scheme.Modules.{0} X) →
+        ArithCoh.RelativeCanonical.LocallyRankOne N → AlgebraicGeometry.Scheme.Modules.{0} X :=
+fun {X S} π z N hN =>
+  ArithCoh.RelativeCanonical.sheafTensor.{0} N
+    (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} π)
+      (familyBaseInverse z N hN))
+def ArithCoh.Archimedean.ThetaFamily.rigidifiedFamily_trivialization : {X S : AlgebraicGeometry.Scheme.{0}} →
+  (π : Quiver.Hom.{0, 1} X S) →
+    (z : Quiver.Hom.{0, 1} S X) →
+      Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} z π) (CategoryTheory.CategoryStruct.id.{0, 1} S) →
+        (N : AlgebraicGeometry.Scheme.Modules.{0} X) →
+          (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+            CategoryTheory.Iso.{0, 1}
+              (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} z)
+                (rigidifiedFamily π z N hN))
+              (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} S)) :=
+fun {X S} π z hz N hN =>
+  CategoryTheory.Iso.trans.{0, 1}
+    (lineTensorPullbackIso z N
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} π)
+        (familyBaseInverse z N hN))
+      hN (rigidifiedFamily_trivialization._proof_2 π z N hN))
+    (CategoryTheory.Iso.trans.{0, 1}
+      (ArithCoh.RelativeCanonical.sheafTensorIso.{0}
+        (CategoryTheory.Iso.refl.{0, 1}
+          (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} z) N))
+        (sectionPullbackBaseIso π z hz (familyBaseInverse z N hN)))
+      (ArithCoh.SerreLambda.lineInverseEvaluation (familyBaseLine z N) (familyBaseLine_locallyRankOne z N hN)))
+@[reducible] def ArithCoh.Archimedean.ThetaFamily.orderedLineFamily : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ) →
+              AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ r) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ r E =>
+  ArithCoh.Archimedean.OrderedFamily.iteratedKernel (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)
+    (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E)
+    (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ r)
+def ArithCoh.Archimedean.ThetaFamily.orderedRigidifiedFamily : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (r : Nat) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ →
+              AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                (E : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.complexFibre C σ)) →
+                  ArithCoh.RelativeCanonical.LocallyRankOne E →
+                    AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ r) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ r p hSmooth E hE =>
+  rigidifiedFamily (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r) (orderedBasePointSection C σ r p)
+    (orderedLineFamily C σ r E) (orderedLineFamily_locallyRankOne C σ r hSmooth E hE)

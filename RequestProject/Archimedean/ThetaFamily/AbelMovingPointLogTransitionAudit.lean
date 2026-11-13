@@ -1,0 +1,24 @@
+import RequestProject.Archimedean.ThetaFamily.AbelMovingPointLogTransition
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint_coordinate
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint_coordinate
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus_isOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus_isOpen
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_near_one
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_near_one
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_mem_slitPlane
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition_mem_slitPlane
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_exp
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_exp
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_center
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_center
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_hasDerivAt_parameter
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_hasDerivAt_parameter
+#check @ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_analyticOnNhd
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition_analyticOnNhd
+#print ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPoint
+#print ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointTransition
+#print ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointAnnulus
+#print ArithCoh.Archimedean.ThetaFamily.AbelChartDisk.movingPointLogTransition

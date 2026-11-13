@@ -1,0 +1,27 @@
+{
+  "representation": "REVERSIBLE_COMMENT_ONLY_PUBLICATION_CLEANUP",
+  "run": 445,
+  "module": "FaltingsRRCurrentInsertionPointInclusionsUnionBoundedAudit",
+  "compiled_source_sha256": "bb525b536877819078a95aebecca8ef4f843a897fdfc377c32307f810416144e",
+  "compiled_source_bytes": 3977,
+  "mathematical_prefix_sha256": "bb525b536877819078a95aebecca8ef4f843a897fdfc377c32307f810416144e",
+  "mathematical_prefix_bytes": 3977,
+  "noncomment_bytes_equal": true,
+  "original_noncomment_sha256": "d343c92bc589039b1c1a4b7c0613e08d9b7f3a584cafd2f390d8badde1d6b6dd",
+  "reconstruction": "Replace each published comment by its original comment in ordered comment spans to reconstruct the exact retained mathematical prefix.",
+  "writer_qualification": null,
+  "published_source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current445/FaltingsRRCurrentInsertionPointInclusionsUnionBoundedAudit.lean",
+    "sha256": "9c7d28a006ae593bf8b85d4710a2f29157ed7b4047ea2fad30899b9b4c416b18",
+    "bytes": 4006
+  },
+  "comment_edits": [
+    {
+      "original_start_byte": 264,
+      "original_end_byte": 1122,
+      "original_comment": "/-!\nSource-only, plain-import audit of exactly the seven named mathematical\ndeclarations in `FaltingsRRActualInsertionPointInclusions`: the named local\ninstance `actualInsertionPointHasExt` and the six private inclusion theorems.\n\nSelected source SHA-256:\nbb6d7e379dc39e1c14c6f43f4eb5257bfee715c919114ee5e3e850f724ff319b\n\nThis audit does not restate, replace, or reprove any declaration. The named local\ninstance is resolved by its original full name, and each private theorem by its\noriginal module and user name through `Lean.mkPrivateNameCore`. Each full type\nis printed with explicit arguments, universes, and full names. The transitive\naxiom gate is fatal unless every axiom is `propext`, `Classical.choice`, or\n`Quot.sound`. Source preparation is not compilation or kernel-check evidence;\nthe importing union audit must still pass the primary build.\n-/",
+      "published_comment": "/-!\nChecked component, plain-import audit of exactly the seven named mathematical\ndeclarations in `FaltingsRRActualInsertionPointInclusions`: the named local\ninstance `actualInsertionPointHasExt` and the six private inclusion theorems.\n\nSelected source SHA-256:\nbb6d7e379dc39e1c14c6f43f4eb5257bfee715c919114ee5e3e850f724ff319b\n\nThis audit does not restate, replace, or reprove any declaration. The named local\ninstance is resolved by its original full name, and each private theorem by its\noriginal module and user name through `Lean.mkPrivateNameCore`. Each full type\nis printed with explicit arguments, universes, and full names. The transitive\naxiom gate is fatal unless every axiom is `propext`, `Classical.choice`, or\n`Quot.sound`. The ordinary current445 importing union audit passed against the exact\ncurrent444 primary artifact; completed receipt and fatal gates are recorded.\n-/"
+    }
+  ],
+  "status_comment_correction_scope": "Obsolete preparation-status comments corrected after exact source/output/importing-audit hash verification. Mathematical code, real limitations, and frozen cutoff unchanged."
+}

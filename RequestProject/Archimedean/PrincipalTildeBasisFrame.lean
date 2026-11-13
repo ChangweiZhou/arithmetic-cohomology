@@ -1,10 +1,12 @@
-import RequestProject.Archimedean.ExtensionAffineConormal
-import Mathlib.RingTheory.Localization.BaseChange
+module
+
+public import RequestProject.Archimedean.ExtensionAffineConormal
+public import Mathlib.RingTheory.Localization.BaseChange
 
 /-! A basis of an actual principal localization gives an isomorphism of the
 actual pulled-back tilde sheaf with the free module sheaf. -/
 
-noncomputable section
+@[expose] public noncomputable section
 open AlgebraicGeometry CategoryTheory
 open scoped TensorProduct
 namespace ArithCoh.Archimedean

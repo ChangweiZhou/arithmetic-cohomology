@@ -1,0 +1,25 @@
+RR unit boundary: before first arithmetic composition-unit declaration
+RR unit boundary: normalized statement elaborated
+RR unit boundary: original composition-unit instantiated
+RR unit boundary: original top-section equality instantiated
+FaltingsRROriginalQuotientArithmeticUnitBoundaryCheck.lean:38:2: warning: 'run_tac
+  do
+    IO.println "RR unit boundary: normalized statement elaborated"
+    (← IO.getStdout).flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalQuotientArithmeticUnitBoundaryCheck.lean:42:2: warning: 'run_tac
+  do
+    IO.println "RR unit boundary: original composition-unit instantiated"
+    (← IO.getStdout).flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRROriginalQuotientArithmeticUnitBoundaryCheck.lean:46:2: warning: 'run_tac
+  do
+    IO.println "RR unit boundary: original top-section equality instantiated"
+    (← IO.getStdout).flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'_private.FaltingsRROriginalQuotientArithmeticUnitBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupport_comp_unit_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

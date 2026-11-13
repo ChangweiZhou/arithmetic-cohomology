@@ -1,0 +1,135 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualDualBoundaryIndex",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/c226be8af99892ad/FaltingsRRActualDualBoundaryIndex.lean",
+  "primary_source_sha256": "893342534681563f09209e2c55b336f23d92aa1b87d714dbd100f7335218d08b",
+  "compiled_original_source_sha256": "c226be8af99892ad7a79c025356f8a7d03ed4db0d7bc0f1cde701b17be47cc6f",
+  "source_bytes": 11436,
+  "compiled_original_source_bytes": 11461,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Repair actual233 omitted section frame: bind the required determinant frame s explicitly on actualBoundary_dual_card_eq_with_frame. This makes the existing d s application valid without introducing a frame hypothesis in the final no-frame theorem. No proof bodies changed.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual234_vertical_dual_boundary_frame",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T00:52:31.128915+00:00",
+      "finished_utc": "2026-10-23T00:52:56.763694+00:00",
+      "elapsed_seconds": 25.635,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/c226be8af99892ad/FaltingsRRActualDualBoundaryIndex.lean",
+      "verified_source_sha256": "c226be8af99892ad7a79c025356f8a7d03ed4db0d7bc0f1cde701b17be47cc6f",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "893342534681563f09209e2c55b336f23d92aa1b87d714dbd100f7335218d08b",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/c226be8af99892ad/evidence/00-actual234_vertical_dual_boundary_frame.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "8d97a59bd9928ae788e4c301a0ab2706663bb6fbae178970abe0e64015c01af3",
+      "portable_receipt_sha256": "ac5beb72121eeb376d7fc0b5f6278990e2dcd1c8c6cae3ffc17c384273f2f586",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/c226be8af99892ad/evidence/00-actual234_vertical_dual_boundary_frame.compiler.portable.log",
+      "raw_compiler_log_sha256": "c538a5a9fde9410913df93aec4981452b06ea35a131f86aa8dd2a11f3695e954",
+      "portable_compiler_log_sha256": "c538a5a9fde9410913df93aec4981452b06ea35a131f86aa8dd2a11f3695e954",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "45982a75a5b50657ce7193233a6680ce6fc87847b9f5274ff2d6ef03ab9736ab",
+          "bytes": 719664
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRActualBoundaryFlagHaar",
+          "artifact_sha256": "d2c2d14dc1ed5d38f5dd867e20899786e0cd4067cef252f0d120a13481be747c",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "FaltingsRRVerticalAmbientDualNormalForm",
+          "artifact_sha256": "a1765332c63020e8d4c7f49e30b9f7784ba2b4183140edfa58c495b429bbcaa1",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.Faltings.ActualArithmeticChiGenericBoundary",
+          "artifact_sha256": "5e21f55666791077c5e0027d9910d1930ce3487acc7aabc15ea00eb51d07a9e2",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.Faltings.ActualArithmeticChiCanonicalSections",
+          "artifact_sha256": "176c07646b7a74c1224348201e2f9ebd348bb722c83940841fc89d25f429651c",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+          "artifact_sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/c226be8af99892ad/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "b2ad942abb3d221893103bba99e6dba86d37d9e36da01298f7349a8ab812324d",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "b756d48e8e349c01491c386cb27cf6f9c461e90d6d2b03e1099ae2def05946bd"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/c226be8af99892ad/FaltingsRRActualDualBoundaryIndex.lean",
+    "compiled_original_source_sha256": "c226be8af99892ad7a79c025356f8a7d03ed4db0d7bc0f1cde701b17be47cc6f",
+    "published_source_sha256": "893342534681563f09209e2c55b336f23d92aa1b87d714dbd100f7335218d08b",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta06/isolated/c226be8af99892ad/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "a53a72dfee20c4379188ec095b8cb489c31093219dd3b9e8dbf001193e49ec5d",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "1d08e1b523f8085b174adc57c1a8be2da7d3edd8e6dfcc8ce5ec19e63e135a02",
+      "published_code_stream_sha256": "1d08e1b523f8085b174adc57c1a8be2da7d3edd8e6dfcc8ce5ec19e63e135a02",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 7,
+        "before_comment_sha256": "ab1845a6548633a4725b5717e3fa4941e203b517c84eee3688c04cfacd587057",
+        "after_comment_sha256": "f9828777f5425e8495efaebb1cf50b1f3218e52449fe0dc9fb7d4694d4f32013",
+        "before_comment": "/- SOURCE ONLY / UNCOMPILED.\nActual O_K boundary inclusion and its ordinary O_K dual. All generic maps,\nbases, determinant lattices and mixed-coordinate maps are retained literally.\nThe dual determinant lattice is the inverse supplied by IntegralDualDeterminant;\nthe two covolume factors have the same rank and the same plain Haar measure.\nNo Z-dual / trace / codifferent replacement is made.\n-/",
+        "after_comment": "/- \nActual O_K boundary inclusion and its ordinary O_K dual. All generic maps,\nbases, determinant lattices and mixed-coordinate maps are retained literally.\nThe dual determinant lattice is the inverse supplied by IntegralDualDeterminant;\nthe two covolume factors have the same rank and the same plain Haar measure.\nNo Z-dual / trace / codifferent replacement is made.\n-/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

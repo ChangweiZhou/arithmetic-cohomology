@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexPointInsertion.PointImageNormCompatibility
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.PointImageNormCompatibility.pointImageInsertion_downNorm
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_isometry
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.pointDownNorm_smul
+set_option pp.universes false in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.PointImageNormCompatibility.pointImageInsertion_downNorm

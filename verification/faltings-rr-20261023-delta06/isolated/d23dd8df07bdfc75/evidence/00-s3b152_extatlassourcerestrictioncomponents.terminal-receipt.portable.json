@@ -1,0 +1,59 @@
+{
+  "module": "RequestProject.SerreLambda.ExtAtlasSourceRestrictionComponents",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.lean",
+  "source_sha256": "d23dd8df07bdfc75b164e96aa59593178c5f0c3c804a033af1ba1ed4a9003ebe",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtAtlasSourceRestrictionCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestrictionCore.olean",
+      "sha256": "0f7e5db36c9edb240bb5ff87c190d983bb792aee35670f7f3efc04e35a2c4ed8"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.olean",
+    "RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:48:17.313895+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.842,
+  "finished_utc": "2026-10-22T23:48:20.156108+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.olean.private",
+      "sha256": "b6539cc4e6c4e23a1798665318072a2602748973c6ceb6e38b2e1e510c2a0670",
+      "bytes": 14952
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.olean.server",
+      "sha256": "a685cbc8deda5db47d92cf10ff86f987eefbd06cd0d6708f404aa47bb4c6d0b0",
+      "bytes": 3936
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtAtlasSourceRestrictionComponents.olean",
+      "sha256": "23d7895c5bce5986524933d76974037d2c0e903e3bbf07b7b3a864d6396f624b",
+      "bytes": 103000
+    }
+  ]
+}

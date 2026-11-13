@@ -1,0 +1,14 @@
+import RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineIdealComparison
+
+set_option pp.explicit false
+set_option pp.universes false
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.orderedIdealPullback_restrict_isIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.orderedIdealPullback_restrict_isIso
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.orderedIdealPullback_restrict_isIso

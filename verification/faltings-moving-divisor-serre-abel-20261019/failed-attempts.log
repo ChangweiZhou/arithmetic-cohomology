@@ -1,0 +1,115 @@
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorCauchyIdentity source c7ba6914b35fcdd3aaecdfd1d3f9ed2812128ab7d0134a73f723911c2ca89b74 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorCauchyIdentity.lean:22:8: error: Application type mismatch: The argument
+  HasDerivAt.add_const q (hasDerivAt_id z)
+has type
+  HasDerivAt (fun x => id x + q) 1 z
+but is expected to have type
+  HasDerivAt (HAdd.hAdd z) ?m.135 q
+in the application
+  localDbar_comp_of_hasDerivAt (ContDiff.differentiable hφ one_ne_zero (z + q))
+    (HasDerivAt.add_const q (hasDerivAt_id z))
+RequestProject/Archimedean/ThetaFamily/MovingDivisorCauchyIdentity.lean:29:59: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorCauchyIdentity source c8b5841a21021aadf5a71d177eb90a121f5551b947b0197e6a2afc3c6e1ba15a ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorCauchyIdentity.lean:30:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  localDbar (fun w => φ (w + q)) ?z
+in the target expression
+  (fun a => a⁻¹ * localDbar (fun w => φ (w + q)) a) z = (fun a => (a + q - q)⁻¹ * localDbar φ (a + q)) z
+
+φ : ℂ → ℂ
+hc : HasCompactSupport φ
+hφ : ContDiff ℝ 1 φ
+q : ℂ
+hc' : HasCompactSupport fun z => φ (z + q)
+hφ' : ContDiff ℝ 1 fun z => φ (z + q)
+hd : ∀ (z : ℂ), localDbar (fun w => φ (w + q)) z = localDbar φ (z + q)
+h : ∫ (z : ℂ), z⁻¹ * localDbar (fun z => φ (z + q)) z = -↑Real.pi * φ (0 + q)
+z : ℂ
+⊢ (fun a => a⁻¹ * localDbar (fun w => φ (w + q)) a) z = (fun a => (a + q - q)⁻¹ * localDbar φ (a + q)) z
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorMultiplierCauchy source 9eae6ba6c976d9d9a228c1424fe7c580c5201e668ab326708a6cdd5042851a28 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorMultiplierCauchy.lean:12:24: error: unexpected token 'ω'; expected '_' or identifier
+RequestProject/Archimedean/ThetaFamily/MovingDivisorMultiplierCauchy.lean:14:56: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorMultiplierCauchy source 8e92e492a1a158f2669d9424cb1f8f43c02543a16e3e6f599d5a19b78bd909b4 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorMultiplierCauchy.lean:24:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NontriviallyNormedField 𝕜✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/MovingDivisorMultiplierCauchy.lean:42:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorMultiplierCauchy source 03205b4ee97864d6c1fb4c406dfc9bbc1efeca94d8e23e8cc3e312b7e04d7fee ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorMultiplierCauchy.lean:42:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∫ (z : ℂ), (z - q)⁻¹ * localDbar (⇑(chartSmoothMultiplierTest f ⋯ ρ)) z = -↑Real.pi * (f q * ρ q)
+but is expected to have type
+  ∫ (z : ℂ), (z - q)⁻¹ * (((chartDbar Ω) ρ) z * f z) = -↑Real.pi * (f q * ρ q)
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMovingPointSupportedIntegral source 55310aa4f2d606d6eff7c71856bb879be356ca1a04047d63950375bce6c12e25 ===
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointSupportedIntegral.lean:31:15: error: Function expected at
+  norm_sub_le z w
+but this term has type
+  ‖z - w‖ ≤ ‖z‖ + ‖w‖
+
+Note: Expected a function because this term is being applied to the argument
+  D.center
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMovingPointSupportedIntegral source 7038f61f5797553da509138f1331bd6de474afc395ca58e101254817a68933de ===
+RequestProject/Archimedean/ThetaFamily/AbelMovingPointSupportedIntegral.lean:33:4: error: linarith failed to find a contradiction
+case h
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+D : AbelChartDisk C σ hSmooth
+S : Set ℂ
+hS : IsCompact S
+hSD : S ⊆ movingPointAnnulus C σ hSmooth D
+B : ℂ → ℂ
+hB : ContinuousOn B S
+q : ℂ
+hq : q ∈ ball D.center (D.radius / 4)
+U : Set ℂ := ball D.center (D.radius / 4)
+w z : ℂ
+hw : w ∈ U
+hz : z ∈ S
+hw' : ‖w - D.center‖ < D.radius / 4
+hz' : z ∈ {z | D.radius / 2 < ‖z - D.center‖}
+ht : ‖z - D.center‖ ≤ ‖z - w‖ + ‖w - D.center‖
+a✝ : ‖z - w‖ ≤ D.radius / 4
+⊢ False
+failed
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorCutoff source 066db7624ea8ce8c7bcf8e50886bd8c1f6dcb0c6913a50fd90e1142e591f30be ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorCutoff.lean:137:43: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  hz
+has type
+  (𝓝 z).1 {x | (fun x => (movingDivisorCutoff r hr) x = 1) x}
+which does not have the necessary form.
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorSupportedSerre source a1e1cd164173d55fc197392a5bd95cf107ed725f94d6690d20e9bffe5eb6fde1 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorSupportedSerre.lean:62:6: error: No goals to be solved
+RequestProject/Archimedean/ThetaFamily/MovingDivisorSupportedSerre.lean:79:76: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorSupportedSerre source 9913b4d81d752974fbc6bb77dc960bae237a116eedbfb6a164eeeaff46566978 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorSupportedSerre.lean:78:76: error: Type mismatch
+  Eq.symm (hfun w)
+has type
+  (↑Real.pi)⁻¹ * ∫ (z : ℂ) in S, B z * AbelChartDisk.movingPointLogTransition C σ hSmooth D w z =
+    movingDivisorSerreIntegral r hr f w
+but is expected to have type
+  movingDivisorSerreIntegral r hr f w =
+    (fun y =>
+        (↑Real.pi)⁻¹ *
+          ∫ (z : ℂ) in movingDivisorCutoffDbarSupport r hr,
+            B z * AbelChartDisk.movingPointLogTransition C σ hSmooth D y z)
+      w
+
+=== RequestProject.Archimedean.ThetaFamily.MovingDivisorSerreAbelPrimitive source 4a3a0913d42d96812d340f1e37a4899923c92a250b196ecc44bbf114dd73c0a3 ===
+RequestProject/Archimedean/ThetaFamily/MovingDivisorSerreAbelPrimitive.lean:41:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (ComplexRationalPoint C σ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

@@ -1,0 +1,42 @@
+{
+  "module": "FaltingsRRAddedEquationZeroExtBoundary",
+  "source_sha256": "803ff2fa71b150cc7d92e58002e6f661f733e1fb2ff1220898ccb142e9917c45",
+  "publication_path": "verification/faltings-rr-20261021/isolated/803ff2fa71b1/FaltingsRRAddedEquationZeroExtBoundary.lean",
+  "source_bytes": 3493,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "f9218c155175ad90aca42eed8bcbc3f81724370e2a64c8fd8ede36816ad02604",
+    "original_log_sha256": "3d08218e5c4300c6e2c8e32190b834051bbdade45dd781fe55ef2c2059cd786b",
+    "portable_log": "verification/faltings-rr-20261021/logs/3d08218e5c4300c6e2c8e32190b834051bbdade45dd781fe55ef2c2059cd786b.log",
+    "portable_log_sha256": "3d08218e5c4300c6e2c8e32190b834051bbdade45dd781fe55ef2c2059cd786b",
+    "compiler_source_argument": "FaltingsRRAddedEquationZeroExtBoundary.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.cartierTopExtGenerator_boundary_zero",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 2
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Codimension-zero version of the same actual one-step Ext boundary, covering the ambient P1 case.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+  "imports": [
+    "FaltingsRRAddedEquationCartierClass",
+    "RequestProject.SerreLambda.RegularSequenceTopExt",
+    "RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

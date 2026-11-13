@@ -1,4 +1,5 @@
 import RequestProject.Deligne.ChartNu
+import Mathlib.RingTheory.Localization.NormTrace
 
 /-!
 # A06 M10e: the global trace pairing and its local comparison

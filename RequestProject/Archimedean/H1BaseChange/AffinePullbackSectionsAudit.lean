@@ -1,0 +1,29 @@
+import RequestProject.Archimedean.H1BaseChange.AffinePullbackSections
+import RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+open ArithCoh.Archimedean.H1BaseChange
+#print axioms affinePullbackTildeSectionsIso
+#print axioms affinePullbackTildeSectionsIso_unit
+#print axioms affinePullbackSectionsIso
+#print axioms affinePullbackSectionsUnit
+#print axioms affinePullbackSectionsIso_unit
+#print axioms affinePullbackSectionsIso_one_tmul
+#print axioms affineChartTensorIso_hom_left
+#print axioms affineChartTensorIso_hom_right
+#print axioms affineChartTensorSectionRingEquiv
+#print axioms affineChartTensorSectionRingEquiv_includeLeft
+#print axioms affineChartTensorSectionRingEquiv_includeRight
+#print axioms affineChartTensorSectionRingEquiv_tmul
+#print axioms affineChartTensorSectionAlgEquiv
+#print axioms affineSectionRestrictionAlgHom
+#print axioms affineChartTensorRestriction
+#print axioms affineChartTensorRestriction_tmul
+#print axioms affineChartTensorSectionRingEquiv_restrict
+#check @affinePullbackSectionsIso
+#check @affinePullbackSectionsIso_unit
+#check @affinePullbackSectionsIso_one_tmul
+#check @affineChartTensorSectionAlgEquiv
+#check @affineChartTensorSectionRingEquiv_tmul
+#check @affineChartTensorSectionRingEquiv_restrict

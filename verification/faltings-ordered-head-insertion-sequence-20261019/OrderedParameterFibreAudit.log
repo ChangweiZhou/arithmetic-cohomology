@@ -1,0 +1,132 @@
+@ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (b :
+                AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left) →
+              CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+                  CategoryTheory.CategoryStruct.id
+                    (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                Fin r → ArithCoh.Archimedean.ComplexRationalPoint C σ
+'ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedFibreMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (b :
+                AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left) →
+              CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+                  CategoryTheory.CategoryStruct.id
+                    (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                (ArithCoh.Archimedean.complexFibre C σ ⟶ ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ r)
+'ArithCoh.Archimedean.ThetaFamily.orderedFibreMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedFibreMap_first : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+  (b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ r b hb)
+      (CategoryTheory.Limits.pullback.fst (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom) =
+    CategoryTheory.CategoryStruct.id (ArithCoh.Archimedean.complexFibre C σ)
+'ArithCoh.Archimedean.ThetaFamily.orderedFibreMap_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedFibreMap_projection : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+  (b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ r b hb)
+      (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreMap C σ) b
+'ArithCoh.Archimedean.ThetaFamily.orderedFibreMap_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+  (b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+  (i : Fin r),
+  CategoryTheory.CategoryStruct.comp (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ r b hb i))
+      (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ r b hb) =
+    CategoryTheory.CategoryStruct.comp b
+      (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ r i)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ r i))
+'ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph_isPullback : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+  (b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+  (i : Fin r),
+  CategoryTheory.IsPullback (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ r b hb i)) b
+    (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ r b hb)
+    (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ r i)
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ r i))
+'ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph_isPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (b :
+                AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left) →
+              CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+                  CategoryTheory.CategoryStruct.id
+                    (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                Fin r → ArithCoh.Archimedean.ComplexRationalPoint C σ :=
+fun {K : Type} [Field K] [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+    (b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left)
+    (hb :
+      CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+        CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+    (i : Fin r) =>
+  ⟨CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ r i),
+    ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint._proof_1 C σ r b hb i⟩
+def ArithCoh.Archimedean.ThetaFamily.orderedFibreMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (b :
+                AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left) →
+              CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+                  CategoryTheory.CategoryStruct.id
+                    (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                (ArithCoh.Archimedean.complexFibre C σ ⟶ ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ r) :=
+fun {K : Type} [Field K] [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+    (b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).left)
+    (hb :
+      CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ r).hom =
+        CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })) =>
+  CategoryTheory.Limits.pullback.lift (CategoryTheory.CategoryStruct.id (ArithCoh.Archimedean.complexFibre C σ))
+    (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.complexFibreMap C σ) b)
+    (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap._proof_1 C σ r b hb)

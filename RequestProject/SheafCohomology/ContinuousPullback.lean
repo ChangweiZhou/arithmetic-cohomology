@@ -1,10 +1,20 @@
 module
 
+-- Port note (M4/G05 session, 2026-10-31): the only change is three added imports,
+--   Mathlib.CategoryTheory.Sites.LeftExact, Mathlib.Algebra.Category.Grp.FilteredColimits,
+--   Mathlib.Algebra.Category.Grp.Limits.
+-- They supply `HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat` (and hence
+-- `IsRightAdjoint` of `sheafPushforwardContinuous`), which the Mathlib 4.28 imports above no
+-- longer provide transitively. No statement, definition or proof was changed.
+
 public import RequestProject.SheafCohomology.H0Sections
 public import Mathlib.Topology.Sheaves.Functors
 public import Mathlib.CategoryTheory.Sites.Abelian
 public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
 public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
+public import Mathlib.CategoryTheory.Sites.LeftExact
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import Mathlib.Algebra.Category.Grp.Limits
 
 /-!
 # Actual continuous inverse image and derived sheaf cohomology

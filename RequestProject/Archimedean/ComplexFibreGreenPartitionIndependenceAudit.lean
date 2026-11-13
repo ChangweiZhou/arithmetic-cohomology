@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreGreenPartitionIndependence
+
+/-! Axiom audit for `ComplexFibreGreenPartitionIndependence` (roadmap M5(g)). -/
+
+#print axioms ArithCoh.Archimedean.arakelovGlobalAreaMeasure_partition_independent
+#print axioms ArithCoh.Archimedean.arakelovSmoothScalar_eq_zero_of_faltingsLaplacian
+#print axioms ArithCoh.Archimedean.arakelovCutoffNegLogMean_partition_independent
+#print axioms ArithCoh.Archimedean.arakelovCanonicalLogMeanZeroForcing_partition_independent
+#print axioms ArithCoh.Archimedean.arakelovChosenLogSmoothCorrection_partition_independent
+#print axioms ArithCoh.Archimedean.arakelovLogRegularPart_partition_independent
+#print axioms ArithCoh.Archimedean.arakelovNormalizedLogPotential_partition_independent
+#print axioms ArithCoh.Archimedean.arakelovMultiplicativeGreen_partition_independent

@@ -1,0 +1,109 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 459,
+  "module": "FaltingsRROriginalSupportH0SectionsApplyCheck",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "793f7850cd65da60088026dff1afded53e81fde88bc2f7a00b412f58e9385a8d",
+  "original_receipt_bytes": 3070,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current459/FaltingsRROriginalSupportH0SectionsApplyCheck.lean",
+    "sha256": "9496356a4e01ac6c5f4004ba4820a87bc5db50e1cdffbac5f31ec13f4187e791",
+    "bytes": 963
+  },
+  "compiled_source_sha256": "9496356a4e01ac6c5f4004ba4820a87bc5db50e1cdffbac5f31ec13f4187e791",
+  "compiled_source_bytes": 963,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:03:54.472915+00:00",
+  "finished_utc": "2026-10-24T13:03:58.932477+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 4.459,
+  "peak_child_rss_kib": 3801988,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalQuotientH0Construction07Check",
+      "artifact_sha256": "2a47e68e6a0e943366f5a078623a53e1fbee3ad7a06fdc5547b1b5f8b778bf98"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalSupportH0SectionsApplyCheck",
+      "artifact_kind": "olean",
+      "sha256": "929f998ff1fe98f1c43b1a32d4e7c63f7d68917dcb6950a5018081ab2acda802",
+      "bytes": 141680,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      461,
+      459
+    ],
+    [
+      469,
+      468,
+      459
+    ],
+    [
+      478,
+      472,
+      468,
+      459
+    ],
+    [
+      481,
+      479,
+      474,
+      473,
+      472,
+      468,
+      459
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "e5eeaf881bee64c30444b24d4c4969d7b48ab0c9f5390b4f91b51453c9430698",
+    "full_original_log_bytes": 194,
+    "full_original_log_lines": 3,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 3,
+        "exact_text": "'_private.FaltingsRROriginalSupportH0SectionsApplyCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalSupportH0Sections_apply' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsRROriginalSupportH0SectionsApplyCheck.0.ArithCoh.Faltings.RiemannRochConstruction.originalSupportH0Sections_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 1,
+      "end_line_1based": 3
+    }
+  ],
+  "named_axiom_target_count": 1,
+  "all_recorded_axioms_standard": true
+}

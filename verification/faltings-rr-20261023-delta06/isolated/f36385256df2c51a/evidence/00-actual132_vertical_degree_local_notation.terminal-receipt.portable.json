@@ -1,0 +1,53 @@
+{
+  "module": "FaltingsRRVerticalNativeDegreeTensor",
+  "source": "<temporary-check>/faltings-vertical-native-degree-local-notation02-20261022/source/FaltingsRRVerticalNativeDegreeTensor.lean",
+  "source_sha256": "f36385256df2c51a6190e13dfe03a47456588d28e879891bdf4ba7078e865422",
+  "source_root": "<temporary-check>/faltings-vertical-native-degree-local-notation02-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeTensor.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualVerticalGeometricDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalGeometricDegree.olean",
+      "sha256": "3cb38d5c5aa5ba78112af483ed16f7935da925b20b83a40e7f3e7219fcf5bbb4"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/PullbackLocalFramesCore.olean",
+      "sha256": "5428f95b481b16d2c61caefd185737a187c7fa7e928e7b6e67cdd89c772393f8"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Literal native vertical degree tensor consumer; reuse existing V/v/hx local notations directly, removing three identical invalid-pattern let bindings only.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeTensor.olean",
+    "FaltingsRRVerticalNativeDegreeTensor.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:09:47.831837+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 6.798,
+  "finished_utc": "2026-10-22T18:09:54.630320+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeTensor.olean",
+      "sha256": "8ddf677917525a603da5186a44f5a6cf010706966888f7006ba1230a0bd55843",
+      "bytes": 1158680
+    }
+  ]
+}

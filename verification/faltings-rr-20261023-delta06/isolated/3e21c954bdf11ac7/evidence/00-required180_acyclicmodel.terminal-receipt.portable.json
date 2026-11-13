@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.DRR.AcyclicModel",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/AcyclicModel.lean",
+  "source_sha256": "3e21c954bdf11ac7a30a43b88848efcc2c43ece1c3dfe36d2cda0034519a2a19",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/AcyclicModel.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRow",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean",
+      "sha256": "fe6ca535dab95bfbd6ca0612e867dcbaffe427ca298617d4f43dd1f82b58a56b"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.Tensor",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/Tensor.olean",
+      "sha256": "82696e243fb3c73f1016e75c8d5bc52cd4c0820edd4868c2a395fd13328675ff"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelDeterminant.olean",
+      "sha256": "e243e18528581c6d4c744fe0fa87ec8b3aaf80717060a0134b66419302a5d0e7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionUnitPoint -> FaltingsRRActualArithmeticQuotientPoint -> FaltingsRRActualCompatibleQuotientCoordinate -> RequestProject.DRR.InsertionMaps.ExtensionDeterminant -> RequestProject.DRR.InsertionMaps.ExtensionSequence -> RequestProject.DRR.InsertionMaps.ExtensionModelQuasiIso -> RequestProject.DRR.InsertionMaps.ExtensionModel -> RequestProject.DRR.AcyclicModel",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/AcyclicModel.olean",
+    "RequestProject/DRR/AcyclicModel.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:38:05.498263+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 5.323,
+  "finished_utc": "2026-10-22T16:38:10.821506+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/AcyclicModel.olean.private",
+      "sha256": "347a2efbc8859cdcb933827b8818a12f5d9b6879759126d4cda36f3bf67bd5e4",
+      "bytes": 221408
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/AcyclicModel.olean.server",
+      "sha256": "392b7e6f6cb22c668bad384dacbedefd4b6a65289c7acc7031ceff76b58dab57",
+      "bytes": 7016
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/AcyclicModel.olean",
+      "sha256": "d04d9ef8140f324dbc14482c3afd70d7d1cb421dab4e5cf18e4d035603e2e391",
+      "bytes": 288368
+    }
+  ]
+}

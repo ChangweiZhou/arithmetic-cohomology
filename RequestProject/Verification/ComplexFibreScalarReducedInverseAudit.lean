@@ -1,0 +1,26 @@
+import RequestProject.Archimedean.ComplexFibreScalarReducedInverse
+
+/-! Direct trust audit of compact complement inversion and actual scalar graph action. -/
+
+#print axioms ArithCoh.Archimedean.compactResolvent_range_defect
+#print axioms ArithCoh.Archimedean.compactResolvent_defect_mem_complement
+#print axioms ArithCoh.Archimedean.compactResolvent_preserves_complement
+#print axioms ArithCoh.Archimedean.compactResolventDefectOnComplement_bijective
+#print axioms ArithCoh.Archimedean.compactResolventDefectEquiv
+#print axioms ArithCoh.Archimedean.compactResolventDefectEquiv_apply
+#print axioms ArithCoh.Archimedean.compactSelfAdjointReducedInverse
+#print axioms ArithCoh.Archimedean.compactSelfAdjointReducedInverse_defect
+#print axioms ArithCoh.Archimedean.compactSelfAdjointReducedInverse_resolvent
+#print axioms ArithCoh.Archimedean.compactSelfAdjointReducedInverse_unique
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveKernel_mem
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveKernel_eq_resolventKernel
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveKernel_isClosed
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveKernelComplement_eq
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedComplementEquiv
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedInverse
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedInverse_resolvent
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedInverse_mem_positiveGraph
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedInverse_mem_positiveDomain
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedInverse_positive_apply
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedInverse_unique
+#print axioms ArithCoh.Archimedean.complexFibreScalarReducedInverse_existsUnique

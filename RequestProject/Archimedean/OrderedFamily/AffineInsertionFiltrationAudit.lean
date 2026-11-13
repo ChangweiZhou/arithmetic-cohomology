@@ -1,0 +1,16 @@
+import RequestProject.Archimedean.OrderedFamily.PushforwardInsertionFiltration
+set_option pp.universes false
+set_option pp.explicit false
+set_option pp.deepTerms true
+set_option pp.proofs true
+set_option pp.maxSteps 100000
+#print axioms ArithCoh.DRR.Divisor.restrictQuot_H1_subsingleton_on
+#print axioms ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton_on
+#print axioms ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton_over_affine
+#print axioms ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_g_surjective
+#print axioms ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_shortExact
+#print axioms ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_leftIso
+#print axioms ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_left_locallyRankOne
+#check @ArithCoh.DRR.Divisor.insertionCokernel_H1_subsingleton_over_affine
+#check @ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_shortExact
+#check @ArithCoh.DRR.Divisor.pushforwardInsertionFiltration_leftIso

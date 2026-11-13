@@ -1,0 +1,79 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalHeadCoherenceAudit",
+  "source": "<temporary-check>/faltings-vertical-head-coherence-audit45-uncompiled-20261023/source/FaltingsRRVerticalHeadCoherenceAudit.lean",
+  "source_sha256": "5d5c9becdfedc667c4a9845e2d6e57de702e962e2f4b5c95757060afed065de0",
+  "source_root": "<temporary-check>/faltings-vertical-head-coherence-audit45-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-head-coherence-audit45-uncompiled-20261023/environment.json",
+  "environment_sha256": "1afaa5797e7baffd45c061a74f2b8b99dd8670e0a3187d987bb429d78110eaf7",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadCoherenceAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalHeadCoherence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadCoherence.olean",
+      "sha256": "c1b8614920bf444baaef86c5533d3aec4c8ee68733e365c47df40f7243630b21",
+      "source": "<temporary-check>/faltings-vertical-head-coherence-split47-uncompiled-20261023/source/FaltingsRRVerticalHeadCoherence.lean",
+      "source_sha256": "7e6df2d87ad7fda43ff2b43d111d5636d256124fe80582622e64c3ba0924f32b",
+      "pending_job": "<temporary-check>/faltings-vertical-power-signature49-uncompiled-20261023/03-FaltingsRRVerticalHeadCoherence.JOB.json",
+      "pending_job_sha256": "a68f919376e49a9207633689c819e79169e26cb3ac12433120f5afc0b7b572b4",
+      "binding": "BIND_SUCCESSFUL_EXACT_CANCELLATION_CONTINUATION_BEFORE_EXECUTION",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual462_vertical_cancellation_coherence/receipt.json",
+      "binding_receipt_sha256": "975f8060f58fd20051c8722396f1b0c1e48ef8c956ed7c2429805a07b0520a5e",
+      "binding_source_sha256": "7e6df2d87ad7fda43ff2b43d111d5636d256124fe80582622e64c3ba0924f32b"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalHeadCoherence"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "PRIMARY88_ACCEPTED_THEN_CENTRAL_SOLE_COMPILER_ONLY",
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_assoc",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_unit",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso_zero",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso_succ",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalConsPullbackIso_eq_power",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation_complex"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation_complex",
+  "reason": "Requested original associator/unit/power/cons/cancellation full-type and fatal transitive standard-only audit; covers exact endpoints used by signed-step94 and power95. No production source edit.",
+  "predecessor_job": "<temporary-check>/faltings-vertical-head-coherence-audit45-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "ad65710f19f5c4c8343396864bed5e632c9ffbf1fce1755145da3ae7f2f0c4a4",
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalHeadCoherence"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadCoherenceAudit.olean",
+    "FaltingsRRVerticalHeadCoherenceAudit.lean"
+  ],
+  "started_utc": "2026-10-23T09:07:14.256043+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3448988,
+  "elapsed_seconds": 45.89,
+  "finished_utc": "2026-10-23T09:08:00.145907+00:00",
+  "log_sha256": "103fae3820b49951f2827a78b170e373a85ee9956de0c8d7dec23071fe63605e",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalHeadCoherenceAudit.olean",
+      "sha256": "44f166d97a606a5df2ee0fe198e60488a463238d3cd31288412a04c8b43ba5a1",
+      "bytes": 40056
+    }
+  ]
+}

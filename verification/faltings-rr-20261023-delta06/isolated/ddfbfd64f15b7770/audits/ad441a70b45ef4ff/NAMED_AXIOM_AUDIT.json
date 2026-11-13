@@ -1,0 +1,43 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/audits/ad441a70b45ef4ff/FaltingsRRActualBoundaryFlagHaarAudit.lean",
+  "verified_source_sha256": "ad441a70b45ef4ff00d8c8c979618e5b12048f72b15cab68ff4ddcf5d3b543f5",
+  "published_source_sha256": "ad441a70b45ef4ff00d8c8c979618e5b12048f72b15cab68ff4ddcf5d3b543f5",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual226_boundary_flag_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "ad441a70b45ef4ff00d8c8c979618e5b12048f72b15cab68ff4ddcf5d3b543f5",
+      "compiled_log_sha256": "e504fe3bd5be5a951a2b4bb359bc2d24feadd3c0f2defb1a6cc935d45528fe7b",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.carrierHaar_det",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.carrierHaar_det' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "receipt_id": "actual226_boundary_flag_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "ad441a70b45ef4ff00d8c8c979618e5b12048f72b15cab68ff4ddcf5d3b543f5",
+      "compiled_log_sha256": "e504fe3bd5be5a951a2b4bb359bc2d24feadd3c0f2defb1a6cc935d45528fe7b",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.actualMap_card_coker_eq_norm_ratio",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.actualMap_card_coker_eq_norm_ratio' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "ddfbfd64f15b77706de51ca5ef6d980198c2a4ba8dad7bd640f2463556615c6a",
+    "primary_module": "FaltingsRRActualBoundaryFlagHaar",
+    "imported_primary_artifact_sha256": "d2c2d14dc1ed5d38f5dd867e20899786e0cd4067cef252f0d120a13481be747c"
+  },
+  "separate_audits_attached_to_this_primary": []
+}

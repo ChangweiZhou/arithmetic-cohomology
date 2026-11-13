@@ -1,0 +1,127 @@
+{
+  "representation": "ADDITIVE_PORTABLE_HISTORICAL_QUALIFICATION_DISCLOSURE",
+  "baseline_commit": "7ee736e70c3ffb399057ec0e804150a4bbdbc36e",
+  "baseline_tree": "73c805b628e77b885957054cde11a010ed02fad3",
+  "mathematical_cutoff_changed": false,
+  "previous_qualification_or_sources_modified": false,
+  "producer_run": 293,
+  "required_audit_run": 294,
+  "original_qualification_manifest_sha256": "bb2ed2295583d4e4a9ba3b62afb055a80f0d5e84f5c073e44efaecfd752fe08e",
+  "original_producer_receipt_sha256": "93279da136c25ff0be2ea3bb03944e6000e7dc1b085e830501eb679014ab5df2",
+  "full_original_producer_log_sha256": "ccd8c96a84ec71dbe7e5be312303cd6b8af1af974194dee23fe6c8c32f5dc33b",
+  "full_original_producer_log_bytes": 77555,
+  "previous_cutoff294_packet_already_disclosed_exact_diagnostics": false,
+  "prior_publication_review_scope": "All exact files in the frozen verified v3 current294 expected map were checked; no PANIC or SymbolFrequency diagnostic disclosure was present.",
+  "prior_frozen_expected_map_sha256": "75120e8e7cebad0d533d3d64ec92b5d1a12ea7b4590faa7df75d4403eff000da",
+  "exact_path_free_log_spans": [
+    {
+      "start_line_1based": 558,
+      "end_line_1based": 561,
+      "exact_text": "PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)\nbacktrace:\n"
+    },
+    {
+      "start_line_1based": 662,
+      "end_line_1based": 665,
+      "exact_text": "PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)\nbacktrace:\n"
+    },
+    {
+      "start_line_1based": 766,
+      "end_line_1based": 766,
+      "exact_text": "POINT_WRITER_LIFETIME ORDINARY_WRITE_MODULE RETURNED elapsed_ms=282 output_exists=true\n"
+    }
+  ],
+  "private_stack_trace_paths": "Omitted publicly. The complete unchanged original log remains locally preserved; these exact excerpts are not a full transcript.",
+  "observed_outcome": "Two LibrarySuggestions.SymbolFrequency heartbeat-timeout PANIC diagnostics occurred during the official writer call. The writer subsequently returned output_exists=true, producer293 exited0, and the unchanged required importing audit294 exited0. The run is not described as warning-free.",
+  "unchanged_audit294": {
+    "original_receipt_sha256": "33dc8cc98e94035959066217df7d83112761a7fc4ea0a31df6022f51a40ee338",
+    "original_source_sha256": "1ad1e36092c3b8a3fe1e5740f7b521b85bb3c238581f23175c66870d39f7852b",
+    "full_original_log_sha256": "7b326fc753595f55c43e880bc0b5d76b16b345d3e81a17ef63c91189720fd879",
+    "exit_code": 0,
+    "exact_imported_primary_artifact_sha256": "1187f615cb5f4cce5b9873902f5ce80eaa8260f39237169c63322dfa9c43f7ae",
+    "audit_output_artifact_sha256": "36c61df7d606a0f1a3cd54c98849c22e4a92a0f90cac5d22881e78d988992b69",
+    "named_fatal_gate_results": [
+      {
+        "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda_contraction",
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      {
+        "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv_cohomology",
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      {
+        "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv_cohomologyCoordinate",
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      }
+    ],
+    "promotion_unchanged": true
+  },
+  "installed_source_interpretation": {
+    "basis": "Source-derived control-flow/type behavior only; not inspection of the serialized suggestion-extension payload.",
+    "statement": "Both suggestion exporters unconditionally invoke unsafeRunMetaM. On Except.error its helper invokes panic, which prints and returns the inhabited default; the Array result defaults to an empty array. Thus this error path returns default premise-selection metadata. mkModuleData collects theorem/proof constants separately from extension entries. This is not a claim that serialized metadata payloads were inspected.",
+    "source_evidence": [
+      {
+        "installed_source_file": "Lean/LibrarySuggestions/SymbolFrequency.lean",
+        "whole_source_sha256": "943be6cce09e9e3118c3bc801259ea8de30beb0e44df6671c1f667b51df4eb5d",
+        "lines_1based_inclusive": [
+          72,
+          95
+        ],
+        "role": "unsafeRunMetaM error-to-panic helper and unconditional symbol-frequency exporter"
+      },
+      {
+        "installed_source_file": "Lean/LibrarySuggestions/SineQuaNon.lean",
+        "whole_source_sha256": "268bb0d346174e0a83909966f58d12c77527f26de776e917e239f0adeb3c6711",
+        "lines_1based_inclusive": [
+          104,
+          113
+        ],
+        "role": "unconditional premise-selection exporter through the same helper"
+      },
+      {
+        "installed_source_file": "Init/Prelude.lean",
+        "whole_source_sha256": "a0efd932d2342866f50db69f934022943e78cd87aa6153ce6f117b71e4d6c873",
+        "lines_1based_inclusive": [
+          3643,
+          3658
+        ],
+        "role": "panic prints a diagnostic and returns the inhabited default without terminating execution"
+      },
+      {
+        "installed_source_file": "Init/Data/Array/Basic.lean",
+        "whole_source_sha256": "8d28d4e879a99a88d4891585f146bb4db22ded422efeb71b9f65107a7ec68432",
+        "lines_1based_inclusive": [
+          259,
+          261
+        ],
+        "role": "Array inhabited default is the empty array"
+      },
+      {
+        "installed_source_file": "Lean/Environment.lean",
+        "whole_source_sha256": "0ac92d7ac0c5f580814efbe1cb4172a6e8aa78381c487f97385ecd625eeae43d",
+        "lines_1based_inclusive": [
+          1779,
+          1809
+        ],
+        "role": "mkModuleData collects extension entries and kernel constants separately"
+      }
+    ],
+    "no_supported_disable_option_claim": "No supported installed option was identified to disable only these exporters.",
+    "normal_cli_delay_cause": "Not proved."
+  },
+  "unchanged_scope": "The three original point-coordinate declarations retain their previously qualified artifact and standard-only importing audit. This addendum proves no new theorem and does not close originalArithmeticInsertion_point, full horizontal increment, vertical chi successor, I04 or final RR.",
+  "raw_receipts_environments_executable_producer_published": false,
+  "compiled_artifacts_published": false,
+  "source_or_proof_edits": false
+}

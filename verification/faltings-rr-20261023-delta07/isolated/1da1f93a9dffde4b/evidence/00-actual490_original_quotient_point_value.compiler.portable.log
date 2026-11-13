@@ -1,0 +1,14 @@
+BEGIN EXACT ORIGINAL COMPOSED POINT EQUALITY VALUE
+EXACT ORIGINAL COMPOSED POINT EQUALITY DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientPointEquality : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  (p q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C)
+  (z : ↥(ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting✝ C p q)),
+  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝ C q)
+      ((pullback.snd (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝¹ C p)
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeImmersion✝² C q))
+        z) =
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeetingImmersion✝ C p q) z
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeMeeting_surfaceQuotientPointEquality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

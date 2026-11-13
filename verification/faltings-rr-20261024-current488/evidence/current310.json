@@ -1,0 +1,114 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 310,
+  "module": "FaltingsRRHorizontalDeterminantDataPullbackAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "3e369ff429c2226eb955184e2834aebb72e541f3a21e484da354c983ce3e8631",
+  "original_receipt_bytes": 2662,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current310/FaltingsRRHorizontalDeterminantDataPullbackAudit.lean",
+    "sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+    "bytes": 855
+  },
+  "compiled_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+  "compiled_source_bytes": 855,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T09:50:07.131268+00:00",
+  "finished_utc": "2026-10-24T09:50:10.267113+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.136,
+  "peak_child_rss_kib": 2985900,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.DeterminantDataPullback",
+      "artifact_sha256": "c0dba0f1e7fed2b564ab758f66506cbe52cb61ab6494e8072bbcd9e7659cd6f5"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRHorizontalDeterminantDataPullbackAudit",
+      "artifact_kind": "olean",
+      "sha256": "b7d8c341697da3bec077b74f1ea25ea1746b4a0367b2375b0f7deafe9a12aac7",
+      "bytes": 38896,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "f0ffa2ea1cc8c5f84d448789a4668af0a6dad272fc30cb9684fadba3113ce320",
+    "full_original_log_bytes": 1744,
+    "full_original_log_lines": 24,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 14,
+        "end_line_1based": 14,
+        "exact_text": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 19,
+        "end_line_1based": 19,
+        "exact_text": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 24,
+        "end_line_1based": 24,
+        "exact_text": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 14,
+      "end_line_1based": 14
+    },
+    {
+      "name": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 19,
+      "end_line_1based": 19
+    },
+    {
+      "name": "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 24,
+      "end_line_1based": 24
+    }
+  ],
+  "named_axiom_target_count": 3,
+  "all_recorded_axioms_standard": true
+}

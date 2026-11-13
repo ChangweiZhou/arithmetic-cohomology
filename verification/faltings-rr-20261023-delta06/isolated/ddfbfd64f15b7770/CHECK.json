@@ -1,0 +1,114 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRActualBoundaryFlagHaar",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/FaltingsRRActualBoundaryFlagHaar.lean",
+  "primary_source_sha256": "0eabb50505a5ceb4ce18577db8859313b5a4774087d91bb93d330425c3a41fa7",
+  "compiled_original_source_sha256": "ddfbfd64f15b77706de51ca5ef6d980198c2a4ba8dad7bd640f2463556615c6a",
+  "source_bytes": 67652,
+  "compiled_original_source_bytes": 67677,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Only final numerical cancellation: explicitly normalize the RHS ofBasis determinant data to the identical local pM/pN aliases in the existing change step, then retain hz and latticeNorm_ne_zero in field_simp with ring for any polynomial remainder. Local hc and every map, lattice, measure, statement, and previous proof are unchanged.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual225_boundary_flag_final_alias",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T00:30:28.139840+00:00",
+      "finished_utc": "2026-10-23T00:31:30.046284+00:00",
+      "elapsed_seconds": 61.906,
+      "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/FaltingsRRActualBoundaryFlagHaar.lean",
+      "verified_source_sha256": "ddfbfd64f15b77706de51ca5ef6d980198c2a4ba8dad7bd640f2463556615c6a",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "0eabb50505a5ceb4ce18577db8859313b5a4774087d91bb93d330425c3a41fa7",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/evidence/00-actual225_boundary_flag_final_alias.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "da11a8404b05edd16e978b7d980d8f966249d1be77f35a3eacec92b629178091",
+      "portable_receipt_sha256": "dc12bb1e15831c0c1ffa37ade39a924f7d666186c957dd881a3e4b6707b06dc9",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/evidence/00-actual225_boundary_flag_final_alias.compiler.portable.log",
+      "raw_compiler_log_sha256": "55fecc95510f61ad4d15de30b2bef4b1b2a1c3c679f7451646bfc2b7ba5521ea",
+      "portable_compiler_log_sha256": "55fecc95510f61ad4d15de30b2bef4b1b2a1c3c679f7451646bfc2b7ba5521ea",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "d2c2d14dc1ed5d38f5dd867e20899786e0cd4067cef252f0d120a13481be747c",
+          "bytes": 3424296
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "RequestProject.Faltings.OriginalSupportedQuotientHaarDeterminant",
+          "artifact_sha256": "06ede41578269c7d68fa71c793dee46bf651bd647fe0c7070acc3f93f18a195f",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        },
+        {
+          "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+          "artifact_sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c",
+          "source_sha256": null,
+          "receipt_id": null,
+          "binding": null
+        }
+      ],
+      "named_axiom_results": [],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "f0731f30b9d274c82c05ae8895c76868431caa5131e4eafc7f7113acdc1a6411",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "ad441a70b45ef4ff00d8c8c979618e5b12048f72b15cab68ff4ddcf5d3b543f5"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/FaltingsRRActualBoundaryFlagHaar.lean",
+    "compiled_original_source_sha256": "ddfbfd64f15b77706de51ca5ef6d980198c2a4ba8dad7bd640f2463556615c6a",
+    "published_source_sha256": "0eabb50505a5ceb4ce18577db8859313b5a4774087d91bb93d330425c3a41fa7",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta06/isolated/ddfbfd64f15b7770/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "f0eb47abef37d2e8cf3d419234688ef7e59d25029c3221e89376d4284a54701d",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "aef037b904c5aa53a017a839cc1235d0887d956159434b10dc8a47f34ef897ae",
+      "published_code_stream_sha256": "aef037b904c5aa53a017a839cc1235d0887d956159434b10dc8a47f34ef897ae",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 4,
+        "before_comment_sha256": "067b41988f218c57e759c9f80f7f9314e824eb42df9ae395c437a800161a0da7",
+        "after_comment_sha256": "409addc187fbabb75e3515199dec39c95b640773fcadefa034aa3da9f6071ad3",
+        "before_comment": "/- SOURCE ONLY / UNCOMPILED.\nCarrier-only generalization of the existing supported-Q coordinate-flag Haar\nproofs. The old geometric receiver is replaced solely by a finite projective\nO_K-module M and its retained determinant datum p. The coordinate flag,\nactual ideal images, integral projective sections, ideal frames, real\nJacobians, plain product Haar measure and all induction bodies are retained.\nThis gives the arithmetic norm readback needed for the literal boundary\ninclusion; it does not assert the vertical canonical correction.\n-/",
+        "after_comment": "/- \nCarrier-only generalization of the existing supported-Q coordinate-flag Haar\nproofs. The old geometric receiver is replaced solely by a finite projective\nO_K-module M and its retained determinant datum p. The coordinate flag,\nactual ideal images, integral projective sections, ideal frames, real\nJacobians, plain product Haar measure and all induction bodies are retained.\nThis gives the arithmetic norm readback needed for the literal boundary\ninclusion; it does not assert the vertical canonical correction.\n-/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

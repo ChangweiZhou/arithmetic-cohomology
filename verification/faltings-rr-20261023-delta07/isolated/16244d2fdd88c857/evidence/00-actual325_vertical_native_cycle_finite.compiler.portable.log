@@ -1,0 +1,14 @@
+BEGIN FaltingsRRVerticalPrimeCycleFinite.actualRRNativeVerticalPrimeCycle_isFinite
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycle_isFinite : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K),
+  (∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+    ∀ (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥)
+      (q : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C),
+      p ≠ q →
+        IsFinite
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycleInclusion✝ C p hp q ≫
+            originalVerticalComponentToResidueField C p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeVerticalPrimeCycle_isFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

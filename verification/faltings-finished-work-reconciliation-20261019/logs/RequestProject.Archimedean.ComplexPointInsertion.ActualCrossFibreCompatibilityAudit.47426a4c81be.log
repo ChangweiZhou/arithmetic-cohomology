@@ -1,0 +1,19 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.crossH0_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.crossH0_fibre : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [hExtX :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules)
+  (x :
+    ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+      (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0),
+  (ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientH0FibreEquiv C σ p N)
+      ((ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ p q hne N) x) =
+    (ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.fibreCrossMap C σ p q N)
+      ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientH0FibreEquiv C σ p
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+        x)

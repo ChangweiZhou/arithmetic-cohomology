@@ -1,0 +1,63 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "b78e8bac5aa172328f913ef7a3b55a47ad383ec7c8f9247f6d762ebfb42b18b2",
+  "original_receipt_bytes": 3517,
+  "module": "RequestProject.Faltings.ActualArithmeticChiTorsion",
+  "original_source_sha256": "723b8c4c56c797ca42e482cff999da4146bd54c4fb561d188e9a6bc532eca3db",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:06:26.344295+00:00",
+  "finished_utc": "2026-10-23T23:06:29.231685+00:00",
+  "elapsed_seconds": 2.887,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "Mathlib.Algebra.Module.Torsion.Basic",
+      "artifact_sha256": "04eadca348aa402a2d24ec6b1c1baf6216c175c3e8d102806d555df516358756"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Quotient.Basic",
+      "artifact_sha256": "d5267519449b25bb4d46d6eae3884d7e001c73a9dfc8519b0c3b925dddbd8d55"
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Finite",
+      "artifact_sha256": "7c95d342957a7381229d806ece377b79255429bf22e725b66a2730622c3b3969"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiTorsion",
+      "artifact_format": ".server",
+      "sha256": "f4971c9de3c99a641b5b6abe85cb49a55bb99be9c6c5f69076bbdc853b388111",
+      "bytes": 7776
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiTorsion",
+      "artifact_format": ".private",
+      "sha256": "c5475703c002ee21b04696a9124e0c20c0bd5ed073fe5ad42cb4634451d60e62",
+      "bytes": 97168
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiTorsion",
+      "artifact_format": ".olean",
+      "sha256": "0b2d74545e74b45129bffae693cc23ce1c2c528e90e40309ee857d492643fe68",
+      "bytes": 176024
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

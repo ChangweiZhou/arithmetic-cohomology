@@ -1,0 +1,4 @@
+import RequestProject.RelativeCanonical.GeometricComplexPointFunctional
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFunctional
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFunctional_unit_square
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointFunctional_section

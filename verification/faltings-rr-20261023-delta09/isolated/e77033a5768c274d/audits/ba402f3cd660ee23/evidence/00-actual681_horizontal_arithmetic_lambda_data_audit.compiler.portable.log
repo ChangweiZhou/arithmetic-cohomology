@@ -1,0 +1,43 @@
+ARITHMETIC_LAMBDA_DATA AUDIT TYPE BEGIN ArithCoh.SerreLambda.integralDeterminantData
+ARITHMETIC_LAMBDA_DATA AUDIT TYPE RETURNED ArithCoh.SerreLambda.integralDeterminantData
+ARITHMETIC_LAMBDA_DATA AUDIT AXIOMS BEGIN ArithCoh.SerreLambda.integralDeterminantData
+ARITHMETIC_LAMBDA_DATA AUDIT AXIOMS RETURNED ArithCoh.SerreLambda.integralDeterminantData
+ARITHMETIC_LAMBDA_DATA AUDIT TYPE BEGIN ArithCoh.SerreLambda.arithmeticModelLambdaLine
+ARITHMETIC_LAMBDA_DATA AUDIT TYPE RETURNED ArithCoh.SerreLambda.arithmeticModelLambdaLine
+ARITHMETIC_LAMBDA_DATA AUDIT AXIOMS BEGIN ArithCoh.SerreLambda.arithmeticModelLambdaLine
+ARITHMETIC_LAMBDA_DATA AUDIT AXIOMS RETURNED ArithCoh.SerreLambda.arithmeticModelLambdaLine
+ARITHMETIC_LAMBDA_DATA AUDIT TYPE BEGIN ArithCoh.SerreLambda.arithmeticLambdaLine
+ARITHMETIC_LAMBDA_DATA AUDIT TYPE RETURNED ArithCoh.SerreLambda.arithmeticLambdaLine
+ARITHMETIC_LAMBDA_DATA AUDIT AXIOMS BEGIN ArithCoh.SerreLambda.arithmeticLambdaLine
+ARITHMETIC_LAMBDA_DATA AUDIT AXIOMS RETURNED ArithCoh.SerreLambda.arithmeticLambdaLine
+ArithCoh.SerreLambda.integralDeterminantData : (R : Type u_1) →
+  (K : Type u_2) →
+    (M : Type u_3) →
+      [inst : CommRing R] →
+        [IsDomain R] →
+          [IsDedekindDomain R] →
+            [inst_3 : Field K] →
+              [inst_4 : Algebra R K] →
+                [IsFractionRing R K] →
+                  [inst_6 : AddCommGroup M] →
+                    [inst_7 : _root_.Module R M] →
+                      [Module.Finite R M] → ArithCoh.SerreLambda.IntegralDeterminantData R K M
+ArithCoh.SerreLambda.integralDeterminantData: [propext, Quot.sound, Classical.choice]
+@ArithCoh.SerreLambda.arithmeticModelLambdaLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : ArithCoh.RelativeCanonical.LocallyRankOne L) →
+            ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+                (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P0 →
+              ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+                  (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).P1 →
+                Type
+ArithCoh.SerreLambda.arithmeticModelLambdaLine: [propext, Quot.sound, Classical.choice]
+@ArithCoh.SerreLambda.arithmeticLambdaLine : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) → ArithCoh.RelativeCanonical.LocallyRankOne L → Type
+ArithCoh.SerreLambda.arithmeticLambdaLine: [propext, Quot.sound, Classical.choice]

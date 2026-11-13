@@ -1,0 +1,35 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExteriorMap_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.map_range_eq_of_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_naturality : ∀ {A0 : Type u_1} {B0 : Type u_2}
+  {Q : Type u_3} {A1 : Type u_4} {B1 : Type u_5} {A0' : Type u_6} {B0' : Type u_7} {Q' : Type u_8} {A1' : Type u_9}
+  {B1' : Type u_10} [inst : AddCommGroup A0] [inst_1 : Module ℂ A0] [inst_2 : FiniteDimensional ℂ A0]
+  [inst_3 : AddCommGroup B0] [inst_4 : Module ℂ B0] [inst_5 : FiniteDimensional ℂ B0] [inst_6 : AddCommGroup Q]
+  [inst_7 : Module ℂ Q] [inst_8 : FiniteDimensional ℂ Q] [inst_9 : AddCommGroup A1] [inst_10 : Module ℂ A1]
+  [inst_11 : FiniteDimensional ℂ A1] [inst_12 : AddCommGroup B1] [inst_13 : Module ℂ B1]
+  [inst_14 : FiniteDimensional ℂ B1] [inst_15 : AddCommGroup A0'] [inst_16 : Module ℂ A0']
+  [inst_17 : FiniteDimensional ℂ A0'] [inst_18 : AddCommGroup B0'] [inst_19 : Module ℂ B0']
+  [inst_20 : FiniteDimensional ℂ B0'] [inst_21 : AddCommGroup Q'] [inst_22 : Module ℂ Q']
+  [inst_23 : FiniteDimensional ℂ Q'] [inst_24 : AddCommGroup A1'] [inst_25 : Module ℂ A1']
+  [inst_26 : FiniteDimensional ℂ A1'] [inst_27 : AddCommGroup B1'] [inst_28 : Module ℂ B1']
+  [inst_29 : FiniteDimensional ℂ B1'] (f : A0 →ₗ[ℂ] B0) (q : B0 →ₗ[ℂ] Q) (δ : Q →ₗ[ℂ] A1) (h : A1 →ₗ[ℂ] B1)
+  (f' : A0' →ₗ[ℂ] B0') (q' : B0' →ₗ[ℂ] Q') (δ' : Q' →ₗ[ℂ] A1') (h' : A1' →ₗ[ℂ] B1') (hf : Function.Injective ⇑f)
+  (hfq : Function.Exact ⋯ ⋯) (hqδ : ⋯), ⋯

@@ -1,0 +1,74 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "--signal=TERM",
+    "--kill-after=1s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=2",
+    "FaltingsOriginalConnectingDirectRow.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 13.675,
+  "source_sha256": "cb6bf5e7dee9998445ccb6069ec26baa435d09d3002944517c2e7c1d75b57a8b",
+  "owners": [
+    {
+      "module": "FaltingsRROriginalQuotientRowMorphism",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientRowMorphism.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalQuotientRowMorphism.olean",
+          "sha256": "a00dc1e87edbdd057236b4936a4eaac1a36129b5635b55213ccb95552d86550d"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsOriginalCoefficientHomNaturality",
+      "resolved": "<temporary-check>/faltings-original-coefficient-square-20261021/build/FaltingsOriginalCoefficientHomNaturality.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-original-coefficient-square-20261021/build/FaltingsOriginalCoefficientHomNaturality.olean",
+          "sha256": "562546a1082753495d6fd6c48ddeeae652e346daa8450592f30f11dd40bd90b5"
+        }
+      ]
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+          "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+        }
+      ]
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "resolved": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+      "files": [
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+          "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb"
+        },
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean.private",
+          "sha256": "6d9c886c8f5770307c56ebd82420beda3e281c36f70ab8afebc3026164c27faf"
+        },
+        {
+          "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean.server",
+          "sha256": "2b7577c9a8d5ce3d449828a5706eaec0877cb3b758f8ed7c59795fbaf4dbe7cf"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact original direct insertion row constructor and unchanged original coefficient composite, consuming accepted coefficient19 and restriction-unit naturality. No whole delta or kappa isomorphism claim.",
+  "artifact": null,
+  "log": "<temporary-check>/faltings-original-direct-row-application03-20261021/run-1792604703778594637/compiler.log",
+  "has_sorryAx": false,
+  "named_audit_printed": true
+}

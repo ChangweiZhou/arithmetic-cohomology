@@ -5,6 +5,9 @@ public import RequestProject.BaseLinear.SchemeActionCore
 public import RequestProject.BaseLinear.CechNaturalityCore
 public import Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory
 public import RequestProject.TwistGeneration.ModuleSheafBaseMapCore
+public import RequestProject.BaseLinear.ExtClassNaturalityCore
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.IntervalCases
 
 /-! Canonical base-ring linearity of the actual kernel cohomology sequence.
 The maps are Mathlib's actual `H'` and Ext connecting maps, upgraded using the

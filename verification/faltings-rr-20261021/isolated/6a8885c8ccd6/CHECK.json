@@ -1,0 +1,134 @@
+{
+  "module": "FaltingsRRInverseIdealIso",
+  "source_path": "verification/faltings-rr-20261021/isolated/6a8885c8ccd6/FaltingsRRInverseIdealIso.lean",
+  "source_sha256": "6a8885c8ccd6fb494d5140598e88160c9ebea42c25ffde368f2a8ca8eb2d1f18",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "e74fd3a3f2c815d6866d2cf401cfb7649fcddbb8d0c498e1a72a93d379044be4",
+  "compiler_log_sha256": "d016abda861afa20a4550ec015ea0989c73dd867a1b2ed832ed914dc27271ed4",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRInverseIdealIso.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSerreTargetMap_ideal_section",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticSerreTargetIdealKernelMap_comp_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticSerreTargetIdealKernelMap_isIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "_private.FaltingsRRInverseIdealIso.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSerreTargetIdealKernelMap_section",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 16
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticSerreTargetMap_ideal_comp_restriction_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 19
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      7,
+      "/-! Private endpoint fragment. SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+    "RequestProject.SerreLambda.SheafTensorSectionCore",
+    "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+    "RequestProject.Reuse.AnthropicModuleFrames",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 29.606622852035798,
+    "receipt_sha256": "a0601d1ed8a7c8e53b4e4ead25f8d79a4115e76df114a3319341a02551e2a40b",
+    "job_sha256": "6f99e232d434075fc870931e07af3c2ef0224bb89ef57d167349023ae782d6e2",
+    "compiler_log_sha256": "d016abda861afa20a4550ec015ea0989c73dd867a1b2ed832ed914dc27271ed4",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.SerreLambda.ArithmeticSerreTargetNaturality",
+        "sha256": "1d13423596b32e349ed651dba0e302e81042a3de125ff3d0428b3260d36b1b96",
+        "companions": [
+          {
+            "sha256": "162ee6dfa611577322a12431a43c4c1fe5892b45590472e57a8cb7b0f7afc1da"
+          },
+          {
+            "sha256": "881b20e9c20a2f4f756315225b07114a944792ad3c1b7c7a5747ba8ac64a0b84"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.SerreLambda.SheafTensorSectionCore",
+        "sha256": "dc439964a58d66ec1953503f11fbb0d28d569ec469de3bf2350462fcae456395",
+        "companions": [
+          {
+            "sha256": "04d26f0ab3e41f49bf248a29129a6b89ea3f1e2b066bdf35848665bc8ab6e9b2"
+          },
+          {
+            "sha256": "4d62c0fb012c3595bfe8bf79f147216985b9bee43c8563b4a6579b19bb57bc36"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.TwistTensorSectionNormalization",
+        "sha256": "3f6de848be96ce2ad6fd69c3db1936decee3bcdd26b68ce3b2b7ecbfa9642473",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Reuse.AnthropicModuleFrames",
+        "sha256": "55a65202b21166145f450b8aef940c04140f3cd2c462da26a62ce4f23e7afe2e",
+        "companions": []
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

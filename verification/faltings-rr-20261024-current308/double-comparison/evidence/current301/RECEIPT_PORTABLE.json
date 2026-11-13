@@ -1,0 +1,48 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "ae6735b85dd3fb1e62d0996402cfc9a983035f818dc65110fe71cacc2c0c327e",
+  "original_receipt_bytes": 2769,
+  "run": 301,
+  "module": "FaltingsRRCurrentDoubleComparisonAudit",
+  "original_source_sha256": "a987bfaef09072396f38318c2e249c61b6c0523fa9b562c8be1f47a5181bbd0d",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "purpose_as_recorded": "Mandatory importing nine-name full-type and fatal standard-axiom gate for original double basechange299/readbacks300",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T08:22:51.737298+00:00",
+  "finished_utc": "2026-10-24T08:22:59.667740+00:00",
+  "elapsed_seconds": 7.93,
+  "full_original_log_sha256": "6e69fcd691c95cc16cdaacdfa7f6bcf02955fc10b00a5e9e258f1c15a9f610cb",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleDoubleBaseChange",
+      "artifact_sha256": "f3f45d5c59e33e5fb90c7ebee7178c3025d977cb27553f5acf1abb60b7423b45"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleDoubleReadbacks",
+      "artifact_sha256": "9a910c729747a75d86d8a7545240a6c203c2cd1aa5813a7ad64f722f9b6949a1"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentDoubleComparisonAudit",
+      "artifact_format": "olean",
+      "sha256": "dcfcc69ac02668dcc57c834c84092e3f2dfdd21de7e6eb39fdc75074528e3f5b",
+      "bytes": 39368
+    }
+  ],
+  "raw_originals_preserved_locally": true,
+  "qualification_note": null
+}

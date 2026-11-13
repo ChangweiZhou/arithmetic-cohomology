@@ -1,0 +1,101 @@
+{
+  "module": "FaltingsRRActualFiniteSignedSuffixPointCore",
+  "source": "<temporary-check>/faltings-finite-signed-suffix-core-split01-20261022/source/FaltingsRRActualFiniteSignedSuffixPointCore.lean",
+  "source_sha256": "cf1446c9419e69263ca58449a0e1d3408dd4de5396ecfa3b8dae90ff12065eff",
+  "source_root": "<temporary-check>/faltings-finite-signed-suffix-core-split01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedSuffixPointCore.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualFiniteSignedNormCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedNormCore.olean",
+      "sha256": "85cd4460ddbdeb072b0e5b137cb74671e6131f197f5a7f85da422d8993826588"
+    },
+    {
+      "module": "FaltingsRRActualFiniteSignedPointGreenNorm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedPointGreenNorm.olean",
+      "sha256": "167719c1d7ccf290b832a4d6fb8113666e878b3a0b86cf64f42911b0bf75de77"
+    },
+    {
+      "module": "FaltingsOriginalKappaLambdaAssembly",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalKappaLambdaAssembly.olean",
+      "sha256": "62e9e55c7db4d80ac425031d3f7f0fdb4e827f234a43539f5b7d4e82676676be"
+    },
+    {
+      "module": "FaltingsRRActualPrimePositiveCancellation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualPrimePositiveCancellation.olean",
+      "sha256": "1c73a358f687264064c0d4ae1a72848aa545c3662d676c0d4972e6a7e2774ff4"
+    },
+    {
+      "module": "FaltingsRRActualVerticalFoldHead",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualVerticalFoldHead.olean",
+      "sha256": "a7e782172e7f9bd58ea4c0017b8e4ab4828ac3a13455ef475cc668922da39870"
+    },
+    {
+      "module": "FaltingsPrimeHorizontalOrderedKernelIso",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsPrimeHorizontalOrderedKernelIso.olean",
+      "sha256": "237873b2f63452650770fe5a6a34bde703cc3dab3cf90441e7cb1ccd5d7fcb2c"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalPrimeOrderedNormFamily",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalPrimeOrderedNormFamily.olean",
+      "sha256": "d0a5cfa5dbc92f641ac80903ccf89fbed37ed1cab25aad8850c65f0127734757"
+    },
+    {
+      "module": "OriginalPointUpPositivity",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/OriginalPointUpPositivity.olean",
+      "sha256": "c267b2ddcb8d41519957012a929a6c7aad5b91d41d30bda7fabbbda18cbecbad"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualOffSupportTensorMetric",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ActualOffSupportTensorMetric.olean",
+      "sha256": "35956edf0676bcaaa364ef19446fc3f97c5460b02a8c03105daaf348401cca8a"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualDoubleDownNorm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ActualDoubleDownNorm.olean",
+      "sha256": "9b2edfeac47bfbaebacc6d8bb1403f4484918fe109d53c25e8df0b835d779e81"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ExteriorFiveTermNaturality.olean",
+      "sha256": "3f08d0e0f817fa163a1bbd81d959adfeafb550c60c85886569384ab7fa5f8bbb"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ActualSwapCohomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ActualSwapCohomology.olean",
+      "sha256": "1796302f104bbeea53f8341efbea2643ce66e7b401663d9bdb5ed350d78dc59c"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Single unchanged recursive suffix point core factored at declaration boundary after original aggregate cap. Accepted preceding core cached; original private consumer alias transparent. No new Green theorem or hypothesis.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedSuffixPointCore.olean",
+    "FaltingsRRActualFiniteSignedSuffixPointCore.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:59:21.455002+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 12.253,
+  "finished_utc": "2026-10-22T14:59:33.708702+00:00",
+  "log_sha256": "bb47f7a54fac8bc09f27e0c3ca74da4a5e52fab8f7eeb4ae90d759d3cc51b114",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedSuffixPointCore.olean",
+      "sha256": "3ab7fc5008fbd3c16fec4db41476a13892e04e9eb9ff3b8bc8ad19fb90836997",
+      "bytes": 527248
+    }
+  ]
+}

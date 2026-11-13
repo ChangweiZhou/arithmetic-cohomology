@@ -1,0 +1,75 @@
+{
+  "module": "FaltingsRRActualDualBoundaryIndex",
+  "source": "<temporary-check>/faltings-dual-boundary-explicit-frame03-20261023/source/FaltingsRRActualDualBoundaryIndex.lean",
+  "source_root": "<temporary-check>/faltings-dual-boundary-explicit-frame03-20261023/source",
+  "source_sha256": "c226be8af99892ad7a79c025356f8a7d03ed4db0d7bc0f1cde701b17be47cc6f",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndex.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualBoundaryFlagHaar",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualBoundaryFlagHaar.olean",
+      "sha256": "d2c2d14dc1ed5d38f5dd867e20899786e0cd4067cef252f0d120a13481be747c"
+    },
+    {
+      "module": "FaltingsRRVerticalAmbientDualNormalForm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalAmbientDualNormalForm.olean",
+      "sha256": "a1765332c63020e8d4c7f49e30b9f7784ba2b4183140edfa58c495b429bbcaa1"
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiGenericBoundary",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/ActualArithmeticChiGenericBoundary.olean",
+      "sha256": "5e21f55666791077c5e0027d9910d1930ce3487acc7aabc15ea00eb51d07a9e2"
+    },
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiCanonicalSections",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/ActualArithmeticChiCanonicalSections.olean",
+      "sha256": "176c07646b7a74c1224348201e2f9ebd348bb722c83940841fc89d25f429651c"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+      "sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Repair actual233 omitted section frame: bind the required determinant frame s explicitly on actualBoundary_dual_card_eq_with_frame. This makes the existing d s application valid without introducing a frame hypothesis in the final no-frame theorem. No proof bodies changed.",
+  "status": "ACCEPTED_SOURCE",
+  "predecessor_source": "<temporary-check>/faltings-dual-boundary-typed-basechange02-20261023/source/FaltingsRRActualDualBoundaryIndex.lean",
+  "predecessor_sha256": "9a362daaa3651399eeaa6d24c67cc99b61f176b76ed67be2ce00ddd670fd529c",
+  "failed_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual233_vertical_dual_boundary_typed/receipt.json",
+  "review": {
+    "changed": "Only the explicit s binder of actualBoundary_dual_card_eq_with_frame. All proof bodies byte-identical.",
+    "remaining_tail": "actualBoundary_dual_card_eq builds its own local frame s and passes it explicitly; actualAmbientDualH1Torsion_card uses only d, which appears in its statement. No other dropped section variable remains in the cardinal tail.",
+    "compiler": "Not run; parent is sole compiler."
+  },
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndex.olean",
+    "FaltingsRRActualDualBoundaryIndex.lean"
+  ],
+  "started_utc": "2026-10-23T00:52:31.128915+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 25.635,
+  "finished_utc": "2026-10-23T00:52:56.763694+00:00",
+  "log_sha256": "c538a5a9fde9410913df93aec4981452b06ea35a131f86aa8dd2a11f3695e954",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndex.olean",
+      "sha256": "45982a75a5b50657ce7193233a6680ce6fc87847b9f5274ff2d6ef03ab9736ab",
+      "bytes": 719664
+    }
+  ]
+}

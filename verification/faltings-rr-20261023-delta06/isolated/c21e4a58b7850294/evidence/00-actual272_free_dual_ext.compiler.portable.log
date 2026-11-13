@@ -1,0 +1,69 @@
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1Free_naturality.{u_1, u_2, u_3, u_4, u_5} : ∀
+  {R : Type u_1} {P0 : Type u_2} {P1 : Type u_3} {Q0 : Type u_4} {Q1 : Type u_5} [inst : CommRing R]
+  [inst_1 : IsDomain R] [inst_2 : IsDedekindDomain R] [inst_3 : AddCommGroup P0] [inst_4 : Module R P0]
+  [inst_5 : AddCommGroup P1] [inst_6 : Module R P1] [inst_7 : AddCommGroup Q0] [inst_8 : Module R Q0]
+  [inst_9 : AddCommGroup Q1] [inst_10 : Module R Q1] [inst_11 : Module.Finite R P1] [inst_12 : Module.Projective R P1]
+  [inst_13 : Module.Finite R Q1] [inst_14 : Module.Projective R Q1] {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1}
+  (f : TwoTermHom dP dQ),
+  ↑(Faltings.RiemannRochConstruction.actualAmbientDualH1FreeEquiv dP) ∘ₗ
+      Faltings.RiemannRochConstruction.actualTorsionFreeMap (dualHom f).H1map =
+    f.H0map.dualMap ∘ₗ ↑(Faltings.RiemannRochConstruction.actualAmbientDualH1FreeEquiv dQ) :=
+fun {R} {P0} {P1} {Q0} {Q1} [CommRing R] [IsDomain R] [IsDedekindDomain R] [AddCommGroup P0] [Module R P0]
+    [AddCommGroup P1] [Module R P1] [AddCommGroup Q0] [Module R Q0] [AddCommGroup Q1] [Module R Q1] [Module.Finite R P1]
+    [Module.Projective R P1] [Module.Finite R Q1] [Module.Projective R Q1] {dP} {dQ} f =>
+  Submodule.linearMap_qext (Submodule.torsion R (TwoTermH1 (DRR.dualD dQ)))
+    (Submodule.linearMap_qext (DRR.dualD dQ).range
+      (LinearMap.ext fun φ =>
+        LinearMap.ext fun x =>
+          id
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    _a =
+                      ((Faltings.RiemannRochConstruction.actualAmbientDualH1FreeEquiv dQ)
+                          ((integralH1Torsion (DRR.dualD dQ)).mkQ ((DRR.dualD dQ).range.mkQ φ)))
+                        (f.H0map x))
+                  (Faltings.RiemannRochConstruction.actualAmbientDualH1FreeEquiv_mk dP (f.f0.dualMap φ) x)))
+              (Eq.mpr
+                (id
+                  (congrArg (fun _a => (f.f0.dualMap φ) ↑x = _a)
+                    (Faltings.RiemannRochConstruction.actualAmbientDualH1FreeEquiv_mk dQ φ (f.H0map x))))
+                (Eq.refl ((f.f0.dualMap φ) ↑x))))))
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH1Free_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH0Free_naturality.{u_1, u_2, u_3, u_4, u_5} : ∀
+  {R : Type u_1} {P0 : Type u_2} {P1 : Type u_3} {Q0 : Type u_4} {Q1 : Type u_5} [inst : CommRing R]
+  [inst_1 : IsDomain R] [inst_2 : IsDedekindDomain R] [inst_3 : AddCommGroup P0] [inst_4 : Module R P0]
+  [inst_5 : AddCommGroup P1] [inst_6 : Module R P1] [inst_7 : AddCommGroup Q0] [inst_8 : Module R Q0]
+  [inst_9 : AddCommGroup Q1] [inst_10 : Module R Q1] [inst_11 : Module.Finite R P1] [inst_12 : Module.Projective R P1]
+  [inst_13 : Module.Finite R Q1] [inst_14 : Module.Projective R Q1] {dP : P0 →ₗ[R] P1} {dQ : Q0 →ₗ[R] Q1}
+  (f : TwoTermHom dP dQ),
+  ↑(Faltings.RiemannRochConstruction.actualAmbientDualH0FreeEquiv dP) ∘ₗ (dualHom f).H0map =
+    (Faltings.RiemannRochConstruction.actualTorsionFreeMap f.H1map).dualMap ∘ₗ
+      ↑(Faltings.RiemannRochConstruction.actualAmbientDualH0FreeEquiv dQ) :=
+fun {R} {P0} {P1} {Q0} {Q1} [CommRing R] [IsDomain R] [IsDedekindDomain R] [AddCommGroup P0] [Module R P0]
+    [AddCommGroup P1] [Module R P1] [AddCommGroup Q0] [Module R Q0] [AddCommGroup Q1] [Module R Q1] [Module.Finite R P1]
+    [Module.Projective R P1] [Module.Finite R Q1] [Module.Projective R Q1] {dP} {dQ} f =>
+  LinearMap.ext fun φ =>
+    LinearMap.ext fun z =>
+      Exists.casesOn (toIntegralH1Free_surjective dP z) fun x h =>
+        h ▸
+          id
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    _a =
+                      ((Faltings.RiemannRochConstruction.actualAmbientDualH0FreeEquiv dQ) φ)
+                        ((toIntegralH1Free dQ) (f.f1 x)))
+                  (Faltings.RiemannRochConstruction.actualAmbientDualH0FreeEquiv_apply dP ((dualHom f).H0map φ) x)))
+              (Eq.mpr
+                (id
+                  (congrArg (fun _a => ↑((dualHom f).H0map φ) x = _a)
+                    (Faltings.RiemannRochConstruction.actualAmbientDualH0FreeEquiv_apply dQ φ (f.f1 x))))
+                (Eq.refl (↑((dualHom f).H0map φ) x))))
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDualH0Free_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

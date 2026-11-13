@@ -1,10 +1,10 @@
 module
 
-public import RequestProject.DRR.Divisor.CartierH0ProjectiveCore
-
 public import RequestProject.DRR.Divisor.NormLine
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.RingHom.Flat
+public import RequestProject.DRR.Divisor.NormLineProjectiveGeometricCore
+public import RequestProject.DRR.Divisor.CartierH0ProjectiveCore
 
 /-!
 # CUBE-H3 (b): the finite-flat norm line is an actual line
@@ -38,7 +38,6 @@ namespace ArithCoh.DRR.Divisor
 variable {R : Type} [CommRing R] [IsDomain R] {X : Scheme.{0}} {p : X ⟶ Spec (CommRingCat.of R)}
   (E : RelEffCartierDivisor p)
 
-/-! The four original geometric H0 theorems are re-exported from CartierH0ProjectiveCore. -/
 variable [IsDedekindDomain R]
 
 variable (K : Type) [Field K] [Algebra R K] [IsFractionRing R K]

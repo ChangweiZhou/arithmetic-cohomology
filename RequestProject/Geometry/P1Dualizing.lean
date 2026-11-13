@@ -1,6 +1,9 @@
 module
 
 public import RequestProject.Geometry.P1Residue
+public import Mathlib.RingTheory.Kaehler.Basic
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.Etale.Kaehler
 
 /-!
 # The relative dualizing line `ω_{ℙ¹_R/R} ≅ O(-2)` in the two-chart model (G4)

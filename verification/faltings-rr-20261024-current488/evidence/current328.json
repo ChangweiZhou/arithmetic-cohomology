@@ -1,0 +1,99 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 328,
+  "module": "FaltingsRRHorizontalCurveInsertionQuotientDataAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "c56d20386cc0a9864406bfdfa8b64c9d2665b0e0f1bd7dab6845f8875f1e733b",
+  "original_receipt_bytes": 2675,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current328/FaltingsRRHorizontalCurveInsertionQuotientDataAudit.lean",
+    "sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+    "bytes": 758
+  },
+  "compiled_source_sha256": "22e52fd3a13ad3bc36cddc93a162bb1aeaa7fe4b596bdf8ad14db01810306a34",
+  "compiled_source_bytes": 758,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:06:31.507819+00:00",
+  "finished_utc": "2026-10-24T10:06:38.820331+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 7.312,
+  "peak_child_rss_kib": 3898652,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionQuotientData",
+      "artifact_sha256": "bad89806f04924e6da3e4d6aa1cea02b603e68bb5c7b2338af79cbd02886a360"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRHorizontalCurveInsertionQuotientDataAudit",
+      "artifact_kind": "olean",
+      "sha256": "421679b3124736ad149b64800e97d0be9e5957f506e88d4ed559070e5d1233df",
+      "bytes": 39928,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "eaf3e8e1bc1f6ec532829618a71f494eeff2bd52abe4a71c9881d671faec3045",
+    "full_original_log_bytes": 1291,
+    "full_original_log_lines": 24,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 13,
+        "end_line_1based": 13,
+        "exact_text": "ArithCoh.DRR.Divisor.acyclicDeterminantData: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 24,
+        "end_line_1based": 24,
+        "exact_text": "ArithCoh.DRR.Divisor.curveAcyclicQuotientData: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.DRR.Divisor.acyclicDeterminantData",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13,
+      "end_line_1based": 13
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveAcyclicQuotientData",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 24,
+      "end_line_1based": 24
+    }
+  ],
+  "named_axiom_target_count": 2,
+  "all_recorded_axioms_standard": true
+}

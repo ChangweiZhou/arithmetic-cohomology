@@ -1,0 +1,63 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "d8dabdfc13b622abdf6c1f06e033d5315327de54f29639bf723ced6dfcdfce2b",
+  "original_receipt_bytes": 3550,
+  "module": "RequestProject.SerreLambda.TwoAffineAmplitude",
+  "original_source_sha256": "2cfdf2ceb42c788d3b2612f9fb3394469e69bd7dfbf4ab4fe5bff43d2b95dd85",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:16:31.553377+00:00",
+  "finished_utc": "2026-10-24T00:16:38.914770+00:00",
+  "elapsed_seconds": 7.361,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherent",
+      "artifact_sha256": "853a7bea83df097d5cd6799d7eaaf7a11c0998b7f148d3249428c62e2c4ff346"
+    },
+    {
+      "module": "RequestProject.Curves.MayerVietorisGeneral",
+      "artifact_sha256": "b45ad9d60adc4aca828c14fb363b6eaf545448d9e85ae1c853d4429ce1a2460f"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeAction",
+      "artifact_sha256": "91f457d7d8eddbf6e292dc3129c3a1eed5649c0a21f0379c6ad70aa601326125"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.SerreLambda.TwoAffineAmplitude",
+      "artifact_format": ".server",
+      "sha256": "d690e7817ea1b8fc4f566732dd0141fd9b81581bbeb267dd891e260a388d0213",
+      "bytes": 4616
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoAffineAmplitude",
+      "artifact_format": ".private",
+      "sha256": "9de3c91bb1d8b6d7fef748d4a60d83ff8475467e7172b34050124998f0934724",
+      "bytes": 179160
+    },
+    {
+      "module": "RequestProject.SerreLambda.TwoAffineAmplitude",
+      "artifact_format": ".olean",
+      "sha256": "2b734e5b3da2fc9afa1436915959d51be7d2accd997205d054f12da5c8ff949d",
+      "bytes": 161800
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

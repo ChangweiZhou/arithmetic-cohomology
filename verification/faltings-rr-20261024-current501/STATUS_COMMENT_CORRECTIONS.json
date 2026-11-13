@@ -1,0 +1,25 @@
+{
+  "method": "Reversible edits inside existing Lean comments only; all non-comment code bytes identical. Publication copies were byte-audited, not recompiled.",
+  "source_files_scanned": 4,
+  "corrections": [
+    {
+      "run": 490,
+      "occurrence": 1,
+      "old_comment_fragment": "SOURCE ONLY / UNCOMPILED.",
+      "new_comment_fragment": "CHECKED current490; four-name fatal union audit current491 passed.",
+      "original_source_sha256": "53f30d3f1ac9cadfd50a2193bedbadf24da941ae643fdc7419de33161074d356",
+      "published_source_sha256": "23dae51ba3a3db1efc564f17a47cecc85bb8fd45ac8f21540235f884bc91e30f",
+      "noncomment_bytes_sha256": "32c90c2c338bc5d7a723be699875a2a045b4cd2c31b04fb430674ef7cd4e0616",
+      "noncomment_bytes_identical": true,
+      "reverse_operation": "Replace the unique new_comment_fragment with old_comment_fragment in the published source; the result must match original_source_sha256."
+    }
+  ],
+  "remaining_status_scan_matches": [
+    {
+      "run": 501,
+      "line_1based": 14,
+      "text": "No PointRow, MiddlePoint, or ArithmeticInsertionPoint03 candidate is imported. -/",
+      "disposition": "Preserved true exclusion: these unaccepted candidates are not imported or published."
+    }
+  ]
+}

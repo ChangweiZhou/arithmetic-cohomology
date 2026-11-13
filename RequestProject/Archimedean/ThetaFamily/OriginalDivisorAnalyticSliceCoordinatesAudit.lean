@@ -1,0 +1,24 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalDivisorAnalyticSliceCoordinates
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_inner_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_inner_mem
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_outer_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_outer_mem
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_inner
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_inner
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_outer
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_outer
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_inner_analytic_iff
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_inner_analytic_iff
+
+#check @ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_outer_analytic_iff
+#print axioms ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorSlice_originalCoeff_outer_analytic_iff
+

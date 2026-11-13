@@ -1,0 +1,49 @@
+{
+  "module": "FaltingsOriginalConeBlock",
+  "source": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-repairs/cone-block02/FaltingsOriginalConeBlock.lean",
+  "source_sha256": "b65bb0b078aa2fca2829766c9f42b220b8d4f58955c511726b91b6cf4c229e31",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-repairs/cone-block02",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalConeBlock.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiltration",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Archimedean/ComplexPointInsertion/ExteriorFiltration.olean",
+      "sha256": "042ba477d11a0134c4abe2f03f78733fc1313e430e52ac330e4856daae0a2f90"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact source-complete original determinant comparison dependency: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionPointCoordinate -> FaltingsRRActualArithmeticPointDeterminant04 -> FaltingsRRActualIntegralConeExterior -> FaltingsRRActualConeScalarExtension -> FaltingsRRActualConeHarmonicSection -> FaltingsOriginalConeBlock",
+  "predecessor_source": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/frozen-source/FaltingsOriginalConeBlock.lean",
+  "predecessor_sha256": "d87d146ebe1019bd209f9d50d88a1ec8c1c537e57c679d6c6e2e38a9913de390",
+  "repair": "Expose literal block coefficients by change; avoid product-map coercion normalization in simp. No statement or data changes.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalConeBlock.olean",
+    "FaltingsOriginalConeBlock.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:13:53.518546+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 8.644,
+  "finished_utc": "2026-10-22T11:14:02.162937+00:00",
+  "log_sha256": "9fd348ccc7e411dbf8308b249e8ef75f1102d41732097150026512266208e4e9",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalConeBlock.olean",
+      "sha256": "0b0019567897902aaff763556672af1f56d84ae5712be0d177196c71d43800c3",
+      "bytes": 612896
+    }
+  ]
+}

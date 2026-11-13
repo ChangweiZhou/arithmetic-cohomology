@@ -1,0 +1,84 @@
+{
+  "order": 74,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalNativeCanonicalTraceMaps",
+  "source": "<temporary-check>/faltings-vertical-native-trace-split13-uncompiled-20261023/source/FaltingsRRVerticalNativeCanonicalTraceMaps.lean",
+  "source_sha256": "c76ae0cc5bc16720c176a1be0aa309d6c76c06c6b04b286d5e9e800f70d507f5",
+  "source_root": "<temporary-check>/faltings-vertical-native-trace-split13-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-native-trace-split13-uncompiled-20261023/environment.json",
+  "environment_sha256": "12ae990569f7a8fdfe6cf0cf6cc257978fa023116a5d0c35de354ae08f63d280",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalTraceMaps.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeCanonicalModels",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalModels.olean",
+      "sha256": "6f9d786d1c7cd5053a22519b2034f339d784f74c8764ba9c979e17d425925452",
+      "binding": "BIND_SUCCESSFUL_EARLIER_SPLIT_JOB_RECEIPT",
+      "pending_split_suborder": 1,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual286_vertical_trace_split01/receipt.json",
+      "binding_receipt_sha256": "65d8b98cf3509fbd659e3ea97303988116dec0bd4bf4fb2120395fc67568e23c",
+      "binding_source_sha256": "a13d4ceda4874fd83410dd628520f164cefa9fcf191fb83a71b1d062dee904e9"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalNativeCanonicalModels"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SPLIT_PREDECESSOR_RECEIPTS_THEN_CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact283 timeout with empty log after earlier partial281 diagnostics. Split only at existing declaration boundaries. Preserve every original public name, mathematical statement and proof body. Direct stderr markers identify the expensive declaration; successful prefixes may be cached. No cap increase.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalNativeModelTraceSquare.lean",
+    "sha256": "3edf5439ea2b542ce516e2d4151049a3a046b8847eb6e781118b917547bee5b5",
+    "bytes": 5432
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "nativeCanonicalSourceModelMap",
+    "nativeCanonicalTargetModelMap",
+    "nativeCanonicalIdealTrace",
+    "nativeCanonicalUnitTrace"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-trace-typeonly10-uncompiled-20261023/source/FaltingsRRVerticalNativeModelTraceSquare.lean",
+  "supersedes_uncompiled_source_sha256": "3fb1ba59d0ab6ed1d3a2dfe1a6637ba1fe5cf470d10fefd276734df3f1fdcb51",
+  "proof_only_variable_inclusions": {
+    "nativeCanonicalIdeal_rankOne": "hregular hdim"
+  },
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual283_vertical_native074/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "suborder": 2,
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalTraceMaps.olean",
+    "FaltingsRRVerticalNativeCanonicalTraceMaps.lean"
+  ],
+  "started_utc": "2026-10-23T03:28:03.044887+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 21.757,
+  "finished_utc": "2026-10-23T03:28:24.802432+00:00",
+  "log_sha256": "c820b800ad05f2e0f3dff73b52113d93122824ad1395579d64c49a297792fa7d",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeCanonicalTraceMaps.olean",
+      "sha256": "68a2fc419fc68e0640cc3f6daace460bdc4fa8774e9067b926d441378404066b",
+      "bytes": 219576
+    }
+  ]
+}

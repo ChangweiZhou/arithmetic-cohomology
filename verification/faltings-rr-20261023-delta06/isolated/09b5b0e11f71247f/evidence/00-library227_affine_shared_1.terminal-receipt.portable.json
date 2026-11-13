@@ -1,0 +1,76 @@
+{
+  "module": "RequestProject.PNCohomology.AffineAcyclic",
+  "source": "<temporary-check>/faltings-affineacyclic-shared-owner01-uncompiled-20261022/source/RequestProject/PNCohomology/AffineAcyclic.lean",
+  "source_root": "<temporary-check>/faltings-affineacyclic-shared-owner01-uncompiled-20261022/source",
+  "source_sha256": "09b5b0e11f71247f0e2e8bdbaae34f0f4826af91fda95a3139c27edc4e71460f",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.LocalizingExact",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LocalizingExact.olean",
+      "sha256": "b8bfd9a9fdeb4ea517b8e50a9d9c638d8fe9a226d034ebfaafdde9630953214b"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafCech",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/SheafCech.olean",
+      "sha256": "b351497298a080adbb4889b3e08ea69991e35d39b7aecb832ad5f00900d711df"
+    },
+    {
+      "module": "RequestProject.Projective.TildeVanishing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Projective/TildeVanishing.olean",
+      "sha256": "a9ca59f1d39e746b395c95d02fc539b75cc5a642b53532b5fe2db679eef75361"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H2Vanishing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SheafCohomology/H2Vanishing.olean",
+      "sha256": "b3b86d3f407a3f6ccf6b51f0546a9c6ccf276ff646edd55388998dbd62648006"
+    },
+    {
+      "module": "RequestProject.PNCohomology.AffineDerivedAcyclicCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineDerivedAcyclicCore.olean",
+      "sha256": "60835ec052e578d6eb6f1935747ab5ca5134eebf13da7f0208897e68643c7535"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original required S3B owner integration; existing accepted affine Core chain plus original tilde tail; unchanged dependent consumer. No new vanishing proof.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+    "RequestProject/PNCohomology/AffineAcyclic.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:51:18.858451+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.426,
+  "finished_utc": "2026-10-22T18:51:22.284374+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean.private",
+      "sha256": "5e0bd2f9e5f327604fe642767aba10f0a9e1dd7263221b9774b75a83cbe17139",
+      "bytes": 23304
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean.server",
+      "sha256": "d35ea6343ba741283e7fc99d0c1a9f843a659e7e22868335ac27767b3df33ce3",
+      "bytes": 5360
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/AffineAcyclic.olean",
+      "sha256": "a7b635d39dd4653ef378891af4f6141793edcd6801572a875342012f11f61f9d",
+      "bytes": 78896
+    }
+  ]
+}

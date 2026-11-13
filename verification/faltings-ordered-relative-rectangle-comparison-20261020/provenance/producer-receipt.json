@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "180",
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build/FaltingsOrderedRelativeRectangleComparison.olean",
+    "FaltingsOrderedRelativeRectangleComparison.lean"
+  ],
+  "source_sha256": "c77bdbd44e56e7519bc15263fca5480212ea37c9098ff4acdcb3a17e4fbdfc1b",
+  "exit_code": 0,
+  "seconds": 120.43,
+  "artifact": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build/FaltingsOrderedRelativeRectangleComparison.olean",
+  "artifact_sha256": "d32506d86be81b72d33c78e3a74611edd7b829351de37ebddd45aab502afad19",
+  "peak_rss_kib": 3732984,
+  "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/logs/producer06/compiler.log",
+  "published": false
+}

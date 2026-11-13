@@ -1,0 +1,19 @@
+import RequestProject.Archimedean.OrderedFamily.ComplexOrderedQuotient
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#print axioms ArithCoh.Archimedean.OrderedFamily.familySection_closed
+#print axioms ArithCoh.Archimedean.OrderedFamily.iteratedInclusion
+#print axioms ArithCoh.Archimedean.OrderedFamily.iteratedInclusion_mono
+#print axioms ArithCoh.Archimedean.OrderedFamily.iteratedKernel_locallyRankOne
+#print axioms ArithCoh.Archimedean.OrderedFamily.iteratedSupportedQuotient_locallyRank
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedParameters
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedSections
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedSections_length
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedQuotient
+#print axioms ArithCoh.Archimedean.OrderedFamily.orderedQuotient_locallyRank
+#check @ArithCoh.Archimedean.OrderedFamily.iteratedSupportedQuotient_locallyRank
+#check @ArithCoh.Archimedean.OrderedFamily.orderedQuotient_locallyRank
+#print ArithCoh.Archimedean.OrderedFamily.iteratedInclusion
+#print ArithCoh.Archimedean.OrderedFamily.orderedQuotient

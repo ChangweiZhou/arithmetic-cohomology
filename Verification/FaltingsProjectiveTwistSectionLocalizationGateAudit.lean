@@ -1,0 +1,20 @@
+import RequestProject.ProjectiveTwists.PNTwistFurtherRestrictionCore
+
+#print axioms ArithCoh.Projective.basicOpenTwistModule
+#print axioms ArithCoh.Projective.coordinateOpenTwistModule
+#print axioms ArithCoh.Projective.twistSectionToAway
+#print axioms ArithCoh.Projective.PNTwist_sections
+#print axioms ArithCoh.Projective.PNTwist_productSections
+#print axioms ArithCoh.Projective.twistSectionToAway_restrict
+#print axioms ArithCoh.Projective.PNTwist_sections_restrict
+#print axioms ArithCoh.ProjectiveTwists.coordinatePowerAtProduct_further
+#print axioms ArithCoh.ProjectiveTwists.coordinateFrameAtProduct_restriction
+#print axioms ArithCoh.Projective.basicSectionRingEquiv_degree_independent
+#print axioms ArithCoh.Projective.basicSectionRingEquiv_restrict_mul
+#print axioms ArithCoh.Projective.twistSectionToAway_further_restrict
+#print axioms ArithCoh.Projective.PNTwist_productSections_restrict
+#print axioms ArithCoh.Projective.basicRatioUnit_val_of_product
+#print axioms ArithCoh.Projective.basicFrame_mul_ratio_one
+#print axioms ArithCoh.Projective.basicFrame_mul_ratio
+#print axioms ArithCoh.Projective.basicSectionRingEquiv_ratio_power
+#print axioms ArithCoh.Projective.PNTwist_productSections_independent

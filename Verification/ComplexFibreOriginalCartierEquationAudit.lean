@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreCartierEquationExistence
+#print axioms ArithCoh.Archimedean.affinePointEvaluation_ker_eq_sectionIdeal
+#print axioms ArithCoh.Archimedean.complexFibreChosenChart_exists_cartierEquation

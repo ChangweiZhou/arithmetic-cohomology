@@ -1,0 +1,106 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 368,
+  "module": "FaltingsRRActualCompatibleArithmeticRow",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "e78d8bd03dd1089e6cda5113f995315d853bbd0f8bc426b7c3e2093f98cd3ad9",
+  "original_receipt_bytes": 3810,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current368/FaltingsRRActualCompatibleArithmeticRow.lean",
+    "sha256": "560f845614fbea4167e00b5ec429c17a60ca423431317c9aa9ebd9ededf30008",
+    "bytes": 5914
+  },
+  "compiled_source_sha256": "e1819d504bcc3753ef19d1764517fcf31b607769f0ee21f78a2c7557195b694d",
+  "compiled_source_bytes": 5914,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:41:08.202801+00:00",
+  "finished_utc": "2026-10-24T10:42:51.694637+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 103.492,
+  "peak_child_rss_kib": 4357564,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticInclusion0",
+      "artifact_sha256": "150cc6ddd370562b8f023dce4d2ca7f0da02130b3d265983ec229549ea6c4a16"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRowMaps",
+      "artifact_sha256": "bf81e50ae2b960312e5c682907b8aabee69ee74f4491d3f7e51dce37e8e6d8c4"
+    },
+    {
+      "module": "FaltingsRRActualSmartTruncationConnecting",
+      "artifact_sha256": "c8d58e9b8f3cf154357a829f567a956acd7195288614eb823ae7d50b1379f614"
+    },
+    {
+      "module": "FaltingsOriginalImageGenericRows",
+      "artifact_sha256": "a034b885e50e5d6219b546770082a2c0d157692d1bcb360560c6755681cef0e0"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionMaps",
+      "artifact_sha256": "c1d196112c570af226f439640db9dc3b59a331a04c3013b0add291517cfc8f33"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_kind": "olean",
+      "sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50",
+      "bytes": 879288,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      369,
+      368
+    ],
+    [
+      390,
+      368
+    ],
+    [
+      393,
+      368
+    ],
+    [
+      397,
+      368
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "765cffd5b2b5adc3831589c076d513a216a20f327ad2e9e4747aa177da90c71a",
+    "full_original_log_bytes": 257,
+    "full_original_log_lines": 4,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 4,
+        "exact_text": "HORIZONTAL_ROW before originalCompatibleArithmetic_projection\nHORIZONTAL_ROW before originalCompatibleArithmetic_connecting\nHORIZONTAL_ROW before originalCompatibleArithmetic_inclusion1\nHORIZONTAL_ROW module complete FaltingsRRActualCompatibleArithmeticRow\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [],
+  "named_axiom_target_count": 0,
+  "all_recorded_axioms_standard": true
+}

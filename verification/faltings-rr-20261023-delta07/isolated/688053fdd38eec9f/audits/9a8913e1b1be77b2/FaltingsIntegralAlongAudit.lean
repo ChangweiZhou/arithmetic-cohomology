@@ -1,0 +1,29 @@
+import RequestProject.SerreLambda.IntegralModelComparisonAlong
+
+/- Plain importing audit: required full theorem types and transitive axioms. -/
+#print ArithCoh.SerreLambda.modelComparisonAlong_exists
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong_exists
+#print ArithCoh.SerreLambda.modelComparisonAlong
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong
+#print ArithCoh.SerreLambda.modelComparisonAlong_homotopy
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong_homotopy
+#print ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong_isQuasiIso
+#print ArithCoh.SerreLambda.modelComparisonAlong_unique
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong_unique
+#print ArithCoh.SerreLambda.modelComparisonAlong_comp
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong_comp
+#print ArithCoh.SerreLambda.modelComparisonAlong_homotopic
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong_homotopic
+#print ArithCoh.SerreLambda.modelComparisonAlong_id
+#print axioms ArithCoh.SerreLambda.modelComparisonAlong_id
+#print ArithCoh.SerreLambda.modelDeterminantAlong
+#print axioms ArithCoh.SerreLambda.modelDeterminantAlong
+#print ArithCoh.SerreLambda.modelDeterminantAlong_unique
+#print axioms ArithCoh.SerreLambda.modelDeterminantAlong_unique
+#print ArithCoh.SerreLambda.modelDeterminantAlong_comp
+#print axioms ArithCoh.SerreLambda.modelDeterminantAlong_comp
+#print ArithCoh.SerreLambda.modelDeterminantAlong_homotopic
+#print axioms ArithCoh.SerreLambda.modelDeterminantAlong_homotopic
+#print ArithCoh.SerreLambda.modelDeterminantAlong_id
+#print axioms ArithCoh.SerreLambda.modelDeterminantAlong_id

@@ -1,0 +1,170 @@
+{
+  "module": "RequestProject.Faltings.Calculus.OriginalFiniteFieldSemilocalLineDegree",
+  "source_sha256": "e78f764d0a97b37166c748cdea19e2c24822153d16a9c62d07dade1b24dcb72a",
+  "publication_path": "verification/faltings-rr-20261021/isolated/e78f764d0a97/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.lean",
+  "source_bytes": 3242,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private source-only exact degree-application cut. Not compiled. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "bb468b2990d8bc6b0e59d71b1b8c2dda1adca2153d7dac8579e244d5bc722d2d",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/e78f764d0a97/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "Mathlib.RingTheory.PicardGroup",
+    "Mathlib.RingTheory.Artinian.Module",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/e78f764d0a97/RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.lean",
+  "historical_CHECK_sha256": "ea24129361e4f1ef58c8e5f7a2c7290f4c5a7ac81ce528e740b4ee6a498efa37",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/e78f764d0a97/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 2.2802654419792816,
+    "receipt_sha256": "99066be9838706d6e88c939391fd8ad3c7a48906ee6204d4462c410bee8a563f",
+    "job_sha256": "2561ab5afc90fedd6d44e9733dde4c0feac445c6fd1a388f28668ac02b2d0c8e",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/e78f764d0a97/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/OriginalFiniteFieldSemilocalLineDegree.lean"
+    ],
+    "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source",
+    "environment_sha256": "b45c19c71ffa5ac8b102e6acfc9a733d3aaeac4aece17cabbdd797821d310d8f",
+    "context_provenance": {
+      "original_manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/cycle-degree-second-manifest.json",
+      "original_manifest_sha256": "08e7fa47f9a7b01c7ecd65563ac4a18a6878e9fbfce73ef54e082b538e0fc1d9",
+      "original_runner": "<checked-workspace>/rr-actual-construction01/signed-decomposition/check_degree_residue_cut.py",
+      "original_runner_sha256": "7c7af0668652e1d26ab93c6e7d259c5c1738da224749e97cc9a47b4b5bd1cf49",
+      "explanation": "Exact source appears in preserved prior manifest; original runner sets LEAN_PATH to complete_view. This uses the existing view without merge or artifact writes."
+    },
+    "direct_imports": [
+      {
+        "module": "Mathlib.RingTheory.PicardGroup",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/PicardGroup.olean",
+        "sha256": "1ac15227626983649c0b471f768303004cf0e07c72334e430258699417dea7c5",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/PicardGroup.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/PicardGroup.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/PicardGroup.olean.private",
+            "sha256": "bf504b892f77b17a9eca8e8d29c57d5c0410e1d98c1458507306032800f4ffc5"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/PicardGroup.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/PicardGroup.olean.server",
+            "sha256": "b758d0c0d79bb3bb00a771d43e78af86597d5412fcb81be851b4cdd5d95781c2"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/PicardGroup.olean"
+      },
+      {
+        "module": "Mathlib.RingTheory.Artinian.Module",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Artinian/Module.olean",
+        "sha256": "32fc19455e90ca7c37f65f44c5301f186f57e089c1b301c43cfd708ea4320f19",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Artinian/Module.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Artinian/Module.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Artinian/Module.olean.private",
+            "sha256": "44a8a1df64909ed309af14e568103d75816ba9f286a2f805b0b9b18e9a136f0c"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Artinian/Module.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Artinian/Module.olean.server",
+            "sha256": "84cb9faed4babf72078d0fd0af2b863961ff0b0daef81d811ae351b8aade7bd6"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Artinian/Module.olean"
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean",
+        "sha256": "db46c6ddf5e39cafb6c09c224c08bd8ad9734f2d902beb461df8f8298d57aee2",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.private",
+            "sha256": "b00d039a2a1d1087b217b57e5d0df21b014837f0c21783e7cf324f56e357e377"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.server",
+            "sha256": "87ec7f449ad2e4bfbffecef3edd401a08c76a7c7be474e0628fb6b01b26c1983"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "def": 2,
+      "theorem": 2
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

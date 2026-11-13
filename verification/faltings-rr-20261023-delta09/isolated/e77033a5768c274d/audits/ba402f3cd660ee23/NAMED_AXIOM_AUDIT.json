@@ -1,0 +1,79 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/e77033a5768c274d/audits/ba402f3cd660ee23/FaltingsRRArithmeticLambdaLineDataAudit.lean",
+  "verified_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+  "published_source_sha256": "8f50cf19c868497badc28d24ba6c5dfd78159f36c3fe01c3c7e9263650c8b0d3",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual681_horizontal_arithmetic_lambda_data_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+      "compiled_log_sha256": "f85dc419ed4b7c21df51daa2759c32dee00c80056f2e126b7bd7161cf3948de4",
+      "declaration": "ArithCoh.SerreLambda.integralDeterminantData",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.SerreLambda.integralDeterminantData: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual681_horizontal_arithmetic_lambda_data_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+      "compiled_log_sha256": "f85dc419ed4b7c21df51daa2759c32dee00c80056f2e126b7bd7161cf3948de4",
+      "declaration": "ArithCoh.SerreLambda.arithmeticModelLambdaLine",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.SerreLambda.arithmeticModelLambdaLine: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual681_horizontal_arithmetic_lambda_data_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "ba402f3cd660ee234b33b26ec88dd9eafc6971d0c8c20b750c92d9ad58e350a7",
+      "compiled_log_sha256": "f85dc419ed4b7c21df51daa2759c32dee00c80056f2e126b7bd7161cf3948de4",
+      "declaration": "ArithCoh.SerreLambda.arithmeticLambdaLine",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.SerreLambda.arithmeticLambdaLine: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "e77033a5768c274d4f22d09fc2e64e810ff5f1394427d37cfbf1df97eff27ec0",
+    "primary_module": "RequestProject.SerreLambda.ArithmeticLambdaLineData",
+    "imported_primary_artifact_sha256": "28708f5cf74a0a377b0366fff035026d5a9c1be2d7426b35014c417deea7abb6"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.SerreLambda.integralDeterminantData",
+      "ArithCoh.SerreLambda.arithmeticModelLambdaLine",
+      "ArithCoh.SerreLambda.arithmeticLambdaLine"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 3,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

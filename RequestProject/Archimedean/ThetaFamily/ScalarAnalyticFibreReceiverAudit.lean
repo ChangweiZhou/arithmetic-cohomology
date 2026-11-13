@@ -1,0 +1,51 @@
+import RequestProject.Archimedean.ThetaFamily.ScalarAnalyticFibreSections
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal
+#print ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+#print ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_of_contMDiffOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_of_contMDiffOn
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule
+#print ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.familyFrameSectionLinearEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.familyFrameSectionLinearEquiv
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalFrameSectionLinearEquiv
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalFrameSectionLinearEquiv
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk
+#print ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct
+#print ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice
+#print ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves
+
+#check @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_parameter_square
+#print axioms ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_parameter_square
+

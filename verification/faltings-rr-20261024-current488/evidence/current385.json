@@ -1,0 +1,165 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 385,
+  "module": "FaltingsPrimeHorizontalSupportAttachment",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "37b106d8290979f404af04ff0fed8f281f56ff2e0e7a8073e4efb0817a727e95",
+  "original_receipt_bytes": 2997,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current385/FaltingsPrimeHorizontalSupportAttachment.lean",
+    "sha256": "ff9f0fbe70d2819d2f9f3b20ee28a2cff2abebb33a8864a90175f73c53d38aa0",
+    "bytes": 5928
+  },
+  "compiled_source_sha256": "4ab148138b7c0836696f41d1c7359f22e858ccd3f1ab6552be86559c13251b98",
+  "compiled_source_bytes": 5932,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:11:09.476569+00:00",
+  "finished_utc": "2026-10-24T11:11:26.905570+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 17.429,
+  "peak_child_rss_kib": 4238504,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "FaltingsPrimeHorizontalOriginalPoints",
+      "artifact_sha256": "501707b1489aac70d3949c935a37ddedec5da2bb2be8f019f7ed947bfaf6522c"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientDefinitions",
+      "artifact_sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsPrimeHorizontalSupportAttachment",
+      "artifact_kind": "olean",
+      "sha256": "e2af55c592eecb27fd0b1cbb5c947906b26fa3caee4c2b9ece7a770fd176bbf2",
+      "bytes": 228128,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      390,
+      385
+    ],
+    [
+      430,
+      428,
+      385
+    ],
+    [
+      488,
+      486,
+      429,
+      428,
+      385
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "826177cc7b9cf47150541e5d3656f682c9c40c8390b56ab3c8b3e5c218ca8666",
+    "full_original_log_bytes": 2006,
+    "full_original_log_lines": 33,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 33,
+        "exact_text": "FaltingsPrimeHorizontalSupportAttachment.lean:26:11: warning: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_first`:\n  [AlgebraicGeometry.IsIntegral E.D]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [AlgebraicGeometry.IsIntegral E.D] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nFaltingsPrimeHorizontalSupportAttachment.lean:38:11: warning: automatically included section variable(s) unused in theorem `ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_map`:\n  [AlgebraicGeometry.IsIntegral E.D]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [AlgebraicGeometry.IsIntegral E.D] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_first' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_map' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_inclusion' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOriginalComplexInclusion_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOriginalPoint_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupport_component' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 13,
+      "end_line_1based": 15
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_first",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 16,
+      "end_line_1based": 18
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 19,
+      "end_line_1based": 21
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupportIso_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 22,
+      "end_line_1based": 24
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOriginalComplexInclusion_closed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 25,
+      "end_line_1based": 27
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOriginalPoint_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 28,
+      "end_line_1based": 30
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalActualSupport_component",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 31,
+      "end_line_1based": 33
+    }
+  ],
+  "named_axiom_target_count": 7,
+  "all_recorded_axioms_standard": true
+}

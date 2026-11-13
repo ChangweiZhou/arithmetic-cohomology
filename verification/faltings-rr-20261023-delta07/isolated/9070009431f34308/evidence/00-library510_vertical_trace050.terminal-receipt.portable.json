@@ -1,0 +1,65 @@
+{
+  "order": 50,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.FiniteModelShiftedDualNaturalityAlong",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.lean",
+  "source_sha256": "9070009431f3430883ebd762a0f4bd442aae9ac1fea84ffd04548f6303f97bc6",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.FiniteModelShiftedDualNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturality.olean",
+      "sha256": "a760d084546ef2dbab0863e377a3a6609dd5843e49c6173fb36a4f7b5c7e47a1",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 49,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library509_vertical_trace049/receipt.json",
+      "binding_receipt_sha256": "51f9e9ecf7b233e530a8c5fef3d882f9eeda99d4d651a2120bb41d5c34beda1a",
+      "binding_source_sha256": "8cee43c360edcd3fd5ea5f37f8681de4a8acc838870d63349871a999c07d293a"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.FiniteModelShiftedDualNaturality"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.lean",
+    "sha256": "9070009431f3430883ebd762a0f4bd442aae9ac1fea84ffd04548f6303f97bc6",
+    "bytes": 7352
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.olean",
+    "RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.lean"
+  ],
+  "started_utc": "2026-10-23T02:50:50.077426+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.379,
+  "finished_utc": "2026-10-23T02:50:56.456550+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FiniteModelShiftedDualNaturalityAlong.olean",
+      "sha256": "2bb7963edf63c9218241a5454799b87fd424653ef744679b95c7c8f0ab74b583",
+      "bytes": 405536
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionSheafMorphism {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules) :
+  (insertionSequence E.ι N).map (Scheme.Modules.pullback (complexFibreι C σ)) ⟶
+    insertionSequence (arithmeticComplexSupportInclusion C σ E) (complexLine C σ N)
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalQuotientSheafMap_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelSheafMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionSheafMorphism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

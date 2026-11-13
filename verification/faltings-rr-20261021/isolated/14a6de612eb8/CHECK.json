@@ -1,0 +1,72 @@
+{
+  "module": "RequestProject.Faltings.OriginalInsertionFirstBoundaryVolume",
+  "source_path": "verification/faltings-rr-20261021/isolated/14a6de612eb8/RequestProject/Faltings/OriginalInsertionFirstBoundaryVolume.lean",
+  "source_sha256": "14a6de612eb8e6def0d816bcf8c88d35aaf58624737b9a87cba39194e8dc076d",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "d644a06a85011ed293d08b3e05ff0c26d1d339d343de74c7f8f244bac8894de4",
+  "compiler_log_sha256": "2e05cec368176959366df16e4b186c59e5d9c4d3e67559a206033eda94a4eb61",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalFirstBoundaryHaarVolume",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      5,
+      "/-! SOURCE-ONLY actual J/Jsat covolume comparison in the SAME middle coordinates."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "checked complete source unit",
+  "imports": [
+    "RequestProject.Faltings.OriginalInsertionFirstHaarVolume",
+    "RequestProject.Faltings.OriginalInsertionMiddleHaarVolume",
+    "RequestProject.Faltings.ActualArithmeticChiBoundaryIndex"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 26.842975441017188,
+    "receipt_sha256": "f54a6e46cd6e535c0919474e2cb3308e644af077fab2b1daa803e18e826a5267",
+    "job_sha256": "4dcb9571ba8155df2dff8244f56145c3a36f7c178ff5390df58dd85b224161ae",
+    "compiler_log_sha256": "2e05cec368176959366df16e4b186c59e5d9c4d3e67559a206033eda94a4eb61",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.OriginalInsertionFirstHaarVolume",
+        "sha256": "817f9e8d7d2352e9db21bd957ee52820275d3a4e0347ed90f616615569f7c887",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.OriginalInsertionMiddleHaarVolume",
+        "sha256": "0440330c1054d06e88b360104271b496c059ef72c3119f6d51a59e8ec0cda615",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Faltings.ActualArithmeticChiBoundaryIndex",
+        "sha256": "39be7fb6437793b7529a7ac5f98a06387abbabfe1561be82afbdac47f1b3c1f6",
+        "companions": [
+          {
+            "sha256": "0982faeb7fbd6afdf47e611713aa8c569e32d95050a4b3be7180fee86388dd1d"
+          },
+          {
+            "sha256": "a282d7eca310ca16d57a5c2edad99ab52aaecd523e45ad0be7c4df66f39ccc95"
+          }
+        ]
+      }
+    ]
+  }
+}

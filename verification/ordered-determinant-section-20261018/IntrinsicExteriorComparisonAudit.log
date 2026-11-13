@@ -1,0 +1,43 @@
+@determinantLineIntrinsicExteriorIso : {X : Scheme} →
+  {F : X.Modules} →
+    {n : ℕ} →
+      {ι : Type} →
+        (U : ι → X.Opens) →
+          (A : (i : ι) → ModuleRankFrameOn F (U i) n) →
+            ⨆ i, U i = ⊤ →
+              ((PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.val)).obj
+                  ((Scheme.Modules.presheafExteriorPower X n).obj F.val) ≅
+                determinantLine U A)
+@conormalExteriorFrame_coordinate_restrict : ∀ {X : Scheme} {F : X.Modules} {n : ℕ} {ι : Type} (U : ι → X.Opens)
+  (A : (i : ι) → ModuleRankFrameOn F (U i) n) (i : ι) {W V : X.Opens} (hi : W ≤ U i) (hVW : V ≤ W)
+  (x : ↥(⋀[↑Γ(X, W)]^n ↑Γ(F, W))),
+  (determinantFrame (sectionFrameBasis U A i V ⋯))
+      ((ConcreteCategory.hom ((PresheafOfModules.exteriorPower n F.val).map (homOfLE hVW).op)) x) =
+    (resO hVW) ((determinantFrame (sectionFrameBasis U A i W hi)) x)
+@conormalExteriorFrame_coordinate_cocycle : ∀ {X : Scheme} {F : X.Modules} {n : ℕ} {ι : Type} (U : ι → X.Opens)
+  (A : (i : ι) → ModuleRankFrameOn F (U i) n) (i j : ι) (W : X.Opens) (hi : W ≤ U i) (hj : W ≤ U j)
+  (x : ↥(⋀[↑Γ(X, W)]^n ↑Γ(F, W))),
+  (determinantFrame (sectionFrameBasis U A i W hi)) x =
+    (resO ⋯) ((determinantCocycle U A).transition i j) * (determinantFrame (sectionFrameBasis U A j W hj)) x
+@determinantLineChangeAtlas : {X : Scheme} →
+  {F : X.Modules} →
+    {n : ℕ} →
+      {ι : Type} →
+        (U : ι → X.Opens) →
+          (A : (i : ι) → ModuleRankFrameOn F (U i) n) →
+            {κ : Type} →
+              (V : κ → X.Opens) →
+                (B : (j : κ) → ModuleRankFrameOn F (V j) n) →
+                  ⨆ i, U i = ⊤ → ⨆ j, V j = ⊤ → (determinantLine U A ≅ determinantLine V B)
+'ArithCoh.Mumford.OriginalConormal.determinantLineIntrinsicExteriorIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Mumford.OriginalConormal.conormalExteriorFrame_coordinate_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Mumford.OriginalConormal.conormalExteriorFrame_coordinate_cocycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Mumford.OriginalConormal.determinantLineChangeAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

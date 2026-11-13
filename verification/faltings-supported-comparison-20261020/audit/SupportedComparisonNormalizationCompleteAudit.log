@@ -1,0 +1,1583 @@
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                            (CategoryTheory.Limits.cokernel.{0, 1}
+                              (CategoryTheory.ShortComplex.f.{0, 1}
+                                (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                  (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                  M))))
+                          (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                            (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso_projection : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.Limits.cokernel.π.{0, 1}
+          (CategoryTheory.ShortComplex.f.{0, 1}
+            (ArithCoh.DRR.Divisor.insertionSequence.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+              M))))
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso C σ n b hb hSmooth i M hM)))
+    (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+      (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientSourceCancelIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (i : Fin n) →
+                (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                  ArithCoh.RelativeCanonical.LocallyRankOne M →
+                    CategoryTheory.Iso.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                            (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ n))
+                          (CategoryTheory.Limits.cokernel.{0, 1}
+                            (CategoryTheory.ShortComplex.f.{0, 1}
+                              (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                M)))))
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                            (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                          M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientSourceCancelIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                              (ArithCoh.Archimedean.complexFibreMap C σ))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              (CategoryTheory.Limits.cokernel.{0, 1}
+                                (CategoryTheory.ShortComplex.f.{0, 1}
+                                  (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                    M)))))
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedTransportIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                                (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ n))
+                              (CategoryTheory.Limits.cokernel.{0, 1}
+                                (CategoryTheory.ShortComplex.f.{0, 1}
+                                  (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                    M)))))
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                              (ArithCoh.Archimedean.complexFibreMap C σ))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              (CategoryTheory.Limits.cokernel.{0, 1}
+                                (CategoryTheory.ShortComplex.f.{0, 1}
+                                  (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                    M)))))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedTransportIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                (i : Fin n) →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                    CategoryTheory.Iso.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                            (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                          M))
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                          M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                (i : Fin n) →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                    Quiver.Hom.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                          (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                        (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                          (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                          M))
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                            M)))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                            (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                              M))
+                          (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                            (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))))
+          M))
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)))
+    (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+      (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_unit : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (i : Fin n) (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))))
+          M))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+        (CategoryTheory.Functor.map.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+            ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+          (CategoryTheory.Iso.hom.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso C σ n b hb i M)))))
+    (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+      (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedPulledRestrictionUnit_epi : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (i : Fin n) (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)),
+  ArithCoh.RelativeCanonical.LocallyRankOne M →
+    CategoryTheory.Epi.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))))
+          M))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedPulledRestrictionUnit_epi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_normalized : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+        (CategoryTheory.Iso.hom.{0, 1}
+          (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso C σ n b hb i M))))
+    (CategoryTheory.Iso.hom.{0, 1}
+      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                            (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                              M))
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                              ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                              (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                  (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                                M)))
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso_hom : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.Iso.hom.{0, 1}
+      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso C σ n b hb hSmooth i M hM))
+    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso_hom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_isIso : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (i : Fin n) (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)),
+      ArithCoh.RelativeCanonical.LocallyRankOne M →
+        CategoryTheory.IsIso.{0, 1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+'ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_isIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.RelativeCanonical.moduleSquareComparison_unit.{u_1} : ∀ {X Y S B : AlgebraicGeometry.Scheme.{u_1}}
+  (j : Quiver.Hom.{u_1, u_1 + 1} X Y) (π : Quiver.Hom.{u_1, u_1 + 1} Y B) (f : Quiver.Hom.{u_1, u_1 + 1} X S)
+  (b : Quiver.Hom.{u_1, u_1 + 1} S B)
+  (h :
+    Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} j π)
+      (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} f b))
+  (M : AlgebraicGeometry.Scheme.Modules.{u_1} B),
+  Eq.{u_1 + 1}
+    (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+      (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u_1} b)
+        (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (CategoryTheory.Adjunction.unit.{u_1, u_1, u_1 + 1, u_1 + 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u_1} π))
+          M))
+      (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+        (ArithCoh.RelativeCanonical.moduleSquareComparison.{u_1} j π f b h)
+        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u_1} π)
+          M)))
+    (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+      (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+        (CategoryTheory.Adjunction.unit.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u_1} f))
+        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u_1} b) M))
+      (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} f)
+        (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (CategoryTheory.Iso.hom.{u_1 + 1, u_1 + 1}
+            (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u_1} j π f b h))
+          M)))
+'ArithCoh.RelativeCanonical.moduleSquareComparison_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized.{u_1} : ∀ {X Y S B : AlgebraicGeometry.Scheme.{u_1}}
+  (j : Quiver.Hom.{u_1, u_1 + 1} X Y) (π : Quiver.Hom.{u_1, u_1 + 1} Y B) (f : Quiver.Hom.{u_1, u_1 + 1} X S)
+  (b : Quiver.Hom.{u_1, u_1 + 1} S B)
+  (h :
+    Eq.{u_1 + 1} (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} j π)
+      (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} f b))
+  (M : AlgebraicGeometry.Scheme.Modules.{u_1} B),
+  Eq.{u_1 + 1}
+    (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+      (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u_1} b)
+        (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (CategoryTheory.Adjunction.unit.{u_1, u_1, u_1 + 1, u_1 + 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u_1} π))
+          M))
+      (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+        (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+          (ArithCoh.RelativeCanonical.moduleSquareComparison.{u_1} j π f b h)
+          (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u_1} π)
+            M))
+        (CategoryTheory.Functor.map.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} f)
+          (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+            (CategoryTheory.Iso.inv.{u_1 + 1, u_1 + 1}
+              (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u_1} j π f b h))
+            M))))
+    (CategoryTheory.NatTrans.app.{u_1, u_1, u_1 + 1, u_1 + 1}
+      (CategoryTheory.Adjunction.unit.{u_1, u_1, u_1 + 1, u_1 + 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u_1} f))
+      (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u_1} b) M))
+'ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                            (CategoryTheory.Limits.cokernel.{0, 1}
+                              (CategoryTheory.ShortComplex.f.{0, 1}
+                                (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                  (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                  M))))
+                          (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                            (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  CategoryTheory.Iso.trans.{0, 1}
+    (CategoryTheory.Functor.mapIso.{0, 1, 1, 0}
+      (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+      (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso.{0}
+        (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+        M hM))
+    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)
+theorem ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso_projection : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex) (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.Limits.cokernel.π.{0, 1}
+          (CategoryTheory.ShortComplex.f.{0, 1}
+            (ArithCoh.DRR.Divisor.insertionSequence.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+              M))))
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso C σ n b hb hSmooth i M hM)))
+    (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+      (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  id.{0}
+    (Eq.mpr.{0}
+      (id.{0}
+        (congrArg.{1, 1}
+          (fun _a =>
+            Eq.{1} _a
+              (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+                    ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                  M)))
+          (Eq.symm.{1}
+            (CategoryTheory.Category.assoc.{0, 1}
+              (CategoryTheory.Functor.map.{0, 0, 1, 1}
+                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                (CategoryTheory.Limits.cokernel.π.{0, 1}
+                  (CategoryTheory.ShortComplex.f.{0, 1}
+                    (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                      (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                      M))))
+              (CategoryTheory.Functor.map.{0, 0, 1, 1}
+                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                (CategoryTheory.Iso.hom.{0, 1}
+                  (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso.{0}
+                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                    M hM)))
+              (CategoryTheory.Iso.hom.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM))))))
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{1, 1}
+            (fun _a =>
+              Eq.{1}
+                (CategoryTheory.CategoryStruct.comp.{0, 1} _a
+                  (CategoryTheory.Iso.hom.{0, 1}
+                    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)))
+                (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                  (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+                      ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+                  (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                      (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                    M)))
+            (Eq.symm.{1}
+              (CategoryTheory.Functor.map_comp.{0, 0, 1, 1}
+                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                (CategoryTheory.Limits.cokernel.π.{0, 1}
+                  (CategoryTheory.ShortComplex.f.{0, 1}
+                    (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                      (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                      M)))
+                (CategoryTheory.Iso.hom.{0, 1}
+                  (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso.{0}
+                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                    M hM))))))
+        (Eq.mpr.{0}
+          (id.{0}
+            (congrArg.{1, 1}
+              (fun _a =>
+                Eq.{1}
+                  (CategoryTheory.CategoryStruct.comp.{0, 1}
+                    (CategoryTheory.Functor.map.{0, 0, 1, 1}
+                      (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                      _a)
+                    (CategoryTheory.Iso.hom.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)))
+                  (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+                    (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+                      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+                        ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+                    (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                      (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                      M)))
+              (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso_π.{0}
+                (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                M hM)))
+          (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit C σ n b hb hSmooth i M hM))))
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientSourceCancelIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (i : Fin n) →
+                (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                  ArithCoh.RelativeCanonical.LocallyRankOne M →
+                    CategoryTheory.Iso.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                            (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ n))
+                          (CategoryTheory.Limits.cokernel.{0, 1}
+                            (CategoryTheory.ShortComplex.f.{0, 1}
+                              (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                M)))))
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                            (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                          M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b i M hM =>
+  CategoryTheory.Functor.mapIso.{0, 1, 1, 0} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+    (CategoryTheory.Iso.trans.{0, 1}
+      (CategoryTheory.Functor.mapIso.{0, 1, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.pushforward.{0} (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ n))
+        (ArithCoh.DRR.Divisor.insertionSupportedQuotientIso.{0}
+          (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+          M hM))
+      (CategoryTheory.Iso.trans.{0, 1}
+        (CategoryTheory.Iso.app.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pushforwardComp.{0}
+            (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+            (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ n))
+          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+            M))
+        (CategoryTheory.Iso.trans.{0, 1}
+          (CategoryTheory.Iso.app.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pushforwardCongr.{0}
+              (ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso._proof_3 C σ n i))
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+              M))
+          (CategoryTheory.Iso.app.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pushforwardId.{0}
+              (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+              M)))))
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                              (ArithCoh.Archimedean.complexFibreMap C σ))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              (CategoryTheory.Limits.cokernel.{0, 1}
+                                (CategoryTheory.ShortComplex.f.{0, 1}
+                                  (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                    M)))))
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  CategoryTheory.Iso.trans.{0, 1}
+    (CategoryTheory.Functor.mapIso.{0, 1, 1, 0}
+      (AlgebraicGeometry.Scheme.Modules.pushforward.{0} (ArithCoh.Archimedean.complexFibreMap C σ))
+      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso C σ n b hb hSmooth i M hM))
+    (CategoryTheory.Iso.trans.{0, 1}
+      (CategoryTheory.Iso.app.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pushforwardComp.{0}
+          (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+          (ArithCoh.Archimedean.complexFibreMap C σ))
+        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+            ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+              (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+            M)))
+      (CategoryTheory.Iso.trans.{0, 1}
+        (CategoryTheory.Iso.app.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pushforwardCongr.{0}
+            (ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso._proof_1 C σ n b hb i))
+          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+              ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+              M)))
+        (CategoryTheory.Iso.app.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pushforwardId.{0} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))
+          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+              ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+              M)))))
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedTransportIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                                (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ n))
+                              (CategoryTheory.Limits.cokernel.{0, 1}
+                                (CategoryTheory.ShortComplex.f.{0, 1}
+                                  (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                    M)))))
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                              (ArithCoh.Archimedean.complexFibreMap C σ))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              (CategoryTheory.Limits.cokernel.{0, 1}
+                                (CategoryTheory.ShortComplex.f.{0, 1}
+                                  (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                                    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                                    M))))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  CategoryTheory.Iso.trans.{0, 1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientSourceCancelIso C σ n b i M hM)
+    (CategoryTheory.Iso.trans.{0, 1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso C σ n b hb i M)
+      (CategoryTheory.Iso.symm.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso C σ n b hb hSmooth i M hM)))
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                (i : Fin n) →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                    CategoryTheory.Iso.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                            (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                              (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                          M))
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                          (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                          M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb i M =>
+  CategoryTheory.Iso.symm.{0, 1}
+    (CategoryTheory.Iso.app.{0, 0, 1, 1}
+      (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{0} b
+        (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+        (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+        (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso._proof_2 C σ n b hb i))
+      M)
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                (i : Fin n) →
+                  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                    Quiver.Hom.{0, 1}
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                          (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                        (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                          (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                            (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                          M))
+                      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                        (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                        (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                            M))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb i M =>
+  CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+    (ArithCoh.RelativeCanonical.moduleSquareComparison.{0} b
+      (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+      (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+      (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso._proof_2 C σ n b hb i))
+    (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+      (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+        (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+          (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+      M)
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                            (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                              M))
+                          (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                            (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                              (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                              M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  CategoryTheory.Functor.mapIso.{0, 1, 1, 0} CategoryTheory.ShortComplex.π₃.{0, 1}
+    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedInsertionPullbackShortComplexIso C σ n b hb hSmooth i M hM)
+theorem ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))))
+          M))
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)))
+    (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+      (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  have hrow :=
+    CategoryTheory.ShortComplex.Hom.comm₂₃.{0, 1}
+      (CategoryTheory.Iso.hom.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedInsertionPullbackShortComplexIso C σ n b hb hSmooth i M hM));
+  id.{0}
+    (Eq.mp.{0}
+      (congrArg.{1, 1}
+        (Eq.{1}
+          (CategoryTheory.CategoryStruct.comp.{0, 1}
+            (CategoryTheory.ShortComplex.g.{0, 1}
+              (CategoryTheory.ShortComplex.map.{0, 1, 0, 1}
+                (ArithCoh.DRR.Divisor.insertionSequence.{0}
+                  (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                  M)
+                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))))
+            (CategoryTheory.ShortComplex.Hom.τ₃.{0, 1}
+              (CategoryTheory.Iso.hom.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.fixedOrderedInsertionPullbackShortComplexIso C σ n b hb hSmooth i M
+                  hM)))))
+        (congrFun'.{1, 1}
+          (congrArg.{1, 1} CategoryTheory.CategoryStruct.comp.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.fixedOrderedInsertionPullbackShortComplexIso_middle C σ n b hb hSmooth i M
+              hM))
+          (CategoryTheory.ShortComplex.g.{0, 1}
+            (ArithCoh.DRR.Divisor.insertionSequence.{0}
+              (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+              (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                  (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                M)))))
+      (Eq.symm.{1} hrow))
+theorem ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_unit : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (i : Fin n) (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))))
+          M))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+        (CategoryTheory.Functor.map.{0, 0, 1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+            ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+          (CategoryTheory.Iso.hom.{0, 1}
+            (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso C σ n b hb i M)))))
+    (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+      (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)))
+      (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb i M =>
+  ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized.{0} b
+    (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+    (↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+    (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb)
+    (Eq.symm.{1} (ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint_graph C σ n b hb i)) M
+theorem ArithCoh.Archimedean.ThetaFamily.fixedOrderedPulledRestrictionUnit_epi : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (i : Fin n) (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)),
+  ArithCoh.RelativeCanonical.LocallyRankOne M →
+    CategoryTheory.Epi.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))))
+          M)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb i M hM => inferInstance.{0}
+theorem ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_normalized : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+        (CategoryTheory.Iso.hom.{0, 1}
+          (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso C σ n b hb i M))))
+    (CategoryTheory.Iso.hom.{0, 1}
+      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  Iff.mp
+    (CategoryTheory.cancel_epi.{0, 1}
+      (CategoryTheory.Functor.map.{0, 0, 1, 1}
+        (AlgebraicGeometry.Scheme.Modules.pullback.{0} (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+        (CategoryTheory.NatTrans.app.{0, 0, 1, 1}
+          (CategoryTheory.Adjunction.unit.{0, 0, 1, 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{0}
+              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))))
+          M)))
+    (Eq.trans.{1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_unit C σ n b hb i M)
+      (Eq.symm.{1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit C σ n b hb hSmooth i M hM)))
+def ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (n : Nat) →
+            (b :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1}
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n))) →
+              (hb :
+                  Eq.{1}
+                    (CategoryTheory.CategoryStruct.comp.{0, 1} b
+                      (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1}
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+                    (CategoryTheory.CategoryStruct.id.{0, 1}
+                      (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) →
+                AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+                  (i : Fin n) →
+                    (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)) →
+                      ArithCoh.RelativeCanonical.LocallyRankOne M →
+                        CategoryTheory.Iso.{0, 1}
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.orderedFibreMap C σ n b hb))
+                            (ArithCoh.DRR.Divisor.restrictQuot.{0}
+                              (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+                              M))
+                          (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                            (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+                              ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+                            (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} b)
+                              (CategoryTheory.Functor.obj.{0, 0, 1, 1}
+                                (AlgebraicGeometry.Scheme.Modules.pullback.{0}
+                                  (AlgebraicGeometry.graphOver.{0} (ArithCoh.Archimedean.complexFibreMap C σ)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+                                    (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i)))
+                                M))) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  CategoryTheory.Iso.trans.{0, 1}
+    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)
+    (CategoryTheory.Iso.symm.{0, 1}
+      (CategoryTheory.Functor.mapIso.{0, 1, 1, 0}
+        (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+          ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+        (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso C σ n b hb i M)))
+theorem ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso_hom : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) (i : Fin n)
+  (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n))
+  (hM : ArithCoh.RelativeCanonical.LocallyRankOne M),
+  Eq.{1}
+    (CategoryTheory.Iso.hom.{0, 1}
+      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso C σ n b hb hSmooth i M hM))
+    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  let e :=
+    CategoryTheory.Functor.mapIso.{0, 1, 1, 0}
+      (AlgebraicGeometry.Scheme.Modules.pushforward.{0}
+        ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i))
+      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso C σ n b hb i M);
+  Iff.mp (CategoryTheory.cancel_mono.{0, 1} (CategoryTheory.Iso.hom.{0, 1} e))
+    (id.{0}
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrArg.{1, 1}
+            (fun _a =>
+              Eq.{1} _a
+                (CategoryTheory.CategoryStruct.comp.{0, 1}
+                  (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+                  (CategoryTheory.Iso.hom.{0, 1} e)))
+            (CategoryTheory.Category.assoc.{0, 1}
+              (CategoryTheory.Iso.hom.{0, 1}
+                (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM))
+              (CategoryTheory.Iso.inv.{0, 1} e) (CategoryTheory.Iso.hom.{0, 1} e))))
+        (Eq.mpr.{0}
+          (id.{0}
+            (congrArg.{1, 1}
+              (fun _a =>
+                Eq.{1}
+                  (CategoryTheory.CategoryStruct.comp.{0, 1}
+                    (CategoryTheory.Iso.hom.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM))
+                    _a)
+                  (CategoryTheory.CategoryStruct.comp.{0, 1}
+                    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+                    (CategoryTheory.Iso.hom.{0, 1} e)))
+              (CategoryTheory.Iso.inv_hom_id.{0, 1} e)))
+          (Eq.mpr.{0}
+            (id.{0}
+              (congrArg.{1, 1}
+                (fun _a =>
+                  Eq.{1} _a
+                    (CategoryTheory.CategoryStruct.comp.{0, 1}
+                      (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M)
+                      (CategoryTheory.Iso.hom.{0, 1} e)))
+                (CategoryTheory.Category.comp_id.{0, 1}
+                  (CategoryTheory.Iso.hom.{0, 1}
+                    (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso C σ n b hb hSmooth i M hM)))))
+            (Eq.symm.{1}
+              (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_normalized C σ n b hb hSmooth i M hM))))))
+theorem ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_isIso : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (n : Nat)
+  (b :
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+      (CategoryTheory.Comma.left.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+  (hb :
+    Eq.{1}
+      (CategoryTheory.CategoryStruct.comp.{0, 1} b
+        (CategoryTheory.Comma.hom.{0, 0, 0, 1, 0, 1} (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n)))
+      (CategoryTheory.CategoryStruct.id.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))),
+  AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (i : Fin n) (M : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n)),
+      ArithCoh.RelativeCanonical.LocallyRankOne M →
+        CategoryTheory.IsIso.{0, 1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate C σ n b hb i M) :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ n b hb hSmooth i M hM =>
+  Eq.mpr.{0}
+    (id.{0}
+      (congrArg.{1, 1} (fun _a => CategoryTheory.IsIso.{0, 1} _a)
+        (Eq.symm.{1} (ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso_hom C σ n b hb hSmooth i M hM))))
+    inferInstance.{0}
+theorem ArithCoh.RelativeCanonical.moduleSquareComparison_unit.{u} : ∀ {X Y S B : AlgebraicGeometry.Scheme.{u}}
+  (j : Quiver.Hom.{u, u + 1} X Y) (π : Quiver.Hom.{u, u + 1} Y B) (f : Quiver.Hom.{u, u + 1} X S)
+  (b : Quiver.Hom.{u, u + 1} S B)
+  (h :
+    Eq.{u + 1} (CategoryTheory.CategoryStruct.comp.{u, u + 1} j π) (CategoryTheory.CategoryStruct.comp.{u, u + 1} f b))
+  (M : AlgebraicGeometry.Scheme.Modules.{u} B),
+  Eq.{u + 1}
+    (CategoryTheory.CategoryStruct.comp.{u, u + 1}
+      (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b)
+        (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+          (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} π))
+          M))
+      (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+        (ArithCoh.RelativeCanonical.moduleSquareComparison.{u} j π f b h)
+        (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} π) M)))
+    (CategoryTheory.CategoryStruct.comp.{u, u + 1}
+      (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+        (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+          (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+        (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) M))
+      (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+        (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+          (CategoryTheory.Iso.hom.{u + 1, u + 1} (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+          M))) :=
+fun {X Y S B} j π f b h M =>
+  CategoryTheory.unit_mateEquiv.{u, u, u, u, u + 1, u + 1, u + 1, u + 1}
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} π)
+    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f)
+    (ArithCoh.RelativeCanonical.moduleSquarePullback.{u} j π f b h) M
+theorem ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized.{u} : ∀
+  {X Y S B : AlgebraicGeometry.Scheme.{u}} (j : Quiver.Hom.{u, u + 1} X Y) (π : Quiver.Hom.{u, u + 1} Y B)
+  (f : Quiver.Hom.{u, u + 1} X S) (b : Quiver.Hom.{u, u + 1} S B)
+  (h :
+    Eq.{u + 1} (CategoryTheory.CategoryStruct.comp.{u, u + 1} j π) (CategoryTheory.CategoryStruct.comp.{u, u + 1} f b))
+  (M : AlgebraicGeometry.Scheme.Modules.{u} B),
+  Eq.{u + 1}
+    (CategoryTheory.CategoryStruct.comp.{u, u + 1}
+      (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b)
+        (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+          (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+            (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} π))
+          M))
+      (CategoryTheory.CategoryStruct.comp.{u, u + 1}
+        (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+          (ArithCoh.RelativeCanonical.moduleSquareComparison.{u} j π f b h)
+          (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} π) M))
+        (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+          (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+            (CategoryTheory.Iso.inv.{u + 1, u + 1} (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+            M))))
+    (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+      (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+      (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) M)) :=
+fun {X Y S B} j π f b h M =>
+  Eq.mpr.{0}
+    (id.{0}
+      (congrArg.{u + 1, 1}
+        (fun _a =>
+          Eq.{u + 1} _a
+            (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+              (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+              (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) M)))
+        (Eq.symm.{u + 1}
+          (CategoryTheory.Category.assoc.{u, u + 1}
+            (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b)
+              (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} π))
+                M))
+            (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+              (ArithCoh.RelativeCanonical.moduleSquareComparison.{u} j π f b h)
+              (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} π) M))
+            (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+              (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                (CategoryTheory.Iso.inv.{u + 1, u + 1}
+                  (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+                M))))))
+    (Eq.mpr.{0}
+      (id.{0}
+        (congrArg.{u + 1, 1}
+          (fun _a =>
+            Eq.{u + 1}
+              (CategoryTheory.CategoryStruct.comp.{u, u + 1} _a
+                (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+                  (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                    (CategoryTheory.Iso.inv.{u + 1, u + 1}
+                      (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+                    M)))
+              (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+                (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) M)))
+          (ArithCoh.RelativeCanonical.moduleSquareComparison_unit.{u} j π f b h M)))
+      (Eq.mpr.{0}
+        (id.{0}
+          (congrFun'.{u + 1, 1}
+            (congrArg.{u + 1, u + 1} Eq.{u + 1}
+              (Eq.trans.{u + 1}
+                (CategoryTheory.Category.assoc.{u, u + 1}
+                  (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                    (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                      (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+                    (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b)
+                      M))
+                  (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+                    (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                      (CategoryTheory.Iso.hom.{u + 1, u + 1}
+                        (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+                      M))
+                  (CategoryTheory.Functor.map.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+                    (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                      (CategoryTheory.Iso.inv.{u + 1, u + 1}
+                        (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+                      M)))
+                (congrArg.{u + 1, u + 1}
+                  (CategoryTheory.CategoryStruct.comp.{u, u + 1}
+                    (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                      (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                        (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+                      (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b)
+                        M)))
+                  (Eq.trans.{u + 1}
+                    (ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized._simp_1_1.{u, u, u + 1, u + 1}
+                      (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+                      (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                        (CategoryTheory.Iso.hom.{u + 1, u + 1}
+                          (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+                        M)
+                      (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                        (CategoryTheory.Iso.inv.{u + 1, u + 1}
+                          (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h))
+                        M))
+                    (congrArg.{u + 1, u + 1}
+                      (CategoryTheory.Functor.map.{u, u, u + 1, u + 1}
+                        (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f))
+                      (CategoryTheory.Iso.hom_inv_id_app.{u, u, u + 1, u + 1}
+                        (ArithCoh.RelativeCanonical.moduleSquarePullbackIso.{u} j π f b h) M))))))
+            (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+              (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+              (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) M))))
+        (Eq.trans.{u + 1}
+          (congrArg.{u + 1, u + 1}
+            (fun k =>
+              CategoryTheory.CategoryStruct.comp.{u, u + 1}
+                (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+                  (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                    (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+                  (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) M))
+                k)
+            (CategoryTheory.Functor.map_id.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u} f)
+              (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1}
+                (CategoryTheory.Functor.comp.{u, u, u, u + 1, u + 1, u + 1}
+                  (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) (AlgebraicGeometry.Scheme.Modules.pullback.{u} f))
+                M)))
+          (CategoryTheory.Category.comp_id.{u, u + 1}
+            (CategoryTheory.NatTrans.app.{u, u, u + 1, u + 1}
+              (CategoryTheory.Adjunction.unit.{u, u, u + 1, u + 1}
+                (AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction.{u} f))
+              (CategoryTheory.Functor.obj.{u, u, u + 1, u + 1} (AlgebraicGeometry.Scheme.Modules.pullback.{u} b) M))))))

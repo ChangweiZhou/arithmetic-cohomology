@@ -1,0 +1,121 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                (AlgebraicGeometry.Scheme.Modules.pullback
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).obj
+                    (AlgebraicGeometry.Scheme.Hom.ker
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModules ≅
+                  (AlgebraicGeometry.Scheme.Hom.ker
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)).toModules
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                (AlgebraicGeometry.Scheme.Modules.pullback
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).obj
+                    (AlgebraicGeometry.Scheme.Hom.ker
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModules ≅
+                  (AlgebraicGeometry.Scheme.Hom.ker
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)).toModules :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a =>
+  ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso
+    (CommRingCat.ofHom (Algebra.TensorProduct.lmul' ℂ).toRingHom)
+    (CommRingCat.ofHom (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSlice C σ hSmooth p a).toRingHom)
+    (CommRingCat.ofHom (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p a).toRingHom)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealIso C σ hSmooth p a)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso_inclusion : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso C σ hSmooth p a).hom
+      (AlgebraicGeometry.Scheme.Hom.ker
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)).toModulesι =
+    CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).map
+        (AlgebraicGeometry.Scheme.Hom.ker
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι)
+      (ArithCoh.RelativeCanonical.pullbackUnitIso
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).hom
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  ((AlgebraicGeometry.Scheme.Modules.pullback
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).obj
+                      (AlgebraicGeometry.Scheme.Hom.ker
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                            p)).toModules ≅
+                    (AlgebraicGeometry.Scheme.Hom.ker
+                            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                                a)).toModules.restrict
+                      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+                  ((AlgebraicGeometry.Scheme.Modules.pullback
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).obj
+                      (AlgebraicGeometry.Scheme.Hom.ker
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                            p)).toModules ≅
+                    (AlgebraicGeometry.Scheme.Hom.ker
+                            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                                a)).toModules.restrict
+                      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a _ha =>
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceIdealPullbackIso C σ hSmooth p a ≪≫
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso C σ hSmooth p a).symm
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso_inclusion : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (ha : a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso C σ hSmooth p a ha).hom
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.Scheme.Modules.restrictFunctor
+              (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec).map
+          (AlgebraicGeometry.Scheme.Hom.ker
+              ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)).toModulesι)
+        (AlgebraicGeometry.Scheme.Modules.restrictUnitIso
+            (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec).hom) =
+    CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).map
+        (AlgebraicGeometry.Scheme.Hom.ker
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι)
+      (ArithCoh.RelativeCanonical.pullbackUnitIso
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec C σ hSmooth p a)).hom
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceOriginalPointIdealIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

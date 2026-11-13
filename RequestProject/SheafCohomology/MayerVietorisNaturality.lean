@@ -1,8 +1,7 @@
 module
 
-public import RequestProject.SheafCohomology.SheafActionCohomologyCore
-
 public import RequestProject.SheafCohomology.MayerVietorisSections
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
 
 /-!
 # Mayer–Vietoris for two opens: vanishing of `H²` and naturality in the sheaf
@@ -28,6 +27,12 @@ namespace ArithCoh.SheafCoh
 
 open CategoryTheory Opposite TopologicalSpace GrothendieckTopology Abelian
 
+section General
+
+variable {C : Type u'} [Category.{v} C] {J : GrothendieckTopology C}
+  [HasSheafify J AddCommGrpCat.{v}] [HasExt.{w} (Sheaf J AddCommGrpCat.{v})]
+
+end General
 
 variable {X : TopCat.{u}} [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
 

@@ -1,0 +1,120 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_apply : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (z : ℂ)
+  (s : ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)),
+  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p z) s =
+    ArithCoh.Archimedean.AffineSchemePoint.sectionEvaluation (ArithCoh.Archimedean.complexFibreMap C σ)
+      (↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm z) s
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_tmul : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (w : ℂ × ℂ)
+  (s t : ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)),
+  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor C σ hSmooth p w) (s ⊗ₜ[ℂ] t) =
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p w.1) s *
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p w.2) t
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_eq_tensorPair : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (w : ℂ × ℂ),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor C σ hSmooth p w =
+    (ArithCoh.Archimedean.AffineComplexPoint.tensorPair
+        (ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint (ArithCoh.Archimedean.complexFibreMap C σ)
+            (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen
+            (↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm w.1),
+          ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint (ArithCoh.Archimedean.complexFibreMap C σ)
+            (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen
+            (↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm w.2))).toAlgHom
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_eq_tensorPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_analyticOnNhd : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (t :
+    TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)),
+  AnalyticOnNhd ℂ (fun w => (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor C σ hSmooth p w) t)
+    ((ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target ×ˢ
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_analyticOnNhd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation_mem_kernel : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation C σ hSmooth p ∈
+    RingHom.ker (Algebra.TensorProduct.lmul' ℂ).toRingHom
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation_mem_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_diagonalEquation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) {z a : ℂ},
+  z ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+    a ∈ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target →
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor C σ hSmooth p (z, a))
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation C σ hSmooth p) =
+        z - a
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor_diagonalEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@[reducible] def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ → CommRingCat :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  (ArithCoh.Archimedean.complexFibre C σ).presheaf.obj
+    (Opposite.op (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen)
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ → ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) →ₐ[ℂ] ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p z =>
+  (ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation._proof_1 C σ hSmooth p)
+      (↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm z)).toAlgHom
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ × ℂ →
+                TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) →ₐ[ℂ]
+                  ℂ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p w =>
+  Algebra.TensorProduct.lift (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p w.1)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p w.2)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationTensor._proof_3 C σ hSmooth p w)
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalEquation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              TensorProduct ℂ ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p)
+                ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.SectionRing C σ hSmooth p) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).coordinate ⊗ₜ[ℂ] 1 -
+    1 ⊗ₜ[ℂ] (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).coordinate

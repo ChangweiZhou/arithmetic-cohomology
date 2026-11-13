@@ -1,0 +1,12 @@
+BEGIN originalSchemeMapCastStalk_heq
+originalSchemeMapCastStalk_heq SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.originalSchemeMapCastStalk_heq : ∀ {X P Q Z : Scheme} (f : Z ⟶ P)
+  (ip : P ⟶ X) (iq : Q ⟶ X) (i : Z ⟶ X) (hi : i = f ≫ ip) (z : ↥Z) (zq : ↥Q) (e : iq zq = ip (f z))
+  (J : Ideal ↑(X.presheaf.stalk (i z))),
+  (have this := hi ▸ J;
+      this) =
+      e ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq)) →
+    J ≍ e ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq))
+'ArithCoh.Faltings.RiemannRochConstruction.originalSchemeMapCastStalk_heq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

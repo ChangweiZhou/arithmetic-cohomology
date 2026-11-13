@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.Ring
 
 /-!
 # Deligne constant — Lemma 1: Wentworth formulas (verbatim mirrors)

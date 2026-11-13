@@ -1,0 +1,15 @@
+import FaltingsArakelovAdmissibleOmegaRegularity
+
+/-! # Axiom audit for MDR (rr/FaltingsArakelovAdmissibleOmegaRegularity*.lean) -/
+
+open ArithCoh.Faltings.RiemannRochConstruction
+
+#print axioms arakelovSeparatelyHarmonic_contDiffOn
+#print axioms arakelovSymmetricSlices_contDiffOn
+#print axioms arakelovGreenSlice_diag_germ
+#print axioms arakelovGreenSlice_contDiffAt
+#print axioms arakelovGreenSlice_laplacian
+#print axioms arakelovGreenRegularPartSmoothOn_of_regularPartOn
+#print axioms arakelovGreenRegularPartSmooth_of_jointRegularity
+#print axioms arakelovGreenDiagonalRegularizationSmooth_of_jointRegularity
+#print axioms arakelovGreenRegularPartOn_weight_analyticAt

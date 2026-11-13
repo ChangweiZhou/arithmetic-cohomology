@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.PNSerreDuality.CechTracePairing",
+  "source": "<temporary-check>/faltings-laurenttracepairing-continuation01-uncompiled-20261022/source/RequestProject/PNSerreDuality/CechTracePairing.lean",
+  "source_root": "<temporary-check>/faltings-laurenttracepairing-continuation01-uncompiled-20261022/source",
+  "source_sha256": "4f7c37a2c20cb3ed55f8f43a66cf9d358eec88061d6facaba95c8668c49001fd",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechTracePairing.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTracePairingContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean",
+      "sha256": "8df56c893f57a04e1acf326afeda0a24cde772c7d80acf9ebc471b43604bfcc8"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.ActualMatrix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/ActualMatrix.olean",
+      "sha256": "466dbd9bd5f49cc2cda7a6219ef896dfa2358f45a82fa61252784a48b30a9d19"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+      "sha256": "1494409235ecf37a96aa068c509ee0d813c474d41fdbdf7740f4ae6044547568"
+    },
+    {
+      "module": "RequestProject.PNCohomology.PNTop",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNTop.olean",
+      "sha256": "75499b166e26a29f63606d2170f52a3083fa3f1b323c7dafb53c8b2318b363b1"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary fixed original S3B dependency owner integration: PNMain existing finite Core and verbatim unique tail; dependent current accepted bodies unchanged. No cohomology proof reconstruction.",
+  "queue_manifest": "<temporary-check>/faltings-pnmain-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "queue_manifest_sha256": "39c8e13426622fa9a8b8176c48e6005359f4395ddf6918ae03bca2db0a65d65f",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechTracePairing.olean",
+    "RequestProject/PNSerreDuality/CechTracePairing.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:11:36.998157+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 27.981,
+  "finished_utc": "2026-10-22T19:12:04.979120+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechTracePairing.olean.private",
+      "sha256": "b2c09c6a25915480da73c749c2e8a0aa7b0e8000607caf8b51a2b2403122b52a",
+      "bytes": 229144
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechTracePairing.olean.server",
+      "sha256": "e6366fcb465f72ecf7f7f4cc48b43c349bf53d6459fded0554a0229a85909adc",
+      "bytes": 9392
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/CechTracePairing.olean",
+      "sha256": "145a32398be59f29c70c4b485aa92decab198b0c43b4851ac4d8d8fd58c0f231",
+      "bytes": 239936
+    }
+  ]
+}

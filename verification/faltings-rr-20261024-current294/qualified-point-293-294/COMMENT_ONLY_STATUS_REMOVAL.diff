@@ -1,0 +1,21 @@
+--- exact-kernel-checked-prefix
++++ comment-clean-published-source
+@@ -7,7 +7,7 @@
+ import FaltingsRRActualCompatiblePointContraction
+ import FaltingsRRActualIntegralPointCohomology
+ 
+-/-! PRIVATE UNCOMPILED SOURCE ASSEMBLY. Actual original arithmetic lambda
++/-! Actual original arithmetic lambda
+ to original complex HR determinant. The auxiliary cochain inner products
+ below only select splittings for the EXISTING basis-independent cohomology
+ determinant map. They are never used as Faltings norms or Haar densities. -/
+@@ -74,8 +74,7 @@
+ local notation "H₁" => pointH C.toProjectiveFlatRelativeCurve σ
+   (complexLine C.toProjectiveFlatRelativeCurve σ L) 1
+ 
+-/- SOURCE ONLY / UNCOMPILED APPEND FRAGMENT.
+-Add `import FaltingsRRActualCompatiblePointContraction` to the fixed owner;
++/- Add `import FaltingsRRActualCompatiblePointContraction` to the fixed owner;
+ append this INSIDE FaltingsRRActualArithmeticPointDeterminant's existing
+ namespace and variable section before its final end. Reuses its EXACT local
+ coordinate-core instances, private bases, and actual H0/full-H1 maps. -/

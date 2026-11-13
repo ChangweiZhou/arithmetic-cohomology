@@ -1,0 +1,99 @@
+{
+  "module": "FaltingsRRActualHorizontalPrimeFinite",
+  "source_path": "verification/faltings-rr-20261021/isolated/b2995e9f2e27/FaltingsRRActualHorizontalPrimeFinite.lean",
+  "source_sha256": "b2995e9f2e276b5d92b1d315a44c1076ca9712d1d08de81c3803a791bb4483b0",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "99425bcaaa1d3976a62c99faf4ad885b38b450ccbd44eca736e579a3ec723c8e",
+  "compiler_log_sha256": "c2a603c7a4be6eac013d71a59ad05e30dc5840ccd0cdaaa2ab8340948bc10af3",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualHorizontalPrimeFinite.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalPrime_isFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      6,
+      "/-! PRIVATE actual-horizontal-prime finite-over-base binding. SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+    "Mathlib.AlgebraicGeometry.ZariskisMainTheorem",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 8.529352971992921,
+    "receipt_sha256": "de8a37885d378d5bb77fddd95d686099f8e8d807d629a698dfa246109345d61b",
+    "job_sha256": "6cb3960821b737433a24f33c0181143d6c39c107493826b8aef8e992b2624e7c",
+    "compiler_log_sha256": "c2a603c7a4be6eac013d71a59ad05e30dc5840ccd0cdaaa2ab8340948bc10af3",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+        "sha256": "cc11b651e81589fcbc69a681acd7f6aebc1ca7b293489277293ce72162066456",
+        "companions": [
+          {
+            "sha256": "541d791692aedba06d1ab713dd7fd0b65ece57d1db4f7997f2f1fb9417768722"
+          },
+          {
+            "sha256": "5b3139e29d74316e8cf1fc3a5307c7b3c93df5795962993c0970f0618903e5c4"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.ZariskisMainTheorem",
+        "sha256": "2876cd2761a9502ea414cc3ef9f0d1da19c3bf94fa155ca307b2b6d80cef652c",
+        "companions": [
+          {
+            "sha256": "6cb5aab84b3aa01a65d8b723156fd42c8ab576b72f6035f4e2bfa122424257c5"
+          },
+          {
+            "sha256": "31abda62bbdc1616e696dc1bd6bff50ae0e52ecd53d0160f26b6f39ade464b84"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Tactic.FinCases",
+        "sha256": "4ebaf8f447b079a72f4dad99b153664f8e00047f822e1b3aa86a5b2b2094704a",
+        "companions": [
+          {
+            "sha256": "7ee65d883aa3e1baca3c446724c9c18834f734571d8e8ffe0fd2f4cdb32379d1"
+          },
+          {
+            "sha256": "147db2fc62d26c49bee0987945865d23b25787a3e188ab217d4043691404e1a8"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Tactic.NormNum",
+        "sha256": "7ff7921f6ce86b04c370d6db897372ffa08b85fb83641526caa2bc08f719bf0a",
+        "companions": [
+          {
+            "sha256": "9bd47a0153d32268c150eb8a38e6ceaa810737756bf7d503df5e8dd8da6021c5"
+          },
+          {
+            "sha256": "fc615ac920298ee23c73762d0f5797622ba2affd3e5ca8cee13b389401b69b36"
+          }
+        ]
+      }
+    ]
+  }
+}

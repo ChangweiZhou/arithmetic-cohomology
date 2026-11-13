@@ -1,0 +1,121 @@
+{
+  "status": "focused local kernel checks and selected recursive axiom audit passed",
+  "checked_at_utc": "2026-10-11T05:32:14.493393+00:00",
+  "base_commit": "e28876b0405973a932add1914c15ca7ffc8bb862",
+  "branch": "codex/faltings-branch",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "threads": 1,
+  "memory_mb": 6500,
+  "timeout_seconds_per_source": 180,
+  "source_scan": [
+    {
+      "path": "RequestProject/Faltings/Calculus/PulledUnitFrame.lean",
+      "sha256": "277749579443d1dcbc2502a5d0f2f3a8272547877c138e784b59fc8ed0a32ef4",
+      "git_blob_sha1": "3e4798dd4c78339e76d53e3b4e4584440a6736a8",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalUnitMetric.lean",
+      "sha256": "4fbacc32dfa8c20dc877b994bd40da7261b24293ae67af416a88448ccef1d294",
+      "git_blob_sha1": "2c7f894f87f6930706e7bf2d17cbe32716006fc4",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalUnitMetricAudit.lean",
+      "sha256": "8feb1bc4d9f902cf54d79b55d666d42659ebc0689ce565e62398d865db0441cd",
+      "git_blob_sha1": "92b8f0c0836292c477012890dd8a70357bdc55bc",
+      "proof_escape_matches": []
+    }
+  ],
+  "checks": [
+    {
+      "module": "RequestProject.Faltings.Calculus.TopologicalOpensFinal",
+      "source_sha256": "2b8d3cd56761900e93bc02b610cea6c9853430e54a2f1a605578502d467c9aac",
+      "exit_code": 0,
+      "seconds": 1.167402873004903,
+      "finished_at_utc": "2026-10-11T05:14:03.506349+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.StructureSheafUnitMetric",
+      "source_sha256": "7f99b1ff849c4af27b9a4eb3869adc8fad85a8ce7f70f95a5c47ee466fc6e87d",
+      "exit_code": 0,
+      "seconds": 3.072546114999568,
+      "finished_at_utc": "2026-10-11T05:14:06.579459+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreUnitLineBridge",
+      "source_sha256": "28b73e7b9fa3f0e36af9fe4065b637975f83684b7d1587d200ef8ddbb04889fa",
+      "exit_code": 0,
+      "seconds": 5.026934415000142,
+      "finished_at_utc": "2026-10-11T05:14:11.606887+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.PulledUnitFrame",
+      "source_sha256": "277749579443d1dcbc2502a5d0f2f3a8272547877c138e784b59fc8ed0a32ef4",
+      "exit_code": 0,
+      "seconds": 5.0801866889960365,
+      "finished_at_utc": "2026-10-11T05:14:16.687683+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalUnitMetric",
+      "source_sha256": "4fbacc32dfa8c20dc877b994bd40da7261b24293ae67af416a88448ccef1d294",
+      "exit_code": 0,
+      "seconds": 8.587985758000286,
+      "finished_at_utc": "2026-10-11T05:31:18.079999+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalUnitMetricAudit",
+      "source_sha256": "8feb1bc4d9f902cf54d79b55d666d42659ebc0689ce565e62398d865db0441cd",
+      "exit_code": 0,
+      "seconds": 19.168033998008468,
+      "finished_at_utc": "2026-10-11T05:31:37.248560+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "audit_endpoints": 8,
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Canonical unit metric in the original complex-fibre coefficient atlas; genuine algebraic unit-frame nonvanishing, exact section evaluation, smooth positivity, cocycle, unit norm and uniqueness.",
+  "not_claimed": [
+    "canonical probability area construction",
+    "scalar L2/closed generator identification",
+    "normalized Green kernel or regular part",
+    "determinant insertion isometry",
+    "whole-project build",
+    "Faltings-root build",
+    "hosted CI"
+  ],
+  "source_pdf": {
+    "title": "Calculus on arithmetic surfaces",
+    "author": "Gerd Faltings",
+    "year": 1984,
+    "doi": "10.2307/2007043",
+    "pages_visually_verified": [
+      392,
+      393,
+      394
+    ],
+    "sha256": "1b6637e294c1d7de109f1c6180d138e295c66f6768ffd194d5aeac21113623a5"
+  }
+}

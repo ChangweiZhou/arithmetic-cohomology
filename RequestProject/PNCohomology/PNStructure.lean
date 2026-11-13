@@ -1,7 +1,8 @@
 module
 
 public import RequestProject.PNCohomology.CechLaurent
-public import RequestProject.BaseLinear.SchemeAction
+public import RequestProject.BaseLinear.SchemeActionCore
+public import RequestProject.PNCohomology.StandardCechCoverCore
 
 /-!
 # Iteration 3 (III): the structure morphism `ℙᴺ_R → Spec R` and the `R`-module structure
@@ -34,10 +35,6 @@ variable (R : Type) [CommRing R] (N : ℕ)
 
 /-- Constants `R → (R[X₀,…,X_N])₀`. -/
 abbrev constZeroN : R →+* grading R N 0 := ArithCoh.Projective.constants R N
-
-/-- The canonical structure morphism, shared with the projective geometry and twist-generation chain. -/
-abbrev pnStruct : space R N ⟶ Spec (CommRingCat.of R) :=
-  ArithCoh.Projective.structureMap R N
 
 variable {R N}
 
@@ -91,10 +88,6 @@ lemma single_zero_mul (r : R) (x : LR R N) : AddMonoidAlgebra.single 0 r * x = r
   refine Finsupp.ext fun a => ?_
   rw [AddMonoidAlgebra.single_mul_apply_aux (m₂ := a) (fun m' _ => by simp), Finsupp.smul_apply,
     smul_eq_mul]
-
-variable (R N) in
-/-- The base ring map of `ℙᴺ_R`. -/
-abbrev pnBase : R →+* Γ(space R N, ⊤) := baseHom (pnStruct R N)
 
 /-- **The Laurent coordinates are `R`-linear** for the base action of the structure morphism. -/
 theorem Λ_baseAct (n : ℤ) {I : Finset (Fin (N + 1))} (hI : I.Nonempty) (r : R)

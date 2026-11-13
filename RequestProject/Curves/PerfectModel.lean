@@ -2,6 +2,7 @@ module
 
 public import RequestProject.Arith.CompactConeQuasiIso
 public import RequestProject.Arith.ProjectiveTwoTermLiftingCore
+public import RequestProject.Arith.ProjectiveRangeLiftingCore
 
 /-!
 # Round 4C (C8, C9): finite free two-term models and their independence

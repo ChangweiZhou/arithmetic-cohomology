@@ -1,0 +1,56 @@
+{
+  "module": "RequestProject.PNSerreDuality.LaurentTracePairingContinuation",
+  "source": "<temporary-check>/faltings-laurenttracepairing-continuation01-uncompiled-20261022/source/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.lean",
+  "source_sha256": "e93a66d2d1a97d242be2997bfec527736be698cb45f5d92863522352c75abea2",
+  "source_root": "<temporary-check>/faltings-laurenttracepairing-continuation01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.LaurentTracePairing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentTracePairing.olean",
+      "sha256": "cb9c77ade226d5ff03d1184da9e928be9addbdb220016fab1654fece49f4a1dd"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Reuse exact existing LaurentTracePairing cached prefix and restore its28 original omitted declarations verbatim; necessary original S3B dependency only, no new pairing proof.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean",
+    "RequestProject/PNSerreDuality/LaurentTracePairingContinuation.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:47:03.381979+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.146,
+  "finished_utc": "2026-10-22T17:47:07.528604+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean.private",
+      "sha256": "f75f95ba66fa6a2c8074e93170f8560a8dac2b6a40871b7335dfe957d3ade679",
+      "bytes": 363424
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean.server",
+      "sha256": "51b4617c4e206b4ce9dbab80b1c9559862fde44534a7d31d699edc0d6756c8b9",
+      "bytes": 12200
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentTracePairingContinuation.olean",
+      "sha256": "8df56c893f57a04e1acf326afeda0a24cde772c7d80acf9ebc471b43604bfcc8",
+      "bytes": 135568
+    }
+  ]
+}

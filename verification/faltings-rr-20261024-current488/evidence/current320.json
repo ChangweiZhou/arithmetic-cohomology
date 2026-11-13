@@ -1,0 +1,182 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 320,
+  "module": "FaltingsRRCurrentLESFinitenessUnionAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "28a587c4032034de54893d3a7ca40f09e073e843928bfe330c2832dd3d48dcc8",
+  "original_receipt_bytes": 3165,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current320/FaltingsRRCurrentLESFinitenessUnionAudit.lean",
+    "sha256": "3635bd49f9bb4f2839cd4b7df6131a6b8e909518c39b788fcc9a9baafec7cec0",
+    "bytes": 1109
+  },
+  "compiled_source_sha256": "3635bd49f9bb4f2839cd4b7df6131a6b8e909518c39b788fcc9a9baafec7cec0",
+  "compiled_source_bytes": 1109,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:03:23.605267+00:00",
+  "finished_utc": "2026-10-24T10:03:30.861974+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 7.257,
+  "peak_child_rss_kib": 3824840,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.LESFiniteness",
+      "artifact_sha256": "58c620e362fdb8a523b3a6ed8d9579e65e2571b759cef2a41fd5b88168ede9fc"
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+      "artifact_sha256": "5d2852f55aadf8b19f57d36a6157d8d2d1e472480d564eb093212e611fa30b2f"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequencesCore",
+      "artifact_sha256": "feb082253efe24428fab373a130085445ec8e5e234094633ead1b82ba6b4de1f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentLESFinitenessUnionAudit",
+      "artifact_kind": "olean",
+      "sha256": "4dd17d4b06288266f08e0a6f7ecf6ed1dc69c9693b9121c57d652887df310d88",
+      "bytes": 40256,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "efdcc1f85233a9826a5326eb0abd0619975deffc169d6be30db5b8923379fe95",
+    "full_original_log_bytes": 7580,
+    "full_original_log_lines": 103,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 15,
+        "end_line_1based": 15,
+        "exact_text": "ArithCoh.SheafCoh.shortActHom: [Quot.sound, propext, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 34,
+        "end_line_1based": 34,
+        "exact_text": "ArithCoh.SheafCoh.extConnR: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 46,
+        "end_line_1based": 46,
+        "exact_text": "ArithCoh.SheafCoh.extConnR_apply: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 58,
+        "end_line_1based": 58,
+        "exact_text": "ArithCoh.SheafCoh.range_H'mapR_g_eq_ker_extConnR: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 73,
+        "end_line_1based": 73,
+        "exact_text": "ArithCoh.SheafCoh.range_H'mapR_f_eq_ker_H'mapR_g: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 88,
+        "end_line_1based": 88,
+        "exact_text": "ArithCoh.SheafCoh.finite_H_X₃_of_short_exact: [Classical.choice, propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 103,
+        "end_line_1based": 103,
+        "exact_text": "ArithCoh.SheafCoh.finite_H_X₂_of_short_exact: [Classical.choice, propext, Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.SheafCoh.shortActHom",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15,
+      "end_line_1based": 15
+    },
+    {
+      "name": "ArithCoh.SheafCoh.extConnR",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 34,
+      "end_line_1based": 34
+    },
+    {
+      "name": "ArithCoh.SheafCoh.extConnR_apply",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 46,
+      "end_line_1based": 46
+    },
+    {
+      "name": "ArithCoh.SheafCoh.range_H'mapR_g_eq_ker_extConnR",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 58,
+      "end_line_1based": 58
+    },
+    {
+      "name": "ArithCoh.SheafCoh.range_H'mapR_f_eq_ker_H'mapR_g",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 73,
+      "end_line_1based": 73
+    },
+    {
+      "name": "ArithCoh.SheafCoh.finite_H_X₃_of_short_exact",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 88,
+      "end_line_1based": 88
+    },
+    {
+      "name": "ArithCoh.SheafCoh.finite_H_X₂_of_short_exact",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 103,
+      "end_line_1based": 103
+    }
+  ],
+  "named_axiom_target_count": 7,
+  "all_recorded_axioms_standard": true
+}

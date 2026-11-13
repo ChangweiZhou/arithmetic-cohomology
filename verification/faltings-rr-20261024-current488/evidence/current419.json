@@ -1,0 +1,1432 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 419,
+  "module": "FaltingsRRActualTopCohomologyPublicAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "9436e36c1dba021128c41aed2151f8683d1d0cd5e74aa7e46b186a4cefd84624",
+  "original_receipt_bytes": 4957,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current419/FaltingsRRActualTopCohomologyPublicAudit.lean",
+    "sha256": "4ef59296f2376bbe55cbf51ccfb2bdf27cbc6cac81f22ef12237bb70f4ffaea3",
+    "bytes": 14995
+  },
+  "compiled_source_sha256": "4ef59296f2376bbe55cbf51ccfb2bdf27cbc6cac81f22ef12237bb70f4ffaea3",
+  "compiled_source_bytes": 14995,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:46:11.220683+00:00",
+  "finished_utc": "2026-10-24T11:47:14.665856+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 63.445,
+  "peak_child_rss_kib": 4000732,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleExtensionRows",
+      "artifact_sha256": "2488f18c9c7e3ad8e4a70ea7cfe4846952df8eb058b04515e249a2f16371ad9f"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleExtensionContraction",
+      "artifact_sha256": "fac8f7484f96856ed033b435ebb0d5c63dc13a12f1bd2435d56a983dd4d48a1a"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleExtensionOrders",
+      "artifact_sha256": "9ec2723d2dde2afc8cbecc2ac5267d3c831796c546162baab6579620fe3343c7"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleExtensionFrameScalars",
+      "artifact_sha256": "48af9a127eeace06cc93356ab47ef145c805df95a104d919adf640e1de35df26"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleExtensionCohomology",
+      "artifact_sha256": "6a26dd8035f51e2722a789f1c7d4a4b83cb8b4eaf21dcaa59324b78c4e5db630"
+    },
+    {
+      "module": "FaltingsRRActualConeTopCohomology",
+      "artifact_sha256": "0966bfea5802462cfa39a706b007da0697d1bf13a7a7c408c0550c41a7145164"
+    },
+    {
+      "module": "FaltingsRRActualIntegralPointCohomology",
+      "artifact_sha256": "0ad7976cb5c30ef936e3e7fd1688eca48379461f769e35582618db2c3e934642"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualTopCohomologyPublicAudit",
+      "artifact_kind": "olean",
+      "sha256": "cbae10aac190634a34b7cd4bf0d88339473ab2e51fa14e03ce02bc64805312b6",
+      "bytes": 40776,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "f1c86df767c6837de60797d3fd9438fdf1555ef32392672c0e0b266f7117e867",
+    "full_original_log_bytes": 6831097,
+    "full_original_log_lines": 80407,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 414,
+        "end_line_1based": 414,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 464,
+        "end_line_1based": 464,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 617,
+        "end_line_1based": 619,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleDifferential: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 664,
+        "end_line_1based": 664,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftH1: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 746,
+        "end_line_1based": 746,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleH1: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1297,
+        "end_line_1based": 1297,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.f: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1733,
+        "end_line_1based": 1733,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.q: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1919,
+        "end_line_1based": 1919,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.delta: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2262,
+        "end_line_1based": 2262,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.h: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2999,
+        "end_line_1based": 2999,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.h_mk: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 4245,
+        "end_line_1based": 4247,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.f_injective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6068,
+        "end_line_1based": 6068,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.f_q_exact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 7272,
+        "end_line_1based": 7274,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.q_delta_exact: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8178,
+        "end_line_1based": 8180,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.delta_h_exact: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8798,
+        "end_line_1based": 8800,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.h_surjective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 10604,
+        "end_line_1based": 10604,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.firstRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 12443,
+        "end_line_1based": 12443,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13311,
+        "end_line_1based": 13311,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.lastRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13408,
+        "end_line_1based": 13408,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.U: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13579,
+        "end_line_1based": 13579,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.J: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 15677,
+        "end_line_1based": 15677,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.insertion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16611,
+        "end_line_1based": 16613,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.boundaryMap: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18316,
+        "end_line_1based": 18318,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.boundaryMap_bijective: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 19254,
+        "end_line_1based": 19256,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.boundaryEquiv: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 19830,
+        "end_line_1based": 19832,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBoundarySection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 20341,
+        "end_line_1based": 20343,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleCokernelSection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 20636,
+        "end_line_1based": 20638,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceBasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 21000,
+        "end_line_1based": 21002,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetBasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 22656,
+        "end_line_1based": 22658,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contraction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 24120,
+        "end_line_1based": 24122,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contraction_sections: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25584,
+        "end_line_1based": 25586,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contraction_sections_coordinate: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25649,
+        "end_line_1based": 25651,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.exchangeMiddle: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25792,
+        "end_line_1based": 25794,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.exchangeMiddle_apply: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25951,
+        "end_line_1based": 25953,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.exchangeMiddle_determinant: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25996,
+        "end_line_1based": 25998,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.rotateFirst: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 26099,
+        "end_line_1based": 26101,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.rotateFirst_apply: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 26218,
+        "end_line_1based": 26220,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.rotateFirst_determinant: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 26581,
+        "end_line_1based": 26583,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.quotientBasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 27162,
+        "end_line_1based": 27164,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftCokernelBasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 27755,
+        "end_line_1based": 27757,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleKernelBasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 28368,
+        "end_line_1based": 28370,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBoundaryBasis: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 28514,
+        "end_line_1based": 28516,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftBasis0: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 29058,
+        "end_line_1based": 29060,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftBasis1: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 29513,
+        "end_line_1based": 29515,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.productBasis0: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 29989,
+        "end_line_1based": 29991,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis0: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 30533,
+        "end_line_1based": 30535,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis1: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 30675,
+        "end_line_1based": 30677,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceLiftCorrection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 31509,
+        "end_line_1based": 31511,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.oldSourceCoordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 32343,
+        "end_line_1based": 32345,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.newSourceCoordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 33752,
+        "end_line_1based": 33754,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceCoordinates_correction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 34096,
+        "end_line_1based": 34098,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetLiftCorrection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 35061,
+        "end_line_1based": 35063,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.oldTargetCoordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 35949,
+        "end_line_1based": 35951,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.newTargetCoordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 37533,
+        "end_line_1based": 37535,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetCoordinates_correction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 38999,
+        "end_line_1based": 39001,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.productBasis0_coordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 40459,
+        "end_line_1based": 40461,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis0_coordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 42073,
+        "end_line_1based": 42075,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftBasis1_coordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 43658,
+        "end_line_1based": 43660,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis1_coordinates: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 44273,
+        "end_line_1based": 44275,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.source_frame_scalar: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 44913,
+        "end_line_1based": 44915,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.target_frame_scalar: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 44955,
+        "end_line_1based": 44957,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.compatible_sign: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 46605,
+        "end_line_1based": 46607,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.lineDegree: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 46775,
+        "end_line_1based": 46777,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topCoordinate: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 46792,
+        "end_line_1based": 46794,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 48136,
+        "end_line_1based": 48138,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineCoordinate: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 48634,
+        "end_line_1based": 48636,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topCoordinate_topDetVector: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 49435,
+        "end_line_1based": 49437,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 50930,
+        "end_line_1based": 50932,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector_spans: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 51618,
+        "end_line_1based": 51620,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector_change: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 53306,
+        "end_line_1based": 53308,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contractionInFrames: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 54764,
+        "end_line_1based": 54766,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contractionInFrames_independent: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 56383,
+        "end_line_1based": 56385,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 57875,
+        "end_line_1based": 57877,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction_sections: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 57893,
+        "end_line_1based": 57895,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainRow: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 57913,
+        "end_line_1based": 57915,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainSection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 59625,
+        "end_line_1based": 59627,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.ordinaryCochainInsertion: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 61337,
+        "end_line_1based": 61339,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainInsertion: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62823,
+        "end_line_1based": 62825,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainInsertion_generator: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 64567,
+        "end_line_1based": 64569,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.insertion_adapted_generator: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 66109,
+        "end_line_1based": 66111,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction_product_generator: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 67653,
+        "end_line_1based": 67655,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleExtension_cohomology: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 69121,
+        "end_line_1based": 69121,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalLineDegree_naturality: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 71542,
+        "end_line_1based": 71542,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalConeTopTransport: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 73149,
+        "end_line_1based": 73149,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalConeTopTransport_frames: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 74634,
+        "end_line_1based": 74634,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalConeTopTransport_cohomology: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 74846,
+        "end_line_1based": 74846,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalLinearEquivThreeSquare: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 77296,
+        "end_line_1based": 77296,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 78843,
+        "end_line_1based": 78845,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalIntegralTransport_topCohomology: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 80405,
+        "end_line_1based": 80407,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalTwoTermTransport_topCohomology: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 414,
+      "end_line_1based": 414
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 464,
+      "end_line_1based": 464
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleDifferential",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 617,
+      "end_line_1based": 619
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftH1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 664,
+      "end_line_1based": 664
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleH1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 746,
+      "end_line_1based": 746
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.f",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1297,
+      "end_line_1based": 1297
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.q",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1733,
+      "end_line_1based": 1733
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.delta",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1919,
+      "end_line_1based": 1919
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.h",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2262,
+      "end_line_1based": 2262
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.h_mk",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2999,
+      "end_line_1based": 2999
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.f_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4245,
+      "end_line_1based": 4247
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.f_q_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6068,
+      "end_line_1based": 6068
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.q_delta_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 7272,
+      "end_line_1based": 7274
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.delta_h_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8178,
+      "end_line_1based": 8180
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.h_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8798,
+      "end_line_1based": 8800
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.firstRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 10604,
+      "end_line_1based": 10604
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 12443,
+      "end_line_1based": 12443
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.lastRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13311,
+      "end_line_1based": 13311
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.U",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13408,
+      "end_line_1based": 13408
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.J",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13579,
+      "end_line_1based": 13579
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.insertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15677,
+      "end_line_1based": 15677
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.boundaryMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16611,
+      "end_line_1based": 16613
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.boundaryMap_bijective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18316,
+      "end_line_1based": 18318
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.boundaryEquiv",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 19254,
+      "end_line_1based": 19256
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBoundarySection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 19830,
+      "end_line_1based": 19832
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleCokernelSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 20341,
+      "end_line_1based": 20343
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceBasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 20636,
+      "end_line_1based": 20638
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetBasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 21000,
+      "end_line_1based": 21002
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contraction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 22656,
+      "end_line_1based": 22658
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contraction_sections",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 24120,
+      "end_line_1based": 24122
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contraction_sections_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25584,
+      "end_line_1based": 25586
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.exchangeMiddle",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25649,
+      "end_line_1based": 25651
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.exchangeMiddle_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25792,
+      "end_line_1based": 25794
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.exchangeMiddle_determinant",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25951,
+      "end_line_1based": 25953
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.rotateFirst",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25996,
+      "end_line_1based": 25998
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.rotateFirst_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 26099,
+      "end_line_1based": 26101
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.rotateFirst_determinant",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 26218,
+      "end_line_1based": 26220
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.quotientBasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 26581,
+      "end_line_1based": 26583
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftCokernelBasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 27162,
+      "end_line_1based": 27164
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleKernelBasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 27755,
+      "end_line_1based": 27757
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBoundaryBasis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 28368,
+      "end_line_1based": 28370
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftBasis0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 28514,
+      "end_line_1based": 28516
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftBasis1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 29058,
+      "end_line_1based": 29060
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.productBasis0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 29513,
+      "end_line_1based": 29515
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 29989,
+      "end_line_1based": 29991
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 30533,
+      "end_line_1based": 30535
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceLiftCorrection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 30675,
+      "end_line_1based": 30677
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.oldSourceCoordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 31509,
+      "end_line_1based": 31511
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.newSourceCoordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 32343,
+      "end_line_1based": 32345
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.sourceCoordinates_correction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 33752,
+      "end_line_1based": 33754
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetLiftCorrection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 34096,
+      "end_line_1based": 34098
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.oldTargetCoordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 35061,
+      "end_line_1based": 35063
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.newTargetCoordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 35949,
+      "end_line_1based": 35951
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.targetCoordinates_correction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 37533,
+      "end_line_1based": 37535
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.productBasis0_coordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 38999,
+      "end_line_1based": 39001
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis0_coordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 40459,
+      "end_line_1based": 40461
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftBasis1_coordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 42073,
+      "end_line_1based": 42075
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleBasis1_coordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 43658,
+      "end_line_1based": 43660
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.source_frame_scalar",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 44273,
+      "end_line_1based": 44275
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.target_frame_scalar",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 44913,
+      "end_line_1based": 44915
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.compatible_sign",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 44955,
+      "end_line_1based": 44957
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.lineDegree",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 46605,
+      "end_line_1based": 46607
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topCoordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 46775,
+      "end_line_1based": 46777
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 46792,
+      "end_line_1based": 46794
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineCoordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 48136,
+      "end_line_1based": 48138
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topCoordinate_topDetVector",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 48634,
+      "end_line_1based": 48636
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 49435,
+      "end_line_1based": 49437
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector_spans",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 50930,
+      "end_line_1based": 50932
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.topLineVector_change",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 51618,
+      "end_line_1based": 51620
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contractionInFrames",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 53306,
+      "end_line_1based": 53308
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.contractionInFrames_independent",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 54764,
+      "end_line_1based": 54766
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 56383,
+      "end_line_1based": 56385
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction_sections",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 57875,
+      "end_line_1based": 57877
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 57893,
+      "end_line_1based": 57895
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 57913,
+      "end_line_1based": 57915
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.ordinaryCochainInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 59625,
+      "end_line_1based": 59627
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 61337,
+      "end_line_1based": 61339
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cochainInsertion_generator",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62823,
+      "end_line_1based": 62825
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.insertion_adapted_generator",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 64567,
+      "end_line_1based": 64569
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction_product_generator",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 66109,
+      "end_line_1based": 66111
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleExtension_cohomology",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 67653,
+      "end_line_1based": 67655
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalLineDegree_naturality",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 69121,
+      "end_line_1based": 69121
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalConeTopTransport",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 71542,
+      "end_line_1based": 71542
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalConeTopTransport_frames",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 73149,
+      "end_line_1based": 73149
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalConeTopTransport_cohomology",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 74634,
+      "end_line_1based": 74634
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalLinearEquivThreeSquare",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 74846,
+      "end_line_1based": 74846
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalIntegralCohomologyCoordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 77296,
+      "end_line_1based": 77296
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalIntegralTransport_topCohomology",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 78843,
+      "end_line_1based": 78845
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalTwoTermTransport_topCohomology",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 80405,
+      "end_line_1based": 80407
+    }
+  ],
+  "named_axiom_target_count": 89,
+  "all_recorded_axioms_standard": true
+}

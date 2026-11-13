@@ -22,7 +22,14 @@ noncomputable section
 open AlgebraicGeometry CategoryTheory Opposite MvPolynomial HomogeneousLocalization
 open ArithCoh.ProjectiveTwists
 
-/-! Generic section multiplication is re-exported from the narrow core. -/
+namespace ArithCoh.Geom
+
+universe u
+variable {X : Scheme.{u}} {ι : Type u} {U : ι → X.Opens}
+  {g g' g'' : ChartCocycle U}
+  (hg : ∀ i j, g''.transition i j = g.transition i j * g'.transition i j)
+
+end ArithCoh.Geom
 
 namespace ArithCoh.Projective
 

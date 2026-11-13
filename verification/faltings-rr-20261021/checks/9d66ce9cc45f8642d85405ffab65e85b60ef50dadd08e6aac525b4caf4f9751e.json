@@ -1,0 +1,41 @@
+{
+  "module": "FaltingsRRAddedEquationCartierClass",
+  "source_sha256": "9d66ce9cc45f8642d85405ffab65e85b60ef50dadd08e6aac525b4caf4f9751e",
+  "publication_path": "verification/faltings-rr-20261021/isolated/9d66ce9cc45f/FaltingsRRAddedEquationCartierClass.lean",
+  "source_bytes": 1343,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "e21671616f6b4c3dd85b8cb5e2cbb3084ecad22c330f9f817abda084691f7e0f",
+    "original_log_sha256": "feda34673e38543948adc00bedda455351407015eadf0d238f9eabb0d345b929",
+    "portable_log": "verification/faltings-rr-20261021/logs/feda34673e38543948adc00bedda455351407015eadf0d238f9eabb0d345b929.log",
+    "portable_log_sha256": "feda34673e38543948adc00bedda455351407015eadf0d238f9eabb0d345b929",
+    "compiler_source_argument": "FaltingsRRAddedEquationCartierClass.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRExtraEquation.appendedBoundaryClass_eq_cartier",
+      "axioms": [
+        "Quot.sound",
+        "propext",
+        "Classical.choice"
+      ],
+      "line": 9
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Identifies the actual appended-resolution boundary Ext class with the original Cartier row class. No global trace evaluation.",
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: FaltingsRRAddedEquationBoundaryClassDef",
+  "imports": [
+    "FaltingsRRAddedEquationBoundaryClassDef",
+    "FaltingsRRAddedEquationCartierRowMap",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

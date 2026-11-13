@@ -1,0 +1,68 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "role": "audit",
+  "source_role": "audit",
+  "module": "FaltingsKernelLinearOwnerAudit",
+  "source": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/standalone-audits-20261023/FaltingsKernelLinearOwnerAudit.lean",
+  "source_sha256": "fe6b6fb659f778593a01b099f62ad77dcf62e4ddb02e146fcae030531a65f748",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/standalone-audits-20261023",
+  "environment": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/environment.json",
+  "environment_sha256": "357acf89fe529e292f630858bfcdd86193f0c380c211f25b24db9e7c58b4cf10",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsKernelLinearOwnerAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.KernelLinearSequences",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelLinearSequences.olean",
+      "sha256": "c7b4805cd9b1548632e16404b02276db56222dc72a894c52c09d22ec19e356ff",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library537_vertical_kernel_owner076/receipt.json",
+      "binding_receipt_sha256": "58ed819e1dc5761296e58ddde4f84e8ee5204760d8e995fe875fdc816a941241",
+      "binding_source_sha256": "f9f47fe12d293ebb296b3ce9b133313afb8226c76f247c8bb3851ce8dbaf4f49"
+    }
+  ],
+  "required_audits": [
+    "ArithCoh.TwistGeneration.module_baseAct_naturality",
+    "ArithCoh.TwistGeneration.cohomologyLinearMapOn",
+    "ArithCoh.TwistGeneration.cohomologyLinearMap",
+    "ArithCoh.TwistGeneration.cohomologyLinearMap_apply",
+    "ArithCoh.TwistGeneration.abelianKernelScalar",
+    "ArithCoh.TwistGeneration.kernelConnectingLinearMapOn",
+    "ArithCoh.TwistGeneration.kernelConnectingLinearMap",
+    "ArithCoh.TwistGeneration.kernelConnectingLinearMap_apply",
+    "ArithCoh.TwistGeneration.kernelCohomologyLinearSequence",
+    "ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget",
+    "ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact"
+  ],
+  "original_audit_source": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/audit/076-RequestProject_TwistGeneration_KernelLinearSequencesAudit.lean",
+  "original_audit_source_sha256": "fe6b6fb659f778593a01b099f62ad77dcf62e4ddb02e146fcae030531a65f748",
+  "primary_source": "<temporary-check>/faltings-vertical-module-audit-split01-uncompiled-20261023/source/RequestProject/TwistGeneration/KernelLinearSequences.lean",
+  "primary_source_sha256": "f9f47fe12d293ebb296b3ce9b133313afb8226c76f247c8bb3851ce8dbaf4f49",
+  "scope": "Standalone full types and transitive axioms of exact original11 KernelLinearSequences declarations through single-owner facade.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsKernelLinearOwnerAudit.olean",
+    "FaltingsKernelLinearOwnerAudit.lean"
+  ],
+  "started_utc": "2026-10-23T03:11:52.762267+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 15.138,
+  "finished_utc": "2026-10-23T03:12:07.900346+00:00",
+  "log_sha256": "e09392203d84ef91021e7603cb157b05c6e72f315a04c2ea60de615710296518",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsKernelLinearOwnerAudit.olean",
+      "sha256": "4650ca307d42e7443a3e9a4ae800aee8473a75cddfe811d25c54f8282dcf5ef7",
+      "bytes": 38608
+    }
+  ]
+}

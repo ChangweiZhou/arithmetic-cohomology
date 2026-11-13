@@ -1,0 +1,47 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "cc3c7d3b7f9bbe29b9aa0ac468b8761865000653c60f49bec15f8dbe8df9354d",
+  "original_receipt_bytes": 2691,
+  "module": "FaltingsRRActualCanonicalModelCore",
+  "original_source_sha256": "2c86463df06837d97c1d30d881478f33b4eadb2de4d5b71c4e48ad6d857c8296",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:38:18.610150+00:00",
+  "finished_utc": "2026-10-24T00:38:32.708159+00:00",
+  "elapsed_seconds": 14.098,
+  "full_original_log_sha256": "932ed19096d781f21ca68e4e580d1ae4f322cc872870e60fcf7604dfb7a41f3b",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+      "artifact_sha256": "5d2852f55aadf8b19f57d36a6157d8d2d1e472480d564eb093212e611fa30b2f"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "artifact_sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualCanonicalModelCore",
+      "artifact_format": ".olean",
+      "sha256": "89d8ab4ad4cc854e124d43a700726eab4e326f087491f6d7d1adc5a9493923ce",
+      "bytes": 146128
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

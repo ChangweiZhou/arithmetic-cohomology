@@ -1,0 +1,11 @@
+RequestProject/SerreLambda/S3BSerreSourceNaturality.lean:111:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.SerreLambda.atlasLineTopExtCoordinate_source_morphism`:
+  [IsNoetherianRing R]
+  [SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward i).obj L)]
+  [SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward i).obj L')]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsNoetherianRing
+  R] [SheafOfModules.IsFinitePresentation
+  ((Scheme.Modules.pushforward i).obj
+    L)] [SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward i).obj L')] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

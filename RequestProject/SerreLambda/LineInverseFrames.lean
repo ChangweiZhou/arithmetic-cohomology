@@ -1,7 +1,8 @@
 module
 
-public import RequestProject.RelativeCanonical.TensorLocalFrames
+public import RequestProject.RelativeCanonical.TensorLocalFramesCore
 public import RequestProject.ProjectiveTwists.FiniteChartTrivial
+public import RequestProject.RelativeCanonical.TensorLocalFrames
 
 /-! The inverse of an actual framed line sheaf, with a genuine tensor evaluation
 isomorphism. Its transition is the reverse original line transition, so it is

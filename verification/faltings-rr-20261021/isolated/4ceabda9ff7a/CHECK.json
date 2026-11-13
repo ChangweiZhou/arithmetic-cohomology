@@ -1,0 +1,145 @@
+{
+  "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentIntegral",
+  "source_sha256": "4ceabda9ff7ac02009958e0d3c010a2c0f7922dcecd46109aa958240a6ed8249",
+  "publication_path": "verification/faltings-rr-20261021/isolated/4ceabda9ff7a/RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean",
+  "source_bytes": 2113,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private source-only exact degree-application cut. Not compiled. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "27612aa13e5b9212a0fc1b6cee92ad6b1bf5da1980756ff7436f12eaf9d1fc83",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/4ceabda9ff7a/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+    "Mathlib.Topology.Homeomorph.Lemmas"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/4ceabda9ff7a/RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean",
+  "historical_CHECK_sha256": "11f07cc82070c0c3da2e03b54e1c5e31e2810e1595923860b6a4c8b4e129170d",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/4ceabda9ff7a/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 1.991814982960932,
+    "receipt_sha256": "fa0fcc7e61a58f56895ae61e7e5a45a44f294c90e1883201e7deef4e5cd05018",
+    "job_sha256": "84872fdf52123a113725d81fe3baa9e258b1cf1563cb8bed2a66a345e4a9aab4",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/4ceabda9ff7a/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean"
+    ],
+    "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source",
+    "environment_sha256": "b45c19c71ffa5ac8b102e6acfc9a733d3aaeac4aece17cabbdd797821d310d8f",
+    "context_provenance": {
+      "original_manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-finite-zero-first-manifest.json",
+      "original_manifest_sha256": "762bf9a17e915defa76fda42acaf1c81c5aa0fe8c5cf811e70ec78f288b0d2b7",
+      "original_runner": "<checked-workspace>/rr-actual-construction01/signed-decomposition/check_degree_residue_cut.py",
+      "original_runner_sha256": "7c7af0668652e1d26ab93c6e7d259c5c1738da224749e97cc9a47b4b5bd1cf49",
+      "explanation": "Exact source appears in preserved prior manifest; original runner sets LEAN_PATH to complete_view. This uses the existing view without merge or artifact writes."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean",
+        "sha256": "cc11b651e81589fcbc69a681acd7f6aebc1ca7b293489277293ce72162066456",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/vertical-fold-determinant-first-manifest.json",
+          "manifest_sha256": "b3aab5c4205b0ce316bb84a7c0a2f75fb25115389a8fdc6f4a876243ab033180"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.private",
+            "sha256": "541d791692aedba06d1ab713dd7fd0b65ece57d1db4f7997f2f1fb9417768722"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.server",
+            "sha256": "5b3139e29d74316e8cf1fc3a5307c7b3c93df5795962993c0970f0618903e5c4"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean"
+      },
+      {
+        "module": "Mathlib.Topology.Homeomorph.Lemmas",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/Lemmas.olean",
+        "sha256": "c0e339c3266d82c40c7d5b5c8389f42ae9c2a01304627b9750a0f44819009f3b",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/Lemmas.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/Topology/Homeomorph/Lemmas.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/Lemmas.olean.private",
+            "sha256": "5e99b47a4b2afc609ba06042e3150c19690d54b3f38deebf77835af2545acf28"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/Topology/Homeomorph/Lemmas.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Homeomorph/Lemmas.olean.server",
+            "sha256": "02662312df57b9f21c5ab6b17b60c30da165ea5ea62560b95b0ce74088401be6"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/Topology/Homeomorph/Lemmas.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "theorem": 2
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

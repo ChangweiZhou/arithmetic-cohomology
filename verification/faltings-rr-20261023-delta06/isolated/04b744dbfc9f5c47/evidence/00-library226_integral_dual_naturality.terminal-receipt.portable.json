@@ -1,0 +1,61 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralDualNaturality",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/IntegralDualNaturality.lean",
+  "source_sha256": "04b744dbfc9f5c477a71528542f9f2f44b8c229dbc5f132ecf920f4f9f10262d",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+      "sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c"
+    },
+    {
+      "module": "RequestProject.Curves.PerfectModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean",
+      "sha256": "97951acabe98d7fd05d1ae489274a18923419941f8afc670e14fc293474270ca"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Existing required caller dependency only; exact unchanged source. Prepared only; central agent alone may execute.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean",
+    "RequestProject/SerreLambda/IntegralDualNaturality.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:49:20.731624+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 12.974,
+  "finished_utc": "2026-10-22T18:49:33.705349+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean.private",
+      "sha256": "f7beb36f2bb84ad3139c45c2dd75b0934d6b91c3caee777384fc50f13e9cc8b8",
+      "bytes": 412320
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean.server",
+      "sha256": "6d43af9b39c0e433672f34946121f32d9904be3f790775859d10457e7d67fc8e",
+      "bytes": 8712
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualNaturality.olean",
+      "sha256": "133fed84fba4bc87314bf792dfcd5e1cf76c9b4af8ad5fce451bdedc79acd7d6",
+      "bytes": 517016
+    }
+  ]
+}

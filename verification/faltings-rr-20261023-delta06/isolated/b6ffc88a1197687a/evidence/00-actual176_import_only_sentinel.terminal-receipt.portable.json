@@ -1,0 +1,83 @@
+{
+  "module": "FaltingsRRRestrictionEvaluationExactImportsSentinel",
+  "source": "<temporary-check>/faltings-restriction-evaluation-import-sentinel01-20261022/source/FaltingsRRRestrictionEvaluationExactImportsSentinel.lean",
+  "source_root": "<temporary-check>/faltings-restriction-evaluation-import-sentinel01-20261022/source",
+  "source_sha256": "b6ffc88a1197687aa3e63349220a358a234bb07e1732341b6c3591ec8c13dd38",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRRestrictionEvaluationExactImportsSentinel.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualRestrictionPointEvaluationGluingCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionPointEvaluationGluingCore.olean",
+      "sha256": "79fa2dd162b3c9216d355e49d721d2d3f39b3df8f0d959d8dce84b1745620e13"
+    },
+    {
+      "module": "FaltingsRRActualRestrictionPointEvaluationInverseCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionPointEvaluationInverseCore.olean",
+      "sha256": "aacd9c7f97a944dbf7828d1762c9c80edbc0c0d6086e2d2ebdff56d1092771d8"
+    },
+    {
+      "module": "FaltingsRRActualRestrictionSectionsPointEvaluation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionSectionsPointEvaluation.olean",
+      "sha256": "8071cfaf3e879f31e7b474bb74ffe15b49f4c7d80be402ebc1ce83a1e91c90a8"
+    },
+    {
+      "module": "FaltingsRRActualRestrictionPointEvaluationPrefix",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionPointEvaluationPrefix.olean",
+      "sha256": "b48f38d9a9f64fab11a48c02a796ea6db9675727447901c14e92fa287f94cc9b"
+    },
+    {
+      "module": "FaltingsRRActualRestrictionGreenFrame",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionGreenFrame.olean",
+      "sha256": "ca6395eb528d68f246d84dc8d2058d8c3f2d4973e9d41fa6f2ef89f4f7111046"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/PushforwardSectionsCore.olean",
+      "sha256": "92efa91c8fac6d985c6d36b1ed4fd4420bfb76f068d751c3329bf0e204f50442"
+    },
+    {
+      "module": "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean",
+      "sha256": "f5c0e1e8b838689e6b2df9fb5b38ce3194e051896015a18606a9ee6f7ea95d23"
+    },
+    {
+      "module": "Lean.Elab.Term",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Term.olean",
+      "sha256": "2ec685a8e1f31e80bcd4c2298e74758736b25e6c42a6c37f7bd199b3f0187beb"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "IMPORT-ONLY DIAGNOSTIC, no mathematical theorem. Same174 imports; stderrAsMessages=false avoids captured IO,20s diagnostic wall only, not lowered proof acceptance cap.",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "20",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRRestrictionEvaluationExactImportsSentinel.olean",
+    "FaltingsRRRestrictionEvaluationExactImportsSentinel.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:47:28.086245+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.63,
+  "finished_utc": "2026-10-22T19:47:31.716131+00:00",
+  "log_sha256": "47dcbcae265a6a556fff14a3622445c734c774f54ab7ccb0547db1d7b84cc3ca",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRRestrictionEvaluationExactImportsSentinel.olean",
+      "sha256": "3e9fd314be5b3c7cdbaea52b76f29e82380d990b85bab690d2e44cd2b83e2ca5",
+      "bytes": 40904
+    }
+  ]
+}

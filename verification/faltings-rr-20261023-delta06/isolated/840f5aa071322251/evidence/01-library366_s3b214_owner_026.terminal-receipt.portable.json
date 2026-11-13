@@ -1,0 +1,94 @@
+{
+  "order": 26,
+  "phase": "PRESERVED_EXISTING_FAMILY_CUT",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.PNSerreDuality.FiniteModelShiftedDual",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/PNSerreDuality/FiniteModelShiftedDual.lean",
+  "source_sha256": "840f5aa071322251086cbf0ea1ccf75c4698e8665eeb369409f26a82a25f2acc",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteModelShiftedDual.olean",
+  "imports": [
+    {
+      "module": "Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Init.olean",
+      "sha256": "9536a81d186ceaf681a93dfedc99d48f4438266389b69538feee86985306d8e2",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BProjectiveComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BProjectiveComparison.olean",
+      "sha256": "16887ae50744854354e459eee42ba9fc17f79d13069a8eb9739d26ed6b6aafc5",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 23,
+      "required_successor_source_sha256": "ca24d0c7c3e1f2337a7e49ac57bf0c0ac941ab10d2f34693170b4925570a563f",
+      "predecessor_artifact_sha256": "16887ae50744854354e459eee42ba9fc17f79d13069a8eb9739d26ed6b6aafc5",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.DRR.ReversedDual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/ReversedDual.olean",
+      "sha256": "c515c1154156ee89dae3b040115935e85dcdb90da0b3be2ab4cf8f76017b5084",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.PNSerreDuality.S3BProjectiveComparison"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/FiniteModelShiftedDual.lean",
+    "sha256": "840f5aa071322251086cbf0ea1ccf75c4698e8665eeb369409f26a82a25f2acc",
+    "bytes": 3381
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b062_finitemodelshifteddual/receipt.json",
+    "sha256": "9498d185bebb8ec7df7966b933d93d3bc7a2998eeaaca961de90c5758a14aa18",
+    "bytes": 3287
+  },
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/026_FiniteModelShiftedDual/JOB.json",
+  "job_sha256": "f69e00049cd95e3caeb1413dc68b7e1a05160a16f7c2c1de04c9a25da34ec73f",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteModelShiftedDual.olean",
+    "RequestProject/PNSerreDuality/FiniteModelShiftedDual.lean"
+  ],
+  "started_utc": "2026-10-23T00:33:32.997369+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.048,
+  "finished_utc": "2026-10-23T00:33:36.045324+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteModelShiftedDual.olean.private",
+      "sha256": "4f683413e9f30c9030a91d57b98d3cc3dfbc01acc90968788a526b174270d3b2",
+      "bytes": 114128
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteModelShiftedDual.olean.server",
+      "sha256": "3a4073e2a9e745d229e6be53dda056c0b43fc2b6a8d4b7e676a9d07ef14e6faa",
+      "bytes": 4424
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteModelShiftedDual.olean",
+      "sha256": "dbb52a0d9296668e55ca9ffb84ec9229ee456bb8dc617c3dce48bf3941f167bc",
+      "bytes": 94152
+    }
+  ]
+}

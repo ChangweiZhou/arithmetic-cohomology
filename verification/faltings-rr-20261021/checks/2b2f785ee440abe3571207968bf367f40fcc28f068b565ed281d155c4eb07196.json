@@ -1,0 +1,58 @@
+{
+  "module": "FaltingsRRActualRegularZeroDonorAudit",
+  "source_sha256": "2b2f785ee440abe3571207968bf367f40fcc28f068b565ed281d155c4eb07196",
+  "publication_path": "FaltingsRRActualRegularZeroDonorAudit.lean",
+  "source_bytes": 378,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "38896cfefc7f979083189d2262e4d2464e30afd85cf2a781b9a5609f97cf8742",
+    "original_log_sha256": "5962cba0fa8dbd8bfe69d8999273378c4cd8b8c262ac97e5bf4a262a5637035d",
+    "portable_log": "verification/faltings-rr-20261021/logs/5962cba0fa8dbd8bfe69d8999273378c4cd8b8c262ac97e5bf4a262a5637035d.log",
+    "portable_log_sha256": "5962cba0fa8dbd8bfe69d8999273378c4cd8b8c262ac97e5bf4a262a5637035d",
+    "compiler_source_argument": "FaltingsRRActualRegularZeroDonorAudit.lean"
+  },
+  "audit_status": "printed_imported_declaration_audits_standard_only_no_own_endpoint_print",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.TwistGeneration.affine_regular_quotient_isFiniteLength",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.regularIdealSubscheme_toAffine_isFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.lineSection_exists_regular_nativeZeroScheme",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "RequestProject.TwistGeneration.RegularIdealSubschemeFiniteCore",
+    "RequestProject.TwistGeneration.RegularSectionZeroSchemeCore"
+  ],
+  "joint_final_RR_checked": false
+}

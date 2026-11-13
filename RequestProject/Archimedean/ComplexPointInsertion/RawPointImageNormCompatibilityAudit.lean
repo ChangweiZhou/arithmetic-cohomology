@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexPointInsertion.RawPointImageNormCompatibility
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.RawPointImageNormCompatibility.rawPointImageInsertion_downNorm
+set_option pp.proofs true in
+set_option pp.deepTerms true in
+set_option pp.maxSteps 1000000 in
+#check @ArithCoh.Archimedean.ComplexPointInsertion.RawPointImageNormCompatibility.rawPointImageInsertion_downNorm

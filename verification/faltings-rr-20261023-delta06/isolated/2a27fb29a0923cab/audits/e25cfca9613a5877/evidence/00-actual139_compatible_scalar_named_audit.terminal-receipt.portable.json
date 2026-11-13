@@ -1,0 +1,46 @@
+{
+  "module": "FaltingsRRActualCompatibleScalarExtensionAudit",
+  "source": "<temporary-check>/faltings-compatible-scalar-extension-direct-composition13-20261022/source/FaltingsRRActualCompatibleScalarExtensionAudit.lean",
+  "source_root": "<temporary-check>/faltings-compatible-scalar-extension-direct-composition13-20261022/source",
+  "source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtensionAudit.olean",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleScalarExtension",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtension.olean",
+      "sha256": "fcab284736dca97fb9d86bfaecd0a4f36416c7dc0f4021a2fe15b7aaac8ccbf2"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Named transitive axiom and full theorem type audit of accepted original scalar-extension/cohomology consumer; verify no compatibility/isometry/trace assumptions.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtensionAudit.olean",
+    "FaltingsRRActualCompatibleScalarExtensionAudit.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:21:20.121410+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 5.022,
+  "finished_utc": "2026-10-22T18:21:25.143619+00:00",
+  "log_sha256": "d7f118a76f20aaed29f6447943ad02ebd032ba9c98080f729207e65661ae81ff",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarExtensionAudit.olean",
+      "sha256": "09e48e4e50fc413c5a60e11d091231128dfd625683493e6acb9ac5316527590a",
+      "bytes": 39160
+    }
+  ]
+}

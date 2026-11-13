@@ -1,0 +1,72 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "OriginalPointEquationAugmentation",
+  "source_path": "verification/faltings-rr-20261022/isolated/87de69cb0c26/OriginalPointEquationAugmentation.lean",
+  "source_sha256": "87de69cb0c262451b65fd22aa4050b00c897076f7d795b6fac85454cb16259e9",
+  "source_bytes": 6460,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/87de69cb0c26/evidence/00-receipt.json",
+      "original_receipt_sha256": "005e3310f6f944facdc258632184868db03a4b78f2107643bda9e1b81b537267",
+      "exit_code": 0,
+      "receipt_source_sha256": "87de69cb0c262451b65fd22aa4050b00c897076f7d795b6fac85454cb16259e9",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/87de69cb0c26/evidence/00-compiler.log",
+      "original_log_sha256": "a675598b308bcb67f11c087f666d8c1aadf214feeaed91544ae2f6321d6284bc",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/87de69cb0c26/OriginalPointEquationAugmentation.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    },
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/87de69cb0c26/evidence/01-receipt.json",
+      "original_receipt_sha256": "da05cda773595d9883eea338ee30644e075848f0de09241accbf738cb72520a4",
+      "exit_code": 0,
+      "receipt_source_sha256": "b8217a68d6123d6f0c58d0746b8cc2254d9db7e8d64f3d0eaef619dbb41f4c81",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/87de69cb0c26/evidence/01-compiler.log",
+      "original_log_sha256": "2c25afc1ef20539340c1128bffb0f994aa735d0a38425a0535bfa8d2fac4bdf6",
+      "compilation_role": "separate_named_audit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/87de69cb0c26/audits/OriginalPointEquationAugmentationAudit.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit.",
+      "audit_of_primary_unit": {
+        "primary_source_path": "verification/faltings-rr-20261022/isolated/87de69cb0c26/OriginalPointEquationAugmentation.lean",
+        "primary_source_sha256": "87de69cb0c262451b65fd22aa4050b00c897076f7d795b6fac85454cb16259e9",
+        "printed_primary_declarations": [
+          "ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_chartIdeal",
+          "ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_equationAugmentation"
+        ],
+        "other_printed_declarations": [
+          "ArithCoh.Faltings.RRPointChartApplication.actualPointChartIdeal"
+        ],
+        "coverage": "Only these printed declarations are claimed audited; source/receipt/import records retain the exact checked dependency view."
+      }
+    }
+  ],
+  "audit_sources": [
+    {
+      "path": "verification/faltings-rr-20261022/isolated/87de69cb0c26/audits/OriginalPointEquationAugmentationAudit.lean",
+      "sha256": "b8217a68d6123d6f0c58d0746b8cc2254d9db7e8d64f3d0eaef619dbb41f4c81"
+    }
+  ],
+  "provenance": {
+    "module": "OriginalPointEquationAugmentation",
+    "direct_imports": [
+      "OriginalPointChartIdealIndexed",
+      "RequestProject.SerreLambda.RegularSequenceExactness"
+    ],
+    "publish_sources_and_audits_only": true,
+    "compiled_artifacts_excluded": true
+  },
+  "source_inventory_sha256": "728b406ed3877aa3314894e426ad04bf93d0f6d99a77128e722eb7d3a1a71bdc",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

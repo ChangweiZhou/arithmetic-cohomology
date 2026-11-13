@@ -1,0 +1,161 @@
+{
+  "status": "focused local strict kernel checks and selected recursive axiom audits passed",
+  "checked_at_utc": "2026-10-11T10:45:00.150571+00:00",
+  "base_commit": "f808b23f3202638020bd85ce5fcd5ffbe0f3052d",
+  "branch": "codex/faltings-branch",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "threads": 1,
+  "memory_mb": 6500,
+  "timeout_seconds_per_source": 180,
+  "strict_checker_sha256": "a2f9a3c54c44884c7de06b86bb30e8048af0e84ec7696e9b7ceef75adad91b68",
+  "source_scan": [
+    {
+      "path": "RequestProject/Archimedean/ChartLogNormIntegrability.lean",
+      "sha256": "bd67669d5bb2050a29c97e85aca6eae6c2727fe958e55c147225c0592b12befb",
+      "git_blob_sha1": "93703f0f80c490f76544f9173d3d201ffa5ff9f3",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartLogNormDerivative.lean",
+      "sha256": "e154710ee9f13305617230a4d89b02ede0d2b88693a2b47b16b36dc2b74b4365",
+      "git_blob_sha1": "63534c56c3238fb229191b0cfa466f917fe5c4e5",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartLogNormWeakDerivative.lean",
+      "sha256": "1edb94986e6d115ecbe3b2a96c659fa76080f6968813758bba1ed83bdf547521",
+      "git_blob_sha1": "b8ec0109ae9c1f7f8880ac7919aa2e79bb1dda7a",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ChartLogNormLaplacianCharge.lean",
+      "sha256": "f7ce7168541ce5d2833ee889e6476fd18d850bedb372b1adfb8c9a7ab93db3ef",
+      "git_blob_sha1": "b2f2950e0cdafcf473a1386aa0ea8f9c0dd2190a",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Verification/ChartLogNormWeakDerivativeAudit.lean",
+      "sha256": "2fd718c05b346313395bb5e4aef1a2295b42820dd4751cab036b88288b4d7856",
+      "git_blob_sha1": "ffcc42271303d414f2ed1f2543593790205c1b99",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Verification/ChartLogNormLaplacianChargeAudit.lean",
+      "sha256": "7f169f1893977964556702d4016279b6d8b186f284144ea0d7af7cef21e2882b",
+      "git_blob_sha1": "14d4c7efc11d32d0a0ccecb6c9d365abed5c541e",
+      "proof_escape_matches": []
+    }
+  ],
+  "checks": [
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ChartLogNormIntegrability",
+      "source_sha256": "bd67669d5bb2050a29c97e85aca6eae6c2727fe958e55c147225c0592b12befb",
+      "exit_code": 0,
+      "seconds": 2.6714887299895054,
+      "finished_at_utc": "2026-10-11T10:37:05.445503+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ChartLogNormDerivative",
+      "source_sha256": "e154710ee9f13305617230a4d89b02ede0d2b88693a2b47b16b36dc2b74b4365",
+      "exit_code": 0,
+      "seconds": 6.682520353002474,
+      "finished_at_utc": "2026-10-11T10:37:12.128514+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ChartLogNormWeakDerivative",
+      "source_sha256": "1edb94986e6d115ecbe3b2a96c659fa76080f6968813758bba1ed83bdf547521",
+      "exit_code": 0,
+      "seconds": 6.4828485330072,
+      "finished_at_utc": "2026-10-11T10:43:14.834914+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ChartLogNormLaplacianCharge",
+      "source_sha256": "f7ce7168541ce5d2833ee889e6476fd18d850bedb372b1adfb8c9a7ab93db3ef",
+      "exit_code": 0,
+      "seconds": 4.777554868996958,
+      "finished_at_utc": "2026-10-11T10:43:55.483782+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Verification.ChartLogNormWeakDerivativeAudit",
+      "source_sha256": "2fd718c05b346313395bb5e4aef1a2295b42820dd4751cab036b88288b4d7856",
+      "exit_code": 0,
+      "seconds": 35.87008351000259,
+      "finished_at_utc": "2026-10-11T10:43:50.705491+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Verification.ChartLogNormLaplacianChargeAudit",
+      "source_sha256": "7f169f1893977964556702d4016279b6d8b186f284144ea0d7af7cef21e2882b",
+      "exit_code": 0,
+      "seconds": 11.54572517699853,
+      "finished_at_utc": "2026-10-11T10:44:07.030590+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "audit_endpoints": 29,
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "The literal logarithmic norm is locally integrable with genuine compact-test weak derivative 1/(2z), Hessian-trace charge 2*pi*Dirac, and positive flat Faltings unit-charge potential -log(norm z).",
+  "inputs": [
+    "original complex coordinate plane with Lebesgue area",
+    "literal real logarithm of the complex norm",
+    "actual compact C1 tests for the first-order identity",
+    "actual smooth compact tests for the Laplacian charge",
+    "existing half-derivative Wirtinger convention"
+  ],
+  "not_claimed": [
+    "canonical probability area identification",
+    "partition independence",
+    "full scalar T*T Laplacian identification",
+    "unshifted normalized Green inverse",
+    "unconditional smooth second-domain membership",
+    "normalized Green kernel or logarithmic regular part",
+    "determinant insertion isometry",
+    "whole-project build",
+    "hosted CI"
+  ],
+  "source_pdf": {
+    "title": "Calculus on arithmetic surfaces",
+    "author": "Gerd Faltings",
+    "year": 1984,
+    "doi": "10.2307/2007043",
+    "pages_visually_verified": [
+      392,
+      393,
+      394
+    ],
+    "sha256": "1b6637e294c1d7de109f1c6180d138e295c66f6768ffd194d5aeac21113623a5"
+  }
+}

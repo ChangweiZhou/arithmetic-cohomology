@@ -1,0 +1,47 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "e29eaf2b5747dfe2b9f3efa17922c2f685da929e1e781b0417fb215dc8d74af8",
+  "original_receipt_bytes": 2705,
+  "module": "FaltingsRRCurrentFiniteConeComparisonAudit",
+  "original_source_sha256": "13560be0f517d143fb027fd374a310477de2ef47490316534df45448faf66af3",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T01:34:35.578128+00:00",
+  "finished_utc": "2026-10-24T01:34:42.519581+00:00",
+  "elapsed_seconds": 6.941,
+  "full_original_log_sha256": "82713cd64a5036261b708b822a4e8e0793400f6fe826f2298140851cf5398d71",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+      "artifact_sha256": "dc9c3199f3427d4d28e0603a15023787daa334b131ec0a16f818663e5b04abf1"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentFiniteConeComparisonAudit",
+      "artifact_format": ".olean",
+      "sha256": "0e5eedac0f8d5189770e008f580376c10deffa2639b9778110e56a23482a8e56",
+      "bytes": 39112
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

@@ -1,0 +1,404 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 427,
+  "module": "FaltingsRRCurrentCoherentDeterminantComponentsUnionAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "c6e4bde20af9ed44d453e47c40f683bb3115723c57026dbd40ca400355f95a6a",
+  "original_receipt_bytes": 4472,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current427/FaltingsRRCurrentCoherentDeterminantComponentsUnionAudit.lean",
+    "sha256": "13d89438053ae44789035b9b729b2a88ce4e5b8e4ea423ebd2c9a65ab99284af",
+    "bytes": 3801
+  },
+  "compiled_source_sha256": "13d89438053ae44789035b9b729b2a88ce4e5b8e4ea423ebd2c9a65ab99284af",
+  "compiled_source_bytes": 3801,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T12:15:30.547921+00:00",
+  "finished_utc": "2026-10-24T12:16:39.664246+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 69.116,
+  "peak_child_rss_kib": 4437956,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "artifact_sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a"
+    },
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsRRActualArithmeticQuotientPoint",
+      "artifact_sha256": "9942c4c47d1ab5b782deb8ae55613d6b27d486b26a4e23d0b16538d0c8571544"
+    },
+    {
+      "module": "FaltingsRRActualArithmeticPointDeterminant04",
+      "artifact_sha256": "1187f615cb5f4cce5b9873902f5ce80eaa8260f39237169c63322dfa9c43f7ae"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentCoherentDeterminantComponentsUnionAudit",
+      "artifact_kind": "olean",
+      "sha256": "c7fd28a120d925dc0ce6a16e8910c6dc965fba206ca44677d6f81269f55112ff",
+      "bytes": 40848,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "cf3442ec0089cc07cf709412e0a5c1551b0e5924125e1e8b0e6e63c54bc255ab",
+    "full_original_log_bytes": 2695125,
+    "full_original_log_lines": 31289,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1729,
+        "end_line_1based": 1731,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda_contraction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3378,
+        "end_line_1based": 3380,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv_cohomology: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5027,
+        "end_line_1based": 5029,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv_cohomologyCoordinate: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6417,
+        "end_line_1based": 6419,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalModelDeterminantComparison_point: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8061,
+        "end_line_1based": 8063,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalModelDeterminantComparison_canonical_point: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8884,
+        "end_line_1based": 8886,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 9696,
+        "end_line_1based": 9698,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11130,
+        "end_line_1based": 11130,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Left: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 12563,
+        "end_line_1based": 12563,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 14043,
+        "end_line_1based": 14043,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Middle: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 15510,
+        "end_line_1based": 15510,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Middle: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16888,
+        "end_line_1based": 16890,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18243,
+        "end_line_1based": 18245,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion0: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 19578,
+        "end_line_1based": 19580,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_projection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 20912,
+        "end_line_1based": 20914,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_connecting: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 22255,
+        "end_line_1based": 22257,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion1: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 24007,
+        "end_line_1based": 24007,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25877,
+        "end_line_1based": 25879,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 27702,
+        "end_line_1based": 27704,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0_pullback: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 29381,
+        "end_line_1based": 29381,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPoint_basis: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 31287,
+        "end_line_1based": 31289,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticExteriorToPointLambda_contraction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1729,
+      "end_line_1based": 1731
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv_cohomology",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3378,
+      "end_line_1based": 3380
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticPointLambdaEquiv_cohomologyCoordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5027,
+      "end_line_1based": 5029
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalModelDeterminantComparison_point",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6417,
+      "end_line_1based": 6419
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalModelDeterminantComparison_canonical_point",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8061,
+      "end_line_1based": 8063
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction_inverse",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8884,
+      "end_line_1based": 8886
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_contraction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 9696,
+      "end_line_1based": 9698
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Left",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 11130,
+      "end_line_1based": 11130
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Left",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 12563,
+      "end_line_1based": 12563
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Middle",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 14043,
+      "end_line_1based": 14043
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH1Middle",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15510,
+      "end_line_1based": 15510
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmeticH0Quotient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16888,
+      "end_line_1based": 16890
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18243,
+      "end_line_1based": 18245
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_projection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 19578,
+      "end_line_1based": 19580
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_connecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 20912,
+      "end_line_1based": 20914
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalCompatibleArithmetic_inclusion1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 22255,
+      "end_line_1based": 22257
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 24007,
+      "end_line_1based": 24007
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25877,
+      "end_line_1based": 25879
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0_pullback",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 27702,
+      "end_line_1based": 27704
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPoint_basis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 29381,
+      "end_line_1based": 29381
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 31287,
+      "end_line_1based": 31289
+    }
+  ],
+  "named_axiom_target_count": 21,
+  "all_recorded_axioms_standard": true
+}

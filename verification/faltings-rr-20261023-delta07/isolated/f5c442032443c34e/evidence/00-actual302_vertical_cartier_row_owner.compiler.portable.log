@@ -1,0 +1,155 @@
+FaltingsRRVerticalCartierFiniteIndex.lean:49:5: warning: unused variable `hregular`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FaltingsRRVerticalCartierFiniteIndex.lean:52:5: warning: unused variable `hdim`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FaltingsRRVerticalCartierFiniteIndex.lean:56:23: warning: unused variable `hN`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow_shortExact : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N),
+  (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow C hregular hdim x v hx N hN).ShortExact
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow_shortExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_f0_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N),
+  Function.Injective ⇑(ArithCoh.Faltings.RiemannRochConstruction.verticalCartierF C hregular hdim x v hx N hN 0)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_f0_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_free_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N),
+  Function.Injective ⇑(ArithCoh.Faltings.RiemannRochConstruction.verticalCartierFreeMap C hregular hdim x v hx N hN)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_free_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_finite_index_identity : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N),
+  ArithCoh.Faltings.RiemannRochConstruction.verticalCartierIndex0 C hregular hdim x v hx N hN *
+        Nat.card ↥(ArithCoh.Faltings.RiemannRochConstruction.verticalCartierTorA C hregular hdim x v hx N hN) *
+      Nat.card (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierQ C hregular hdim x v hx N hN 1) =
+    ArithCoh.Faltings.RiemannRochConstruction.verticalCartierIndex1 C hregular hdim x v hx N hN *
+        Nat.card ↥(ArithCoh.Faltings.RiemannRochConstruction.verticalCartierTorB C hregular hdim x v hx N hN) *
+      Nat.card (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierQ C hregular hdim x v hx N hN 0)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_finite_index_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_coker0_finite : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N),
+  Finite
+    (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierB C hregular hdim x v hx N hN 0 ⧸
+      (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierF C hregular hdim x v hx N hN 0).range)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_coker0_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_freeCoker1_finite : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v) (N : C.X.Modules) (hN : LocallyRankOne N),
+  Finite
+    ((ArithCoh.Faltings.RiemannRochConstruction.verticalCartierB C hregular hdim x v hx N hN 1 ⧸
+        ArithCoh.Faltings.RiemannRochConstruction.verticalCartierTorB C hregular hdim x v hx N hN) ⧸
+      (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierFreeMap C hregular hdim x v hx N hN).range)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartier_freeCoker1_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) →
+                (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx : C.f ↑x = originalFiniteBasePrime v) →
+                    (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow C hregular hdim x v hx
+                          (SheafOfModules.unit C.X.ringCatSheaf) ⋯).X₁ ≅
+                      immersionIdealSheaf (originalVerticalComponentImmersion C x v hx)
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso_inclusion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v),
+  (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso C hregular hdim x v hx).hom ≫
+      immersionIdealInclusion (originalVerticalComponentImmersion C x v hx) =
+    (ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow C hregular hdim x v hx
+        (SheafOfModules.unit C.X.ringCatSheaf) ⋯).f
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartierUnitKernelIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalCartierCanonicalDualRowIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C' : LCIProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C'.X] →
+          (hregular' :
+              ∀ (y : ↥C'.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C'.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C'.X.presheaf.stalk y)) →
+            (hdim' : ∀ (y : ↥C'.X), ringKrullDim ↑(C'.X.presheaf.stalk y) ≤ 2) →
+              (x' : { x // ringKrullDim ↑(C'.X.presheaf.stalk x) = 1 }) →
+                (v' : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) →
+                  (hx' : C'.f ↑x' = originalFiniteBasePrime v') →
+                    let C₀ := C'.toProjectiveFlatRelativeCurve;
+                    let i := originalVerticalComponentImmersion C₀ x' v' hx';
+                    have hI := ⋯;
+                    have hO := ⋯;
+                    ArithCoh.Faltings.RiemannRochConstruction.canonicalDualInsertionRow C' i hI hO ≅
+                      ArithCoh.Faltings.RiemannRochConstruction.verticalCartierOriginalRow C₀ hregular' hdim' x' v' hx'
+                        (ArithCoh.SerreLambda.arithmeticSerreTarget C' (immersionIdealSheaf i) hI) ⋯
+'ArithCoh.Faltings.RiemannRochConstruction.verticalCartierCanonicalDualRowIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

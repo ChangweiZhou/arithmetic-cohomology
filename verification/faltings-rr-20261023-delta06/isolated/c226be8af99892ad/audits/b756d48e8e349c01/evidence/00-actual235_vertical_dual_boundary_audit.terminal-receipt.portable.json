@@ -1,0 +1,47 @@
+{
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "module": "FaltingsRRActualDualBoundaryIndexAudit",
+  "source": "<temporary-check>/faltings-dual-boundary-accepted-audit01-20261023/source/FaltingsRRActualDualBoundaryIndexAudit.lean",
+  "source_root": "<temporary-check>/faltings-dual-boundary-accepted-audit01-20261023/source",
+  "source_sha256": "b756d48e8e349c01491c386cb27cf6f9c461e90d6d2b03e1099ae2def05946bd",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndexAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualDualBoundaryIndex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndex.olean",
+      "sha256": "45982a75a5b50657ce7193233a6680ce6fc87847b9f5274ff2d6ef03ab9736ab"
+    }
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "reason": "Named transitive axiom and full-type audit of exact accepted actual234. No proof changes.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndexAudit.olean",
+    "FaltingsRRActualDualBoundaryIndexAudit.lean"
+  ],
+  "started_utc": "2026-10-23T00:53:21.773507+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 9.98,
+  "finished_utc": "2026-10-23T00:53:31.753870+00:00",
+  "log_sha256": "ab2c5a10d9ce8ad4ccb1035fca79ba2ba8609e3526af19cacb4646c21dc9effa",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualDualBoundaryIndexAudit.olean",
+      "sha256": "2c8d1627ad311bdf5c81004bf1507e81369c7419ec47861d1ede57078c6566d4",
+      "bytes": 39504
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "order": 24,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.DRR.InsertionMaps.DeterminantDataPullback",
+  "source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.lean",
+  "source_sha256": "d49958487671d0d44819f2eb8d7b345dfe5faf7d6b7279acf4a754cfab9b46f1",
+  "source_root": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRow",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/ExactRow.olean",
+      "sha256": "fe6ca535dab95bfbd6ca0612e867dcbaffe427ca298617d4f43dd1f82b58a56b",
+      "source": "<temporary-check>/faltings-exactrow-oneowner01-20261022/source/RequestProject/DRR/InsertionMaps/ExactRow.lean",
+      "source_sha256": "6ec1e73a153b4efc8fea6483e1aee897a6825ebf72efd76d3792d81797c5bca8",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library163_exactrow_oneowner/receipt.json",
+      "receipt_sha256": "8a8e49dbb028205f9c60dd04d5eca5d38610fab1b43097fef045d823599503c6"
+    }
+  ],
+  "predecessor": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.lean",
+  "predecessor_sha256": "8d5a9453c5049e7b5d51870c8dfc731b9115363203b3efd5f0b6f1e3262d8242",
+  "required_audits": [
+    "ArithCoh.SerreLambda.IntegralDeterminantData.pullback",
+    "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_lattice",
+    "ArithCoh.SerreLambda.IntegralDeterminantData.pullback_rank"
+  ],
+  "reason": "Known Lean4.28 leading-module diagnostic restriction: remove only previously added #eval/#print diagnostic lines, preserve every original module/import/definition/proof line. Run unchanged named axiom checks plus full type checks in separate plain importing audit. No import expansion or mathematical change.",
+  "all_direct_imports_accepted": true,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-horizontal-arithmetic-row-packet02-uncompiled-20261023/source/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.lean",
+  "supersedes_uncompiled_source_sha256": "b59592b544b712e2d373e06d2a0c7fd4960dbc15bc2624589c10533cfaab8943",
+  "supersedes_uncompiled_job": "<temporary-check>/faltings-horizontal-arithmetic-row-packet02-uncompiled-20261023/jobs/024-RequestProject_DRR_InsertionMaps_DeterminantDataPullback.json",
+  "supersedes_uncompiled_job_sha256": "e8c105d015da1a22af3e197b828454559b9095a3e160a36b34ddea7acc3ef642",
+  "audit_source": "<temporary-check>/faltings-horizontal-data-pullback-current01-metadata-only-20261023/source/FaltingsRRHorizontalDeterminantDataPullbackAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-data-pullback-current01-metadata-only-20261023/source/FaltingsRRHorizontalDeterminantDataPullbackAudit.lean",
+  "audit_source_sha256": "fb24e4864d0adbff17d244697c1dce916861f30661197593e4d823256e7eac00",
+  "audit_gate": "Accept only after original module check and plain importing named audit check both succeed. Standard axioms only.",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "pending_direct_dependencies": [],
+  "predecessor_job": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/jobs/024-RequestProject_DRR_InsertionMaps_DeterminantDataPullback.json",
+  "predecessor_job_sha256": "bc6875fe8cd5121d62c3ac648740467b42413ff841ba680194cae97b5a811c81",
+  "source_local_resource_overrides": [],
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.InsertionMaps.ExactRow"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.olean",
+    "RequestProject/DRR/InsertionMaps/DeterminantDataPullback.lean"
+  ],
+  "started_utc": "2026-10-23T19:00:48.365867+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 2003708,
+  "elapsed_seconds": 3.3,
+  "finished_utc": "2026-10-23T19:00:51.666254+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.olean.private",
+      "sha256": "c8c7b917e3b7bfaaf1255f1d51324f4e2e4a0380cde7e4821d746d5f9dd80635",
+      "bytes": 30384
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.olean.server",
+      "sha256": "811ac45ad13b00480f7ed540104cf8064a64cb0c1513ce6fdc3dc1719fa57125",
+      "bytes": 3840
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/DeterminantDataPullback.olean",
+      "sha256": "2a9423e97160dc0532ba38cffd57f2e9e60cc9d28cff50bed66ed0556a070455",
+      "bytes": 83576
+    }
+  ]
+}

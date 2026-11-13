@@ -1,0 +1,127 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 452,
+  "module": "FaltingsOriginalPositiveTensorLifts",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "2ce0d168d499719d48e5a50f4cc32add259ce8b5238bd653ab35ff37091dfc73",
+  "original_receipt_bytes": 3275,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current452/FaltingsOriginalPositiveTensorLifts.lean",
+    "sha256": "8fd36a3e251a1e46008fe4a36163efb15ae319b3e3527da292ead0fd0cb953f4",
+    "bytes": 27222
+  },
+  "compiled_source_sha256": "8fd36a3e251a1e46008fe4a36163efb15ae319b3e3527da292ead0fd0cb953f4",
+  "compiled_source_bytes": 27222,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T12:53:15.274089+00:00",
+  "finished_utc": "2026-10-24T12:53:28.163638+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 12.889,
+  "peak_child_rss_kib": 4165300,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalTensorCechNaturality",
+      "artifact_sha256": "cf3ed5ff34b4d197adc875e4a425cd3a65835d2fb64a8c93cd905e273a389e3a"
+    },
+    {
+      "module": "FaltingsOriginalImageGeneratorCongruence",
+      "artifact_sha256": "fc990e3a775b112d952651b749c706917e2de2f64f1f6b09111e126f1837ffe8"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsOriginalPositiveTensorLifts",
+      "artifact_kind": "olean",
+      "sha256": "eda5b25c79d99cb96fa727cc88f46cfdff724bce4b18030567ea26d6f5094dd7",
+      "bytes": 3568472,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      453,
+      452
+    ],
+    [
+      456,
+      452
+    ],
+    [
+      458,
+      457,
+      452
+    ],
+    [
+      477,
+      465,
+      452
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "13df0fd2acfdba37d039f820aa5aa95f9e18502022cee52066f16cf6d5e057f8",
+    "full_original_log_bytes": 1000,
+    "full_original_log_lines": 15,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 15,
+        "exact_text": "EXACT SCALAR LEFT PARENT: NonAssocSemiring.toNonUnitalNonAssocSemiring/2 via Semiring.toNonAssocSemiring/2\nEXACT SCALAR RIGHT PARENT: NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring/2 via NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing/2\nEXACT SCALAR CARRIER PIN: Gamma(Spec Complex,top)\nEXACT SCALAR REDUCIBLE RFL: false\nEXACT SCALAR INSTANCE RFL: true\nPOSITIVE DIFFERENTIAL: exact scalar leaf applied to original middle expression\n'_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_toCoch",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 7,
+      "end_line_1based": 9
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 10,
+      "end_line_1based": 12
+    },
+    {
+      "name": "_private.FaltingsOriginalPositiveTensorLifts.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticPositiveTensorLift_naturality",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 13,
+      "end_line_1based": 15
+    }
+  ],
+  "named_axiom_target_count": 3,
+  "all_recorded_axioms_standard": true
+}

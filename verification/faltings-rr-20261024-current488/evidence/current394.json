@@ -1,0 +1,123 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 394,
+  "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointTwoInsertionCore",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "9584e1e0b49fb8fc9a0f42fe3fc3ed3d1447a3c6a51c3e9c346c306be2ae90e7",
+  "original_receipt_bytes": 4844,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current394/RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionCore.lean",
+    "sha256": "45769854ee468fe9e2079fd92a34f8a2e92bc1d254f2e4b1c030b681ec47ba72",
+    "bytes": 40970
+  },
+  "compiled_source_sha256": "a8e72b3fecd8e49b5b70ddf62d65e84dd193b6f4afe896685f39605cc24a9d39",
+  "compiled_source_bytes": 40980,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:27:56.568881+00:00",
+  "finished_utc": "2026-10-24T11:28:27.598789+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 31.03,
+  "peak_child_rss_kib": 2509140,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiltration",
+      "artifact_sha256": "042ba477d11a0134c4abe2f03f78733fc1313e430e52ac330e4856daae0a2f90"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointCohomologyInsertion",
+      "artifact_sha256": "40da12a90253b22b6a291bd640bd5f3fe6717435911d9913e267f350ef394401"
+    },
+    {
+      "module": "RequestProject.Arith.ProjectiveRangeLiftingCore",
+      "artifact_sha256": "46a2a4877ed0073295e8a3200973fd00425c5f80edc42c442577b23173f979df"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.DoubleInsertionCokernel",
+      "artifact_sha256": "e734e678daef7da4adbabdbe95d7d3909fb95e4e27894cc71ffcce966af798af"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointTwoInsertionCore",
+      "artifact_kind": "olean",
+      "sha256": "73ad6946d2f4da8eaa83566557e5f753f9b20ed4fccff3a84b9723fe5c82b76c",
+      "bytes": 1518664,
+      "current_local_artifact_bytes_verified": true
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointTwoInsertionCore",
+      "artifact_kind": "olean.server",
+      "sha256": "e15e180d3567373657cf442eb2102322c99c9f76855b25186a2e0a21ef5e7b1c",
+      "bytes": 17608,
+      "current_local_artifact_bytes_verified": true
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointTwoInsertionCore",
+      "artifact_kind": "olean.private",
+      "sha256": "a5b16cfd3585b6fa4bc6ecb9a4f55488251380b57e39c06cf3ca209c8c732e53",
+      "bytes": 2463968,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      397,
+      394
+    ],
+    [
+      436,
+      431,
+      394
+    ],
+    [
+      419,
+      398,
+      396,
+      394
+    ],
+    [
+      488,
+      486,
+      435,
+      434,
+      395,
+      394
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "b2c2892b3a88f2b681556ba42fb99e2a895b16ca972d7152ccc6e50176d1ce5f",
+    "full_original_log_bytes": 652,
+    "full_original_log_lines": 8,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 8,
+        "exact_text": "RequestProject/Archimedean/ComplexPointInsertion/ComplexPointTwoInsertionCore.lean:676:0: warning: automatically included section variable(s) unused in theorem `ArithCoh.Archimedean.ComplexPointInsertion.evaluationImage_finrank_eq_connectingKernel`:\n  [FiniteDimensional ℂ N₀]\n  [FiniteDimensional ℂ Q₂]\n  [FiniteDimensional ℂ B₁]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional ℂ N₀] [FiniteDimensional ℂ Q₂] [FiniteDimensional ℂ B₁] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [],
+  "named_axiom_target_count": 0,
+  "all_recorded_axioms_standard": true
+}

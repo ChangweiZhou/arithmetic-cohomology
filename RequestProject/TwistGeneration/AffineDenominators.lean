@@ -85,7 +85,7 @@ private lemma affineSectionsIso_smul (V : (Spec Γ(X, U)).Opens) (W : X.Opens)
 variable [F.IsQuasicoherent]
 
 include hU in
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 200000 in
 /-- A section on the actual distinguished open of an affine chart lifts after a power.
 The scalar on the distinguished open is the actual restriction of `f ^ n`. -/
 theorem affine_exists_pow_smul_lift (f : Γ(X, U)) (s : Γ(F, X.basicOpen f)) :
@@ -128,7 +128,7 @@ theorem affine_exists_pow_smul_lift (f : Γ(X, U)) (s : Γ(F, X.basicOpen f)) :
   simpa only [Iso.inv_hom_id_apply] using hs
 
 include hU in
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 200000 in
 /-- A section that vanishes on the actual distinguished open is killed by a power. -/
 theorem affine_exists_pow_smul_eq_zero (f : Γ(X, U)) (t : Γ(F, U))
     (ht : F.presheaf.map (homOfLE (X.basicOpen_le f)).op t = 0) :

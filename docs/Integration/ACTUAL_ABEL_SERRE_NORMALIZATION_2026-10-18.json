@@ -1,0 +1,3485 @@
+{
+  "status": "CHECKED_AND_INDEPENDENTLY_REVIEWED",
+  "manifests": [
+    {
+      "sha256": "0d5e2f16d6cdc225546d2e22adffcd3d079e882b88c7cb9487f432dcd3e9c05b",
+      "parent_sha256": "f7e87820e7bb3398359a569fbe392091a3b4f94e586f41f113906eed93a6002f",
+      "scope": {
+        "proved": "For every actual finite disk-adapted subdivision of an actual based loop, the sum of increments of the previously constructed real character potentials equals the character evaluated on the literal Abel loop integral with its proved integral-period membership. The proof first decomposes the loop into genuine subtype transition periods, then applies the character within that module; selected-endpoint potential values telescope. An actual integer-valued linear character gives the exact integer value after the canonical integer-to-real cast. Repeated subdivision times are allowed.",
+        "assumptions": "Original projective flat relative curve, complex embedding, smooth generic fibre, actual basepoint, explicit ConnectedSpace, the existing actual smooth disk cover, and literal monotone adapted subdivision data. Such covers and subdivisions are constructed by existing accepted theorems. No supplied loop normalization, ambient extension of a character, period comparison or Serre lattice equality.",
+        "normalization": "The real potential sum has no inserted scalar factor. The later exponential convention is exp(2\u03c0i times the potential). The existing analytic Serre pairing is the unnormalized oriented wedge with its proved 2i local factor. No global scaled or unscaled lattice identification is asserted here.",
+        "remaining": [
+          "actual oriented Serre/integral lattice comparison, including its exact normalization and surjectivity",
+          "geometric Picard identification and negative-theta determinant attachment",
+          "Faltings metric descent and arithmetic Riemann-Roch"
+        ]
+      },
+      "audits": {
+        "AbelCharacterPotentialPeriodsAudit": {
+          "log": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriodsAudit.846c2e98027c.1792366926236515542.log",
+            "sha256": "c082253ac69718414e49031492b8f4f3c35e97e2ce79521b5fa0f3542fc15a56",
+            "bytes": 6407
+          },
+          "standard_only_reports": 3,
+          "complete_types": 3,
+          "complete_definitions": 1,
+          "complete_structures": 0,
+          "reports": [
+            {
+              "declaration": "ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "declaration": "ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_eq",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "declaration": "ArithCoh.Archimedean.ThetaFamily.abelCharacterPotentialLoopSum_integer",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      },
+      "failed_attempts": [
+        {
+          "receipt": {
+            "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods",
+            "source_sha256": "a2c330fce530e60e18de85c0c42d9a8a2c32742272a25ebcf9c04f4a17cf89a4",
+            "command": [
+              "timeout",
+              "180",
+              "lean",
+              "-j1",
+              "-M6500",
+              "-DmaxHeartbeats=200000",
+              "-DsynthInstance.maxHeartbeats=20000",
+              "-DmaxErrors=1",
+              "-o",
+              "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriods.olean",
+              "RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriods.lean"
+            ],
+            "exit_code": 1,
+            "elapsed_seconds": 8.73,
+            "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods.a2c330fce530.1792366860131782383.log",
+            "output_exists": false
+          },
+          "receipt_origin": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/gate-1792366860.jsonl",
+            "sha256": "36d45dd87456bdce16990f939fd8fa424e0bdccf5d57f0a7923128e4342f0ca6",
+            "bytes": 787,
+            "line": 1,
+            "line_sha256": "5b10ed63426675b4d9764f74b5684dd57ad1862ce806f0225b171e81986ed9d5"
+          },
+          "log": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods.a2c330fce530.1792366860131782383.log",
+            "sha256": "91470fb1df086bcedfc92ab73c9b8036e8e57fadf7591be4fe2587072dc881e6",
+            "bytes": 3032
+          },
+          "preserved_source": [
+            {
+              "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/failed/AbelCharacterPotentialPeriods-a2c330fce530e60e18de85c0c42d9a8a2c32742272a25ebcf9c04f4a17cf89a4.lean",
+              "sha256": "a2c330fce530e60e18de85c0c42d9a8a2c32742272a25ebcf9c04f4a17cf89a4",
+              "bytes": 8276
+            }
+          ]
+        }
+      ],
+      "official_cache_receipt": {
+        "roots": [
+          "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension"
+        ],
+        "mathlib_pin": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+        "helper": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/FetchCacheNoGit.lean",
+        "helper_sha256": "ecf9f027882260c0d8c69f1b02c1f03e9f71066997a7b5b9254d113f1565555f",
+        "command": [
+          "timeout",
+          "180",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+          "-j1",
+          "-M6500",
+          "-DmaxHeartbeats=200000",
+          "-DsynthInstance.maxHeartbeats=20000",
+          "--run",
+          "FetchCacheNoGit.lean",
+          "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 9.21,
+        "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/abel-contdiff-official-cache.log",
+        "log_sha256": "efe9d597e056b7dc9e2c1157a757a2f3ea0d82335c0afd5cb9aa671caf1c5edb",
+        "preserved_manifest": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/manifests/OFFICIAL_ARTIFACTS_BEFORE_ABEL_CONTDIFF.json",
+        "preserved_manifest_sha256": "b70ae1c1eff74fe1f4b3aa16f03feba679e0451d174f72cb48dfa703fd7a8ed4",
+        "preserved_artifact_count": 16733,
+        "changed_old_artifacts": [],
+        "added_artifacts": {
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.olean.server": "ee5f548e4db3aa415c5cace7efe214b45b9ae3bd8a0144e53a0e17f70dd3a3db",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.olean.private": "63d3fbe2d3457c8fd201eb86b587be053474418279229250bf86f72987b172d0",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.ir": "ed38341a3093ab7150d35cd73ceecff15b5251d4f9d651fae7891f4fc930a5bc",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.olean": "2556a9a30954e50c736b2d8e53b7046b7c04b4ec8c67c9922c53754c1e010dd7"
+        }
+      }
+    },
+    {
+      "sha256": "042d61d6a4d9d562722d70ec7607a43a53f27ca57c624dfbe47ad5dd7abda062",
+      "parent_sha256": "0d5e2f16d6cdc225546d2e22adffcd3d079e882b88c7cb9487f432dcd3e9c05b",
+      "scope": {
+        "proved": "Exactly two identities with the existing ChartForms conventions: the oriented wedge of local dbar(f) with t dz equals the oriented wedge of the literal real differential df with t dz; and, for real-differentiable f, the normalized logarithmic differential of exp(2\u03c0i f) equals df. The first is a pointwise algebraic identity of the actual fderiv map and needs no differentiability premise. The second retains its genuine differentiability premise.",
+        "assumptions": "Arbitrary complex-valued local function, point and complementary coefficient; only the exponential differential identity assumes real differentiability at the point. No curve, integral class, Stokes, global duality or lattice comparison hypothesis is supplied.",
+        "normalization": "The existing Wirtinger factor 1/2 and oriented complementary wedge factor 2i combine to the full differential wedge exactly. The exponential convention is exp(2\u03c0i f), and the normalization is the inverse of 2\u03c0i times that exponential. These are local identities only; they do not infer a global scaled or unscaled Serre lattice image.",
+        "remaining": [
+          "actual oriented Serre/integral lattice comparison and surjectivity",
+          "geometric Picard identification and negative-theta determinant attachment",
+          "Faltings metric descent and arithmetic Riemann-Roch"
+        ]
+      },
+      "audits": {
+        "AbelSerreLocalNormalizationAudit": {
+          "log": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalizationAudit.6b2c4a56156f.1792367350816533189.log",
+            "sha256": "5ffe16c6d3ee47a6a981c9a1d4841d3d7f0e829946957d46fbe03821fa6b3254",
+            "bytes": 992
+          },
+          "standard_only_reports": 2,
+          "complete_types": 2,
+          "complete_definitions": 0,
+          "complete_structures": 0,
+          "reports": [
+            {
+              "declaration": "ArithCoh.Archimedean.ThetaFamily.abelLocalDbar_wedge_eq_differential_wedge",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "declaration": "ArithCoh.Archimedean.ThetaFamily.abelNormalizedExponential_fderiv",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ]
+        }
+      },
+      "failed_attempts": [
+        {
+          "receipt": {
+            "module": "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization",
+            "source_sha256": "2057dd9ecab48090c2b76a3c416bf4e23d363a91e9f5f4bf08b4ac39f8fe4c44",
+            "command": [
+              "timeout",
+              "180",
+              "lean",
+              "-j1",
+              "-M6500",
+              "-DmaxHeartbeats=200000",
+              "-DsynthInstance.maxHeartbeats=20000",
+              "-DmaxErrors=1",
+              "-o",
+              "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.olean",
+              "RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean"
+            ],
+            "exit_code": 1,
+            "elapsed_seconds": 2.05,
+            "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization.2057dd9ecab4.1792367080780721676.log",
+            "output_exists": false
+          },
+          "receipt_origin": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/gate-1792367080.jsonl",
+            "sha256": "4261197418eedb7a9845aeb5dcb14599e0d3766aeaf95bd24bef72d2c27b76c6",
+            "bytes": 779,
+            "line": 1,
+            "line_sha256": "fe725a62b1752cd1203ca1ba9d5ffaa2eabb61b8c9718885560bea0510a6976e"
+          },
+          "log": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization.2057dd9ecab4.1792367080780721676.log",
+            "sha256": "2203f36c2676d2b0d8e7fe87e34475dd05e5b668792e68227a852d87c1ca4a11",
+            "bytes": 1069
+          },
+          "preserved_source": [
+            {
+              "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/failed/AbelSerreLocalNormalization-2057dd9ecab48090c2b76a3c416bf4e23d363a91e9f5f4bf08b4ac39f8fe4c44.lean",
+              "sha256": "2057dd9ecab48090c2b76a3c416bf4e23d363a91e9f5f4bf08b4ac39f8fe4c44",
+              "bytes": 2191
+            }
+          ]
+        },
+        {
+          "receipt": {
+            "module": "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization",
+            "source_sha256": "c36d63e678b2499fd8a78308c90951e65034919831f706967406b190bc64b710",
+            "command": [
+              "timeout",
+              "180",
+              "lean",
+              "-j1",
+              "-M6500",
+              "-DmaxHeartbeats=200000",
+              "-DsynthInstance.maxHeartbeats=20000",
+              "-DmaxErrors=1",
+              "-o",
+              "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.olean",
+              "RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean"
+            ],
+            "exit_code": 1,
+            "elapsed_seconds": 2.22,
+            "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization.c36d63e678b2.1792367104090545962.log",
+            "output_exists": false
+          },
+          "receipt_origin": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/gate-1792367104.jsonl",
+            "sha256": "6d6f3cf47fb4f18396d194adaa293cd8ef985492c3aebaf4f5aa5b80ba07f043",
+            "bytes": 779,
+            "line": 1,
+            "line_sha256": "98863cc57c0d1def05bdb9bed9e0712f2530f27f8732db87cf12ec850c95dbd6"
+          },
+          "log": {
+            "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization.c36d63e678b2.1792367104090545962.log",
+            "sha256": "a448a4a2e74b33a645610a5b2bdc6ec16c25998b12494b331ebefcf584927213",
+            "bytes": 294
+          },
+          "preserved_source": [
+            {
+              "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/failed/AbelSerreLocalNormalization-c36d63e678b2499fd8a78308c90951e65034919831f706967406b190bc64b710.lean",
+              "sha256": "c36d63e678b2499fd8a78308c90951e65034919831f706967406b190bc64b710",
+              "bytes": 2135
+            }
+          ]
+        }
+      ],
+      "official_cache_receipt": {
+        "roots": [
+          "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension"
+        ],
+        "mathlib_pin": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+        "helper": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/FetchCacheNoGit.lean",
+        "helper_sha256": "ecf9f027882260c0d8c69f1b02c1f03e9f71066997a7b5b9254d113f1565555f",
+        "command": [
+          "timeout",
+          "180",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+          "-j1",
+          "-M6500",
+          "-DmaxHeartbeats=200000",
+          "-DsynthInstance.maxHeartbeats=20000",
+          "--run",
+          "FetchCacheNoGit.lean",
+          "Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.lean"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 9.21,
+        "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/abel-contdiff-official-cache.log",
+        "log_sha256": "efe9d597e056b7dc9e2c1157a757a2f3ea0d82335c0afd5cb9aa671caf1c5edb",
+        "preserved_manifest": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/manifests/OFFICIAL_ARTIFACTS_BEFORE_ABEL_CONTDIFF.json",
+        "preserved_manifest_sha256": "b70ae1c1eff74fe1f4b3aa16f03feba679e0451d174f72cb48dfa703fd7a8ed4",
+        "preserved_artifact_count": 16733,
+        "changed_old_artifacts": [],
+        "added_artifacts": {
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.olean.server": "ee5f548e4db3aa415c5cace7efe214b45b9ae3bd8a0144e53a0e17f70dd3a3db",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.olean.private": "63d3fbe2d3457c8fd201eb86b587be053474418279229250bf86f72987b172d0",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.ir": "ed38341a3093ab7150d35cd73ceecff15b5251d4f9d651fae7891f4fc930a5bc",
+          "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/FiniteDimension.olean": "2556a9a30954e50c736b2d8e53b7046b7c04b4ec8c67c9922c53754c1e010dd7"
+        }
+      }
+    }
+  ],
+  "independent_reviews": {
+    "0d5e2f16d6cdc225546d2e22adffcd3d079e882b88c7cb9487f432dcd3e9c05b": {
+      "status": "PASS",
+      "reviewer": "audit_jorgenson_canonical_area",
+      "evidence_hashes": 7057,
+      "receipt_references": 670,
+      "source_count": 378
+    },
+    "042d61d6a4d9d562722d70ec7607a43a53f27ca57c624dfbe47ad5dd7abda062": {
+      "status": "PASS",
+      "reviewer": "audit_jorgenson_canonical_area",
+      "evidence_hashes": 7075,
+      "receipt_references": 673,
+      "source_count": 380
+    }
+  },
+  "remote_preflight_head": "d23641f0d9a8719bbb0813cd52a8e1ad25fd7e04",
+  "source_inventory": [
+    {
+      "module": "RequestProject.Archimedean.AffineChartCoordinate",
+      "path": "RequestProject/Archimedean/AffineChartCoordinate.lean",
+      "sha256": "28e370f5b5165e90b172c614d4b3887ad54324898394121fe8d552a6fa8eb235",
+      "git_blob": "aeae9a170612cb3f0deeecccf0c1cd7978e3f5f4",
+      "bytes": 2912,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "path": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "git_blob": "a9b79b8d27055b812b03d96f7ffe10ca8bbbdcbf",
+      "bytes": 2574,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineGeneratorPoint",
+      "path": "RequestProject/Archimedean/AffineGeneratorPoint.lean",
+      "sha256": "ff961a7ca1f92b5f5e98273857a360a1602871acc2b495f9e0bc490f4501a982",
+      "git_blob": "df2571a36b56c4ce0b5277e51532410d5bb6acb2",
+      "bytes": 10701,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointRestriction",
+      "path": "RequestProject/Archimedean/AffinePointRestriction.lean",
+      "sha256": "27b9511ef4e7a45c2e415fca553f1ecc7638b461d821afdc9caaae29365f84a4",
+      "git_blob": "6ad3b0e7537a2ec941a92ddb78635c09652c5a57",
+      "bytes": 4303,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffinePointTensorTopology",
+      "path": "RequestProject/Archimedean/AffinePointTensorTopology.lean",
+      "sha256": "6dd8379f97fc8b7cfada8747e6bde7efab2b43b3ad2699cf5c3abab65e4315a0",
+      "git_blob": "fd86d78cced8925e5ba434f6fa3cac7fe03e122f",
+      "bytes": 7134,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemeChartRestriction",
+      "path": "RequestProject/Archimedean/AffineSchemeChartRestriction.lean",
+      "sha256": "600a4d374490a76bac4d0ec4f620b11ad5c00e12069bf5a0d91b91e8adf4bcda",
+      "git_blob": "a6e340d0fbd2204317b3d46271628c67010289b5",
+      "bytes": 4351,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "path": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "git_blob": "93f83ade027f470fd9698cde571eceb54628cd05",
+      "bytes": 8927,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSectionPresentation",
+      "path": "RequestProject/Archimedean/AffineSectionPresentation.lean",
+      "sha256": "3d17055269e48ad5f3d48d811139d3746a5d68ce20d582e1d7b74f62c7f3b827",
+      "git_blob": "73d3af7a346571a00eb85a868c837ba65c6f6a48",
+      "bytes": 4133,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "path": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "sha256": "afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4",
+      "git_blob": "4cd0c1ceccffee992322afc9de2895d7b2b0ad7b",
+      "bytes": 10597,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.AntiComplexTwoFormVanishing",
+      "path": "RequestProject/Archimedean/AntiComplexTwoFormVanishing.lean",
+      "sha256": "518da32f12cc0d5df010db4f478e25e7c8da4b958631b839edda17195b114bd6",
+      "git_blob": "96e02774f271ff9fd3e964899a45f5398e63cee3",
+      "bytes": 4862,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyAnnulus",
+      "path": "RequestProject/Archimedean/ChartCauchyAnnulus.lean",
+      "sha256": "78efdef5b0566ad77092867730619df5fa2ddc9db26b42d7e1e516f11fafe071",
+      "git_blob": "a0dc22d78d9bc14b7e82dd2dd39616ea34f8822f",
+      "bytes": 10740,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyAnnulusKernel",
+      "path": "RequestProject/Archimedean/ChartCauchyAnnulusKernel.lean",
+      "sha256": "3b2d2fc4b52c9d7d46d965f1ffd234a6ef374c69514137a50bdea0f21874cb98",
+      "git_blob": "d8775709d8f73cdd4460b9342c7c06faf324f19e",
+      "bytes": 7512,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyArea",
+      "path": "RequestProject/Archimedean/ChartCauchyArea.lean",
+      "sha256": "9a27f3b6ea6992e1b705e08509be0d1ad04c07edd6652e1b5b0485636c5b80be",
+      "git_blob": "221fa24f1686f4c87749016cd7f1dd70b1ec6169",
+      "bytes": 3086,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyFundamental",
+      "path": "RequestProject/Archimedean/ChartCauchyFundamental.lean",
+      "sha256": "2cb21b2663f12d24fe2c7449725110f73b03c7dd32b0c9b57d346be84fd771fb",
+      "git_blob": "dcf2c9b5a7256e8aa856fa52089e4c9776d7caba",
+      "bytes": 4616,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyFundamentalIdentity",
+      "path": "RequestProject/Archimedean/ChartCauchyFundamentalIdentity.lean",
+      "sha256": "297426a708cfb6f0f85e68af330406adbf8850719aa1bbf3208504ddf84bf2eb",
+      "git_blob": "af0650b2832e5a6522c3650209ee262aaf31ea0e",
+      "bytes": 6753,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyKernel",
+      "path": "RequestProject/Archimedean/ChartCauchyKernel.lean",
+      "sha256": "098a7409951bfcf0faac69e220bfc32f0372e19addb75c2d946aceda396eb39d",
+      "git_blob": "68580aad976c90cafa10be2dc7bd27b4821d582c",
+      "bytes": 6081,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyRightInverse",
+      "path": "RequestProject/Archimedean/ChartCauchyRightInverse.lean",
+      "sha256": "492d75263095214797d2588326534b66493e0811b30bef54b57322ad11772bb4",
+      "git_blob": "b845ff48f46116842e6501f4977606baca67fc7b",
+      "bytes": 2243,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareBoundary",
+      "path": "RequestProject/Archimedean/ChartCauchySquareBoundary.lean",
+      "sha256": "b57210e16da477d94a94312d39038cf3a0471a62943af53b59e64429a5fc1624",
+      "git_blob": "e4e62af7bb91e2607d36fdffa383e11a6a78a995",
+      "bytes": 5459,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchySquareLimit",
+      "path": "RequestProject/Archimedean/ChartCauchySquareLimit.lean",
+      "sha256": "e32abece5a4262cecf449f8718bd956a4419b3661e728d70e2911daf7b94a256",
+      "git_blob": "e881feb4be9422f2771c25ef20950ce3965ba4de",
+      "bytes": 10627,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCauchyWirtinger",
+      "path": "RequestProject/Archimedean/ChartCauchyWirtinger.lean",
+      "sha256": "de8ab993f6b38afb29a3324a9adffdc43718d0e5aadb2846f7cdf41f1d1e57aa",
+      "git_blob": "01791cd253ef44fb5c896852c6d9b59a3e80d6f1",
+      "bytes": 1873,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartClosedGraphRellich",
+      "path": "RequestProject/Archimedean/ChartClosedGraphRellich.lean",
+      "sha256": "620e5ef389190f0a66ea3cd4d24d339a3b8b98372af7abbe269fcc794871744f",
+      "git_blob": "be6a933686e7b0650b3879fbfa318e51e26066da",
+      "bytes": 2715,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartComplementaryWirtingerCovariance",
+      "path": "RequestProject/Archimedean/ChartComplementaryWirtingerCovariance.lean",
+      "sha256": "acaca7b806500d279c58a5ce5195cd224f73f9bf61c4187465ca835a7c1e994d",
+      "git_blob": "0ca9e09d5f09e1862d63cfe845cbefad46656daa",
+      "bytes": 4524,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartCutoffEnergy",
+      "path": "RequestProject/Archimedean/ChartCutoffEnergy.lean",
+      "sha256": "4dd019bd7e6b7551ad9c267d0dc7283232466b80c66b860745be463b99106972",
+      "git_blob": "7e2705e61336e24b1f45a7c41bfe8233bd1e7be3",
+      "bytes": 7630,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarAdjoint",
+      "path": "RequestProject/Archimedean/ChartDbarAdjoint.lean",
+      "sha256": "b66e8f14f22457bddbca841ef23260dbcc1f4bec705e89248ec3d47f7e55b96e",
+      "git_blob": "e9211340515929804cdf228bf066cb4babda3c07",
+      "bytes": 5929,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarClosure",
+      "path": "RequestProject/Archimedean/ChartDbarClosure.lean",
+      "sha256": "781bc863b5a3f2b76b05d7e89885855fd5d20907dacbbb56efb8ff726a1a768c",
+      "git_blob": "31e81e010199ece5ed3c4343335c51f635562969",
+      "bytes": 7931,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarEnergy",
+      "path": "RequestProject/Archimedean/ChartDbarEnergy.lean",
+      "sha256": "0ff462ce85284595e363396e435e08629f84595d508216e1b7f6fd897d16d56a",
+      "git_blob": "12920661818dc25b60a46ed130edf264e59aff69",
+      "bytes": 6730,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarKernel",
+      "path": "RequestProject/Archimedean/ChartDbarKernel.lean",
+      "sha256": "ae4f7ea0cd160c1673ce76ed25d14fa7ccb8e237f09df16dd97210566e12a427",
+      "git_blob": "00a01105609d6255a8e9a92d583c7005f00a9177",
+      "bytes": 3504,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarTranslation",
+      "path": "RequestProject/Archimedean/ChartDbarTranslation.lean",
+      "sha256": "8bc6c0962085dec2197bb7778800d89160303707adf6ab1e079e70a724455c2a",
+      "git_blob": "e04641f56b123efc07c47c8054463568d3fcc6c9",
+      "bytes": 6535,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarWeakCommutation",
+      "path": "RequestProject/Archimedean/ChartDbarWeakCommutation.lean",
+      "sha256": "19129a5463b8992b43ee2c8a1803bd5ec8168c25dff7840a226006d26f4863ee",
+      "git_blob": "1a17c99ccbb9a7344790175a548ee27961e3e868",
+      "bytes": 7337,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDbarWeakCore",
+      "path": "RequestProject/Archimedean/ChartDbarWeakCore.lean",
+      "sha256": "d3b81f3e8bae45ff5f2658ff4ed1a6226c44b7c9b69af98d1e0ca396aca31678",
+      "git_blob": "65fed81a7d3d04e7f39a5559257c05c64e355404",
+      "bytes": 5198,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDpartialEnergy",
+      "path": "RequestProject/Archimedean/ChartDpartialEnergy.lean",
+      "sha256": "faa1e95a0a586c715a198114fd6b2c91621de6194bf6f3f3f631cddc34b0b41a",
+      "git_blob": "0f238e0896b5067f64c66a5f1322ff3c7f2df488",
+      "bytes": 2611,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartDpartialWeakCore",
+      "path": "RequestProject/Archimedean/ChartDpartialWeakCore.lean",
+      "sha256": "2cf8ecd12e67cb082378c834e6fab4e03c6fc28cc838cff34735d251ab830675",
+      "git_blob": "96ac83774a1a561a64b8d08cd8e2d544fb9d3f0c",
+      "bytes": 3110,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartForms",
+      "path": "RequestProject/Archimedean/ChartForms.lean",
+      "sha256": "a8275b717dd334dd47a2573bd14a2dfa2be02afe8c848d7c7fb89509cf0f33fd",
+      "git_blob": "33f6fd77c9a0b1eefce778024f16e30052bf890f",
+      "bytes": 4646,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartFrameDbarCovariance",
+      "path": "RequestProject/Archimedean/ChartFrameDbarCovariance.lean",
+      "sha256": "d4fc428f63c89f207ef66cfb83b3a791994d87c2a2bf09a508f73769240ee4b7",
+      "git_blob": "4959934ae626bb9e700e7cad15da912419b9ebd3",
+      "bytes": 2619,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartL2",
+      "path": "RequestProject/Archimedean/ChartL2.lean",
+      "sha256": "e07e10ee2278afdc8140579555bd4b9752ba73fa05c82f2476f6382167875df4",
+      "git_blob": "f48d2cf2755ba7eba361f8e038f6829e3e733668",
+      "bytes": 3233,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartL2CompactMultiplier",
+      "path": "RequestProject/Archimedean/ChartL2CompactMultiplier.lean",
+      "sha256": "0aa299f60a30933b8eebd31517b8380048047ded941543640937d609a685d93a",
+      "git_blob": "74c4d2b0da2df83983db887461af7c387927aa35",
+      "bytes": 4865,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartL2Support",
+      "path": "RequestProject/Archimedean/ChartL2Support.lean",
+      "sha256": "a4f4033f07b91810d7a09b5ec4a92a6ceab4862aa340c08c557d6c96b3586352",
+      "git_blob": "16ed5aa73414ba9a6adcb70954ac278bc35d9892",
+      "bytes": 3394,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartLineTransitions",
+      "path": "RequestProject/Archimedean/ChartLineTransitions.lean",
+      "sha256": "86c2ace8af69fa6067779ef941f52a3e772f4e4f0c924843e4a41c042c5f5223",
+      "git_blob": "c3e2e4f427ed4cceddb8d0d006dde4f867046dcb",
+      "bytes": 8010,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartLocalDolbeaultSolvability",
+      "path": "RequestProject/Archimedean/ChartLocalDolbeaultSolvability.lean",
+      "sha256": "3aaaa3ea7c6fe22f79dd1151f4b695189d3e0913f4484957d958ebd321842fe5",
+      "git_blob": "6615849bb01e1d4a4b857beb8348126c5f4f8692",
+      "bytes": 1538,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartMetricEnergy",
+      "path": "RequestProject/Archimedean/ChartMetricEnergy.lean",
+      "sha256": "f3d84a468cb93fd566d8b5c2d4ee626d5d4c628168cb0925b376406bb546f44c",
+      "git_blob": "2a7449712d818b65cdd6b1a5b1a7a5c63bbf8fab",
+      "bytes": 6326,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartRellich",
+      "path": "RequestProject/Archimedean/ChartRellich.lean",
+      "sha256": "b60fcbdbec60a63ab8f91728220157ffc09be7a7e8615f62686063c31f991d76",
+      "git_blob": "9a171681a5f1e1aa6f00535e6ca3655fb5a9ae03",
+      "bytes": 9677,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartSmoothCompactLocalization",
+      "path": "RequestProject/Archimedean/ChartSmoothCompactLocalization.lean",
+      "sha256": "7c122f5df3ddc7323c6296cfbf52e17d69102a7945e69d2d4926ec3052043196",
+      "git_blob": "c7c9d301cec74194e87aac8e69a97e99f7c9d3bf",
+      "bytes": 4406,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartSmoothRepresentativeGluing",
+      "path": "RequestProject/Archimedean/ChartSmoothRepresentativeGluing.lean",
+      "sha256": "e4bc1c5ce022df6e7c1e15253a54eb2f5b746d4d3b0fbe11293296248c46c1c1",
+      "git_blob": "e5173fc0e34ab7ca3b984885d597cd91e5d9fd0a",
+      "bytes": 3784,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartStokes",
+      "path": "RequestProject/Archimedean/ChartStokes.lean",
+      "sha256": "e6d15cd54dc27914f3a27002dd76ffa6dc11faebe8debd880d36d3dd6ae4942d",
+      "git_blob": "2cb290c3822a8111a778c214012b4ebe2ae7af2e",
+      "bytes": 3937,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartSupportedCoefficientTest",
+      "path": "RequestProject/Archimedean/ChartSupportedCoefficientTest.lean",
+      "sha256": "5e571b3326d0fcb26d3f3086ac3fd13ec50517e1a96253b99978aaa2802c9f0a",
+      "git_blob": "6bc0e955100b2c007781040f605098fa11848ea8",
+      "bytes": 3341,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeakDbarDivision",
+      "path": "RequestProject/Archimedean/ChartWeakDbarDivision.lean",
+      "sha256": "8a200f70722d236d1cd1bbaaae260f20634062cefaeea9982713d9d6c6b346aa",
+      "git_blob": "1981e07f4e799fa77e63c251ad6412993b23191b",
+      "bytes": 9050,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeakDbarMultiplier",
+      "path": "RequestProject/Archimedean/ChartWeakDbarMultiplier.lean",
+      "sha256": "10f67117f92a96a628cd0e5884ee86cbfc64783a18f27b8656b641bf9e16b53c",
+      "git_blob": "d5383f4d27ab8fcd4fbe735a075b3d67d6be5436",
+      "bytes": 5628,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeakDbarPointwise",
+      "path": "RequestProject/Archimedean/ChartWeakDbarPointwise.lean",
+      "sha256": "25fb89cde3b2d9551d2e9193f421a0d2e2ba0549b9e08716be55dd030e2af6be",
+      "git_blob": "6bc799c32e9e37019e51e044d9e682cd5126ebc7",
+      "bytes": 7061,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeakDbarSmoothRegularity",
+      "path": "RequestProject/Archimedean/ChartWeakDbarSmoothRegularity.lean",
+      "sha256": "4ca22a2652677d66b0b9528439ac8ca3eac8db93204f50492a2be5ea6088be25",
+      "git_blob": "c0ff122c0bb555e8756ca00084de7005c20cbd5d",
+      "bytes": 4779,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeakHolomorphicRegularity",
+      "path": "RequestProject/Archimedean/ChartWeakHolomorphicRegularity.lean",
+      "sha256": "7797f54d6664bdacdf4e653e3983878165018d7c45567cd8f416030e7f6ab369",
+      "git_blob": "ed777389a61aeff2329dab7e35ed09ff98f31429",
+      "bytes": 6151,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeakHolomorphicRepresentative",
+      "path": "RequestProject/Archimedean/ChartWeakHolomorphicRepresentative.lean",
+      "sha256": "a2c443a64c4ff64d321eb9358aae0f0784377f5588ffb7f089b58f9671ed7f49",
+      "git_blob": "ce97483d50b863f0190c53b660a6e6350b5d57ed",
+      "bytes": 8541,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeakWeylLemma",
+      "path": "RequestProject/Archimedean/ChartWeakWeylLemma.lean",
+      "sha256": "84b6fc4ec818be1a2f3b79f3cb15804cd5ffc3f755a0e9f857b837f9f931b2fe",
+      "git_blob": "27da3ca748efd596b883708818f1111b9a38e94b",
+      "bytes": 4902,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeightedAdjointEnergy",
+      "path": "RequestProject/Archimedean/ChartWeightedAdjointEnergy.lean",
+      "sha256": "50ddf8795cb76b49374160fdd2bac36fffefbbc86559aab7aad114e405f45520",
+      "git_blob": "d9479d4a97a066967ca2057d51dba8e12c9651d0",
+      "bytes": 11458,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWeightedDbarAdjoint",
+      "path": "RequestProject/Archimedean/ChartWeightedDbarAdjoint.lean",
+      "sha256": "e33d972450dd9a2f57cb04c62354a5921fa4478ebd1c8c80422d9712417f4cba",
+      "git_blob": "ba45cc1e2875faf7f2895d11243ba4617655ef41",
+      "bytes": 3502,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtinger",
+      "path": "RequestProject/Archimedean/ChartWirtinger.lean",
+      "sha256": "021b5dc64b9912fc3c24dde4f9599bec0ebf3233dcaec731391bec1d9b868e44",
+      "git_blob": "1c53cfcf17c942c31f2aec003acf1e9b67c3502f",
+      "bytes": 4614,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartWirtingerCovariance",
+      "path": "RequestProject/Archimedean/ChartWirtingerCovariance.lean",
+      "sha256": "0dd425da98f89ed8ac650c70b4f35c07123024cf031a4aad5ed2fab4a4449617",
+      "git_blob": "d3a27e994972371111e18464266f4bfe7b128fc4",
+      "bytes": 3528,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalChartTransition",
+      "path": "RequestProject/Archimedean/CommonPrincipalChartTransition.lean",
+      "sha256": "8e241a96602581aa642e5983b583975a33939a2bd2e658deb30bb583a251a518",
+      "git_blob": "3b26eb21138023b1c8f74d9302846b578f579ae3",
+      "bytes": 6445,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.CommonPrincipalPoint",
+      "path": "RequestProject/Archimedean/CommonPrincipalPoint.lean",
+      "sha256": "1dca17779abd3964064c04fba3f7ab2516b7ff4f724be2493bd661e7f8dcc83f",
+      "git_blob": "64e16c0b6c03b01fbe962b83e4158ead54fcc20a",
+      "bytes": 2119,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAdjointCutoffCancellation",
+      "path": "RequestProject/Archimedean/ComplexFibreAdjointCutoffCancellation.lean",
+      "sha256": "96c0bd057da7054906fdbb1d16257f87095fab7e99cf4e18c5cad62a184a9b8e",
+      "git_blob": "e981f4749dcf208e613b1cd874fcd3adc48e71bf",
+      "bytes": 7062,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAdjointMetricRecovery",
+      "path": "RequestProject/Archimedean/ComplexFibreAdjointMetricRecovery.lean",
+      "sha256": "2c361147981ae139f6332afe6e3258ac8629dd485ebebe7e848bf67af98208a8",
+      "git_blob": "2121c8f25f59ade3729367e336581f49d04fe14d",
+      "bytes": 9896,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAdjointScalarCutoff",
+      "path": "RequestProject/Archimedean/ComplexFibreAdjointScalarCutoff.lean",
+      "sha256": "da89663520ea67fb2fafb051f4eb81a1118ce9ae62e6423f697411f1e725eceb",
+      "git_blob": "b02bdb7772afbab5f8a750a37096e95c433fb80b",
+      "bytes": 10494,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAffinePoints",
+      "path": "RequestProject/Archimedean/ComplexFibreAffinePoints.lean",
+      "sha256": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3",
+      "git_blob": "c8b5fba861f7132f71260bb6bd58f2f3041900c0",
+      "bytes": 3845,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreBoundedCoordinates",
+      "path": "RequestProject/Archimedean/ComplexFibreBoundedCoordinates.lean",
+      "sha256": "0e71bda25737e43de6275ddc4cf3239ef187cade7090e9f52b16b8a56395172a",
+      "git_blob": "0b1410f893316077d3381093e5bd1cfaadeaf891",
+      "bytes": 6651,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalUnitMetric",
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalUnitMetric.lean",
+      "sha256": "4fbacc32dfa8c20dc877b994bd40da7261b24293ae67af416a88448ccef1d294",
+      "git_blob": "2c7f894f87f6930706e7bf2d17cbe32716006fc4",
+      "bytes": 12210,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartJacobian",
+      "path": "RequestProject/Archimedean/ComplexFibreChartJacobian.lean",
+      "sha256": "1b7668d2d18d8c7aa7d320621fd61498a92c5b891ce87c1887743891352e6914",
+      "git_blob": "28ebfdc0050ce039138b8b120c745b1131dab001",
+      "bytes": 4722,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartSections",
+      "path": "RequestProject/Archimedean/ComplexFibreChartSections.lean",
+      "sha256": "d65f53046cd18299c051797146d50861af6c7f017932d2819e440c2134132eb1",
+      "git_blob": "4c3b79946374a414a2f1b8808f61fa06acb8bd20",
+      "bytes": 11000,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartTensor",
+      "path": "RequestProject/Archimedean/ComplexFibreChartTensor.lean",
+      "sha256": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+      "git_blob": "7fa0866669033ec6f63a415ef89c3021e88e0bfe",
+      "bytes": 9209,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartedSpace",
+      "path": "RequestProject/Archimedean/ComplexFibreChartedSpace.lean",
+      "sha256": "319db8714d998a2d5a597d985afcf42d21e536f33d433aaf96ccb6cc9b4970bc",
+      "git_blob": "716b538d35b84192d70452cd5b398df4cd6441df",
+      "bytes": 8271,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChosenChart",
+      "path": "RequestProject/Archimedean/ComplexFibreChosenChart.lean",
+      "sha256": "480bc64a27d952df077c9fe41c2225572f89bbde3291741043aa2b1803a69e0b",
+      "git_blob": "4095e6eeb557f839c935ce3dbd3ee598bfdd9731",
+      "bytes": 2813,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCompact",
+      "path": "RequestProject/Archimedean/ComplexFibreCompact.lean",
+      "sha256": "af8a4c646ef02c04d499e19ab6055f856486f3e4a555f4991502193bcfc97d38",
+      "git_blob": "b3598a41b35d8c34a3268058cd9271598cdddca5",
+      "bytes": 8038,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreComplementaryHolomorphicSections",
+      "path": "RequestProject/Archimedean/ComplexFibreComplementaryHolomorphicSections.lean",
+      "sha256": "0b79c883880a217b2c265feaf4ca3eaa605b5c04547cccda56367839a7a158c3",
+      "git_blob": "158e00e77b2999f8cd51e674acbb26c3dd8e584b",
+      "bytes": 8577,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCoordinateOverlaps",
+      "path": "RequestProject/Archimedean/ComplexFibreCoordinateOverlaps.lean",
+      "sha256": "8887b25e5744c4994b9b3717981adc6a20dd3718f4a391a5300d9c9d0a0d9907",
+      "git_blob": "dfa026e770bfa46fb298a90fd652718204d56a8c",
+      "bytes": 7452,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteCoefficientReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteCoefficientReconstruction.lean",
+      "sha256": "d856d389fd4c0a03b259e1f680abbbe0048b182d0756f768989d511a43fd1518",
+      "git_blob": "ca60a5bac39980efe0e46fe9455516914a5c0651",
+      "bytes": 6495,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteFormReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteFormReconstruction.lean",
+      "sha256": "1183a7d369aa1e8d49fd5fabf447ff99178c7d904b41bc165d2c64f004dc39da",
+      "git_blob": "4090de0b469bce532fb44713bb2eb690122959fa",
+      "bytes": 8450,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteFramePartition",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteFramePartition.lean",
+      "sha256": "146df5cf21863346c0106e36e7e0b8c187525b7f759403d7c58bb944528b5dc2",
+      "git_blob": "2c58dbf3ee057d674e7fd6f783662f6d7282a26c",
+      "bytes": 4018,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteGlobalDbar",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteGlobalDbar.lean",
+      "sha256": "f83fa4ecf46e22af84bd5a871427028e5d827046dd0a7f5799075d1d039049a4",
+      "git_blob": "8da37e63c8e2c63b49e8e4b5c6ca144a5100f85f",
+      "bytes": 10319,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteL2Coordinates",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteL2Coordinates.lean",
+      "sha256": "0a40988c14a5b34cd9c076e727f959ac75125509c810af57b74696a5b5f70f2c",
+      "git_blob": "aba3c9270bd4b7ba92de9a7191d554ade9b6061d",
+      "bytes": 6323,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteLocalizedGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteLocalizedGraph.lean",
+      "sha256": "183f1704cc6294eef2a07e2dfbcc47616e8d98f1e75d82423ef1da9175b285a1",
+      "git_blob": "feb50a3ce6e3e1082e4875fc2a86ad49b838075c",
+      "bytes": 8570,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFiniteOverlapTransport",
+      "path": "RequestProject/Archimedean/ComplexFibreFiniteOverlapTransport.lean",
+      "sha256": "dbf3ce25cbf548c85bf5b83e3384fe16436c76621565b8474f1a51c001c5a9fb",
+      "git_blob": "7b87303cbf7515375743cd7b2f77c3e05ae39f4c",
+      "bytes": 10320,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFormAdjointCutoff",
+      "path": "RequestProject/Archimedean/ComplexFibreFormAdjointCutoff.lean",
+      "sha256": "4c6fe3f7625232a2ae272caf8bee3a7a441a7f93f14acce40c47a9cf3a996a9a",
+      "git_blob": "0425edf740fddbfd7362de740278dc7c22c48c49",
+      "bytes": 9823,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFormCutoffBound",
+      "path": "RequestProject/Archimedean/ComplexFibreFormCutoffBound.lean",
+      "sha256": "ff526a5f4dc1515e16d11d01cbba60e0cc3406f6bc9e13687c09c755e2b8e73a",
+      "git_blob": "678a82f49fa490e5c6955d4086dcb02a4406118f",
+      "bytes": 21169,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFormL2OverlapCompatibility",
+      "path": "RequestProject/Archimedean/ComplexFibreFormL2OverlapCompatibility.lean",
+      "sha256": "cc00ae0fa41729b964e677ab3c1fd5384c51c3d845d8485aeb382f486589001b",
+      "git_blob": "5e6e7872d885e79324e33eaabd8446d99034d62d",
+      "bytes": 8123,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFormL2SmoothReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreFormL2SmoothReconstruction.lean",
+      "sha256": "1ad7f3e67a93f8a2dc7412af18f3e8e8ca51a69b5cdfd3ec2be3f8ea497719e7",
+      "git_blob": "ccb882cb1d7f9460d4dfe7d568d00ca23f2353b2",
+      "bytes": 16061,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreFrameCoordinateDerivatives",
+      "path": "RequestProject/Archimedean/ComplexFibreFrameCoordinateDerivatives.lean",
+      "sha256": "1e08a99ce1109de4a8f1574ab6cf0f7d82d276c9788e71ea6843ddfa92d431bf",
+      "git_blob": "1f157038c6cc08d781aec57eeea27e5c70775be0",
+      "bytes": 5638,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTestFormPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestFormPairing.lean",
+      "sha256": "71d314efda04ae39fa04c86a0a60d0be4b01c5b79b3e5bdafdac4acc90e520e3",
+      "git_blob": "04dff3af45404519c34d53c083bee6f62247b180",
+      "bytes": 10375,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTestPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestPairing.lean",
+      "sha256": "b613081b6658040eae0a8d89839236864c28e1da0d7d2f6b380593aec646ae70",
+      "git_blob": "d9e3b1e7dfa04e629cf72cf7e89351029dce933e",
+      "bytes": 13800,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTests",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTests.lean",
+      "sha256": "17840e8cfb877ccb9f336f3804bf37fa6120a93acce7728d4f249a140727907a",
+      "git_blob": "c2e35a657adfeb62c0a210e757f0687ea7501722",
+      "bytes": 13583,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalLineDbar",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalLineDbar.lean",
+      "sha256": "488ee1a45c50cc5a9745db84e5b1fb365f55b019e45432cfe75127b39ee060cb",
+      "git_blob": "c9ba13f64d30b831f4537146567e70c8d75acdbf",
+      "bytes": 13362,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalTransitions",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalTransitions.lean",
+      "sha256": "a7abda7f8d9fff81fc0e0c15b3199484387f72b6424918f3ff8ad90560ecf548",
+      "git_blob": "104da9c28145df2a64b0c453cbe7eed3fbe38091",
+      "bytes": 13703,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGradedLineDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreGradedLineDolbeault.lean",
+      "sha256": "17309ff6c020454246ca00f8d8d271c9b374a6d92b93e6b2abec3b08c9c78ce7",
+      "git_blob": "2213e62875e57148c1ded458e2551a665389e992",
+      "bytes": 21527,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHarmonicMetricConjugateAnalytic",
+      "path": "RequestProject/Archimedean/ComplexFibreHarmonicMetricConjugateAnalytic.lean",
+      "sha256": "9e3ffa914771a8804dc7a46937887d4ef3e29c8e7b15e03b17ae6669d6199cf5",
+      "git_blob": "c60d59c3180985ee6d5faf496c015a73ba0897ca",
+      "bytes": 8997,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHarmonicOneLocalRegularity",
+      "path": "RequestProject/Archimedean/ComplexFibreHarmonicOneLocalRegularity.lean",
+      "sha256": "810aacc45d73f55b5c2339fa4f55fa393174b4a754a9f79eb4ea542dead8d511",
+      "git_blob": "a1b5df0d9a62aa8499bf6970d8c7e85bba589546",
+      "bytes": 9547,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHarmonicOneSmoothRepresentative",
+      "path": "RequestProject/Archimedean/ComplexFibreHarmonicOneSmoothRepresentative.lean",
+      "sha256": "a404e71997f05dc84939c4db8dfecf32790e5c8f0f638aa32599595475a9fa2a",
+      "git_blob": "781958afe979e843537bd82455774766776a638b",
+      "bytes": 5718,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHausdorff",
+      "path": "RequestProject/Archimedean/ComplexFibreHausdorff.lean",
+      "sha256": "23df1466f33bc85304ff2d2d449be3946428e0aab6361e7e136d5b7e452bdd2d",
+      "git_blob": "e073510ff41e6b3ed286555c252e060cbd727d38",
+      "bytes": 1380,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedAdjointGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedAdjointGraph.lean",
+      "sha256": "f23d9fc67c223ade1dd44ba927359d54b146d79398bb91219745a18be82e799f",
+      "git_blob": "0e8b9655e485dfaa25bdde72afb9d7755cc0edd2",
+      "bytes": 5721,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedAdjointLocalization",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedAdjointLocalization.lean",
+      "sha256": "ee74a440b0ed29db071adddc5dca45e7140a7d5aa334202260250c8711f46c63",
+      "git_blob": "4af9b3330f6a18661abffcc4a32b527ee96f322d",
+      "bytes": 11214,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedDbarOperator",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDbarOperator.lean",
+      "sha256": "a93dc3fef3b10a7a1c17b7e8cf26d85b84bc78fa9ca3cf33e2d091fcf21a6bdc",
+      "git_blob": "e92dcaf63fc2cc15d6da33f1b7de006867e367bd",
+      "bytes": 5264,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteEquivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteEquivalence.lean",
+      "sha256": "d70c90737a5008f2c6cc8dbf291430c047cc6dfcc19842aa8dadb29e8e11076c",
+      "git_blob": "33bf3f82679eebda738c1d5f1008577dc097fd17",
+      "bytes": 4736,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteFormEquivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteFormEquivalence.lean",
+      "sha256": "90f9c86d50ec128d30c954b7f5acb98746c6f9b97a8a10f92f4f45dc4f32baca",
+      "git_blob": "426f6b99c1f229a07f9fb68670b9ad265a6b2a71",
+      "bytes": 9522,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteFormNorms",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteFormNorms.lean",
+      "sha256": "91f8e4c956ac272d3e0c7cd19650f8deb69fdd2f151cc4ff4f96a07f8da90e95",
+      "git_blob": "952f20bc694cb2257d9c07728a3522cec0408d18",
+      "bytes": 25698,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteNorms",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteNorms.lean",
+      "sha256": "b6081dc4a073730e145545c390a75fc0a1609e9a3688130bb9f97f5bcff66f88",
+      "git_blob": "cda201ca675cbfa7791df54f1ab5c5f53c4e66f2",
+      "bytes": 31415,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFormCompletion",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFormCompletion.lean",
+      "sha256": "7ed173a700394aeaad58f76c5673af19f56041f5b941f48c24f8af7b1da590d6",
+      "git_blob": "ae753dbdcb6f1d5ea12477989c95b8f073aa1da8",
+      "bytes": 13767,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedGlobalClosedRange",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalClosedRange.lean",
+      "sha256": "b384257f3729b27cd55f8930ac7210775d67d516646c2ab09e7962540ec9b84a",
+      "git_blob": "b7fb58799ce82a9e16d05926ccb87415644f18ca",
+      "bytes": 2561,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedGlobalGraph",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalGraph.lean",
+      "sha256": "5e27190190e6ad13822e0d2f2db455b85f3141552730bdead5d0a50bdbb13f7a",
+      "git_blob": "cdae0537b150c9dd82daebffeed5fbb4c4396907",
+      "bytes": 13428,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOne",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHarmonicOne.lean",
+      "sha256": "c769ba125dd642bae364021fe66f72c6e2faff623f13d218ce93ad2ef658853e",
+      "git_blob": "178d157f50f396d1d07686d9e87b71247406fe82",
+      "bytes": 7741,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedLineEnergy",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedLineEnergy.lean",
+      "sha256": "53310ed0ba12677b6e52d2d1aad7d5c4eb05c06fa9425e5c17886b49570d8a00",
+      "git_blob": "4e246a58996380101aa08ba202d9753ebb6fba61",
+      "bytes": 11866,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedLinePairing",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedLinePairing.lean",
+      "sha256": "9a51767eb9a2add794dcbf904338c6526a2c7239082bcb9ecd9a4478e5f037cd",
+      "git_blob": "fb792e2c57bff6f1e281edde5220942612bde487",
+      "bytes": 11440,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedWeakAdjoint",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedWeakAdjoint.lean",
+      "sha256": "dcdf2ab399f87d90a33f7809b14f38bef6c5eb00e5625ea9b1ac4f3fdf625c29",
+      "git_blob": "3af549303802364f1c9b293b0c4598e442b246dd",
+      "bytes": 7609,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedWeakResolvent",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedWeakResolvent.lean",
+      "sha256": "23cabc2fb06554f0281f043d8041c27cfccc6e6759b06686d476b24775088ef2",
+      "git_blob": "0134703c59601c924a67d92cbfdb88f228684857",
+      "bytes": 10419,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDescentSheaves",
+      "path": "RequestProject/Archimedean/ComplexFibreLineDescentSheaves.lean",
+      "sha256": "49f0432fd38b8757a4313f4a53594e9833f564a487b09b2355e6350c9f407190",
+      "git_blob": "3107224d0a2accafcbc339167a6fbdbad1d85a1c",
+      "bytes": 14831,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineEnergyChangeVariables",
+      "path": "RequestProject/Archimedean/ComplexFibreLineEnergyChangeVariables.lean",
+      "sha256": "97c95197016097e4f611e473b989ed71570e7fca3af0047de3bb3ecda39194dc",
+      "git_blob": "6fb4dfd0ba5a261500a9b8d03b691d1a8729b79a",
+      "bytes": 9053,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineEnergyDefinite",
+      "path": "RequestProject/Archimedean/ComplexFibreLineEnergyDefinite.lean",
+      "sha256": "291e10d234cf2cc00c13291a7126064fc5f37661725f7522d085be1d8554b005",
+      "git_blob": "f3c2d4fc6c493e5457e926dc4139623dcb390d60",
+      "bytes": 6919,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameCharts",
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCharts.lean",
+      "sha256": "552ea7e417178024be612bdf097513cb3769f6f6a26402015b3ae4d3870b59f9",
+      "git_blob": "71fbfb1ed4bc2da0a2b6a92584d1bb60d02f1d8d",
+      "bytes": 11995,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineFrameCoefficients",
+      "path": "RequestProject/Archimedean/ComplexFibreLineFrameCoefficients.lean",
+      "sha256": "9ad96ec9bfe1383880ff02e6ba067f56c83b9df224d6b1aa3c856deca9173016",
+      "git_blob": "38b89c99a9ba37aae553ba78f2b97755f6d4401a",
+      "bytes": 14307,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineL2Completion",
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2Completion.lean",
+      "sha256": "e5a602e48d199159bb86d9c0e5122adf17617f410d1069918ef9e967aac9342a",
+      "git_blob": "b8d720e6ad5ce41e80c95e6d00d859e4b9645348",
+      "bytes": 5442,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineL2OverlapCompatibility",
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2OverlapCompatibility.lean",
+      "sha256": "946c3e8d5316eb5b0ddb242d108a05a602f8ed59a66ef37615aac58e1d31f66a",
+      "git_blob": "335c50fd42cd63ef135253afb706ab45b57d2e9d",
+      "bytes": 11647,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineL2Pairing",
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2Pairing.lean",
+      "sha256": "7619561caf1ed1f15ad09087409c725b20f4abe6aa6f4d5b8930620c509d8ec8",
+      "git_blob": "b92a5a0fc6cb8e440d4471a8504705603ec9f86d",
+      "bytes": 18354,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineL2SmoothReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreLineL2SmoothReconstruction.lean",
+      "sha256": "607c0a401d89d531e0f42143849bb0e4f2849e841cfcf8063dd2e45c1ccebc33",
+      "git_blob": "55559ff2e0b8a4b77ed30f25eed90d1c0c559758",
+      "bytes": 20736,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineMetricLocalBounds",
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricLocalBounds.lean",
+      "sha256": "859da8e831e5911b69829f05e00aec36e160a078ceb504bfaa6895005c921c01",
+      "git_blob": "96f93b418ad0e4b9877f48abd0275d0f1f431fc4",
+      "bytes": 5229,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineMetricPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreLineMetricPairing.lean",
+      "sha256": "c18626cfa49380c333b4cfb4d2465462085388e21385f0f7a67cb38ea0f6d35d",
+      "git_blob": "22d162bdeb5e435145aa461b7368d2d2a1884666",
+      "bytes": 6620,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineOneFromFrame",
+      "path": "RequestProject/Archimedean/ComplexFibreLineOneFromFrame.lean",
+      "sha256": "26766880d82b638f770caa8fd73da6951049654444d565bef60fcba931946864",
+      "git_blob": "8f84b39e444b5c175646765d4fa41bc720c8f49e",
+      "bytes": 8108,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineOneL2Hilbert",
+      "path": "RequestProject/Archimedean/ComplexFibreLineOneL2Hilbert.lean",
+      "sha256": "c04c89aabf7bb75e1dddf98e7260e22d01d9dd30c947dc34a9c2f273ecfb92c0",
+      "git_blob": "5732a67d3dddf6e6264bb3845bff04676961f6c5",
+      "bytes": 6078,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineOneL2Pairing",
+      "path": "RequestProject/Archimedean/ComplexFibreLineOneL2Pairing.lean",
+      "sha256": "7ac7c3519f10dde1a32dcf7e8aa941bc160af0a7ed338db8e0d6ccfffc9bb9f5",
+      "git_blob": "41b00a006722789e2e7c23358c757a956c7ddc88",
+      "bytes": 15484,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineTransitions",
+      "path": "RequestProject/Archimedean/ComplexFibreLineTransitions.lean",
+      "sha256": "bb67ce34497c3b0db9cc38a2f2f5aa2d428c5fd54ad33d098b987c024cdeffef",
+      "git_blob": "b5eafd3ff7d71e2daa429b1cb06a71bf737425fc",
+      "bytes": 11506,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLocalChart",
+      "path": "RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+      "sha256": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9",
+      "git_blob": "5a51a2cb2ab7b3cfdb83b6cabaf6259bba8d7707",
+      "bytes": 3552,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreMetricConjugateFormCoefficient",
+      "path": "RequestProject/Archimedean/ComplexFibreMetricConjugateFormCoefficient.lean",
+      "sha256": "0f5bb27ade12152bcc33530ac3b31881c331de655940599b2a1b97fad9d776a1",
+      "git_blob": "f249d08a9e0d460de162f8c0687c087f9b621625",
+      "bytes": 5824,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDbar",
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDbar.lean",
+      "sha256": "b9fbab8252158a2b22175b1c2e739ad05752ab63fe540f365d19b1fafe51ab78",
+      "git_blob": "aa3fc5ce74f8022cda9ebc1e8bd83d0735850edb",
+      "bytes": 17533,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineDescent",
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineDescent.lean",
+      "sha256": "165ec7b2bcbcbf65d562798dd2a6bd2633c3b4f0cbf9b73e4f808e2b28c263de",
+      "git_blob": "6e2ddec7001cb368d80e22226353d6379c799c58",
+      "bytes": 17184,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOpenLineLocalDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreOpenLineLocalDolbeault.lean",
+      "sha256": "d0f931469e34d1a2f84dbca75540aa9e90e0c18b4119fb35dd69d957374a21b7",
+      "git_blob": "d42bd61ba8cb39f9651581593e2c8ebe6a11529d",
+      "bytes": 11635,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreOriginalPatchEnergy",
+      "path": "RequestProject/Archimedean/ComplexFibreOriginalPatchEnergy.lean",
+      "sha256": "86af866ff58ae277ce00a79b5bf49552fb8b5842204986d3b08ab4f5d85ee583",
+      "git_blob": "2d63dffbbb25fb61a27d838ea45f8753b7d379e0",
+      "bytes": 7727,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionChartSupport",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionChartSupport.lean",
+      "sha256": "8b55481544a67e8215fa5e02ce4635c0bed60aa60e81dff0f72fe837bce131e1",
+      "git_blob": "caf053033f3d2afa89dfb9f3abe2eb069df621d6",
+      "bytes": 5313,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionCoefficientTest",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionCoefficientTest.lean",
+      "sha256": "5146fa9938aeef50de5b49b4d133cddb81add453ac2e84aefd2df74a89571ebc",
+      "git_blob": "b093da1d8b624a16171b0931bde2b0e35a54bcf8",
+      "bytes": 6052,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionDbar",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionDbar.lean",
+      "sha256": "83cc31046ed6bf077f9f85b1b309b38d7c8ac4ed3ba81ef304f0afdf673147a9",
+      "git_blob": "b4b0dcce236c053c81082e48a0798902827fbf22",
+      "bytes": 8402,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionEnergy",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionEnergy.lean",
+      "sha256": "016720e253f2581fe5e74d80e58493d98eb6abd84a6e006ccebaf5a8264851d1",
+      "git_blob": "72ba441bd3c481fc3b69f7373b1e980152159392",
+      "bytes": 14458,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionErrorBound",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionErrorBound.lean",
+      "sha256": "c7805716cbbf46b4ce92ee413bcbaed0b3e49de4d94056ed6657a922b571e156",
+      "git_blob": "55bbfd1f68953964c75fde1cdf7ed57f1b897a99",
+      "bytes": 10972,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePartitionFormTest",
+      "path": "RequestProject/Archimedean/ComplexFibrePartitionFormTest.lean",
+      "sha256": "569bbf6cde3ef529f1d767e73110d1a843f0a4bb9f3266b345e3896986a7c618",
+      "git_blob": "c6b3e4ed5058f1648f16cec724eacb567b07bb90",
+      "bytes": 7608,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePointLineTransitions",
+      "path": "RequestProject/Archimedean/ComplexFibrePointLineTransitions.lean",
+      "sha256": "3adfb19c58d65144844483ed94eff45dd87e040b226916937fc13e3e04f2ca2a",
+      "git_blob": "58b9c304f32a6a2bb4cfb3d821ee297b48597e4c",
+      "bytes": 6310,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibrePointTopology",
+      "path": "RequestProject/Archimedean/ComplexFibrePointTopology.lean",
+      "sha256": "00e7e37db2e8be993b1c7b0810e594f33ecfd88fbf1225e832732774628432f3",
+      "git_blob": "c988f9a49fc241c112dde753bb66097196895c95",
+      "bytes": 5385,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreRegularChart",
+      "path": "RequestProject/Archimedean/ComplexFibreRegularChart.lean",
+      "sha256": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2",
+      "git_blob": "1c84859b4931a1bbe0ce2207a2b8b96e03bf239e",
+      "bytes": 3915,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothAreaDensity",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothAreaDensity.lean",
+      "sha256": "1f92308264b63c967919a3d60e7314d04cce5c66cce6a55fa024f8bc1668d112",
+      "git_blob": "60e53d5bf83195346fdabbc4a64c5ce1671e3697",
+      "bytes": 11140,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineDescent",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineDescent.lean",
+      "sha256": "a1b5f96e32ce500e97d26b3daba81f371bcc0b9435a9262b818b50802c167856",
+      "git_blob": "4ae06ad1a0808d5d1bdefe1118d46b6d80ed891c",
+      "bytes": 8039,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineMetric",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineMetric.lean",
+      "sha256": "4d0c00cea6e7aa4621ca567300d0b5b6114c573b937839b0c6bed83ef749330d",
+      "git_blob": "683956c7b41d8f3bb1243926f1289a8f9efb0bf7",
+      "bytes": 13020,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothPartitions",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPartitions.lean",
+      "sha256": "1458736f439f8197313e9fde048f7548cbd9365f57b0fd1eeb95fe06113df4ac",
+      "git_blob": "f510b16d49c09ee0b5d4c9e79f48c87f32f4af6b",
+      "bytes": 4815,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothPresentation",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+      "sha256": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490",
+      "git_blob": "06866a6d7aa0698805cbe2ac2a5860d7210c2474",
+      "bytes": 2087,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSupportedLineExtension",
+      "path": "RequestProject/Archimedean/ComplexFibreSupportedLineExtension.lean",
+      "sha256": "a2e50f14c99d14dea4ea1f6061a5fba5d8a8ee4dcf604aa8fd5f702e64454941",
+      "git_blob": "c643649f63f3a13f9ab7e27e42d7739e739757b0",
+      "bytes": 13492,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreUnitCorrectedHolomorphicForms",
+      "path": "RequestProject/Archimedean/ComplexFibreUnitCorrectedHolomorphicForms.lean",
+      "sha256": "6e68b1dabb7f4d917348e83817814a40b914a144a1fa30440222ed7f9b574b07",
+      "git_blob": "e912d3396b0a96d160002aaf491c805925215f37",
+      "bytes": 8017,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreUnitLineBridge",
+      "path": "RequestProject/Archimedean/ComplexFibreUnitLineBridge.lean",
+      "sha256": "28b73e7b9fa3f0e36af9fe4065b637975f83684b7d1587d200ef8ddbb04889fa",
+      "git_blob": "bf358ecc7d54a2ccf7b1923881a5ad1955f27252",
+      "bytes": 3859,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalPointAffineTopology",
+      "path": "RequestProject/Archimedean/GlobalPointAffineTopology.lean",
+      "sha256": "a6395d5a5ce901ba609b6a72054ebb45f7a4b2f53d5b1a7d167e501798ffc8d4",
+      "git_blob": "e2f1fb281d688635dd9fd5b78bbe0b1f8849740a",
+      "bytes": 4852,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalPointHausdorff",
+      "path": "RequestProject/Archimedean/GlobalPointHausdorff.lean",
+      "sha256": "7dc03b5dd3d2d36606a873a7a3f6caabc496a01290ab3e121a6b10e47c0fa555",
+      "git_blob": "e2d7efe234360583ef1158231d27bea7d12c3b5c",
+      "bytes": 17660,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.GlobalSchemePoint",
+      "path": "RequestProject/Archimedean/GlobalSchemePoint.lean",
+      "sha256": "d602d9ba7ae7dc6af0aa2ab8b8b319f7058ce54c6d1afa6eda6885a429ef2a93",
+      "git_blob": "2c2880597d64672f6970d743e6fdd8638bb1eef5",
+      "bytes": 3731,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.HilbertCompactGraphEstimate",
+      "path": "RequestProject/Archimedean/HilbertCompactGraphEstimate.lean",
+      "sha256": "7157dda4c74cfe0192130a66e25931060499228ec3de52f65af925ecfc98f5bd",
+      "git_blob": "61f3eb92251a36c84dc479fa6326c52e4f26a947",
+      "bytes": 4200,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ImplicitZeroSliceChart",
+      "path": "RequestProject/Archimedean/ImplicitZeroSliceChart.lean",
+      "sha256": "bb3051fe3c085b76de39df90e2a5ad1e2c817fa84dce3382554bcce9e4e80e37",
+      "git_blob": "1f4550abe3923d5a416165273f2bfdccb495e9ff",
+      "bytes": 6154,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.CompactClosedRange",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/CompactClosedRange.lean",
+      "sha256": "2a00bbb8b6cd5a1579e7402645d9e0c85c0ab32328295edb85ab50f70f224c87",
+      "git_blob": "5cfaab7436badf8c8f6b19538c61587f5a3d4896",
+      "bytes": 11215,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.FrechetKolmogorov",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/FrechetKolmogorov.lean",
+      "sha256": "7346c29a1ed4f6344a4d4b0557956a2357ca68fe63a346ff1c85194ea808343c",
+      "git_blob": "8d8232b217d535f37157b2a90dcc1b3a66938742",
+      "bytes": 44829,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.LpTranslation",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/LpTranslation.lean",
+      "sha256": "dac6d3f15b5131cc6db4b619245f6a4b49ef6f36d9bf87369fb3432da7c98a4d",
+      "git_blob": "7a5f56a75159d5b12df127177f27e292a7ecd7a3",
+      "bytes": 11661,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.Mollifier",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/Mollifier.lean",
+      "sha256": "f04aa29e0af8ddefc614d6ba74b937834ec355b8886c380ff7ade7ac4531a205",
+      "git_blob": "757ddaaa95b5c04db4f633c2cf8595e93f094d99",
+      "bytes": 3852,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.MollifierConvergence",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/MollifierConvergence.lean",
+      "sha256": "500d7400cc63b06ebf2f074bf96786b7dc80e7d557c1b3677f2549fbe17f2b84",
+      "git_blob": "f2abe03f4d2e53b92b0a87d8708d597968866930",
+      "bytes": 17446,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.PoincareInequality",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/PoincareInequality.lean",
+      "sha256": "fc9d275497ce5998e3fddcb831a55d5678ff13e3e7f7a9a1ba10fe4ab8b859ea",
+      "git_blob": "7c7b009555890157ad9f4e7e7d5b0ab0627f8913",
+      "bytes": 9933,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.Imported.EllipticPDE.Translation",
+      "path": "RequestProject/Archimedean/Imported/EllipticPDE/Translation.lean",
+      "sha256": "4f063d469329fab9d1c0d2c37b82130a618f0e1639252e1a4402212f31a43583",
+      "git_blob": "b46c5feeedee936453009c490d1afea816fd11cd",
+      "bytes": 3294,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+      "path": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+      "git_blob": "ed4faf9c879fbd14fdb137ba82c486748b509e06",
+      "bytes": 5835,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialComplementImplicit",
+      "path": "RequestProject/Archimedean/PolynomialComplementImplicit.lean",
+      "sha256": "70e7a042734358d7fe93f734e5933981f096855c41f3ce9402a44a7c55069bed",
+      "git_blob": "e9998a4654ab23541958fa4100d76787035e110a",
+      "bytes": 9378,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialDerivative",
+      "path": "RequestProject/Archimedean/PolynomialDerivative.lean",
+      "sha256": "bb9b05b29b5b1bddfe6e12aa9e64ca6a8e0e5bc1ca75d5821337171909286228",
+      "git_blob": "a431104b2027cbf783a89935c721e093e15125e6",
+      "bytes": 4715,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialJacobian",
+      "path": "RequestProject/Archimedean/PolynomialJacobian.lean",
+      "sha256": "88245ef8773b36905400491996472d6cf9bb7af44f0b9d5d50c71ccdcdf3cf61",
+      "git_blob": "7490c2b8a212710f84485e43321d4539d24e898f",
+      "bytes": 7936,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PolynomialZeroLocusChart",
+      "path": "RequestProject/Archimedean/PolynomialZeroLocusChart.lean",
+      "sha256": "de373d1cd68d97ba60b99f756309fd1032b91a1a12746841ca387065e67d221b",
+      "git_blob": "5f660c2649e2513ec3ec28626b6b042e4045dbc5",
+      "bytes": 13145,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationComplement",
+      "path": "RequestProject/Archimedean/PresentationComplement.lean",
+      "sha256": "b9d6653309d89651b8c7312a4b7d08955899d8d369b85d4f907213cbfbbe7c00",
+      "git_blob": "d74c03a1e973742db8072336a6d612b0a739c889",
+      "bytes": 6068,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PresentationPointHomeomorph",
+      "path": "RequestProject/Archimedean/PresentationPointHomeomorph.lean",
+      "sha256": "38ef7b74617496cef0a63773353b97ab2dbbfc964ac01aac1d8b495e2224b54d",
+      "git_blob": "fb64d04e94e32f936bb1e941952b76d512fe3584",
+      "bytes": 8138,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePointEquiv",
+      "path": "RequestProject/Archimedean/PrincipalAffinePointEquiv.lean",
+      "sha256": "a4b33378b83c358008f9c6c7e0e5971733b9344edc251ecd6336776bbd809ea5",
+      "git_blob": "e384aefb11fc95c21c4df34dc79446fa70b3a2dc",
+      "bytes": 5002,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalAffinePoints",
+      "path": "RequestProject/Archimedean/PrincipalAffinePoints.lean",
+      "sha256": "73393be86902e37c8062679b61c349805cdc6cbcd80ce1762619c922335e52e7",
+      "git_blob": "551d4abc10dcbea9b82207fd1bf295721f958b35",
+      "bytes": 3364,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.PrincipalChartAnalytic",
+      "path": "RequestProject/Archimedean/PrincipalChartAnalytic.lean",
+      "sha256": "cb3c1d99a53e84295f0c1f4c3bdc1727918dc66c4f5828d17fbbfb786caa3542",
+      "git_blob": "a6667661ddc77f54844d4d8dc055fd0308f3328d",
+      "bytes": 4776,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+      "path": "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean",
+      "sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+      "git_blob": "f8e5684fa24dc85b6b85ae472689f7d7838ce2c0",
+      "bytes": 4325,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveSectionGeneration",
+      "path": "RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+      "sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+      "git_blob": "7ac0829edbeefd9a3e362dd8b236c14e02797c77",
+      "bytes": 6745,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePointPresentation",
+      "path": "RequestProject/Archimedean/SmoothAffinePointPresentation.lean",
+      "sha256": "c75cf9f4a1499e5cd4142cff546dbf3dabaff00ca7a3692202471f9ddfb5fa5b",
+      "git_blob": "793df3d0c0e7b78b276bca303ac16a608a5098b5",
+      "bytes": 2556,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothAffinePresentation",
+      "path": "RequestProject/Archimedean/SmoothAffinePresentation.lean",
+      "sha256": "6a3e20e9edf9bd8877e616cd8fda7361d4a9e7febda8f92f9d12372fc535ad77",
+      "git_blob": "6562217566c3f89d6de57ba09c16aeb1849501e8",
+      "bytes": 1935,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.TestFunctionDerivative",
+      "path": "RequestProject/Archimedean/TestFunctionDerivative.lean",
+      "sha256": "d5dea392d6f62ea73001a5e29345732e263a766bcace4d4de89fa461757abc90",
+      "git_blob": "99a26acc04a6384c7e3bbbb340b80292773a68e3",
+      "bytes": 4363,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "git_blob": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "bytes": 3692,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "git_blob": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "bytes": 5741,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "git_blob": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "bytes": 8984,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteAffineCover",
+      "path": "RequestProject/Curves/FiniteAffineCover.lean",
+      "sha256": "265ab3017bc74f839e475e25280ccdf6ea764cac617804b612908535cc1641d4",
+      "git_blob": "d3edad4eb63b4c0b417df7af9132b50142df332d",
+      "bytes": 7126,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Curves.FiniteCech",
+      "path": "RequestProject/Curves/FiniteCech.lean",
+      "sha256": "34a6acb67e71bbdfbfbc236eb17f9ff09d18618bf7a0595812e6cae2367ddafb",
+      "git_blob": "e1ac1fc85da6f7940bc25cec3ccf6119d1b781b8",
+      "bytes": 17432,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Curves.H1Coker",
+      "path": "RequestProject/Curves/H1Coker.lean",
+      "sha256": "988103c536adbffe1b345796561b8be709f69666a576722e58241aa56e0e58b8",
+      "git_blob": "617be24693f837c6ac8facd480650de88ecf44c0",
+      "bytes": 306,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Curves.H1CokerCore",
+      "path": "RequestProject/Curves/H1CokerCore.lean",
+      "sha256": "8b7255cf0edac6e43f135ba39611ac879f0f5e416e5d5ef1f55ac7f928919b6c",
+      "git_blob": "1e6f0689d7c7d70fa87d6ae5141633cce6e6eac3",
+      "bytes": 3968,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Curves.ModuleAbSheaf",
+      "path": "RequestProject/Curves/ModuleAbSheaf.lean",
+      "sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+      "git_blob": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "bytes": 443,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.PulledUnitFrame",
+      "path": "RequestProject/Faltings/Calculus/PulledUnitFrame.lean",
+      "sha256": "277749579443d1dcbc2502a5d0f2f3a8272547877c138e784b59fc8ed0a32ef4",
+      "git_blob": "3e4798dd4c78339e76d53e3b4e4584440a6736a8",
+      "bytes": 4155,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.StructureSheafUnitMetric",
+      "path": "RequestProject/Faltings/Calculus/StructureSheafUnitMetric.lean",
+      "sha256": "7f99b1ff849c4af27b9a4eb3869adc8fad85a8ce7f70f95a5c47ee466fc6e87d",
+      "git_blob": "762d85625f224ff5325155e1562670bd8522af7a",
+      "bytes": 6556,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.TopologicalOpensFinal",
+      "path": "RequestProject/Faltings/Calculus/TopologicalOpensFinal.lean",
+      "sha256": "2b8d3cd56761900e93bc02b610cea6c9853430e54a2f1a605578502d467c9aac",
+      "git_blob": "bbdbd1df7bf050a2458136f5ea3a464e34ae012e",
+      "bytes": 1143,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.MayerVietorisBridge",
+      "path": "RequestProject/Geometry/MayerVietorisBridge.lean",
+      "sha256": "a42b295a78003327713b2f4ee6364d720ecb5f611d5debfc3c999b67ed315abc",
+      "git_blob": "94d1fab26058bd8570c8a02455e388511c02a6b9",
+      "bytes": 4258,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.P1ActualCech",
+      "path": "RequestProject/Geometry/P1ActualCech.lean",
+      "sha256": "7c1047aa511ef2007230342c3a154453baad4ae07bfb84e80734d8c703c3d528",
+      "git_blob": "91741d0c0239cd5dc231866ca1620c51a0d69ef1",
+      "bytes": 6988,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Cech",
+      "path": "RequestProject/Geometry/P1Cech.lean",
+      "sha256": "ac781a150041b0d960c7178ad96a948317985b123e51ad48506c00e4ce8603a2",
+      "git_blob": "91d92fa00b42f2576e433ca3663cbaa29dab7e2a",
+      "bytes": 9056,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Charts",
+      "path": "RequestProject/Geometry/P1Charts.lean",
+      "sha256": "d7829c972163784ea9443a518739a121288c057dbf6ba518bd5006288f1b192d",
+      "git_blob": "0c7257e558511b10d6a6898a5fcbf2865103cb43",
+      "bytes": 6744,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Laurent",
+      "path": "RequestProject/Geometry/P1Laurent.lean",
+      "sha256": "e431bb44a58d0cbcb7c25c5240a9cb7d636a7096f9adca36d2024d8c62116b34",
+      "git_blob": "5bf5ae7d33c86fb7c9c4c8ac353ca3023999e9fd",
+      "bytes": 3945,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Scheme",
+      "path": "RequestProject/Geometry/P1Scheme.lean",
+      "sha256": "63a09e51fbc61c882857c2af5df6062ce917080a4d5afef46a2e459d1974716c",
+      "git_blob": "8bd71207ce350ac26f182478ad600619a453a2ab",
+      "bytes": 15204,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.P1Twist",
+      "path": "RequestProject/Geometry/P1Twist.lean",
+      "sha256": "41bba8ff25aa81255ed03776352e0cefec93626432ff3d68d711c8eb6549b1e8",
+      "git_blob": "7736b3bbcd0f5d9473351e47ef2730152bda82c5",
+      "bytes": 5202,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.P1TwistSections",
+      "path": "RequestProject/Geometry/P1TwistSections.lean",
+      "sha256": "043c9b57a8f382bc33b8b3e85a11c4511695d0c06c4bab36a70c69f61abdac9d",
+      "git_blob": "5f5c27adb0d0f703e5f7d68b289b237a63154df6",
+      "bytes": 8060,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartCharts",
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "git_blob": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "bytes": 13072,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "git_blob": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "bytes": 10478,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartMorphisms",
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "git_blob": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "bytes": 6886,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "git_blob": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "bytes": 3222,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateFrame",
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85",
+      "git_blob": "be054af2331ed7f608637468ece8cc3c6d746470",
+      "bytes": 4756,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateOverlap",
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747",
+      "git_blob": "7ba57cc7df6bfc178922c81b4049efdeca3015e2",
+      "bytes": 8847,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "git_blob": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "bytes": 7922,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "git_blob": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "bytes": 11764,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartTrivial",
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6",
+      "git_blob": "201aa5a9f2f8bb341d3ab003f2180d67fb57b3b0",
+      "bytes": 2853,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.IntersectionFrame",
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b",
+      "git_blob": "ac3353c28a5e532bdceabc8bdea7e8ea04aa41a7",
+      "bytes": 4958,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "git_blob": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "bytes": 5910,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "git_blob": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "bytes": 5112,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540",
+      "git_blob": "24904f883cc2359c2fda91cf57c69368d8f3efe7",
+      "bytes": 2554,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.FreeSheafSections",
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "git_blob": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "bytes": 2596,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineCoordinates",
+      "path": "RequestProject/RelativeCanonical/LineCoordinates.lean",
+      "sha256": "db84c3b5602ecbc267a0dd987049903a5f387cf617c1ba0be92f32b841ceb442",
+      "git_blob": "09155639a7f45ad30ea5baac243c894dbdb7ebb5",
+      "bytes": 431,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LineTransitionIdentities",
+      "path": "RequestProject/RelativeCanonical/LineTransitionIdentities.lean",
+      "sha256": "b8e0ef692866d11da23828630af16177b0975fa42300e8d16377c5ba0e470876",
+      "git_blob": "d6e58c8901b36335ba1d6f6ed7be386ce3d9eb5c",
+      "bytes": 1380,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LocalLineFramesCore",
+      "path": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "sha256": "96326951ce717d6ab7ed289a8fc05e8ef5d05a4f28b682793fc2fbc57c7c390d",
+      "git_blob": "f22b83516160c8d8dab8e916ae6ade4d401be3a1",
+      "bytes": 1755,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleLineCoordinatesCore",
+      "path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6",
+      "git_blob": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "bytes": 3614,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFrames",
+      "path": "RequestProject/RelativeCanonical/ModuleRankFrames.lean",
+      "sha256": "ab787f8d335339cf4b0350d8cfd37be984c7fc08b2f29b1a28e0f59961d8c5bd",
+      "git_blob": "868814f1e5f50ff076db77739b4553cf7b29079d",
+      "bytes": 409,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+      "path": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "sha256": "6eaed99d91021c9e7b638e4e54d0febd316ad963bffe7a09fb1f88cbbef2bf91",
+      "git_blob": "4ee00db03f68ed1dae71ae942898c184ff56a4e4",
+      "bytes": 3768,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore",
+      "path": "RequestProject/RelativeCanonical/ProjectiveCanonicalLineCore.lean",
+      "sha256": "6d42681e645dcc264dd576327b02275514d8d7354183884ac670fba603638d6a",
+      "git_blob": "733280926b5d46a616c1bac17766fd8d55b364e1",
+      "bytes": 1164,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFrames",
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFrames.lean",
+      "sha256": "e03953aa11f961529e8c04d0cb4ce26a3ed12ce41d99db65a37d9af5b638529b",
+      "git_blob": "c5735443f9aabd5ca2618f011cfb6bdfcb1e9123",
+      "bytes": 469,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "git_blob": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "bytes": 2256,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "git_blob": "fdf56442e927983544d604d460014213dc137d5d",
+      "bytes": 1412,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "git_blob": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "bytes": 1421,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "git_blob": "469c47b92927df902d12029d6840804be5223320",
+      "bytes": 4132,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "git_blob": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "bytes": 3342,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AbelianSheafExt",
+      "path": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+      "git_blob": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "bytes": 1811,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AffineCech",
+      "path": "RequestProject/SheafCohomology/AffineCech.lean",
+      "sha256": "77fc76c5ffab988730f2c3e9ad54af4e8e5a692cdae927af214a19405acc024a",
+      "git_blob": "b4c468b18e909e9b5c4368b9f144ff71b1439781",
+      "bytes": 7676,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AffineCech2",
+      "path": "RequestProject/SheafCohomology/AffineCech2.lean",
+      "sha256": "6153a6215616a690ef33542244af534f75af288b6aaa5758c63af89b5f7c1e8c",
+      "git_blob": "18303fb4da5d424e935986e08559eee59b16da21",
+      "bytes": 7219,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterion",
+      "path": "RequestProject/SheafCohomology/CechCriterion.lean",
+      "sha256": "9ea29a423f56e01aededf16e292bd0e84df28ee5c548ce27ac72a1502161939b",
+      "git_blob": "a64a7fe9f4b5040951ecea89a62fe99580293b0d",
+      "bytes": 407,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterionCore",
+      "path": "RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "sha256": "515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211",
+      "git_blob": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+      "bytes": 9016,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.Flasque",
+      "path": "RequestProject/SheafCohomology/Flasque.lean",
+      "sha256": "116ecd646480d993bd86e0e74dfdf7385538a07bf03eb4793414d75e011b86df",
+      "git_blob": "acd4147f20ae9790a6e99b515890a257222697ea",
+      "bytes": 7642,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0Sections",
+      "path": "RequestProject/SheafCohomology/H0Sections.lean",
+      "sha256": "fc8596ee0355df23140b490488a7ab9abb30527f52a57c56e5587d0c1d328fef",
+      "git_blob": "3baf312d400a768ba1c270220008196a247545ba",
+      "bytes": 385,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0SectionsCore",
+      "path": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+      "git_blob": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "bytes": 5416,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1Criterion",
+      "path": "RequestProject/SheafCohomology/H1Criterion.lean",
+      "sha256": "baaac1681c536642d0f9a637eaac381189f0bf63d838529e40d1db993b484a41",
+      "git_blob": "8afd4c32b879b34bec6fe9cb361a411b8706f539",
+      "bytes": 394,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1CriterionCore",
+      "path": "RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "sha256": "b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c",
+      "git_blob": "c7a240398f63bd0295b50a41d6055afd05f45877",
+      "bytes": 1993,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H2Vanishing",
+      "path": "RequestProject/SheafCohomology/H2Vanishing.lean",
+      "sha256": "b5f1714aa8f61de5f8df7225bc9de22f4a56de12d02c781a79885308b825cf77",
+      "git_blob": "7a96d2c767ca816737e07509ad6d4a258d1acec4",
+      "bytes": 11009,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisSections",
+      "path": "RequestProject/SheafCohomology/MayerVietorisSections.lean",
+      "sha256": "ae7b21403db37491fadc70cb9194b4c035bdf2ff846bf6b648db75712dd46954",
+      "git_blob": "e58957e10e34c5c59b13859cdedff5d79bc65d32",
+      "bytes": 3494,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.P1SheafCohomology",
+      "path": "RequestProject/SheafCohomology/P1SheafCohomology.lean",
+      "sha256": "512ba26599a8c083a82642e6136ce8f31c8648652e03693bda40a2ece386c5f2",
+      "git_blob": "78cb27cbbf1c1c129d6b2f3cef51d3a4f4165376",
+      "bytes": 4587,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SchemeCech",
+      "path": "RequestProject/SheafCohomology/SchemeCech.lean",
+      "sha256": "ed67c8ae6343ed6cb575a7a1199f3e617f2ab16f2e7ad3221477f122a80ceea8",
+      "git_blob": "8179cfb278fdb504215a43307c3099efc5c40108",
+      "bytes": 4613,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.TwoOpenSections",
+      "path": "RequestProject/SheafCohomology/TwoOpenSections.lean",
+      "sha256": "b10485c0550532a03bba8b294027aa9ced41da2e17d169e14e20b4e6f7f78d38",
+      "git_blob": "c1498eee87f6644b737cbac35054f37f70b74da0",
+      "bytes": 3479,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CoordinateBasicOpen",
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpen.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "git_blob": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "bytes": 4738,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelPrimitives",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelPrimitives.lean",
+      "sha256": "be929036298ec31f83a78889f68f7460b7d4e9846e347efe6b69b2efaf7124b0",
+      "git_blob": "f083ea5929c92ea264c5f9c0d172e49d54803074",
+      "bytes": 5807,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelPrimitivesAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelPrimitivesAudit.lean",
+      "sha256": "6dfb8f8c8c1c9aab2c9dadbcd7595a1c2ffdbdabe6b6fb4fd538686e7a2f2060",
+      "git_blob": "45cb79f4f4363e6992345c919c40f5c675a6a85c",
+      "bytes": 594,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelPrimitivesFullTypesAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelPrimitivesFullTypesAudit.lean",
+      "sha256": "e0eab8e3f26f050ad427f5217168bb323845451440d9666604a98d369f8f4052",
+      "git_blob": "1b3c59b63063d34affd02a44eb4875f77a2e424f",
+      "bytes": 1178,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelDualLift",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelDualLift.lean",
+      "sha256": "7f653f987706a392d0ba3ac6c3c62e43fa5bb1bfd20c7225217eefa24009c641",
+      "git_blob": "41c7d181bcae7fd8d90fce0bd09cd85e4c56ff30",
+      "bytes": 4323,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelDualOverlap",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelDualOverlap.lean",
+      "sha256": "5b8968020c861bef563c8eedfb247b8c2d497fbce6463d23d27ab6e6ad4eac0f",
+      "git_blob": "12e0bba0c5e47eafad342b9842651da671776b4a",
+      "bytes": 4361,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelDualAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelDualAudit.lean",
+      "sha256": "00eee28ddf7ec845bf5d609677804ec33265703cecb6ef1a29a54c2a1fec75ab",
+      "git_blob": "85ff04ffabb11486934c177aeb07704675823a17",
+      "bytes": 859,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelPathIncrement",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelPathIncrement.lean",
+      "sha256": "b37d3e54d555c336bdd552e8433cbd80695fbb78f9a318a11bf6fd849ce4293e",
+      "git_blob": "b778561b47b869e71771d49bd6f2a5b571a031e4",
+      "bytes": 5158,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelPathIncrementAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelPathIncrementAudit.lean",
+      "sha256": "da509500d741cc405b7349510cce85f81ae2a6f285f7e210551b72b7cecd5cea",
+      "git_blob": "f90101b809da270dbcda6e6e67a2ff70c77f187b",
+      "bytes": 493,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelDiskCover",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelDiskCover.lean",
+      "sha256": "73c92142052595dae082550d465d274d066e23ace51a847cdfb54db59c8d7394",
+      "git_blob": "cc3ebf3e095e02bd3904b4116b2aeb0addd70cd5",
+      "bytes": 3552,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelDiskCoverAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelDiskCoverAudit.lean",
+      "sha256": "07f981202e492a67183db955fb379f5b27a0238ed130dc3aca5e4011dbef8dc5",
+      "git_blob": "85d04a9688d5a3fe2575deb45949c288f5e707a3",
+      "bytes": 502,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelSubdivisionSum",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelSubdivisionSum.lean",
+      "sha256": "ecdb6ca87ebfbe93392c733df251ee83c78c2d853e36cff5c0bc04b84dcf35de",
+      "git_blob": "6cbd62ee97861eeee4cc4b7ecbf4d91aae568dc5",
+      "bytes": 3235,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelSubdivisionTelescoping",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelSubdivisionTelescoping.lean",
+      "sha256": "73e7a05571f75a2d0586a3ff4c347398eefac5baa25ccd10a93a75a3969958f7",
+      "git_blob": "57ecbf9c67ce44b26338d9bf04d1a3fd66362144",
+      "bytes": 3327,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelSubdivisionBlocks",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelSubdivisionBlocks.lean",
+      "sha256": "8c11d9414fb60633cdd7d1577c1c2863abd639285e16f8c16668d6b4f732a33a",
+      "git_blob": "5427de4a43d65957e80d6059528bd232d4d8ca5c",
+      "bytes": 4623,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelSubdivisionRefinement",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelSubdivisionRefinement.lean",
+      "sha256": "03b67ff71274e23d06ba2ee8be25ea5ae0a6b8ab49b2a2698cf9233c58f3d081",
+      "git_blob": "e7686bc217f86b66fd4184bb082823f5f7a29fef",
+      "bytes": 2872,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.IntervalCommonRefinement",
+      "path": "RequestProject/Archimedean/ThetaFamily/IntervalCommonRefinement.lean",
+      "sha256": "b34fdda054bdcaf06e734cdfc0e38240cafcfd3d2611c91937dd34ad7daf66af",
+      "git_blob": "0e413d7ea46fdec15485255909d0f4a1e7a1788e",
+      "bytes": 5527,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocalAbelCommonSubdivision",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocalAbelCommonSubdivision.lean",
+      "sha256": "f56964ec79faf6e3777cd7f8cf69f292a2e2a9b919a493d359323a7611e5de22",
+      "git_blob": "8a05b77e7bc3a9cefbcf04ebed354393cb6a9482",
+      "bytes": 4455,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPathIntegral",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPathIntegral.lean",
+      "sha256": "2c0e12aa297f1b38a632d656cc97f61d58129c1248beb6c67f2688f5de0e69e0",
+      "git_blob": "7f24aa94d318d71ca3a1584f242416ee8850d919",
+      "bytes": 2366,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPathIntegralAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPathIntegralAudit.lean",
+      "sha256": "6c98418aee2480e71c0d29943c1121c9106863ad63bffd2ce824a2d09893088e",
+      "git_blob": "4880fcd8ec16e57a852384e800c7e7e3fcb4cfc1",
+      "bytes": 3084,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelHomotopyGrid",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelHomotopyGrid.lean",
+      "sha256": "37c192eb94c89f64adf94a93ef2000aa781c1ddf06436ed7cf1a8211ffc99838",
+      "git_blob": "103df180fe851dd5280e0ddfa66d3207eb19119e",
+      "bytes": 2405,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelHomotopyEdges",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelHomotopyEdges.lean",
+      "sha256": "ecd62ac1b2c7fbfc26856e120dd59ce91f8f0691d42ae2f96f8414e0c2083ff4",
+      "git_blob": "6b12eca40492fc77e1e1f6880e199ef5b24b62ba",
+      "bytes": 2766,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelHomotopyCell",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelHomotopyCell.lean",
+      "sha256": "bf0398b8c088a66b28a7c026ca90b7908ece0041e8cebcc2c09792461f0d9f67",
+      "git_blob": "93fc2615bc4fafac1d4c9c884de12e9a0a9575e4",
+      "bytes": 2667,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelHomotopyStrip",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelHomotopyStrip.lean",
+      "sha256": "cb4e97262f82495be7873c51cc971d81fee6fb41ec9713234ebce6e36857efcb",
+      "git_blob": "7231fb18bd640f8b9177b63136fb0e325f326f6c",
+      "bytes": 3584,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPathHomotopyInvariance",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPathHomotopyInvariance.lean",
+      "sha256": "92bbd492aea8fd978770d373c668d3feb0f747919af241b4509d2aaaa04c663a",
+      "git_blob": "30bb12d81f32eed3c707421217cfe3c65d2c4a4d",
+      "bytes": 2235,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPathHomotopyAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPathHomotopyAudit.lean",
+      "sha256": "ae8349a7303b0b4bce13f4b3ae3bdc4cf52c2f9e3d38bccd83bcf4574085eb44",
+      "git_blob": "9f587bd2a0e9bfad79461dd87f2d9b8eb6de2627",
+      "bytes": 2072,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelConcatInterval",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelConcatInterval.lean",
+      "sha256": "a3e0c15b9faba7c31f4749c0f394ea99ad67c143d3bb661248ad3e88d2d53a28",
+      "git_blob": "c1da1f83cb11104062fe35e4e1a5c2ea3331c6e9",
+      "bytes": 5718,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelConcatTimes",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelConcatTimes.lean",
+      "sha256": "7de8842337650b0922e05ded04cbb7fe89e4520f789525c1cfb0ca199f95bba7",
+      "git_blob": "865c3e516367f61675a41ef3e73199e15fc1ce3f",
+      "bytes": 2269,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelConcatSubdivision",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelConcatSubdivision.lean",
+      "sha256": "be51912dc9af3344316055e2996b2f302c3f8f5eb223633054753d23b483c365",
+      "git_blob": "fdc731e2b4f75bf4e80f5734b1af5b7a2b220573",
+      "bytes": 3499,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPathConcatenation",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPathConcatenation.lean",
+      "sha256": "c9b4702d114e8e2a72f4cff2398d5027134c24ae26687776994785e89fd7b0a9",
+      "git_blob": "31d38ff451bdb424d8619d3e85914fc59e35a36d",
+      "bytes": 3367,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPathReversal",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPathReversal.lean",
+      "sha256": "afd4a30af4bf0909dcca63cef2a96b54ae8e3c64a7051601058437763202d258",
+      "git_blob": "d0c30a93c15fc9cd4fe6ce8547bd3d3b5b0afaef",
+      "bytes": 1389,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelLoopPeriods",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelLoopPeriods.lean",
+      "sha256": "f0f702edf0eb1b1992f242ca6e73749cfc5f70db71b62ab3c9b814fc76f28b1d",
+      "git_blob": "af559e821e22cdf94c4ed50e49733459ca599682",
+      "bytes": 4706,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelConcatenationAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelConcatenationAudit.lean",
+      "sha256": "0f442522c18f6a0e3d6f2c758a0d91ef4afb549e1e03e6bdab399ab1a1ba19f5",
+      "git_blob": "66a07dbd09dec50573253d7424fc8886d21a183e",
+      "bytes": 4289,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelLoopPeriodsAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelLoopPeriodsAudit.lean",
+      "sha256": "7ab50ee61b6ddeca3eb3572efbc03c3d7abf095f08ecef6ee08cf137367b997b",
+      "git_blob": "7b561afc222ec45e626441a8421586f3354b01f0",
+      "bytes": 1688,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelRealPrimitive",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelRealPrimitive.lean",
+      "sha256": "7314c29b116065f2cd4a139ac67d3e513309dbef05ee5fd53ba11f0d28e885f5",
+      "git_blob": "69e0176065013fdd12842c503b5cc08f0af71acf",
+      "bytes": 4301,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelRealPrimitiveLocal",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveLocal.lean",
+      "sha256": "54ab75a9ac343928a996b0c0795793ae42a2e60f5ba54b5fbef3574cdbf37c44",
+      "git_blob": "c9d06e6ccea8bea7af218c4c6fe629d94bd8c40b",
+      "bytes": 4508,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.RealPartMaximum",
+      "path": "RequestProject/Archimedean/ThetaFamily/RealPartMaximum.lean",
+      "sha256": "c90cbd13a6e2465c32d18b71d119cf4e6e88f52fe14114eb3cb60f30c1eb8559",
+      "git_blob": "bca6e1a57d9e058f3ce49c4336a69f683c8beff7",
+      "bytes": 2146,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelRealPrimitiveMaximum",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelRealPrimitiveMaximum.lean",
+      "sha256": "b1d7c97b8ae72eb87f3fb30bd6843001bdc3c956f85f6141c438daf08dfeeebc",
+      "git_blob": "b373fd4e6eef79621622846ef1f7b743d542ab51",
+      "bytes": 5401,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelRealPeriodSeparation",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelRealPeriodSeparation.lean",
+      "sha256": "46cda4ee6b644dc8f63ae45009c9c27342c598290f9130e94e06cb99a39cfe43",
+      "git_blob": "eb0e585d2291e05feae7f1b478baab8936481cf7",
+      "bytes": 3297,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelRealPeriodSeparationAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelRealPeriodSeparationAudit.lean",
+      "sha256": "f9373a1ee54a5e83cac066393ee902fc19a15c610b141afa4e8702ba03c18bfb",
+      "git_blob": "6026856bcb5b335d5d86a11f1c9d4a5d91be78c1",
+      "bytes": 2947,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartHolomorphicTestStokes",
+      "path": "RequestProject/Archimedean/ChartHolomorphicTestStokes.lean",
+      "sha256": "75619ee19a806d01cc57bff65f8be4658826a7eaf953158ed94e748177e6f147",
+      "git_blob": "73100445d5444eec730ea065db9815136c599d02",
+      "bytes": 5672,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ChartScalarAdjointCovariance",
+      "path": "RequestProject/Archimedean/ChartScalarAdjointCovariance.lean",
+      "sha256": "7168c13275933e93f29df188d0ceda229a4e4774bc301fd5480b6626873d8e36",
+      "git_blob": "23676aea4fe95c71978e60155242497d064a0701",
+      "bytes": 2657,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAdditiveDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreAdditiveDolbeault.lean",
+      "sha256": "b2e3e0bf9d7778274f35cd6307634ec5f1c1f9455d009df6803ec2438df1fb2c",
+      "git_blob": "ab051becf49d6496a73183219681d8ea52eec9a8",
+      "bytes": 4852,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAnalyticSerreEquivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreAnalyticSerreEquivalence.lean",
+      "sha256": "077176b3b91e2de8d2f82acc2542f4edff4f8d646d1eb038c609c60af6c30a87",
+      "git_blob": "204006f87441b3cbac29e7469a2f5515faf25acb",
+      "bytes": 6158,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreAnalyticSerrePerfectPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreAnalyticSerrePerfectPairing.lean",
+      "sha256": "46c186e9a1a349d48756bbe0084fb6d76ef2b23c433020883a51e5e5320e18df",
+      "git_blob": "ab40c446cea27056af61747115e645d518c9db34",
+      "bytes": 8713,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalScalarPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalScalarPairing.lean",
+      "sha256": "f41fcc8c78156a3140789c46646fe966de251517901e29e61f22183c8353d1de",
+      "git_blob": "a1cfbbc9f99d993e25ae7397b01eaae5b9a99e96",
+      "bytes": 6680,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreCanonicalUnitPartition",
+      "path": "RequestProject/Archimedean/ComplexFibreCanonicalUnitPartition.lean",
+      "sha256": "f455b44494c6803011ea45fab84ae5454655d43317d5cfd99018760a60dfd7f9",
+      "git_blob": "4b86f57f1cac5e478f2aef1798528c25efcc6d60",
+      "bytes": 1499,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartComplexJacobian",
+      "path": "RequestProject/Archimedean/ComplexFibreChartComplexJacobian.lean",
+      "sha256": "e56e203fc31510bfaa94122a12f344b1beb79887c7684d7f5c5c12b1f7f4c49e",
+      "git_blob": "d0f835a6eb00e63d958a61e8c531f71c8b0cc3b0",
+      "bytes": 3683,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreComplementaryFiniteDimensional",
+      "path": "RequestProject/Archimedean/ComplexFibreComplementaryFiniteDimensional.lean",
+      "sha256": "ac64f6f8a2ea505094b2622701900d31c9b963114aee04e95f4a263b3df26f21",
+      "git_blob": "d4a374ac295a6c6fb2d6c3e07edc68244f390464",
+      "bytes": 5395,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreComplementaryInverseMetric",
+      "path": "RequestProject/Archimedean/ComplexFibreComplementaryInverseMetric.lean",
+      "sha256": "dd1f3b9f502993dee1cb667b9b42a992a2cb787b00539be67d32e5dc4bd28877",
+      "git_blob": "a63c797190db512bf118a869e38840509bf306b3",
+      "bytes": 8875,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreComplementaryToHarmonic",
+      "path": "RequestProject/Archimedean/ComplexFibreComplementaryToHarmonic.lean",
+      "sha256": "e46c89ab5cf3c3265f05a62eac0ca588c587e02a615de74864e2814f0cc53827",
+      "git_blob": "93cbbf5acc80801c3ce4708e386dfda941e885ef",
+      "bytes": 9650,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreDbarCutoffCancellation",
+      "path": "RequestProject/Archimedean/ComplexFibreDbarCutoffCancellation.lean",
+      "sha256": "9e89d26b87ac68d67bad915fe5c63aa28a880ac9574e18caab1407bc56891164",
+      "git_blob": "97b0cc95a60dead7ab428d4690590e367dbf056e",
+      "bytes": 5789,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreDolbeaultFiniteH1",
+      "path": "RequestProject/Archimedean/ComplexFibreDolbeaultFiniteH1.lean",
+      "sha256": "d399c8acb5f7cd96c0fbb4d6cc25f44016be2fe32d0bd1721ffdffe3c0d7a8bb",
+      "git_blob": "16ebf84bbfcf49e9bf0a559c1cdf953bec0788fa",
+      "bytes": 6232,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalChartTestDecomposition",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalChartTestDecomposition.lean",
+      "sha256": "ac335b9a1a63c84bd24288c74e3771062ad1c2825d02fb3cae2658b24d405112",
+      "git_blob": "e68aaf9e133ef2177ec3d1ea52daf695e0e31aaf",
+      "bytes": 4240,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreGlobalScalarDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreGlobalScalarDolbeault.lean",
+      "sha256": "c1030978fbaa6f6bd812dbe1448deb3954a8fe57b5fa0f4866130b49f6745de6",
+      "git_blob": "2291f44aef812fd92a12183f73121866e940fa07",
+      "bytes": 9792,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHarmonicSerrePairing",
+      "path": "RequestProject/Archimedean/ComplexFibreHarmonicSerrePairing.lean",
+      "sha256": "52841b63117fe71c45604078aca9fc229614329a3e0c97cd962bbfe13e2e4e49",
+      "git_blob": "991664fc3eb3a6992278972a7d04d33219923394",
+      "bytes": 9400,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHolomorphicFormScalarConjugation",
+      "path": "RequestProject/Archimedean/ComplexFibreHolomorphicFormScalarConjugation.lean",
+      "sha256": "374aaecae6a2d7f2826a7da864b3e3215a2e0b54932288eff9f91c53eb3f327e",
+      "git_blob": "4719c5728adeefec5184dec8cc4d06d7c9b5c614",
+      "bytes": 5598,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHolomorphicLineCohomologyScalars",
+      "path": "RequestProject/Archimedean/ComplexFibreHolomorphicLineCohomologyScalars.lean",
+      "sha256": "48c8f912d0d8b34d04f57a3f54bc26b584fe7b400a16d23c4cad1fab9529e021",
+      "git_blob": "32717dc19609bd09121fddb4b05380e4be7aa520",
+      "bytes": 9595,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHolomorphicLineSheaf",
+      "path": "RequestProject/Archimedean/ComplexFibreHolomorphicLineSheaf.lean",
+      "sha256": "266ffe0db452eb0530f12ffd32385dd9da92aebd1a3ec356417f91ed58db0676",
+      "git_blob": "44834cd0f6f6130e4cb37f8eb11b200c5aaa53cf",
+      "bytes": 21883,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreHolomorphicOneFormFinite",
+      "path": "RequestProject/Archimedean/ComplexFibreHolomorphicOneFormFinite.lean",
+      "sha256": "2b5b95c9d863fd2658a894b5f7d7f8722d7cf12df30160a0f40a656112dd655d",
+      "git_blob": "5f7a8750e10c66465cb3a8791c112013bb0aae86",
+      "bytes": 2022,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedAdjointCompact",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedAdjointCompact.lean",
+      "sha256": "43482be9e424441ff260a9669a764ed0e2fd6e3e7f3fc7ad06774b76a0737382",
+      "git_blob": "c453b14267bc168e13c62b84688fe29274db4cf8",
+      "bytes": 6898,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedDbarLocalization",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDbarLocalization.lean",
+      "sha256": "817e5cce2166a2096f33f8182a012640248a43f5cb78120c9edb187f1f66949e",
+      "git_blob": "636f37c92bc386efd35caa7873cf782d34cd498a",
+      "bytes": 3744,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedDbarSmoothRegularity",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedDbarSmoothRegularity.lean",
+      "sha256": "5d6c2690c247cd78432c5ad997d518394fdbddf9ce1ce98604ecded5e3b7609a",
+      "git_blob": "d37fb243c43287663effac8ecd7e8f6d4de218a3",
+      "bytes": 8376,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedFiniteWeakH1",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedFiniteWeakH1.lean",
+      "sha256": "46fc8ce91c876c1b8e482592cae58ac69b62360d52fc1a9eec5b96258329b21e",
+      "git_blob": "60b6f91b9e3e317c0e53b1ffb4c0c12266ce8a61",
+      "bytes": 4095,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedGlobalFiniteKernel",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedGlobalFiniteKernel.lean",
+      "sha256": "3105b928a1c383fd04be7db40169feccb13f344415437a8c38bdec06bd49d746",
+      "git_blob": "682e1c41038eb7c9147583416f7f9786e550cae7",
+      "bytes": 3345,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedH1Metric",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedH1Metric.lean",
+      "sha256": "081f1e570c459f07d03eaa9054fa28d6c23352beb8bcaacb15c424ab8abaaa0e",
+      "git_blob": "ba4466a82cae30d0b1a74b618edacbab1ab558fe",
+      "bytes": 11322,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntegratedHarmonicOneMetric",
+      "path": "RequestProject/Archimedean/ComplexFibreIntegratedHarmonicOneMetric.lean",
+      "sha256": "b3e4b9c8bb63bce30f309d7f24492e413311b52bbc93be978b494aa55b07ac58",
+      "git_blob": "4e3d6d4057d9cbfee3ee96d89c844d37ce0d2bbe",
+      "bytes": 6605,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreIntrinsicHolomorphicFormPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreIntrinsicHolomorphicFormPairing.lean",
+      "sha256": "6482445ec94dabc81b37c455291a92254a297f71b147a513405343f5796a67b7",
+      "git_blob": "d511b5f52248bfa217fb694419ff988dfdc5895d",
+      "bytes": 9136,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDbarKernel",
+      "path": "RequestProject/Archimedean/ComplexFibreLineDbarKernel.lean",
+      "sha256": "0940534845f26a29bf35a0d2f5bbf4cdb71e99fd4f685bd93de1c4edb3e4f313",
+      "git_blob": "ed4af1faa5fe4b339599a9ea72af4e02cd49abde",
+      "bytes": 7955,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDolbeaultCohomology",
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultCohomology.lean",
+      "sha256": "3b146cd085154021c27280e15a6a9d5079ab3c0c4c26806be0f9ecb6b01d79b0",
+      "git_blob": "8f2653d86ec7ce0ace90b1ddeab92ce4509cc211",
+      "bytes": 6985,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafCohomology",
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultSheafCohomology.lean",
+      "sha256": "d87da0aa68e3b7069c3f0141db00b6d009a987a01b24b7e5bc660c8f88b85e22",
+      "git_blob": "7ca9860bc10cdd611ffce3ec45c942bd61b4815f",
+      "bytes": 5972,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafExact",
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultSheafExact.lean",
+      "sha256": "0c50dacf7f001d2baba1ca0cabc88086c08e8702bfc5be58baa7bc7e6fdf44a9",
+      "git_blob": "311f0ec0d56af3d8d4a075aa0eff86a8ecf68829",
+      "bytes": 3833,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLineDolbeaultSheafLinearComparison",
+      "path": "RequestProject/Archimedean/ComplexFibreLineDolbeaultSheafLinearComparison.lean",
+      "sha256": "5f0188cba1953b1d6353348bd5751ba763ee506a37e969fbbc47b481d8514799",
+      "git_blob": "01db4bac82ccc93f16f5086410b033e4918a0129",
+      "bytes": 6501,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreLinePairingChangeVariables",
+      "path": "RequestProject/Archimedean/ComplexFibreLinePairingChangeVariables.lean",
+      "sha256": "aae861ad88439d1316b420952c33aaf7cbabec08aed9ca6e24cc85c486bf4a56",
+      "git_blob": "5731e31a36829f9a1a15422146f76e01aaf91566",
+      "bytes": 8203,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarDolbeault.lean",
+      "sha256": "ab82a20be419d651002b757f048c80122feeaa7e556691f4ac6586782eca0aca",
+      "git_blob": "e4d12712c8b12571dfb3cc3ce446deda0bb921eb",
+      "bytes": 9427,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormPairing",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormPairing.lean",
+      "sha256": "d9b6ab830235ae98a8eaf783a521c7ed24a5ba069a568c8cadf9e4280e106c16",
+      "git_blob": "5659fb8d86a930e42be05aec36af04082e089e64",
+      "bytes": 8271,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarFormPartitionIndependence",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarFormPartitionIndependence.lean",
+      "sha256": "1b69aa268546811e52a45066d0748ad0e0fd9dc3466d6398c4ae23eaa05281b0",
+      "git_blob": "8ed5505dfb297b8a620f063795112e1d2fa04618",
+      "bytes": 12797,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitCore",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitCore.lean",
+      "sha256": "ec80ee8823157226b952e7cf417a25348f4e1412034abbd6d25f19e2be1c3740",
+      "git_blob": "f0b9c7ca3a52bf0a8a5154c1b119e49373c31c2d",
+      "bytes": 8598,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitFormCore",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitFormCore.lean",
+      "sha256": "157ac4634b75ebca5f91cf5b68b3d106faf03e179fd9c2efd8547b1936ba484e",
+      "git_blob": "cea96871b5f4ef652c4e00b128fcea987f6f5bee",
+      "bytes": 6796,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreScalarUnitFormEquivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreScalarUnitFormEquivalence.lean",
+      "sha256": "6f4efacd90f0b8523bcd81c5e008672ded245853d01842e1f5beedf65bb4573b",
+      "git_blob": "e49fd3d3d060509dbfffd51c267eefe2c75ffb3c",
+      "bytes": 6453,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineCechContraction",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineCechContraction.lean",
+      "sha256": "fcaa059e08f7db4175871c00bec2c501461bc1ca28b20b74ae1909208cdc6533",
+      "git_blob": "13b4bea7a5ac41165170be395f34dec7919b4a63",
+      "bytes": 3883,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothLineCechPrimitive",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothLineCechPrimitive.lean",
+      "sha256": "286f8f864a4d9f3618c5c3c2bfc800a5691a37155a85ec1327d6000a7b6c7519",
+      "git_blob": "f28c9e51e7db2ca568f1f1e9173a26b8cb963404",
+      "bytes": 6971,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarDolbeault",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarDolbeault.lean",
+      "sha256": "6a46c3489fd72d9ee5e3e4f73ec94c75fb9de518daa8dbc9932aa57826cc4750",
+      "git_blob": "c58c2cc6b4c33f49ecd68fd2470e48a3159e2ae0",
+      "bytes": 11638,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothScalarFormalAdjoint",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothScalarFormalAdjoint.lean",
+      "sha256": "edcfb9f8d2ef97a0560cdd6edc89a4838c970cde928c164789ec0b3e776258b2",
+      "git_blob": "c80eed3036bf1b8172f1cbf64f6f39cbc8260fb2",
+      "bytes": 11090,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothWeakH1Equivalence",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothWeakH1Equivalence.lean",
+      "sha256": "5deb29deeeebe3180e1e7d64f1292c60556114bf01c90d855004a354f7c50165",
+      "git_blob": "452600f6be151d87c2bb7fe401d7e378efab0c1e",
+      "bytes": 3285,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSmoothWeakH1Map",
+      "path": "RequestProject/Archimedean/ComplexFibreSmoothWeakH1Map.lean",
+      "sha256": "b353f05ab80a6da8fdd79895bc4a9ccb84dc6bb464cda81f56fde8d2bbd8413c",
+      "git_blob": "9ca83150a53e443c3851d53fb22e306936092b50",
+      "bytes": 3752,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreSupportedDensityPartition",
+      "path": "RequestProject/Archimedean/ComplexFibreSupportedDensityPartition.lean",
+      "sha256": "4dad805d4e7961b3a99eeb06fb6b2dd32a381c9dd8c37f71ea06d165e86bbdb8",
+      "git_blob": "ca40237a5f2b513e1e58502bdada99555b9e196d",
+      "bytes": 6054,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreUnitScalarReconstruction",
+      "path": "RequestProject/Archimedean/ComplexFibreUnitScalarReconstruction.lean",
+      "sha256": "e7823cb373580c65589260eccd9286f88bb709c5b7725d16da4fcceb5bb71183",
+      "git_blob": "175f68594426b7e3a734728eb363b0d3699daa9e",
+      "bytes": 9294,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreWeakH1SmoothRepresentatives",
+      "path": "RequestProject/Archimedean/ComplexFibreWeakH1SmoothRepresentatives.lean",
+      "sha256": "22cc6c71eac47f14a2322a90a6166e1b9041a4e3fc1feca78a7a3c71781c3e2e",
+      "git_blob": "9966b815827f41176d1bc3d595647a8ea352ee6a",
+      "bytes": 3433,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreWirtingerCovariance",
+      "path": "RequestProject/Archimedean/ComplexFibreWirtingerCovariance.lean",
+      "sha256": "d0fb2a298e3fe821b9bfcccac88d943d450607c8ea4f84d2cdb797273e95cf52",
+      "git_blob": "22f621f9d6afb42efd6f0716281fce8120e710a5",
+      "bytes": 3490,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.FiniteChartGraphRellich",
+      "path": "RequestProject/Archimedean/FiniteChartGraphRellich.lean",
+      "sha256": "6792b2e7feaf1f32e9f7f3c7ba4024b38fc33646fb65bffccffa6ea53388ba39",
+      "git_blob": "72595840adac522dddd099a84dfdd14578dbc463",
+      "bytes": 2427,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.BaseLinear.CechNaturality",
+      "path": "RequestProject/BaseLinear/CechNaturality.lean",
+      "sha256": "22ac535711b893ce08e259943fcb21723bba172d33bbb4fa3853673fceaa7b9f",
+      "git_blob": "14569cbb6c547560f25b162f01f603fcb6d5ec8b",
+      "bytes": 12137,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CompactCechCriterion",
+      "path": "RequestProject/SheafCohomology/CompactCechCriterion.lean",
+      "sha256": "47ea124588331f54ec287e5d465c37d3da3d9615f9114c88c69cf5d62b6c52c6",
+      "git_blob": "8fd551d21b42103324c304e068fa5498b7ce007a",
+      "bytes": 2283,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1CokerAcyclic",
+      "path": "RequestProject/SheafCohomology/H1CokerAcyclic.lean",
+      "sha256": "81eae3b282c7fd676c9a848394e074335476a4d9a7b68a113eb25132176ac315",
+      "git_blob": "f2337f1d0ee8214aaad716ba5e575d09cb6036bb",
+      "bytes": 2174,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisNaturality",
+      "path": "RequestProject/SheafCohomology/MayerVietorisNaturality.lean",
+      "sha256": "b6a84f0576f716be6fa5741fa2a1586552bc276a78399edb38def17500c35906",
+      "git_blob": "119ca714425960784c1a68834674f8321d2925a2",
+      "bytes": 7162,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.ComplexDualRealPart",
+      "path": "RequestProject/Archimedean/ThetaFamily/ComplexDualRealPart.lean",
+      "sha256": "600aa2acd2a2b5c2ef00f4bd7c531246edd70a023233a120778ec43a874c423e",
+      "git_blob": "a17f1d448c2b47d4c91e4ca7b9729f4603ba0cb7",
+      "bytes": 2199,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelRealPeriodFullness",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelRealPeriodFullness.lean",
+      "sha256": "7741092d35a8d6b70c7164e571a1c2a40e15af2223e64e76b1f6303c21ac77d4",
+      "git_blob": "3cd336f6d56fcb6e2b1f0d81933b839016ce5a73",
+      "bytes": 2920,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelRealPeriodFullnessAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelRealPeriodFullnessAudit.lean",
+      "sha256": "7f697eccba0eca3351f32c32108d703cdaa7a41e9a3ef2d8d6648af0ce72370a",
+      "git_blob": "5637d7508a363cc3cc4919e6d7bc578e84c04b12",
+      "bytes": 1302,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCompactDiskCover",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCompactDiskCover.lean",
+      "sha256": "05e53151690ed8a35db8af481105ef4ce679114ee0533c7a812baf8b401884b4",
+      "git_blob": "5688a64184bb16dfd5d63ddcf045b8dfd465d800",
+      "bytes": 4932,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCompactDiskOverlap",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCompactDiskOverlap.lean",
+      "sha256": "8626a71491a6442574d5d392272d147e62427938feb324e1ccaf86b4ddef26ae",
+      "git_blob": "a30ecb6b868e5c45048ed6a391a688130c889aea",
+      "bytes": 1810,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCompactDiskAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCompactDiskAudit.lean",
+      "sha256": "a30de005d6c39c4206f68978a032128cf5e8d71de99c2c2dec5beefc6b1d8e9f",
+      "git_blob": "4a8b06dacc840265cc8753e8099ff96297f6a681",
+      "bytes": 1943,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelAnchoredLocalLift",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelAnchoredLocalLift.lean",
+      "sha256": "eccb9c742110829ed00bb92d27e067b3b04c3436eae4402e32a1d11da928eae0",
+      "git_blob": "47e32aa8d2d4b160c3dd3124d2e95ec5ce0fe926",
+      "bytes": 4020,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodCocycle",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodCocycle.lean",
+      "sha256": "57795ea44a98bafab4dcac2bca7a1d3f633976c55202e13f178fdc1664719c23",
+      "git_blob": "5fdcd5bf103872130db1966a9066832e81f17977",
+      "bytes": 4836,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodCocycleLocalConstancy",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodCocycleLocalConstancy.lean",
+      "sha256": "e283aeb2de5229543de557850c6ed6ede4bd6ab7962d9d9c7c5d32ea35fc99a4",
+      "git_blob": "72fafd18cca6c993f6d24424e4685dd3e6bd63f7",
+      "bytes": 3202,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodCocycleAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodCocycleAudit.lean",
+      "sha256": "8c39ad795d3fcaae6ad85614d8fb3f9d9f2647fd8ed315a9e3d2995cd41b3ecf",
+      "git_blob": "318e9f52270d12f974227b14946c0a7c34c9866e",
+      "bytes": 3047,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelFiniteTransitionSpan",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelFiniteTransitionSpan.lean",
+      "sha256": "ca236d8148c8649d7ad8fedddaa23fc66d05662ad044e586e04e3825850ec82d",
+      "git_blob": "40b5f1c95496be49976c1a6c1f19751e908ddf5a",
+      "bytes": 3893,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelFiniteCoverQuotient",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelFiniteCoverQuotient.lean",
+      "sha256": "4529ac94214d17a13ff796b225717a95d75520447cff122be1edc883c06f7f8d",
+      "git_blob": "c1c77578527ce81ca397953a9a7eada3599337de",
+      "bytes": 3696,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodFiniteGeneration",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodFiniteGeneration.lean",
+      "sha256": "0922fe884322dbab5fd04445992b5d082c76e4747f8d01a6d8942966396ee416",
+      "git_blob": "7166303c96e0d9c5f6742916187fc2994379d3c3",
+      "bytes": 5263,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodFiniteGenerationAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodFiniteGenerationAudit.lean",
+      "sha256": "d43e21f3e1ea5adda3ca54f81be1859fd37392860b39440f022bfe468ccefd8c",
+      "git_blob": "d630d03a95163b382737ec514ba58a41eebf7602",
+      "bytes": 2272,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocallyConstantOpenScalar",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocallyConstantOpenScalar.lean",
+      "sha256": "eee0546999ca3f8581041a06292988ce3615b1147de1976dbe4c631193d65ff7",
+      "git_blob": "cd57fa9087663af3d967f3ec6b43584f1ad096cf",
+      "bytes": 1420,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.LocallyConstantOpenAnalytic",
+      "path": "RequestProject/Archimedean/ThetaFamily/LocallyConstantOpenAnalytic.lean",
+      "sha256": "517e670840b4c95da568c473c36e649487329c400a72b189cdb33b7f7b5f68fa",
+      "git_blob": "35441af9126658a2cc9825a3d0d0c2d3d61a1372",
+      "bytes": 881,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.OpenLocallyConstantUnitSection",
+      "path": "RequestProject/Archimedean/ThetaFamily/OpenLocallyConstantUnitSection.lean",
+      "sha256": "f82362927cec1ac5cd6bfdcf254ea0f0d088e2dc9b8a3c835ab05b775593869b",
+      "git_blob": "6325f963d98263a8826e29b0306d78bbef64163c",
+      "bytes": 5918,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterCocycle",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterCocycle.lean",
+      "sha256": "97fd85dfc88f108ef9bf6a1aa1a79d4ef3ed3756ca3f31a5bda6bb78c84e8863",
+      "git_blob": "89382715ba641893bf51cbe0ab6a14ba93e9f664",
+      "bytes": 5935,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelSmoothDiskCover",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelSmoothDiskCover.lean",
+      "sha256": "b8e31499bf4276fc4d006792243249a23ac1a95d968090e96e5a76a8d9ee8382",
+      "git_blob": "371656afcc092054bbb585185270334e9b72c139",
+      "bytes": 2899,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterPrimitive",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterPrimitive.lean",
+      "sha256": "e305b0a5a1aba627daa7c11631fca7412a2cc87aa47e07f8d18a37a79918bd53",
+      "git_blob": "fe5f2d8b16bfffdf5b4903d8bab9b625d05171c7",
+      "bytes": 4614,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterDolbeault",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterDolbeault.lean",
+      "sha256": "d83d0e5c4deb0b735b3645e7ec17cdd03c864daab1ea3ad31e747b9b311e43c8",
+      "git_blob": "e989425a6b13bd6b6212f5bcb06a8504a0ba17be",
+      "bytes": 5325,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterLinearity",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterLinearity.lean",
+      "sha256": "2971cd90c7d565bbd50f158b5a87c57966ee1ca022a455eb909258338076963f",
+      "git_blob": "7750b9cf53701d2efc86b19b32c5d9e83682702d",
+      "bytes": 8826,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelDolbeaultDimension",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelDolbeaultDimension.lean",
+      "sha256": "9c1272e5a733166271fc297a520136bf02af99bcf33cc2dbcfb8eb16517a0a56",
+      "git_blob": "e5f0a5b8d36b6f080bb5e807f1d3ea84800eef93",
+      "bytes": 3101,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterDolbeaultAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterDolbeaultAudit.lean",
+      "sha256": "355a52d88f31d4ec436571d63aff6c104f117c013887544cf543b98f0e638bdf",
+      "git_blob": "225f6a4d5456fef14935e30c5f350b9cfd261f9c",
+      "bytes": 5361,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelLocallyHarmonicMaximum",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelLocallyHarmonicMaximum.lean",
+      "sha256": "477b62472965594091a9fe0e14aa54442c55c3e362d0f455cc3cf282dd4e8b8f",
+      "git_blob": "7b96f9ae2683d55ec533c8b1be5072fd11189a2b",
+      "bytes": 3416,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelUnitScalarCoordinates",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelUnitScalarCoordinates.lean",
+      "sha256": "9b953810709a6b2eaa011344291453c231e824a20bb28074ea4f82869608d3da",
+      "git_blob": "6a5f57d3b4822bca851a7eff7f7b82b98a5d11a6",
+      "bytes": 2753,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterResidual",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterResidual.lean",
+      "sha256": "448a38eb289996ce6b45cbd299bb6d058633dd7a26b94400e635ced0c62d2f7e",
+      "git_blob": "592f681ba10477a915b3d159da34022f2265bfe2",
+      "bytes": 7976,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterKernelConstants",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterKernelConstants.lean",
+      "sha256": "763af6c44befa4a4a2873a97e807133858df3dbef4a3b53c7cb84673a59c48b3",
+      "git_blob": "bf7a9b9782d2c96985a629f36c446205751d257e",
+      "bytes": 4118,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterRecovery",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterRecovery.lean",
+      "sha256": "3f18970889102d509a80d790b001c7877e11a76805657162e3c08c0ecbde06ac",
+      "git_blob": "6717e762386cae80736467741134f288dbc80d60",
+      "bytes": 6548,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterInjection",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterInjection.lean",
+      "sha256": "e929f08d7de18c5e978354a90f8d3b3e997177aac52b8ef903527c30694a19c4",
+      "git_blob": "e73bd21d758bc4cef2b9feae387484f8b4e5e2df",
+      "bytes": 2296,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterInjectionAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterInjectionAudit.lean",
+      "sha256": "a632d152f197aeca8bbcc058eef3b7fcc2f78a3630205232a325ed9c04d00ed1",
+      "git_blob": "b1bf633b1f96338ecbfd073be772da2a8ad2302b",
+      "bytes": 2026,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterRankBound",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterRankBound.lean",
+      "sha256": "09996aa7fe49b3cb7cc275a142a1f20d267cfefe405c3c80ea1042ab16bd5718",
+      "git_blob": "7663022e79012952356fbb3f254183f65d650c64",
+      "bytes": 1805,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodNormedSpace",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodNormedSpace.lean",
+      "sha256": "70ded1261431526af572d62a16d1ad5abcf66c3d7b4fc517b5443556b03181cf",
+      "git_blob": "e6230504f84d43a703caf56613e4bb93eb6269e9",
+      "bytes": 4293,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelIntegerRealBasis",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelIntegerRealBasis.lean",
+      "sha256": "99bc74fc5b03e9487e5e52644cb0f155326fecddc393f034bc8e202dc2c9f138",
+      "git_blob": "955756e5e519ec984254702036910dec2a373251",
+      "bytes": 4630,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodLattice",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodLattice.lean",
+      "sha256": "d86df6266073f882354668788a90ae9e66e05f6325f84dd87b2fac5efe5580e3",
+      "git_blob": "53c1abac0c836b9d848fb146741207b56c7893e3",
+      "bytes": 4579,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodLatticeAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodLatticeAudit.lean",
+      "sha256": "0a3be25ed26d24ffd9e6d613824fbbbbf35390c2c2fde654200cf300539c0e9d",
+      "git_blob": "9bbe3cf6aac25e30bec0e21f3f432663a22e511f",
+      "bytes": 4118,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodQuotient",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodQuotient.lean",
+      "sha256": "02f2af67a0f70655df9952168723f78f8ad820e0f084326d1d271c554205c6d9",
+      "git_blob": "c4b2f09451422bdd3124e921bb172c671c216bec",
+      "bytes": 3070,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodMap",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodMap.lean",
+      "sha256": "e76e2baed24ae3a1052138b123c11665520152a0cd18aa3e0a89c1152c9cfbe6",
+      "git_blob": "d83f8fffd85a97f5b93881fa1e81b2eafddc168d",
+      "bytes": 3235,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodMapContinuity",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodMapContinuity.lean",
+      "sha256": "674ff9313f0153ae367934d1f3fb15e76bf9ae1e8d09712ccd48d5265ed69556",
+      "git_blob": "bedcca358e9b075333a74ac02b5f29ff654fc758",
+      "bytes": 3123,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodQuotientAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodQuotientAudit.lean",
+      "sha256": "08cdd88f53f77e74f5b82c3f8b246fa9a493dddda1892e28b9a1a3975a3b073b",
+      "git_blob": "887acf3bf72d70cd4d95cefdf676def8adc7c570",
+      "bytes": 2305,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodAtlas",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodAtlas.lean",
+      "sha256": "a28dff1d45d315d366df1c27d199a9efee21ba2d2daee1bf245eae54805573e7",
+      "git_blob": "e2dacc201cf33ec610b7ff3cfb325fb830907f5a",
+      "bytes": 4126,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodChartTransitions",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodChartTransitions.lean",
+      "sha256": "2fc6cc7bc14dccff3a75a15cf736a6f8f9afb98f52c20dd42a1a9dfc062cca8f",
+      "git_blob": "622e110f3e93a8cc22ab1fb4aa411cd238bd2d4c",
+      "bytes": 4245,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodComplexManifold",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodComplexManifold.lean",
+      "sha256": "60d4fe5a67fadd6f4176f923362fb471aa6ccf6ce438e66723744b10328d9e45",
+      "git_blob": "45070cf45e7ff563fa9c61c1cf0a37e54609b7a9",
+      "bytes": 2248,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelPeriodComplexAtlasAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelPeriodComplexAtlasAudit.lean",
+      "sha256": "570bf6b186978ed347481659ca61f929395327873fa859c4bb5c3525621b4cb1",
+      "git_blob": "31b1e8fc6fb4eebe79db69ac3e35a2c5f8add62f",
+      "bytes": 2742,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelLocalNormedAnalytic",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelLocalNormedAnalytic.lean",
+      "sha256": "1e9e68c35e8f67bc8e833ce37d4b70d4c74aeb502f582047303527a219ca15e1",
+      "git_blob": "2aed99292dc0bee584d005bf7c1456d8d5a9fd7f",
+      "bytes": 4211,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphic",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean",
+      "sha256": "3d248a34016614e6319f3babc5f0d2d4795ea59d7c6016dffac34e0c52d54547",
+      "git_blob": "51be15d3909d26a8f4adb0d9a9ee535b6541db67",
+      "bytes": 5243,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphicAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphicAudit.lean",
+      "sha256": "4765885c9537db2b0493bedadb32abc82c91ddb5289cb73bac7d4e00eac599b9",
+      "git_blob": "54d2d0de25c0c35e5cc907e3c23e1ad47b985c84",
+      "bytes": 1505,
+      "remote_status": "existing-identical"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriods.lean",
+      "sha256": "2725738027088542b9853b5c13b2fc7dc7f36ed8970cac3c372dfd175751f771",
+      "git_blob": "183168442cfdce9a445c6ac5c1e7a080416469c0",
+      "bytes": 8478,
+      "remote_status": "absent"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriodsAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriodsAudit.lean",
+      "sha256": "846c2e98027c2bbc0a2fb5d34b024e1db3a7087461214705b78dc04b89229a03",
+      "git_blob": "fb75476198df8ae929a827137861bbb4e1455af6",
+      "bytes": 700,
+      "remote_status": "absent"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean",
+      "sha256": "e31e3dbd25e7712987ebe0785e56422984951ee119cb92a624bab6c618957051",
+      "git_blob": "5e857d44f553aafb05b6c0488e488ba775da164e",
+      "bytes": 2195,
+      "remote_status": "absent"
+    },
+    {
+      "module": "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalizationAudit",
+      "path": "RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalizationAudit.lean",
+      "sha256": "6b2c4a56156fd3ab9446c80111fb873e72fee4133705cc68a4eed9419a668e52",
+      "git_blob": "9e762a59a8372ed34ab6f41a39537a0ab89bb52d",
+      "bytes": 486,
+      "remote_status": "absent"
+    }
+  ],
+  "fresh_receipts": {
+    "RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods": {
+      "receipt": {
+        "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriods",
+        "source_sha256": "2725738027088542b9853b5c13b2fc7dc7f36ed8970cac3c372dfd175751f771",
+        "command": [
+          "timeout",
+          "180",
+          "lean",
+          "-j1",
+          "-M6500",
+          "-DmaxHeartbeats=200000",
+          "-DsynthInstance.maxHeartbeats=20000",
+          "-DmaxErrors=1",
+          "-o",
+          "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriods.olean",
+          "RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriods.lean"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 10.92
+      },
+      "receipt_origin": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/gate-1792366896.jsonl",
+        "sha256": "f906e920d895da0757c995be2ec6e42531800988c8fcb2d4f42764f13ff5300c",
+        "bytes": 787,
+        "line": 1,
+        "line_sha256": "e7d7f7ddd7108844487d2ee7d61b93cb8a2bdabdf2e8400a7c8bed062ff871cf"
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriodsAudit": {
+      "receipt": {
+        "module": "RequestProject.Archimedean.ThetaFamily.AbelCharacterPotentialPeriodsAudit",
+        "source_sha256": "846c2e98027c2bbc0a2fb5d34b024e1db3a7087461214705b78dc04b89229a03",
+        "command": [
+          "timeout",
+          "180",
+          "lean",
+          "-j1",
+          "-M6500",
+          "-DmaxHeartbeats=200000",
+          "-DsynthInstance.maxHeartbeats=20000",
+          "-DmaxErrors=1",
+          "-o",
+          "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriodsAudit.olean",
+          "RequestProject/Archimedean/ThetaFamily/AbelCharacterPotentialPeriodsAudit.lean"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 11.95
+      },
+      "receipt_origin": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/gate-1792366926.jsonl",
+        "sha256": "1789c66162ad6f0eec5b0b08bff350ebd9885b3a4f1ce3906361f0c5b0e88232",
+        "bytes": 807,
+        "line": 1,
+        "line_sha256": "45cd6c876d65b8479314e8ef3dca2bdf316903d38098a02e99d6a0f79f463e4d"
+      },
+      "log_sha256": "c082253ac69718414e49031492b8f4f3c35e97e2ce79521b5fa0f3542fc15a56"
+    },
+    "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization": {
+      "receipt": {
+        "module": "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalization",
+        "source_sha256": "e31e3dbd25e7712987ebe0785e56422984951ee119cb92a624bab6c618957051",
+        "command": [
+          "timeout",
+          "180",
+          "lean",
+          "-j1",
+          "-M6500",
+          "-DmaxHeartbeats=200000",
+          "-DsynthInstance.maxHeartbeats=20000",
+          "-DmaxErrors=1",
+          "-o",
+          "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.olean",
+          "RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalization.lean"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 2.01
+      },
+      "receipt_origin": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/gate-1792367150.jsonl",
+        "sha256": "0036539b0f8b6fe67557f437aaf3dd54e249e16249d2f2e7fba28ce460a3031c",
+        "bytes": 778,
+        "line": 1,
+        "line_sha256": "a10961bc62565ca22e643aef93b60a7e39de0564d45d93b8015e8397bb1057b4"
+      },
+      "log_sha256": "7d41038d85f742cc4c2f0ccb9bd5c8457928f8f679de1dd101d87335e72b182f"
+    },
+    "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalizationAudit": {
+      "receipt": {
+        "module": "RequestProject.Archimedean.ThetaFamily.AbelSerreLocalNormalizationAudit",
+        "source_sha256": "6b2c4a56156fd3ab9446c80111fb873e72fee4133705cc68a4eed9419a668e52",
+        "command": [
+          "timeout",
+          "180",
+          "lean",
+          "-j1",
+          "-M6500",
+          "-DmaxHeartbeats=200000",
+          "-DsynthInstance.maxHeartbeats=20000",
+          "-DmaxErrors=1",
+          "-o",
+          "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalizationAudit.olean",
+          "RequestProject/Archimedean/ThetaFamily/AbelSerreLocalNormalizationAudit.lean"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 2.74
+      },
+      "receipt_origin": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/logs/gate-1792367350.jsonl",
+        "sha256": "797b3e4c6ffdbccfc6c169467d56aab12629f0e7a0f0b887ea778569225e168f",
+        "bytes": 798,
+        "line": 1,
+        "line_sha256": "5b454cff42147f1dd1b7f152657037337fc796b849b7d3dd60daa9f74f76da94"
+      },
+      "log_sha256": "5ffe16c6d3ee47a6a981c9a1d4841d3d7f0e829946957d46fbe03821fa6b3254"
+    }
+  },
+  "proof_limits": {
+    "seconds_per_source": 180,
+    "memory_mib": 6500,
+    "threads": 1,
+    "maxHeartbeats": 200000,
+    "synthInstance_maxHeartbeats": 20000
+  }
+}

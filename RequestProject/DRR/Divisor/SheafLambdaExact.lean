@@ -4,6 +4,7 @@ public import RequestProject.DRR.Divisor.SheafLinearH0ExactCore
 public import RequestProject.DRR.LambdaExact
 public import RequestProject.PNCohomology.LESFiniteness
 public import RequestProject.BaseLinear.OKModel
+public import RequestProject.DRR.Divisor.SheafLinearH0ExactCore
 
 /-!
 # SheafLambdaExact: λ-classes of sheaves on short exact sequences

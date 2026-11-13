@@ -1,0 +1,112 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 389,
+  "module": "RequestProject.Faltings.OriginalInsertionLastKernel",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "19987602f7624e1fd64d802ffb89d746405c7790f3bdcdf0c056c7c0a3fca504",
+  "original_receipt_bytes": 3488,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current389/RequestProject/Faltings/OriginalInsertionLastKernel.lean",
+    "sha256": "063585a083aeb1b5b277fb663e850aee62c07575c595510100a0855405071721",
+    "bytes": 7144
+  },
+  "compiled_source_sha256": "b455c20544f4ae317258d61fa466f3a92dcb26dfd324d847388e8418542786a7",
+  "compiled_source_bytes": 7141,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:16:32.757744+00:00",
+  "finished_utc": "2026-10-24T11:17:22.888378+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 50.13,
+  "peak_child_rss_kib": 4321388,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactLESCompatible",
+      "artifact_sha256": "ce66fc0a1b387dbe9ce953b4e3ffa224006aa76f16dd82fc00e7787c3153c045"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionMiddleMixedImage",
+      "artifact_sha256": "9d86ae076c06850a0cbc7f89158df778cda84680274ca01c4b81f0592c7466d0"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "artifact_sha256": "9e3f46c4ed2a61197db929932e6513eab8570c2a5a571593bad4cab7d0da017b"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionLastKernel",
+      "artifact_kind": "olean",
+      "sha256": "72501c9c25015500f530998ba27b1101556af2154793e67d9159dd5de37b9ab1",
+      "bytes": 538912,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      390,
+      389
+    ],
+    [
+      488,
+      486,
+      389
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "9752420f87f1f0ea88b36181ab77eb8058b22bfefded99c541db8ffc03116f0e",
+    "full_original_log_bytes": 263,
+    "full_original_log_lines": 6,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 6,
+        "exact_text": "'ArithCoh.Faltings.RiemannRochConstruction.originalLastFreeArrow_ker' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.originalLastSQuotientEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalLastFreeArrow_ker",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 1,
+      "end_line_1based": 3
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalLastSQuotientEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 4,
+      "end_line_1based": 6
+    }
+  ],
+  "named_axiom_target_count": 2,
+  "all_recorded_axioms_standard": true
+}

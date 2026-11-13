@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.RegularLocalHeightOneGenerator
+
+#print axioms ArithCoh.Faltings.Calculus.local_heightOne_principal_of_regular_dim_le_two
+#print axioms ArithCoh.Faltings.Calculus.local_heightOne_regularGenerator_of_regular_dim_le_two

@@ -1,0 +1,65 @@
+{
+  "order": 61,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.CommonTwistTotalCoordinates",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/CommonTwistTotalCoordinates.lean",
+  "source_sha256": "6631bb2e75ec4b7e4d896cb431c78a80f19eeede1b92d9e4ffc4ddd036b451ea",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonTwistTotalCoordinates.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonTwistTotalColumns",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonTwistTotalColumns.olean",
+      "sha256": "82c4d1bd43b472dbcc3a23d85ea855fea47cc0520b5c8048f093ab7eda4d2211",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 60,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library515_vertical_trace060/receipt.json",
+      "binding_receipt_sha256": "3e8072bc00e6a87aa64f6c1a52db372c478178dfcfb8261f6b1bdc573f08807b",
+      "binding_source_sha256": "407e5f03ce5901cd4e2676027f60fb3f505a9b382189a004039287a73e3bdde1"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "RequestProject.SerreLambda.CommonTwistTotalColumns"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/CommonTwistTotalCoordinates.lean",
+    "sha256": "6631bb2e75ec4b7e4d896cb431c78a80f19eeede1b92d9e4ffc4ddd036b451ea",
+    "bytes": 12625
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonTwistTotalCoordinates.olean",
+    "RequestProject/SerreLambda/CommonTwistTotalCoordinates.lean"
+  ],
+  "started_utc": "2026-10-23T02:53:54.851728+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 32.986,
+  "finished_utc": "2026-10-23T02:54:27.837854+00:00",
+  "log_sha256": "3c7dc48172949154e6aa3c9164f8f011f871dfaa05edad50266fac6c0bc13eb8",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonTwistTotalCoordinates.olean",
+      "sha256": "db47f837aeb5dceb08b94d38ac955f3632f80e255b5cec4297b2b217ddac20a9",
+      "bytes": 870176
+    }
+  ]
+}

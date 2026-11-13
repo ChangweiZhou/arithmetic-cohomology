@@ -1,0 +1,191 @@
+{
+  "module": "RequestProject.TwistGeneration.RegularIdealSubschemeFiniteCore",
+  "source_sha256": "ba14a57e26290049f77c208d6b9bafd84180effbd36c353f9b40803bb6f42444",
+  "publication_path": "verification/faltings-rr-20261021/isolated/ba14a57e2629/RequestProject/TwistGeneration/RegularIdealSubschemeFiniteCore.lean",
+  "source_bytes": 3014,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private source-only exact degree-application cut. Not compiled. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "a456f80e1216ade419ee470ed2a66f05f3dc38649242446b757bae6a487471d6",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/ba14a57e2629/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/TwistGeneration/RegularIdealSubschemeFiniteCore.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.TwistGeneration.AffineRegularQuotientLengthCore",
+    "Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme",
+    "Mathlib.AlgebraicGeometry.Limits",
+    "Mathlib.AlgebraicGeometry.Morphisms.Proper"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/ba14a57e2629/RequestProject/TwistGeneration/RegularIdealSubschemeFiniteCore.lean",
+  "historical_CHECK_sha256": "614167ccc1e9362b441d51d405fb0eb65a57070564d282082732260940895d58",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/ba14a57e2629/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 2.0380491130053997,
+    "receipt_sha256": "2333fcdbd5c3c53a6e3ffb3e4d51e00a937d1a86becf67d163297c13c21e79cc",
+    "job_sha256": "39321b0021ad9bc5aaac022da4f15598bfa0498c303b2cf9ec18d667bab0d295",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/ba14a57e2629/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/TwistGeneration/RegularIdealSubschemeFiniteCore.lean"
+    ],
+    "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source",
+    "environment_sha256": "b45c19c71ffa5ac8b102e6acfc9a733d3aaeac4aece17cabbdd797821d310d8f",
+    "context_provenance": {
+      "original_manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-degree-final-first-manifest.json",
+      "original_manifest_sha256": "8471115582c47f1f2dc96447e2f7d15bbde2f2670f56ee912468bf64f21826db",
+      "original_runner": "<checked-workspace>/rr-actual-construction01/signed-decomposition/check_degree_residue_cut.py",
+      "original_runner_sha256": "7c7af0668652e1d26ab93c6e7d259c5c1738da224749e97cc9a47b4b5bd1cf49",
+      "explanation": "Exact source appears in preserved prior manifest; original runner sets LEAN_PATH to complete_view. This uses the existing view without merge or artifact writes."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.TwistGeneration.AffineRegularQuotientLengthCore",
+        "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/AffineRegularQuotientLengthCore.olean",
+        "sha256": "05b8f768d0e94cb6b19a88deb829a35325674ac7f5748e9050a4e66699b2c450",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "bc6efd616cfda32fbc514d6d7706d305ba3415d25aecb3ab7ade82238d4bdf48"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/AffineRegularQuotientLengthCore.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/AffineRegularQuotientLengthCore.olean.private",
+            "sha256": "37c4048ceef7679872fb4428d0760a92341106dadbff5be3d068a5f37faf723c"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/AffineRegularQuotientLengthCore.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/AffineRegularQuotientLengthCore.olean.server",
+            "sha256": "de47b097b21688bb49b3467cace799a3b039a3811323bbc82a780c45f84292e2"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/AffineRegularQuotientLengthCore.olean"
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.olean",
+        "sha256": "c7d128f59d28c80141a8b8d635b38e17a96ae4a121dd2eb3debe297cb54fa2fc",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-degree-final-first-manifest.json",
+          "manifest_sha256": "8471115582c47f1f2dc96447e2f7d15bbde2f2670f56ee912468bf64f21826db"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.olean.private",
+            "sha256": "f5bfd072a902d0e36a9bec7fb2d08d68c4ac0973614ab3cfdae0d52ced9ed13f"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.olean.server",
+            "sha256": "21f1c6148ab3ff0e378f6ef5ee27849c5c0a2578e372a2368738a572566c9d87"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.olean"
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.Limits",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Limits.olean",
+        "sha256": "9dd8092c1428751b6d557ef79ab3fccafdf84b0a2470a96776078728ba8e6e7e",
+        "owner_evidence": {
+          "kind": "recorded_direct_owner",
+          "in_module": "FaltingsPrimeHorizontalSplit"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Limits.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Limits.olean.private",
+            "sha256": "f898077dcacbaa7da8e2a35f6bee6bbf6be8d6a6903de807fb9f6070ed7354dd"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Limits.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Limits.olean.server",
+            "sha256": "dcfc86e2f36f5e70b881e67a737b875f35757fc5848b8f2411bb9b33b1f7de20"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Limits.olean"
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.Morphisms.Proper",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean",
+        "sha256": "509f4f754ea241f5a86ee0e3f7508ac8f02e837e35056dafb98a52574dfff17d",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-degree-final-first-manifest.json",
+          "manifest_sha256": "8471115582c47f1f2dc96447e2f7d15bbde2f2670f56ee912468bf64f21826db"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.private",
+            "sha256": "ee86fedf5d90b0abb4093bb76bf3e6447c136eb1036d40113f1f91718a3ace27"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.server",
+            "sha256": "81ad385dc0d58ef97abb0c05f622e42b1a6966fbccf22c1a0d3134aa55a77475"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "theorem": 3
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import Mathlib.LinearAlgebra.Finsupp.Defs
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Laurent-coefficient infrastructure for the standard two-chart model of `ℙ¹`

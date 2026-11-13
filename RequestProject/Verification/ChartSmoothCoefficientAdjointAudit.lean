@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ChartSmoothCoefficientAdjoint
+
+#print axioms ArithCoh.Archimedean.exists_chartCompactSmoothExtension
+#print axioms ArithCoh.Archimedean.chartSmoothCoefficient_dbar_formalAdjoint

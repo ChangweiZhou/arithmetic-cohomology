@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreOriginalFirstJetSurjection
+
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalOriginalFirstJet_apply
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalOriginalFirstJet_constant
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalOriginalFirstJet_generator
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalOriginalFirstJet_surjective_of_cartier

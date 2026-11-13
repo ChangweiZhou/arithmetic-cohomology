@@ -1,0 +1,63 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "2ac78b3cef087719fc316aeeb848b74db61a259d9bd4c5909aea79ade080d9c8",
+  "original_receipt_bytes": 3699,
+  "module": "RequestProject.BaseLinear.CechNaturalityActionCompatible",
+  "original_source_sha256": "3712a907fe47b83433b92c2a71a9a6d092b275c1b5d82c8b649f1254811f2138",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:12:48.407601+00:00",
+  "finished_utc": "2026-10-24T00:13:01.716828+00:00",
+  "elapsed_seconds": 13.309,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.Curves.FiniteCech",
+      "artifact_sha256": "594106cc833109940db565ea28921356b740db5e43128aacd78b7d28d6aeb8b1"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.MayerVietorisNaturalityActionCompatible",
+      "artifact_sha256": "2fc6a8095f0e8ce2f0296b5f5b797ad061e452aaec04f39adb18970f286b1583"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.DerivedCategory.TStructure",
+      "artifact_sha256": "6d56cd9ca00d10df80624e916bae24154ae5bd7d199b3228b5e44e422489366f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.BaseLinear.CechNaturalityActionCompatible",
+      "artifact_format": ".server",
+      "sha256": "973138ef807f94d4c506b6a0800a973a422b0a5b3ae514ae59affe32d43c32f8",
+      "bytes": 10024
+    },
+    {
+      "module": "RequestProject.BaseLinear.CechNaturalityActionCompatible",
+      "artifact_format": ".olean",
+      "sha256": "a33d1afc70faf06a1df4f47c88aaa91f99131982ee8efae9a32ea68202f12202",
+      "bytes": 389088
+    },
+    {
+      "module": "RequestProject.BaseLinear.CechNaturalityActionCompatible",
+      "artifact_format": ".private",
+      "sha256": "936a82701cb044e84a39a9ff3e0f9a7047d98a89cd59f67001e5780b5f98d70a",
+      "bytes": 848048
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

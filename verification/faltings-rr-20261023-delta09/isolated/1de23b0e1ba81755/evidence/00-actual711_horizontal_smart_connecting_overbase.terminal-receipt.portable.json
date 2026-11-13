@@ -1,0 +1,114 @@
+{
+  "order": 23,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualSmartTruncationConnecting",
+  "source": "<temporary-check>/faltings-horizontal-smart-connecting-overbase06-uncompiled-20261023/source/FaltingsRRActualSmartTruncationConnecting.lean",
+  "source_sha256": "1de23b0e1ba81755d9f23c55f89dd916e449c8c440fbff66e5f67099cd00cdda",
+  "source_root": "<temporary-check>/faltings-horizontal-smart-connecting-overbase06-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualSmartTruncationConnecting.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualAmbientConnecting",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualAmbientConnecting.olean",
+      "sha256": "a3378795a8abbc53e5c74444b400d8f020719dd8f1ea24b22645873b45f0f722",
+      "source": "<temporary-check>/faltings-horizontal-ambient-comment02-uncompiled-20261023/source/FaltingsRRActualAmbientConnecting.lean",
+      "source_sha256": "af157b536e01e663833177fe89b22858d48397bd18b7af821b20ffa222c1bed2",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual689_horizontal_ambient_connecting_comment/receipt.json",
+      "receipt_sha256": "846e6b065fa058acbd3eba8f0b0082ef58663a04ddc2355cf3f50cb438902526"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.olean",
+      "sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2",
+      "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+      "source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual701_horizontal_insertion_h0_naturality_maps/receipt.json",
+      "receipt_sha256": "968bd7ff788d3b45641a2dfc6c33c1b935e0132cd57c70a065901062ccc398fc"
+    },
+    {
+      "module": "FaltingsRROriginalCommonCechH1Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalCommonCechH1Naturality.olean",
+      "sha256": "cbc45e28bed6648e1a138158abe3dfb64de5905a69e4aa10b4c06229f6b608c9",
+      "source": "<temporary-check>/faltings-common-cech-h1-explicit-naturality02-uncompiled-20261023/source/FaltingsRROriginalCommonCechH1Naturality.lean",
+      "source_sha256": "8286ff1e9ab8de716c686904f825f6c804e5720bd145674143c85215c31846b5",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual284_common_cech_h1_explicit/receipt.json",
+      "receipt_sha256": "757a83f0d7fe549646ee3915506852d8abc0adcd8fd624c6a7c8f7667142d526"
+    }
+  ],
+  "predecessor": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRActualSmartTruncationConnecting.lean",
+  "predecessor_sha256": "01cb04f4e96c7bbc47b861cab240a82a7f176b6bacd6927386dab1d4c715b52d",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting"
+  ],
+  "reason": "Only final 709 conversion: reuse originalArithmeticCurveH0_sections local subst-pS/rfl normalization for the original over-base equivalence, in degrees zero/one; expose the original commonCechTruncationH0 composition. Same maps and Ext classes, no delta theorem or new premise.",
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "audit_source": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source/FaltingsRRHorizontalSmartTruncationConnectingAudit.lean",
+  "audit_source_sha256": "0af7fe73f57767c1331742b1247c20aea44cd01b72d190c9fd2be3b58206f6f6",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/03-PRIMARY_JOB.json",
+  "predecessor_job_sha256": "96716a75a6fbbf5c38601b12b6edf08f55b9c1922d7557a4238c277b4198b2b3",
+  "source_local_resource_overrides": [],
+  "predecessor_source": "<temporary-check>/faltings-horizontal-smart-connecting-paste05-uncompiled-20261023/source/FaltingsRRActualSmartTruncationConnecting.lean",
+  "predecessor_source_sha256": "86cc3da2fe1debd3ea7f2f0cca3b50f93cddf8d88864426df957e5d5365ff012",
+  "existing_pattern_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalArithmeticCurveH0Sections.lean",
+    "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticCurveH0_sections",
+    "local_pattern": "hunder: subst pS; rfl",
+    "accepted_index_records": [],
+    "sha256": "4f07f08c59451b1b0c1e32f75bfac133992e7f9d8a0b33a3cefdbcb65c48da60",
+    "status": "SOURCE_PATTERN_FOUND_NOT_CLAIMED_ACCEPTED_FROM_INDEX"
+  },
+  "accepted_overbase_elimination_pattern": [
+    {
+      "module": "RequestProject.ClosedImmersion.ModuleCohomologyNaturality",
+      "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.lean",
+      "source_sha256": "947d05e2cb931d4fc3d560db67043504eb81ce6e571a9bdb30c37ec8151c100e",
+      "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ModuleCohomologyNaturality.olean",
+      "finished_utc": "2026-10-23T03:12:47.738556+00:00",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library538_vertical_cohomology077/receipt.json",
+      "receipt_sha256": "7f32fe69391265edee2e8b9ee233c28bc98b88f40576cd07ba6fed904105f212",
+      "artifact_sha256": "0ac6c7c072a1d3280d729f318bc55502c7b3f8d9f329bd389d5a90b03d0e1f3f"
+    }
+  ],
+  "accepted_pattern_declaration": "ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv_naturality (subst pS)",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualAmbientConnecting",
+    "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+    "FaltingsRROriginalCommonCechH1Naturality"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualSmartTruncationConnecting.olean",
+    "FaltingsRRActualSmartTruncationConnecting.lean"
+  ],
+  "started_utc": "2026-10-23T19:30:24.270248+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3428108,
+  "elapsed_seconds": 67.006,
+  "finished_utc": "2026-10-23T19:31:31.275970+00:00",
+  "log_sha256": "9f369adb05f6e5a06327c0dc4de910b74abb3d0ca304d39a617ac51c6d72c00b",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualSmartTruncationConnecting.olean",
+      "sha256": "6bab8e2af648bb8c1734cf6e9d56afccddd4cb4ce966775aa5d204b13f4c831f",
+      "bytes": 1289168
+    }
+  ]
+}

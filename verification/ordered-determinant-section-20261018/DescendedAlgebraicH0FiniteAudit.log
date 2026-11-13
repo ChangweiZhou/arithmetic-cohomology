@@ -1,0 +1,17 @@
+@ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_kernel_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne L →
+    Function.Injective ⇑(ArithCoh.Archimedean.complexFibreAlgebraicLineToDbarKernel C σ L hSmooth)
+@ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ),
+  AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+    ∀ (L : C.X.Modules),
+      ArithCoh.RelativeCanonical.LocallyRankOne L →
+        FiniteDimensional ℂ (ArithCoh.Archimedean.ComplexFibreAlgebraicLineSection C σ L)
+'ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_kernel_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.descendedAlgebraicH0_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

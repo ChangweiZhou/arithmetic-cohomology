@@ -1,0 +1,3 @@
+import RequestProject.Archimedean.ComplexFibreSmoothScalarBilinearGreen
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarFaltingsLaplacian_sesquilinear_transpose
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarFaltingsLaplacian_real_bilinear

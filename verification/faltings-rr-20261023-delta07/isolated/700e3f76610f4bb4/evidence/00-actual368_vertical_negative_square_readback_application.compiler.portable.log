@@ -1,0 +1,32 @@
+BEGIN verticalNativeNegativeUnit_squareApplication
+UNIT NEG: cached predecessor for square bound typeHash=808100982
+UNIT NEG: argument begin square
+UNIT NEG: argument elaborated square termHash=3988893261 typeHash=1264687468 typeHead=(some Eq)
+UNIT NEG: argument applied square appHash=1732298209 typeHash=722106619 typeHead=none
+UNIT NEG: returning exact square application with inferred result type
+UNIT NEG: verticalNativeNegativeUnit_squareApplication declaration boundary reached
+AUDIT COMPLETE FaltingsRRVerticalNativeNegativeUnitSquareApplication
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_squareApplication : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [AlgebraicGeometry.IsIntegral C.X]
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (σ : K →+* ℂ)
+  (W : C.X.Opens) (g : ↑Γ(immersionIdealSheaf (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝ C p hp), W)),
+  (ConcreteCategory.hom
+        (Scheme.Modules.Hom.app (ArithCoh.Faltings.RiemannRochConstruction.vNegativeUnit✝ C p hp σ).hom
+          (complexFibreι C σ ⁻¹ᵁ W)))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            ((Scheme.Modules.pullbackPushforwardAdjunction (complexFibreι C σ)).unit.app
+              (ArithCoh.Faltings.RiemannRochConstruction.vNegative✝ C p))
+            W))
+        ((ConcreteCategory.hom
+            (Scheme.Modules.Hom.app (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedIdealIso C p hp).hom
+              W))
+          g)) =
+    (ConcreteCategory.hom (Scheme.Hom.app (complexFibreι C σ) W))
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            (immersionIdealInclusion (ArithCoh.Faltings.RiemannRochConstruction.vImmersion✝¹ C p hp)) W))
+        g)
+_private.FaltingsRRVerticalNativeNegativeUnitSquareApplication.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_squareApplication: [propext,
+ Quot.sound,
+ Classical.choice]

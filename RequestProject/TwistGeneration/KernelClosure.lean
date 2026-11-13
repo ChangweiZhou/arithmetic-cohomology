@@ -6,6 +6,8 @@ public import RequestProject.TwistGeneration.KernelFinitePresentationCore
 public import RequestProject.TwistGeneration.AffineFiniteSections
 public import RequestProject.TwistGeneration.RestrictionKernels
 public import Mathlib.AlgebraicGeometry.Noetherian
+public import RequestProject.TwistGeneration.AffineFiniteSectionsCore
+public import RequestProject.TwistGeneration.CoherentRestrictionCore
 
 /-! Actual kernels of coherent module sheaves, proved from their affine module kernels. -/
 @[expose] public section

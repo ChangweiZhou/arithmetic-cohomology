@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentActualOpenLineFrame
+
+-- Unexecuted #print axioms source probe; not a Lean/kernel/CI receipt.
+#print axioms ArithCoh.Faltings.Calculus.originalAffinePrincipalLocalization_descentLineFrame
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_originalBasicOpenIdealLineFrame
+#print axioms ArithCoh.Faltings.Calculus.originalRegularModel_componentIdeal_existsActualOpenLineFrame

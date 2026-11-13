@@ -1,0 +1,135 @@
+{
+  "schema": "faltings-comment-only-successor-with-exact-original-evidence-v1",
+  "module": "FaltingsRRActualNumericalInfinity",
+  "primary_source_path": "verification/faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/FaltingsRRActualNumericalInfinity.lean",
+  "primary_source_sha256": "71349350f75a20bb3c24266a2fbb8d7b51bdf3fd06c4208a465a30ff9a68155c",
+  "primary_source_bytes": 8811,
+  "source_bytes_unchanged": false,
+  "historical_comments_preserved": false,
+  "historical_comments_rule": "Only obsolete compilation/status phrases were deleted with explicit user authorization. All mathematical-scope comments remain. Compiled original bytes are retained locally and reconstructible from the published successor plus the reverse exact diff when changed.",
+  "acceptance_scope": "Complete numerical weighted infinite-place increment on the actual constructed Green norm family and original Haar chi: v.mult * t * (deg D + 1 - g), under the exact source hypotheses. Canonical-degree/quadratic conversion is not included or accepted.",
+  "work_kind": "checked_faltings_application",
+  "whole_source_check": {
+    "evidence_role": "terminal_whole_source_execution_receipt",
+    "compiled_source_role": "primary_source",
+    "receipt_source_sha256": "7d29ec52dcdc43b4419243d325138f949caf44acbeb298a41abac7a450d69be5",
+    "status": "ACCEPTED_SOURCE",
+    "exit_code": 0,
+    "elapsed_seconds": 56.288,
+    "finished_utc": "2026-10-22T16:34:25.406527+00:00",
+    "receipt_path": "verification/faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/evidence/terminal-receipt.portable.json",
+    "raw_receipt_sha256": "f27497353d38587edcd0f0eb153faf7a7f969e84a8733e5e8a40c04ebac29dcd",
+    "published_portable_receipt_sha256": "f08e3f4159ab81440cfc7cc0d4d7bf65b129df6e937f66d82755f409a775a5b8",
+    "compiler_log_path": "verification/faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/evidence/compiler.portable.log",
+    "raw_compiler_log_sha256": "bac10b73b0b7053c821421596304d90817c0ae9d7e8251cc822fc9f346947f13",
+    "published_portable_compiler_log_sha256": "bac10b73b0b7053c821421596304d90817c0ae9d7e8251cc822fc9f346947f13",
+    "artifacts_recorded_not_uploaded": [
+      {
+        "sha256": "a9e372c340a632ad9ddb1d6b2ede362be951efcd8cdde083729b0cbbe1a72f25",
+        "bytes": 451440,
+        "current_artifact_matches": true
+      }
+    ],
+    "import_artifact_bindings": [
+      {
+        "module": "FaltingsRRActualFiniteSignedNorm",
+        "sha256": "545a05fdf9255c8c5a2b9295f0fdb17eccee74c18c9362439fe50a81cfe916fb"
+      },
+      {
+        "module": "FaltingsActualNativeInfinityHaar",
+        "sha256": "4c72d31a87ed666fde57fef4f1d38ad3852db4df413761afaa34d314bd325d1d"
+      },
+      {
+        "module": "Mathlib.Tactic.Ring",
+        "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+      }
+    ],
+    "compiled_original_source_sha256": "7d29ec52dcdc43b4419243d325138f949caf44acbeb298a41abac7a450d69be5",
+    "compiled_original_source_matches_receipt": true,
+    "published_successor_source_path": "verification/faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/FaltingsRRActualNumericalInfinity.lean",
+    "published_successor_source_sha256": "71349350f75a20bb3c24266a2fbb8d7b51bdf3fd06c4208a465a30ff9a68155c",
+    "published_successor_source_matches_receipt": false,
+    "receipt_scope_rule": "Exit-zero acceptance belongs to compiled_original_source_sha256. A comment-cleaned successor is not falsely presented as that exact compiled hash."
+  },
+  "portability_transform": "Public receipt/log/spec copies retain their historical internal-path-prefix normalization. The compiled original source was not transformed by that evidence-portability step. Any later published comment-only cleanup is described separately in comment_only_cleanup; changed successor bytes are not recompiled.",
+  "named_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenLambdaNorm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_infinite_increment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "audit_scope": "Only the declarations printed in this exact complete source execution; not a blanket imported-library audit.",
+  "separate_named_audit_sources": [],
+  "source_token_scan": "No active sorry/admit/sorryAx or custom axiom declaration outside comments and strings.",
+  "historical_job_role": "Referenced job/repair/selection inputs are pre-execution provenance, never success receipts.",
+  "overall_target_field_rule": "Receipt target actualFaltingsRiemannRoch names the intended overall target, not acceptance of that endpoint.",
+  "scope_reason": "Complete weighted numerical infinity increment on the actual finite signed norm family and original Haar chi. Seven declarations unchanged from frozen WholeInfinity first section; named audits appended; no supplied ν_D, isometry, recurrence, or canonical degree assumption.",
+  "not_claimed": [
+    "quadratic canonical-degree conversion",
+    "full horizontal geometric increment",
+    "full vertical geometric increment",
+    "all-three quadratic geometric increments",
+    "final actualFaltingsRiemannRoch acceptance",
+    "joint build of archived snapshots"
+  ],
+  "compiled_original_source_sha256": "7d29ec52dcdc43b4419243d325138f949caf44acbeb298a41abac7a450d69be5",
+  "mathematical_scope_comments_preserved": true,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "validation": "The terminal receipts certify the exact compiled-original SHA, not a changed published SHA. Where comment cleanup applies, the successor has not been compiled; exact non-comment lexical equivalence and a reversible comment-only diff are verified. Mathematical scope is unchanged.",
+  "comment_only_cleanup": {
+    "compiled_original_source_sha256": "7d29ec52dcdc43b4419243d325138f949caf44acbeb298a41abac7a450d69be5",
+    "published_source_sha256": "71349350f75a20bb3c24266a2fbb8d7b51bdf3fd06c4208a465a30ff9a68155c",
+    "compiled_original_source_bytes": 8837,
+    "published_source_bytes": 8811,
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "proof_code_or_theorem_tokens_changed": false,
+    "obsolete_status_comment_passages_removed": 1,
+    "diff_path": "verification/faltings-rr-20261022-addendum-clean05/isolated/7d29ec52dcdc43b4/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "diff_sha256": "734b270c1441b88a02571543ec08583632c6ca7f9cea7548fd0ac0d2d74f4a77",
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "method": "Lean-aware nested block/line comment partition with strings, character literals, raw strings and quoted identifiers protected. The full non-comment segment list and comment-replaced code byte stream are identical; therefore every non-comment Lean token and its whitespace context is identical. This is a lexical certificate, not a compiler run.",
+      "compiled_original_code_stream_sha256": "8d37cf0e16c6ae4e84070d22540ab33247415322244b7bc16becc519e282eb59",
+      "published_code_stream_sha256": "8d37cf0e16c6ae4e84070d22540ab33247415322244b7bc16becc519e282eb59",
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "comment_count_before": 6,
+      "comment_count_after": 6
+    },
+    "removed_statuses_only": true,
+    "mathematical_scope_comments_preserved": true,
+    "changes": [
+      {
+        "original_line": 5,
+        "original_comment_sha256": "374629433fa88a487cb74a7b96d0107ed3ac2682e91c6e6125c259274a5bf982",
+        "cleaned_comment_sha256": "e09b42204e592d5854bc602aeeb05277aaa444a27d18836b4e6e0cc2294a5c20",
+        "deletion_only": true
+      }
+    ],
+    "compiled_original_preserved_locally": true,
+    "exact_compiled_original_reconstructible_by_reversing_diff": true
+  },
+  "original_frozen_check_sha256": "d67e4f2002c27cc0ece8e53a66e3a02b4623427a93ad7ddfef3e03ce299f5714",
+  "no_new_compiler_run_performed": true
+}

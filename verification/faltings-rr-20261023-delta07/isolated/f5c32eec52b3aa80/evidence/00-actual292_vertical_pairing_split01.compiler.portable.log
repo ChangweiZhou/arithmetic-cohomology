@@ -1,0 +1,24 @@
+BEGIN verticalNativeGeneratorPairing_native
+BODY COMPLETE verticalNativeGeneratorPairing_native
+AUDIT COMPLETE FaltingsRRVerticalNativeGeneratorPairingCoordinates
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (x : ↥C.X) (W : C.X.Opens)
+  (hWN : W ≤ (ArithCoh.Faltings.RiemannRochConstruction.cNative✝ C hregular hdim p hp N hN).U x),
+  let c := ArithCoh.Faltings.RiemannRochConstruction.cNative✝¹ C hregular hdim p hp N hN;
+  have g := ((c.B x).e W hWN).symm 1;
+  have q := (chartSections (cocycleInv c.cocG) x hWN).symm 1;
+  (((inverseLineSectionPairing c.U c.B ⋯).app W) g)
+      ((ConcreteCategory.hom
+          (Scheme.Modules.Hom.app
+            (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeSameFrameInverseIso C hregular hdim p hp N hN).hom
+            W))
+        q) =
+    1
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativeGeneratorPairing_native: [propext, Quot.sound, Classical.choice]

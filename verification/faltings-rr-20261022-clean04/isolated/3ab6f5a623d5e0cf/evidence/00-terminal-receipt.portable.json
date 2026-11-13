@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.Faltings.Calculus.ArakelovPrincipalProductFormula",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.lean",
+  "source_sha256": "3ab6f5a623d5e0cfb09c6a713deac69f37db2ed1e2c250824bed44eb02e36b59",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.olean",
+  "imports": [
+    {
+      "module": "Mathlib.NumberTheory.NumberField.ProductFormula",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/NumberTheory/NumberField/ProductFormula.olean",
+      "sha256": "c9034525059c54578abe057ea7b06c838c7367ec58ee25e9a4fc94bb740c4218"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean",
+      "sha256": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRActualHorizontalIntegerHead -> FaltingsRRActualHorizontalFullInsertion -> RequestProject.Faltings.Calculus.ArakelovFractionalLineDegree -> RequestProject.Faltings.Calculus.ArakelovPrincipalProductFormula",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.olean",
+    "RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:43:28.268660+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.16,
+  "finished_utc": "2026-10-22T15:43:30.428768+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.olean.private",
+      "sha256": "3cb9c3b314564feef592de745f826a49f9c217857fa2da6322a9b71d345d51c6",
+      "bytes": 16920
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.olean.server",
+      "sha256": "62594f5d2aeaf563e800af1e7e30fb229922d1d7f8fa8269c0346fd6a217d4e6",
+      "bytes": 5776
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovPrincipalProductFormula.olean",
+      "sha256": "b26eaf91b7296628c53bebccd8b1ab07d8fe83c4e8bb4fc539d5b310d5f0d34c",
+      "bytes": 56376
+    }
+  ]
+}

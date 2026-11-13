@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibrePrincipalCartierNorm
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierPoint_range
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierFrameNorm
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCartierFrameNorm_equation_independent

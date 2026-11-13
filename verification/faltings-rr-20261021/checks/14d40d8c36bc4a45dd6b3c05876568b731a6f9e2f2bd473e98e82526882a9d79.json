@@ -1,0 +1,48 @@
+{
+  "module": "RequestProject.Faltings.OriginalSupportedQuotientFlagJacobian",
+  "source_sha256": "14d40d8c36bc4a45dd6b3c05876568b731a6f9e2f2bd473e98e82526882a9d79",
+  "publication_path": "verification/faltings-rr-20261021/isolated/14d40d8c36bc/RequestProject/Faltings/OriginalSupportedQuotientFlagJacobian.lean",
+  "source_bytes": 3798,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "e33ca24aefdb2180d108d15e7bc4cd9f48b736f4a00fc2e8a3a7807bce8c1fde",
+    "original_log_sha256": "b9243726f83d53cd82a85877146661e43682c947c36702822d12248fabe7c3c0",
+    "portable_log": "verification/faltings-rr-20261021/logs/b9243726f83d53cd82a85877146661e43682c947c36702822d12248fabe7c3c0.log",
+    "portable_log_sha256": "b9243726f83d53cd82a85877146661e43682c947c36702822d12248fabe7c3c0",
+    "compiler_source_argument": "RequestProject/Faltings/OriginalSupportedQuotientFlagJacobian.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlagMatrix_det",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 17
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlag_matrix_jacobian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 20
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "checked complete source unit",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: RequestProject.Faltings.OriginalSupportedQuotientFlagMixedRow",
+  "imports": [
+    "RequestProject.Faltings.OriginalSupportedQuotientFlagMixedRow"
+  ],
+  "joint_final_RR_checked": false
+}

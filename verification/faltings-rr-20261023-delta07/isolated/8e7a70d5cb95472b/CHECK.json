@@ -1,0 +1,118 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRVerticalFixedPositiveHead",
+  "source_role": "primary",
+  "primary_source_path": "verification/faltings-rr-20261023-delta07/isolated/8e7a70d5cb95472b/FaltingsRRVerticalFixedPositiveHead.lean",
+  "primary_source_sha256": "026838b12ebbc3aac73a1d0d22cfd49194ba01908c1c42f87dcd3211c9b718a4",
+  "compiled_original_source_sha256": "8e7a70d5cb95472b93b389582f7e1ddfabb9a146a4ef6e6761f8213be3347108",
+  "source_bytes": 9138,
+  "compiled_original_source_bytes": 9164,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "selected_checked_owner_at_cutoff_individual_build_only",
+  "work_kind": "checked_faltings_application_or_explicit_proved_prefix",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "Exact444 only: use already accepted pullnorm packet homogeneity for actual determinant iso, not generic map_smul search. Bind exact443 norm-native equality and apply existing abstract mapEquality_compose to original Haar chi function/transport equality, then same scalar subtraction. No concrete Haar target rewrite or new assumptions.",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "primary",
+      "receipt_id": "actual446_fixed_positive_chi_paste",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T08:34:33.962945+00:00",
+      "finished_utc": "2026-10-23T08:36:39.769741+00:00",
+      "elapsed_seconds": 125.807,
+      "verified_source_path": "verification/faltings-rr-20261023-delta07/isolated/8e7a70d5cb95472b/FaltingsRRVerticalFixedPositiveHead.lean",
+      "verified_source_sha256": "8e7a70d5cb95472b93b389582f7e1ddfabb9a146a4ef6e6761f8213be3347108",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "026838b12ebbc3aac73a1d0d22cfd49194ba01908c1c42f87dcd3211c9b718a4",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta07/isolated/8e7a70d5cb95472b/evidence/00-actual446_fixed_positive_chi_paste.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "f91f4ab15d84afc60f066bc1a4386d88757aa3e94bca1961d68351371b984e69",
+      "portable_receipt_sha256": "0854bddb387757b5a0078e285250c46a21a6211ef966ce117cb61b1140bf6c78",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta07/isolated/8e7a70d5cb95472b/evidence/00-actual446_fixed_positive_chi_paste.compiler.portable.log",
+      "raw_compiler_log_sha256": "1d1c2eead0189ce218a6e9a32feb1a8d48e426e13506eeea6bd60ea2c9402f00",
+      "portable_compiler_log_sha256": "1d1c2eead0189ce218a6e9a32feb1a8d48e426e13506eeea6bd60ea2c9402f00",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "c6420b513a5bbabb6024aebb79a13779c902c809b49735ef7dc559af42190aa8",
+          "bytes": 1612376
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRRVerticalFixedPositiveNormNative",
+          "artifact_sha256": "e1e90c439e97d6bd3add73d68628ca76dc950d05597aaa244fa85691a0f6ca2f",
+          "source_sha256": "fd4daea45349e0b75da4079eeaa666bd6ec23b9c55221c0e572704abfb24f552",
+          "receipt_id": "actual443_fixed_positive_norm_native_abstract",
+          "binding": "CURRENT_ACCEPTED_EXACT443_RECEIPT"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance."
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta07/isolated/8e7a70d5cb95472b/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "0dece99d27d4f505432b27210d2d022db6b521f6c17771e0d86072cf0744e32f",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": null,
+  "separate_named_audit_sources": [
+    "2826d927434abbce347a098b2b8f33cf8cc71b88f7c615374b18425814d64883"
+  ],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta07/isolated/8e7a70d5cb95472b/FaltingsRRVerticalFixedPositiveHead.lean",
+    "compiled_original_source_sha256": "8e7a70d5cb95472b93b389582f7e1ddfabb9a146a4ef6e6761f8213be3347108",
+    "published_source_sha256": "026838b12ebbc3aac73a1d0d22cfd49194ba01908c1c42f87dcd3211c9b718a4",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta07/isolated/8e7a70d5cb95472b/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "42f3b275a93dc738000ea2eb43bb43f0031e7dda6ab625867a3e27ed1bb117e6",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "bd4ea2a5de3710757b0d22594afe706b0528ace47858e36a451c9279bb990f8f",
+      "published_code_stream_sha256": "bd4ea2a5de3710757b0d22594afe706b0528ace47858e36a451c9279bb990f8f",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 3,
+        "before_comment_sha256": "dbb7b3d2e62a87fee6da7d2cd292606f3e59e993027302b57c6b9690e12604e5",
+        "after_comment_sha256": "f98776a629970fe5941be5a55e102d2b0526269cb3540b3f4f18d2a9f212fab2",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. The native positive row is read on its exact\nfixed arithmetic tensor carrier. This is one signed-factor head, not yet the\nwhole integer-power/associator recursion and not a canonical intersection\ncorrection. No norm on a nonzero divisor is supplied. -/",
+        "after_comment": "/-! The native positive row is read on its exact\nfixed arithmetic tensor carrier. This is one signed-factor head, not yet the\nwhole integer-power/associator recursion and not a canonical intersection\ncorrection. No norm on a nonzero divisor is supplied. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ]
+}

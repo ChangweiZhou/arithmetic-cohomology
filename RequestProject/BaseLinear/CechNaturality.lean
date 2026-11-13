@@ -4,6 +4,7 @@ public import RequestProject.Curves.FiniteCech
 public import RequestProject.BaseLinear.CechNaturalityCore
 public import RequestProject.SheafCohomology.MayerVietorisNaturality
 public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+public import RequestProject.BaseLinear.ExtClassNaturalityCore
 
 /-!
 # Round 4D: naturality of the Čech-to-sheaf comparison in the sheaf

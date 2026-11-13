@@ -1,0 +1,6 @@
+RequestProject/Archimedean/ThetaFamily/LocalAbelSubdivisionTelescoping.lean:58:6: error: Type mismatch
+  Fin.sum_univ_eq_sum_range ?m.468 ?m.469
+has type
+  ∑ i, ?m.468 ↑i = ∑ i ∈ Finset.range ?m.469, ?m.468 i
+but is expected to have type
+  ∑ k, (F (↑k + 1) - F ↑k) = ∑ k ∈ Finset.range S.length, (F (k + 1) - F k)

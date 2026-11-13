@@ -1,0 +1,74 @@
+{
+  "module": "RequestProject.PNSerreDuality.S3BCycleCorrection",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/S3BCycleCorrection.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "a6e877f1f66a234c15c34b4c50e4a4d4688b2676fbc55dd945490d610e4fa508",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BColumns",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BColumns.olean",
+      "sha256": "47c0be9beb36d90f954f2397feb1b2d6593f95eb3bf925f5f57310b89d869811"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BCochainRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCochainRows.olean",
+      "sha256": "45f9e549b9cb1dae12ad43f4b9106b78cc890a91c384f791effcc8bacec50edb"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean",
+      "sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.HomotopyCategory.Acyclic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/HomotopyCategory/Acyclic.olean",
+      "sha256": "1d2cba92d35d0e486a8784bd2303e244b38cf4a0a1141572b5405b58683b1d8f"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary original S3B final-consumer closure: three actual duplicate owners reused; eleven dependent bodies unchanged. AffineQuasicoherent explicitly fixes existing Prop instance, not a new hypothesis. Final original consumer must accept.",
+  "queue_manifest": "<temporary-check>/faltings-arithmetics3b-minimal-owner-cut01-uncompiled-20261022/RECOMPILE_JOBS.json",
+  "queue_manifest_sha256": "269c945fd737eebd9b650f42bfbab6fc206912cad619bb3771c41e7838eba983",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+    "RequestProject/PNSerreDuality/S3BCycleCorrection.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:31:17.401493+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 18.817,
+  "finished_utc": "2026-10-22T22:31:36.218829+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean.private",
+      "sha256": "b4b801c746899dd224d8a7e538ff77eb5d2eb6a88b7218c626fe9193d209bc21",
+      "bytes": 912160
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean.server",
+      "sha256": "ebd05de132dbb807a5f25883808ceb67af4b06c028540527710cb94022fe5c1c",
+      "bytes": 8104
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BCycleCorrection.olean",
+      "sha256": "c504798927f644abdad43a3fd1e4b68fb66d6257c11dedbdb40c90fa876f1c97",
+      "bytes": 306560
+    }
+  ]
+}

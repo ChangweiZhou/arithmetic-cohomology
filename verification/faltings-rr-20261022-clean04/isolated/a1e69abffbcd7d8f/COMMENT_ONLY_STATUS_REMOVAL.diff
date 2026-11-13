@@ -1,0 +1,72 @@
+--- compiled-original/FaltingsOriginalDeltaSquare.lean
++++ comment-cleaned/FaltingsOriginalDeltaSquare.lean
+@@ -9,11 +9,11 @@
+ import FaltingsDirectSingleApply
+ import RequestProject.TwistGeneration.KernelLinearSequencesCore
+ 
+-/-! SOURCE-ONLY complete original delta square. The original arithmetic
++/-! complete original delta square. The original arithmetic
+ representative, accepted receiving rectangle, original H1 readback, and quotient
+ H0 readback are composed below. The final theorem has no supplied receiving
+ square or closedness premise and assumes no global kappa isomorphism.
+-This complete draft is not yet a checked Lean proof. -/
++-/
+ noncomputable section
+ set_option autoImplicit false
+ set_option maxRecDepth 2000
+@@ -344,11 +344,11 @@
+   subst c
+   exact cechClass_toCoch O hcov m g hc hdc
+ 
+-/- Source-only declaration split of the original H1 left readback.
++/- declaration split of the original H1 left readback.
+    No map, scalar-extension instance, representative or public premise changes.
+    The three intermediate equalities are the corresponding portions of the
+    original proof, placed at separate declaration boundaries instead of one.
+-   This replacement fragment has not been compiled or tested. -/
++-/
+ 
+ /-- The exact scalar-extended original cycle has the original positive
+ cochain. This is the cochain portion of the retained H1 readback. -/
+@@ -702,16 +702,16 @@
+ 
+ variable (E : RelEffCartierDivisor C.f)
+ 
+-/- Source-only application fragment. The actual original direct coefficient,
++/- application fragment. The actual original direct coefficient,
+ quotient map and section module are retained. This only normalizes the two
+ existing empty-open/top equalities needed by the final original delta call. -/
+ 
+-/- Source-only validation repair. Not compiled or tested. Replaces the three
++/- validation repair. Replaces the three
+ original H0 declarations (original source lines 561–728) without changing
+ the canonical section, augmentation, closed-embedding map, or quotient H0 map. -/
+ 
+-/- Source-only local factoring of the exact Unit_top calculation.
+-No compiler or tests run. The actual Unit_top statement is unchanged.
++/- local factoring of the exact Unit_top calculation.
++The actual Unit_top statement is unchanged.
+ The declaration-level heartbeat diagnostic did not identify a subexpression;
+ this factoring only avoids repeating arithmetic coefficients in the calculation. -/
+ 
+@@ -858,7 +858,7 @@
+   change y = F.map (𝟙 (op ⊤)) y
+   exact (CategoryTheory.congr_fun (F.map_id (op ⊤)) y).symm
+ 
+-/- Source-only final H0 consumer on the SAME canonical quotient augmentation.
++/- final H0 consumer on the SAME canonical quotient augmentation.
+ Its imports must be the accepted original direct-row, quotient-section and
+ closed-H0 section readbacks. No equality is supplied as a compatibility premise. -/
+ local macro "originalClosedQuotientH0Sections%" : term =>
+@@ -880,9 +880,9 @@
+     (e.hom_inv_id_assoc ((ArithCoh.CechRes.sec U G).symm s))).trans
+       ((ArithCoh.CechRes.sec U G).apply_symm_apply s)
+ 
+-/- Source-only exact module H0 receivers, before any arithmetic coefficient
++/- exact module H0 receivers, before any arithmetic coefficient
+ substitution. Insert after arithmeticOriginalReceivingH0_sectionCancel.
+-No compiler or tests run; no acceptance claim. -/
++-/
+ 
+ /-- The existing mk₀-to-section readback under the same top-open equality. -/
+ private theorem arithmeticOriginalReceivingH0_mkSection

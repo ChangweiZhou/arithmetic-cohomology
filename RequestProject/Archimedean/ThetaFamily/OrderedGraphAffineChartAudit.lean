@@ -1,0 +1,142 @@
+import RequestProject.Archimedean.ThetaFamily.OrderedGraphAffineChart
+
+/-! Complete public types and axiom reports for the actual ordered affine chart.
+Small scalar/map definitions are printed to retain their original scheme origins.
+The long neighborhood-choice and cartesian proof bodies are not requested. -/
+
+set_option pp.explicit false
+set_option pp.universes false
+set_option pp.fullNames true
+set_option pp.funBinderTypes true
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.chooseData
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.chooseData
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveSectionAlgebra
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveSectionAlgebra
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgebra
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgebra
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curve_mem
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curve_mem
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction_ι
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction_ι
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap_scalar
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap_scalar
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_fromSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_fromSpec
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_eq_restriction
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_eq_restriction
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure_fromSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure_fromSpec
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure_fromSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure_fromSpec
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_over
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_over
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_isOpenImmersion
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_isOpenImmersion
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_first
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_first
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_projection
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_projection
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_first
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_first
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_projection
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_projection
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_eq_graphOver
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_eq_graphOver
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_isClosedImmersion
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_isClosedImmersion
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_toOrderedGraph
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_toOrderedGraph
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_orderedGraph_isPullback
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_orderedGraph_isPullback
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom_eq_appTop
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom_eq_appTop
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSpec_fromSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSpec_fromSpec
+
+#check @ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.pointEvaluationSpec_fromSpec
+#print axioms ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.pointEvaluationSpec_fromSpec
+
+-- Actual geometric neighborhood fields.
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data
+
+-- Literal scalar actions, section maps, parameter evaluation and tensor chart.
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveSectionAlgebra
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgebra
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen
+#print ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom
+#print ArithCoh.Archimedean.affineSectionScalarMap
+#print ArithCoh.Archimedean.affineSectionAlgebra
+#print ArithCoh.Archimedean.affinePointSectionHom
+#print ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint
+#print ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient

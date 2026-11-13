@@ -1,0 +1,79 @@
+{
+  "module": "RequestProject.PNSerreDuality.S3BAffineDualRow",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/S3BAffineDualRow.lean",
+  "source_sha256": "f537191e16a25376efb96490049392555f041efe8c1c0fcaeb49bbefebf65aca",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineDualRow.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineProjectiveResolution",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineProjectiveResolution.olean",
+      "sha256": "5fdb6186a4e71b1da881d37ea4349eaff34b16e14aef25cd85f17ca3763657a0"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.TwistSumSectionTranspose",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/TwistSumSectionTranspose.olean",
+      "sha256": "87c01f48287362e38329869d639d12776998f6d780105058212e1de88a3c40e3"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BLocalTrace",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BLocalTrace.olean",
+      "sha256": "dc32cf87a8b7ef6bc16f7fd9d054b480dc97eaf6bf51fbee206ccaad8587e604"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.Canonical",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/Canonical.olean",
+      "sha256": "ac7c26bf71b5645487407a7269289c4849512290dc317b7ba0e025e6f30f8890"
+    },
+    {
+      "module": "RequestProject.SerreLambda.AffineResolutionExt",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineResolutionExt.olean",
+      "sha256": "bb22fd03a825dc8b7463e4180eae363ec38aa016d4529c67f2a6f59025ea726c"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineDualRow.olean",
+    "RequestProject/PNSerreDuality/S3BAffineDualRow.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T22:46:29.289951+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 16.105,
+  "finished_utc": "2026-10-22T22:46:45.395546+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineDualRow.olean.private",
+      "sha256": "59f8deb3bc30e7d16494b0f41306bc21802a4a527306ff3311959da9f32e0476",
+      "bytes": 115448
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineDualRow.olean.server",
+      "sha256": "36d5a62784d27d2d0f09e070513fa5a0cfb16209a8dde56aff15f71b991724cf",
+      "bytes": 7880
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineDualRow.olean",
+      "sha256": "29a5a6c908d0e737735ad53900c4c0e0258bae59c101281de1be48076417b88e",
+      "bytes": 272136
+    }
+  ]
+}

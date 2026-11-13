@@ -1,0 +1,42 @@
+def ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        (L : C.X.Modules) →
+          (hL : LocallyRankOne L) →
+            ArithCoh.TwoTermHom
+              (ArithCoh.DRR.dualD (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d)
+              (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel C L hL).d :=
+fun {K} [Field K] [NumberField K] C L hL => ⋯.choose
+'ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_isQuasiIso : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L),
+  ArithCoh.IsQuasiIso (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse C L hL) :=
+fun {K} [Field K] [NumberField K] C L hL =>
+  ArithCoh.isQuasiIso_of_comp_homotopy
+    (ArithCoh.isQuasiIso_id
+      (ArithCoh.DRR.dualD (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))
+    (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermComparison_isQuasiIso C L hL)
+    (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse C L hL)
+    (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_homotopy C L hL)
+'ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_isQuasiIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_independent : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) (L : C.X.Modules) (hL : LocallyRankOne L)
+  (u :
+    ArithCoh.TwoTermHom
+      (ArithCoh.DRR.dualD (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d)
+      (ArithCoh.SerreLambda.arithmeticSerreTargetFiniteModel C L hL).d)
+  (H :
+    ArithCoh.TwoTermHomotopy ((ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermComparison C L hL).comp u)
+      (ArithCoh.TwoTermHom.id
+        (ArithCoh.DRR.dualD (ArithCoh.SerreLambda.commonCechFiniteModel C.toProjectiveFlatRelativeCurve L hL).d))),
+  Nonempty (ArithCoh.TwoTermHomotopy u (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse C L hL)) :=
+fun {K} [Field K] [NumberField K] C L hL u H =>
+  ArithCoh.homotopy_of_comp_homotopy (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermComparison_isQuasiIso C L hL) u
+    (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse C L hL)
+    (H.trans (ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_homotopy C L hL).symm)
+'ArithCoh.SerreLambda.arithmeticS3BSerreTwoTermInverse_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

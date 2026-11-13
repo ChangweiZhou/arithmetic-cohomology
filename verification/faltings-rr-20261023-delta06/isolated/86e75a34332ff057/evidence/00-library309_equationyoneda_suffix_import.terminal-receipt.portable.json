@@ -1,0 +1,84 @@
+{
+  "module": "RequestProject.SerreLambda.EquationYonedaBaseChange",
+  "source": "<temporary-check>/faltings-equationyoneda-allcodim-import01-uncompiled-20261022/source/RequestProject/SerreLambda/EquationYonedaBaseChange.lean",
+  "source_sha256": "86e75a34332ff0573d0bc7e782905e500cdf69b438223060ac5a041efbb3fcc9",
+  "source_root": "<temporary-check>/faltings-equationyoneda-allcodim-import01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-equationyoneda-allcodim-import01-uncompiled-20261022/environment.json",
+  "environment_sha256": "c2bcd1ae17689858bba4ccf8c3cec279f88472fe6e75d3dad6082e7688d4954b",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.EquationYonedaNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaNaturality.olean",
+      "sha256": "9cc9ecc9d040e30647900c3e5249e29a79b6f8db687e7154fddfa02f276f92a6",
+      "bytes": 236760
+    },
+    {
+      "module": "RequestProject.SerreLambda.ExtEquationLocalizationTop",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtEquationLocalizationTop.olean",
+      "sha256": "2910b2d1a031b6f8511e9f24043788dcff1c69701455fe3dd4ed2f5054a89b9d",
+      "bytes": 109568
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensions",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensions.olean",
+      "sha256": "8bb56edab23dc767f4dece156e45b21185ebfe5eb27510e062b0cdc4bcec621d",
+      "bytes": 135232
+    },
+    {
+      "module": "RequestProject.SerreLambda.RegularSequenceAllCodimensionsContinuation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/RegularSequenceAllCodimensionsContinuation.olean",
+      "sha256": "8f43af081c9e96141dd328c2757537cad7f5f5b9a56dd3acf904c022063f079a",
+      "bytes": 119792
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.DerivedCategory.Ext.Map",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.olean",
+      "sha256": "cf2f8aa9a1c4931d3683f10d730d4de7dff29bbb0c5a2344385d0775589be10e",
+      "bytes": 208232
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Retry pinned S3B106 with the already accepted exact all-codimension suffix owner; one public import only, all original declaration bodies unchanged.",
+  "status": "ACCEPTED_SOURCE",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaBaseChange.olean",
+  "prepared_job": "<temporary-check>/faltings-equationyoneda-allcodim-import01-uncompiled-20261022/CENTRAL_JOB.json",
+  "prepared_job_sha256": "dfad25101d0fc9f5e8490d39c7d1af4246f1705e56437937bac46d60c0a87a7e",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaBaseChange.olean",
+    "RequestProject/SerreLambda/EquationYonedaBaseChange.lean"
+  ],
+  "started_utc": "2026-10-22T23:25:58.783901+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.529,
+  "finished_utc": "2026-10-22T23:26:05.312960+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaBaseChange.olean.private",
+      "sha256": "fa79d6f50848578835d478216f95a9a34e7cc35e149de7bbb5921ac15b3be616",
+      "bytes": 419712
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaBaseChange.olean.server",
+      "sha256": "9ec381b161294525b219c1d3c3d1c74e33c43b1ec9727e18c5328e64b2087fa9",
+      "bytes": 8008
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/EquationYonedaBaseChange.olean",
+      "sha256": "15f79e768cd9d9437196fff1026ab0a818dde629b48bbc87b1fcfa34913c824c",
+      "bytes": 162760
+    }
+  ]
+}

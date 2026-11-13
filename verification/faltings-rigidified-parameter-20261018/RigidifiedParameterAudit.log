@@ -1,0 +1,207 @@
+'ArithCoh.Archimedean.ThetaFamily.originalPullbackUnitIso_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.RigidifiedIso.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.RigidifiedIso.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.RigidifiedIso.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.normalizedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.sectionPullbackSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackRigidifiedLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackRigidifiedIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.parameterSection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.parameterSection_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.parameterSection_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.normalizedParameterPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackComposition_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackComposition_id_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackComposition_id_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackCongr_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackComposition_congr_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackComposition_congr_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackComposition_assoc_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackUnit_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackComposition_assoc_inv_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.sectionPullbackSquare_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.sectionPullbackSquare_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackRigidifiedLine_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.pullbackRigidifiedLine_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@pullbackRigidifiedIso : {X S X' S' : AlgebraicGeometry.Scheme} →
+  (f : X' ⟶ X) →
+    (g : S' ⟶ S) →
+      (z : S ⟶ X) →
+        (z' : S' ⟶ X') →
+          (h : CategoryTheory.CategoryStruct.comp z' f = CategoryTheory.CategoryStruct.comp g z) →
+            {L M : RigidifiedLine z} →
+              RigidifiedIso L M →
+                RigidifiedIso (pullbackRigidifiedLine f g z z' h L) (pullbackRigidifiedLine f g z z' h M)
+@normalizedParameterPullback : {X S S' : AlgebraicGeometry.Scheme} →
+  (π : X ⟶ S) →
+    (z : S ⟶ X) →
+      (hz : CategoryTheory.CategoryStruct.comp z π = CategoryTheory.CategoryStruct.id S) →
+        (g : S' ⟶ S) →
+          (N : X.Modules) → ArithCoh.RelativeCanonical.LocallyRankOne N → RigidifiedLine (parameterSection π z hz g)
+@sectionPullbackSquare_comp : ∀ {X₀ X₁ X₂ S₀ S₁ S₂ : AlgebraicGeometry.Scheme} (f₁ : X₁ ⟶ X₀) (f₂ : X₂ ⟶ X₁)
+  (g₁ : S₁ ⟶ S₀) (g₂ : S₂ ⟶ S₁) (z₀ : S₀ ⟶ X₀) (z₁ : S₁ ⟶ X₁) (z₂ : S₂ ⟶ X₂)
+  (h₁ : CategoryTheory.CategoryStruct.comp z₁ f₁ = CategoryTheory.CategoryStruct.comp g₁ z₀)
+  (h₂ : CategoryTheory.CategoryStruct.comp z₂ f₂ = CategoryTheory.CategoryStruct.comp g₂ z₁)
+  (h₁₂ :
+    CategoryTheory.CategoryStruct.comp z₂ (CategoryTheory.CategoryStruct.comp f₂ f₁) =
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp g₂ g₁) z₀)
+  (M : X₀.Modules),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback z₂).map
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp f₂ f₁).hom.app M))
+      ((sectionPullbackSquare (CategoryTheory.CategoryStruct.comp f₂ f₁) (CategoryTheory.CategoryStruct.comp g₂ g₁) z₀
+              z₂ h₁₂).hom.app
+        M) =
+    CategoryTheory.CategoryStruct.comp
+      ((sectionPullbackSquare f₂ g₂ z₁ z₂ h₂).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback f₁).obj M))
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.Scheme.Modules.pullback g₂).map ((sectionPullbackSquare f₁ g₁ z₀ z₁ h₁).hom.app M))
+        ((AlgebraicGeometry.Scheme.Modules.pullbackComp g₂ g₁).hom.app
+          ((AlgebraicGeometry.Scheme.Modules.pullback z₀).obj M)))
+@sectionPullbackSquare_id : ∀ {X₀ S₀ : AlgebraicGeometry.Scheme} (z : S₀ ⟶ X₀)
+  (h :
+    CategoryTheory.CategoryStruct.comp z (CategoryTheory.CategoryStruct.id X₀) =
+      CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id S₀) z)
+  (M : X₀.Modules),
+  CategoryTheory.CategoryStruct.comp
+      ((sectionPullbackSquare (CategoryTheory.CategoryStruct.id X₀) (CategoryTheory.CategoryStruct.id S₀) z z h).hom.app
+        M)
+      ((AlgebraicGeometry.Scheme.Modules.pullbackId S₀).hom.app ((AlgebraicGeometry.Scheme.Modules.pullback z).obj M)) =
+    (AlgebraicGeometry.Scheme.Modules.pullback z).map ((AlgebraicGeometry.Scheme.Modules.pullbackId X₀).hom.app M)
+@pullbackRigidifiedLine_identity : {X₀ S₀ : AlgebraicGeometry.Scheme} →
+  (z : S₀ ⟶ X₀) →
+    (L : RigidifiedLine z) →
+      RigidifiedIso
+        (pullbackRigidifiedLine (CategoryTheory.CategoryStruct.id X₀) (CategoryTheory.CategoryStruct.id S₀) z z
+          (of_eq_true
+            (Eq.trans (congr (congrArg Eq (CategoryTheory.Category.comp_id z)) (CategoryTheory.Category.id_comp z))
+              (eq_self z)))
+          L)
+        L
+@pullbackRigidifiedLine_composition : {X₀ X₁ X₂ S₀ S₁ S₂ : AlgebraicGeometry.Scheme} →
+  (f₁ : X₁ ⟶ X₀) →
+    (f₂ : X₂ ⟶ X₁) →
+      (g₁ : S₁ ⟶ S₀) →
+        (g₂ : S₂ ⟶ S₁) →
+          (z₀ : S₀ ⟶ X₀) →
+            (z₁ : S₁ ⟶ X₁) →
+              (z₂ : S₂ ⟶ X₂) →
+                (h₁ : CategoryTheory.CategoryStruct.comp z₁ f₁ = CategoryTheory.CategoryStruct.comp g₁ z₀) →
+                  (h₂ : CategoryTheory.CategoryStruct.comp z₂ f₂ = CategoryTheory.CategoryStruct.comp g₂ z₁) →
+                    (h₁₂ :
+                        CategoryTheory.CategoryStruct.comp z₂ (CategoryTheory.CategoryStruct.comp f₂ f₁) =
+                          CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp g₂ g₁) z₀) →
+                      (L : RigidifiedLine z₀) →
+                        RigidifiedIso (pullbackRigidifiedLine f₂ g₂ z₁ z₂ h₂ (pullbackRigidifiedLine f₁ g₁ z₀ z₁ h₁ L))
+                          (pullbackRigidifiedLine (CategoryTheory.CategoryStruct.comp f₂ f₁)
+                            (CategoryTheory.CategoryStruct.comp g₂ g₁) z₀ z₂ h₁₂ L)
+def ArithCoh.Archimedean.ThetaFamily.pullbackRigidifiedLine : {X S X' S' : AlgebraicGeometry.Scheme} →
+  (f : X' ⟶ X) →
+    (g : S' ⟶ S) →
+      (z : S ⟶ X) →
+        (z' : S' ⟶ X') →
+          CategoryTheory.CategoryStruct.comp z' f = CategoryTheory.CategoryStruct.comp g z →
+            RigidifiedLine z → RigidifiedLine z' :=
+fun {X S X' S'} f g z z' h L =>
+  { sheaf := (AlgebraicGeometry.Scheme.Modules.pullback f).obj L.sheaf,
+    locallyRankOne := pullbackRigidifiedLine._proof_1 f z L,
+    trivialization :=
+      (sectionPullbackSquare f g z z' h).app L.sheaf ≪≫
+        (AlgebraicGeometry.Scheme.Modules.pullback g).mapIso L.trivialization ≪≫
+          ArithCoh.RelativeCanonical.pullbackUnitIso g }
+def ArithCoh.Archimedean.ThetaFamily.normalizedParameterPullback : {X S S' : AlgebraicGeometry.Scheme} →
+  (π : X ⟶ S) →
+    (z : S ⟶ X) →
+      (hz : CategoryTheory.CategoryStruct.comp z π = CategoryTheory.CategoryStruct.id S) →
+        (g : S' ⟶ S) →
+          (N : X.Modules) → ArithCoh.RelativeCanonical.LocallyRankOne N → RigidifiedLine (parameterSection π z hz g) :=
+fun {X S S'} π z hz g N hN =>
+  pullbackRigidifiedLine (CategoryTheory.Limits.pullback.fst π g) g z (parameterSection π z hz g)
+    (parameterSection_fst π z hz g) (normalizedPair π z hz N hN)
+structure ArithCoh.Archimedean.ThetaFamily.RigidifiedIso {X S : AlgebraicGeometry.Scheme} {z : S ⟶ X}
+  (L M : RigidifiedLine z) : Type
+number of parameters: 5
+fields:
+  ArithCoh.Archimedean.ThetaFamily.RigidifiedIso.iso : L.sheaf ≅ M.sheaf
+  ArithCoh.Archimedean.ThetaFamily.RigidifiedIso.compatible : CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.Scheme.Modules.pullback z).map self.iso.hom) M.trivialization.hom =
+      L.trivialization.hom
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.RigidifiedIso.mk {X S : AlgebraicGeometry.Scheme} {z : S ⟶ X}
+    {L M : RigidifiedLine z} (iso : L.sheaf ≅ M.sheaf)
+    (compatible :
+      CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.Scheme.Modules.pullback z).map iso.hom)
+          M.trivialization.hom =
+        L.trivialization.hom) :
+    RigidifiedIso L M
+'ArithCoh.Archimedean.ThetaFamily.RigidifiedIso.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.rigidifiedLineGroupoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.rigidifiedPullbackFunctor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.rigidifiedPullbackFunctor_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ThetaFamily.rigidifiedPullbackFunctor_composition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@rigidifiedLineGroupoid : {X S : AlgebraicGeometry.Scheme} → (z : S ⟶ X) → CategoryTheory.Groupoid (RigidifiedLine z)
+@rigidifiedPullbackFunctor : {X S X' S' : AlgebraicGeometry.Scheme} →
+  (f : X' ⟶ X) →
+    (g : S' ⟶ S) →
+      (z : S ⟶ X) →
+        (z' : S' ⟶ X') →
+          CategoryTheory.CategoryStruct.comp z' f = CategoryTheory.CategoryStruct.comp g z →
+            CategoryTheory.Functor (RigidifiedLine z) (RigidifiedLine z')
+@rigidifiedPullbackFunctor_identity : {X S : AlgebraicGeometry.Scheme} →
+  (z : S ⟶ X) →
+    rigidifiedPullbackFunctor (CategoryTheory.CategoryStruct.id X) (CategoryTheory.CategoryStruct.id S) z z
+        (of_eq_true
+          (Eq.trans (congr (congrArg Eq (CategoryTheory.Category.comp_id z)) (CategoryTheory.Category.id_comp z))
+            (eq_self z))) ≅
+      CategoryTheory.Functor.id (RigidifiedLine z)
+@rigidifiedPullbackFunctor_composition : {X₀ X₁ X₂ S₀ S₁ S₂ : AlgebraicGeometry.Scheme} →
+  (f₁ : X₁ ⟶ X₀) →
+    (f₂ : X₂ ⟶ X₁) →
+      (g₁ : S₁ ⟶ S₀) →
+        (g₂ : S₂ ⟶ S₁) →
+          (z₀ : S₀ ⟶ X₀) →
+            (z₁ : S₁ ⟶ X₁) →
+              (z₂ : S₂ ⟶ X₂) →
+                (h₁ : CategoryTheory.CategoryStruct.comp z₁ f₁ = CategoryTheory.CategoryStruct.comp g₁ z₀) →
+                  (h₂ : CategoryTheory.CategoryStruct.comp z₂ f₂ = CategoryTheory.CategoryStruct.comp g₂ z₁) →
+                    (h₁₂ :
+                        CategoryTheory.CategoryStruct.comp z₂ (CategoryTheory.CategoryStruct.comp f₂ f₁) =
+                          CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp g₂ g₁) z₀) →
+                      (rigidifiedPullbackFunctor f₁ g₁ z₀ z₁ h₁).comp (rigidifiedPullbackFunctor f₂ g₂ z₁ z₂ h₂) ≅
+                        rigidifiedPullbackFunctor (CategoryTheory.CategoryStruct.comp f₂ f₁)
+                          (CategoryTheory.CategoryStruct.comp g₂ g₁) z₀ z₂ h₁₂
+def ArithCoh.Archimedean.ThetaFamily.rigidifiedPullbackFunctor : {X S X' S' : AlgebraicGeometry.Scheme} →
+  (f : X' ⟶ X) →
+    (g : S' ⟶ S) →
+      (z : S ⟶ X) →
+        (z' : S' ⟶ X') →
+          CategoryTheory.CategoryStruct.comp z' f = CategoryTheory.CategoryStruct.comp g z →
+            CategoryTheory.Functor (RigidifiedLine z) (RigidifiedLine z') :=
+fun {X S X' S'} f g z z' h =>
+  { obj := pullbackRigidifiedLine f g z z' h, map := fun {X_1 Y} => pullbackRigidifiedIso f g z z' h,
+    map_id := rigidifiedPullbackFunctor._proof_1 f g z z' h,
+    map_comp := @rigidifiedPullbackFunctor._proof_2 X S X' S' f g z z' h }

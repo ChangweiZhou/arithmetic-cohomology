@@ -1,0 +1,98 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualArithmeticQuotientPoint",
+  "source": "<temporary-check>/faltings-horizontal-arithmetic-quotient-point-basis06-uncompiled-20261023/source/FaltingsRRActualArithmeticQuotientPoint.lean",
+  "source_sha256": "b8eb896db665312d62400c40b66d192b1ce83bb90dd1279387e2562d6c335a48",
+  "source_root": "<temporary-check>/faltings-horizontal-arithmetic-quotient-point-basis06-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticQuotientPoint.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "source": "<temporary-check>/faltings-horizontal-arithmetic-row-inclusion-split15-uncompiled-20261023/source/FaltingsRRActualCompatibleArithmeticRow.lean",
+      "source_sha256": "e1819d504bcc3753ef19d1764517fcf31b607769f0ee21f78a2c7557195b694d",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual741_horizontal_arithmetic_row_remaining/receipt.json",
+      "receipt_sha256": "f621a60d0dba89b27ad8fdb215ad1ed2cf04511ed288ed453a7e7f3f6e806861",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleArithmeticRow.olean",
+      "sha256": "b687fc6745b11c5c610693ae568024d23d06cffe996b314fec18f44e58019a30"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleQuotientCoordinate",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleQuotientCoordinate.olean",
+      "sha256": "25b1284282fb1701704428b05af66d4146407ee05a88c2dfb460b0c29ced3038",
+      "source": "<temporary-check>/faltings-compatible-quotient-acyclic-namespace01-20261022/source/FaltingsRRActualCompatibleQuotientCoordinate.lean",
+      "source_sha256": "60a22b6018d524fb5380333b8a69815718b1b467c4938a37ac94a76114ddd7bd",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual102_quotient_coordinate_namespace/receipt.json",
+      "receipt_sha256": "5c6e1b2f1f6c205a3e60827e7006d5d2cabac9c048e8dad38f60d735ad563f78"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalRestrictionCanonicalPointFrames.olean",
+      "sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsOriginalRestrictionCanonicalPointFrames.lean",
+      "source_sha256": "e8cc0071d709709a1c8bbd9d496051eec574081082e494f2b6fcd3e9493b39ae",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/required148_faltingsoriginalrestrictioncanonicalpointframes/receipt.json",
+      "receipt_sha256": "eccc085416d4abf7f2d8ba656cb6d44d2375b058474b22291d97bdc7eb3ff606"
+    }
+  ],
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointH0_pullback",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPoint_basis",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticQuotientPointExterior_tmul"
+  ],
+  "audit_source": "<temporary-check>/faltings-horizontal-arithmetic-quotient-point-current01-metadata-only-20261023/source/FaltingsRRHorizontalArithmeticQuotientPointAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-arithmetic-quotient-point-current01-metadata-only-20261023/source/FaltingsRRHorizontalArithmeticQuotientPointAudit.lean",
+  "audit_source_sha256": "55af62e805ac5a411ad96338a80eca7975e756f257bf080314f45a007f97b0fd",
+  "source_local_resource_overrides": [],
+  "reason": "747 reports only maxRecDepth at the basis theorem change exposing the original tensor. Replace only that change by explicit simp-only reductions of complexTermBasis, curveInsertionQuotientData, IntegralDeterminantData.pullback and the two installed Basis application equations. Keep the same original pullback equality and final simpa, all maps and statements unchanged.",
+  "execution_gate": "AFTER_REQUIRED_ACTUAL742_ARITHMETIC_ROW_AUDIT_ACCEPTANCE",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-arithmetic-quotient-point-applications05-uncompiled-20261023/01-PRIMARY_JOB.json",
+  "predecessor_job_sha256": "5182f8ccb8e70af110ced6cb9fd3fdfbb98e09f2ef0cb8ab2ab6b333905df6c7",
+  "predecessor_source": "<temporary-check>/faltings-horizontal-arithmetic-quotient-point-applications05-uncompiled-20261023/source/FaltingsRRActualArithmeticQuotientPoint.lean",
+  "predecessor_source_sha256": "2d9509fc2cde80e3d6d848b82de26002de001ad794c078bf1b3420a918631956",
+  "lexical_owner_evidence": "<checked-workspace>/source/RequestProject/DRR/Steinitz.lean:238",
+  "source_bytes_unchanged": false,
+  "existing_ext_api_evidence": "<checked-workspace>/runtime/mathlib/Mathlib/LinearAlgebra/TensorProduct/Tower.lean:102",
+  "local_replacement_reversible_byte_check": true,
+  "direct_source_imports_verified": [
+    "FaltingsRRActualCompatibleArithmeticRow",
+    "FaltingsRRActualCompatibleQuotientCoordinate",
+    "FaltingsOriginalRestrictionCanonicalPointFrames"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticQuotientPoint.olean",
+    "FaltingsRRActualArithmeticQuotientPoint.lean"
+  ],
+  "started_utc": "2026-10-23T21:20:45.771744+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3245188,
+  "elapsed_seconds": 142.369,
+  "finished_utc": "2026-10-23T21:23:08.140524+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualArithmeticQuotientPoint.olean",
+      "sha256": "073eafb05b0b9074d3f8809923ce6c24e6e441c2ba38c4baa3b6ebdc7b463932",
+      "bytes": 976168
+    }
+  ]
+}

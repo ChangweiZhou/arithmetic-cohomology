@@ -1,0 +1,250 @@
+@ArithCoh.Archimedean.ambientComparison_factor_appLE.{u_1} : ∀ {X Y : AlgebraicGeometry.Scheme.{u_1}}
+  (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) (f : Quiver.Hom.{u_1, u_1 + 1} X ↑U)
+  (h :
+    LE.le.{u_1} Top.top.{u_1}
+      (CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1}
+        (TopologicalSpace.Opens.map.{u_1}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{u_1, u_1 + 1, u_1}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{u_1}
+              (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{u_1}
+                (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} f (AlgebraicGeometry.Scheme.Opens.ι.{u_1} U))))))
+        U)),
+  Eq.{u_1 + 1}
+    (AlgebraicGeometry.Scheme.Hom.appLE.{u_1}
+      (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1} f (AlgebraicGeometry.Scheme.Opens.ι.{u_1} U)) U Top.top.{u_1}
+      h)
+    (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+      (CategoryTheory.Iso.inv.{u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Opens.topIso.{u_1} U))
+      (AlgebraicGeometry.Scheme.Hom.appTop.{u_1} f))
+'ArithCoh.Archimedean.ambientComparison_factor_appLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ambientComparison_homOfLE_topIso.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U),
+  Eq.{u_1 + 1}
+    (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+      (CategoryTheory.Iso.inv.{u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Opens.topIso.{u_1} U))
+      (CategoryTheory.CategoryStruct.comp.{u_1, u_1 + 1}
+        (AlgebraicGeometry.Scheme.Hom.appTop.{u_1} (AlgebraicGeometry.Scheme.homOfLE.{u_1} X h))
+        (CategoryTheory.Iso.hom.{u_1, u_1 + 1} (AlgebraicGeometry.Scheme.Opens.topIso.{u_1} V))))
+    (CategoryTheory.Functor.map.{u_1, u_1, u_1, u_1 + 1}
+      (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+        (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+          (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+            (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+      (Quiver.Hom.op.{u_1, u_1} (CategoryTheory.homOfLE.{u_1} h)))
+'ArithCoh.Archimedean.ambientComparison_homOfLE_topIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ambientComparison_projective_scalar : ∀ {X : AlgebraicGeometry.Scheme.{0}} (N : Nat)
+  (f : Quiver.Hom.{0, 1} X (ArithCoh.Projective.space Complex N)) (i : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (hi :
+    LE.le.{0} Top.top.{0}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+        (ArithCoh.Projective.standardOpen Complex N i)))
+  (c : Complex),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Hom.appLE.{0} f (ArithCoh.Projective.standardOpen Complex N i) Top.top.{0} hi))
+      ((algebraMap.{0, 0} Complex
+          ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+              (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+                (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+                  (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+                    (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Projective.space Complex N)))))
+              (Opposite.op.{1} (ArithCoh.Projective.standardOpen Complex N i))))
+        c))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (ArithCoh.Archimedean.affineSectionScalarMap
+          (CategoryTheory.CategoryStruct.comp.{0, 1} f (ArithCoh.Projective.structureMap Complex N)) Top.top.{0}))
+      c)
+'ArithCoh.Archimedean.ambientComparison_projective_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ambientComparison_projective_hom_ext : ∀ {X : AlgebraicGeometry.Scheme.{0}} (N : Nat)
+  (f g : Quiver.Hom.{0, 1} X (ArithCoh.Projective.space Complex N)) (i : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (hf :
+    LE.le.{0} Top.top.{0}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+        (ArithCoh.Projective.standardOpen Complex N i)))
+  (hg :
+    LE.le.{0} Top.top.{0}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} g))))
+        (ArithCoh.Projective.standardOpen Complex N i))),
+  Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} f (ArithCoh.Projective.structureMap Complex N))
+      (CategoryTheory.CategoryStruct.comp.{0, 1} g (ArithCoh.Projective.structureMap Complex N)) →
+    (∀ (j : Subtype.{1} fun j => Ne.{1} j i),
+        Eq.{1}
+          ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (AlgebraicGeometry.Scheme.Hom.appLE.{0} f (ArithCoh.Projective.standardOpen Complex N i) Top.top.{0} hf))
+            (ArithCoh.Projective.coordinateSection Complex N i ↑j))
+          ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+              (AlgebraicGeometry.Scheme.Hom.appLE.{0} g (ArithCoh.Projective.standardOpen Complex N i) Top.top.{0} hg))
+            (ArithCoh.Projective.coordinateSection Complex N i ↑j))) →
+      Eq.{1} f g
+'ArithCoh.Archimedean.ambientComparison_projective_hom_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ambientComparison_projective_pullback_comp : ∀ {X : AlgebraicGeometry.Scheme.{0}} (N : Nat)
+  (f : Quiver.Hom.{0, 1} X (ArithCoh.Projective.space Complex N)) (i j k : Fin (HAdd.hAdd.{0, 0, 0} N 1))
+  (hi :
+    LE.le.{0} Top.top.{0}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+        (ArithCoh.Projective.standardOpen Complex N i)))
+  (hj :
+    LE.le.{0} Top.top.{0}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0} (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0} f))))
+        (ArithCoh.Projective.standardOpen Complex N j))),
+  Eq.{1}
+    (HMul.hMul.{0, 0, 0}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Hom.appLE.{0} f (ArithCoh.Projective.standardOpen Complex N i) Top.top.{0} hi))
+        (ArithCoh.Projective.coordinateSection Complex N i j))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Hom.appLE.{0} f (ArithCoh.Projective.standardOpen Complex N j) Top.top.{0} hj))
+        (ArithCoh.Projective.coordinateSection Complex N j k)))
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (AlgebraicGeometry.Scheme.Hom.appLE.{0} f (ArithCoh.Projective.standardOpen Complex N i) Top.top.{0} hi))
+      (ArithCoh.Projective.coordinateSection Complex N i k))
+'ArithCoh.Archimedean.ambientComparison_projective_pullback_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_appLE : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (i : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))
+  {W : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)}
+  (hW : LE.le.{0} W (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))
+  (hq :
+    LE.le.{0} Top.top.{0}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+              (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}
+                (CategoryTheory.CategoryStruct.comp.{0, 1}
+                  (CategoryTheory.CategoryStruct.comp.{0, 1}
+                    (AlgebraicGeometry.Scheme.homOfLE.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ) hW)
+                    (CategoryTheory.Iso.hom.{0, 1}
+                      (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i)))
+                  (AlgebraicGeometry.Scheme.Opens.ι.{0}
+                    (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)
+                      i)))))))
+        (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (AlgebraicGeometry.Scheme.Hom.appLE.{0}
+        (CategoryTheory.CategoryStruct.comp.{0, 1}
+          (CategoryTheory.CategoryStruct.comp.{0, 1}
+            (AlgebraicGeometry.Scheme.homOfLE.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ) hW)
+            (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i)))
+          (AlgebraicGeometry.Scheme.Opens.ι.{0}
+            (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i)))
+        (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i)
+        Top.top.{0} hq)
+      (CategoryTheory.Iso.hom.{0, 1} (AlgebraicGeometry.Scheme.Opens.topIso.{0} W)))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CommRingCat.ofHom.{0}
+        (RingEquiv.toRingHom.{0, 0}
+          (AlgEquiv.toRingEquiv.{0, 0, 0}
+            (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonAlgEquiv C σ i))))
+      (CategoryTheory.Functor.map.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)))))
+        (Quiver.Hom.op.{0, 0} (CategoryTheory.homOfLE.{0} hW))))
+'ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_appLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_coordinate : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (i k : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1))
+  {W : AlgebraicGeometry.Scheme.Opens.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)}
+  (hW : LE.le.{0} W (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))
+  (hq :
+    LE.le.{0} Top.top.{0}
+      (CategoryTheory.Functor.obj.{0, 0, 0, 0}
+        (TopologicalSpace.Opens.map.{0}
+          (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}
+              (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}
+                (CategoryTheory.CategoryStruct.comp.{0, 1}
+                  (CategoryTheory.CategoryStruct.comp.{0, 1}
+                    (AlgebraicGeometry.Scheme.homOfLE.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ) hW)
+                    (CategoryTheory.Iso.hom.{0, 1}
+                      (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i)))
+                  (AlgebraicGeometry.Scheme.Opens.ι.{0}
+                    (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)
+                      i)))))))
+        (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))),
+  Eq.{1}
+    ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+        (CategoryTheory.Iso.hom.{0, 1} (AlgebraicGeometry.Scheme.Opens.topIso.{0} W)))
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Hom.appLE.{0}
+            (CategoryTheory.CategoryStruct.comp.{0, 1}
+              (CategoryTheory.CategoryStruct.comp.{0, 1}
+                (AlgebraicGeometry.Scheme.homOfLE.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ) hW)
+                (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i)))
+              (AlgebraicGeometry.Scheme.Opens.ι.{0}
+                (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i)))
+            (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i)
+            Top.top.{0} hq))
+        (ArithCoh.Projective.coordinateSection Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i k)))
+    ((ArithCoh.Geom.resO.{0} hW) (ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection C σ i k))
+'ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_restrict_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility_inf : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (i j : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (AlgebraicGeometry.Scheme.homOfLE.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)
+        (have this := inf_le_left.{0};
+        this))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))
+        (AlgebraicGeometry.Scheme.Opens.ι.{0}
+          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (AlgebraicGeometry.Scheme.homOfLE.{0} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)
+        (have this := inf_le_right.{0};
+        this))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ j))
+        (AlgebraicGeometry.Scheme.Opens.ι.{0}
+          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) j))))
+'ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility_inf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (i j : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),
+  Eq.{1}
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Limits.pullback.fst.{0, 1}
+        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))
+        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ j)))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))
+        (AlgebraicGeometry.Scheme.Opens.ι.{0}
+          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))))
+    (CategoryTheory.CategoryStruct.comp.{0, 1}
+      (CategoryTheory.Limits.pullback.snd.{0, 1}
+        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))
+        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ j)))
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ j))
+        (AlgebraicGeometry.Scheme.Opens.ι.{0}
+          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) j))))
+'ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

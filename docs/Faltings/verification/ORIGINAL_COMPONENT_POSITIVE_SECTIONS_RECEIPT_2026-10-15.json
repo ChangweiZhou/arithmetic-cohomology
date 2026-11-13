@@ -1,0 +1,1187 @@
+{
+  "status": "FOCUSED_SUCCESSFUL_EXECUTIONS_VERIFIED",
+  "scope": "Twelve focused producers plus four exact accepted donor cores and five audits covering34 declarations: actual nonzero sections at every common sufficiently positive projective cocycle twist, normalized cocycle-line tensor identification, and actual component integrality.",
+  "toolchain": "Lean 4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "receiving_parent": "96ce6c6751d8ca249ea9ded2d423f1c51f8bda52",
+  "source_bound_receipts": [
+    {
+      "label": "denominator_predecessors",
+      "sha256": "e0f49c51790a426f91727ff2c78f3105dcf40b3d83072c4733779891dee84f46",
+      "binding_sha256": "9671857b590cf9bffe0332b9b168313ebb4587287df5cf22dbb6d64cdc416377",
+      "actual_exec_session_id": 10934
+    },
+    {
+      "label": "affine_nonzero_anchor",
+      "sha256": "1aeedd5737a7e043674b9f077ffe489a8c60472c797bf6dc313651c3bbaf747d",
+      "binding_sha256": "577ef41e3bccb08c6d874f7a89b5d155ee19cec2a44e2b87b9974e381d3c6065",
+      "actual_exec_session_id": 6317
+    },
+    {
+      "label": "preimage_gluing",
+      "sha256": "d298937c6ca5d41bbcb1d604279fdbe581e4f0cb2e3c69387129b88577b50f28",
+      "binding_sha256": "6f71f4a29265c5a267b35fee2bb047b9a11427ffda3b7248b6c30a1066330a8a",
+      "actual_exec_session_id": 79047
+    },
+    {
+      "label": "module_chart_tensor",
+      "sha256": "ebdfc2db9f44eacce4d386d86bf9a973dd7e70c46e00297c45bbca86c5a3e22e",
+      "binding_sha256": "91fb53a57231c066b40d1358dd98214f89462310966769941b7012c8b57f7dc2",
+      "actual_exec_session_id": 36215
+    },
+    {
+      "label": "component_integrality",
+      "sha256": "b17b4f814804db38d69b411d9708c531edd751b93514220de97e0a3f2e8ae294",
+      "binding_sha256": "c0b28dad09ff1bbd9e09ffb1c626f26120bdcc36ac98c84ef101fe491eb36359",
+      "actual_exec_session_id": 7193
+    },
+    {
+      "label": "actual_positive_sections",
+      "sha256": "7d68894e8ab189db5f39dee4a5279737c3439af0a596ff9127d2a7d6c1a17184",
+      "binding_sha256": "fd8016dd5390131d46500e04e6483fa69de69709a0b2fdf75ab32ce91a04daea",
+      "actual_exec_session_id": 68379
+    }
+  ],
+  "retained_positive_section_producer_session_id": 83391,
+  "logs_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+  "logs_sha256": "1615356fe691295c3f2335ce34dc7654dde86569984e13070892995ea282947c",
+  "execution_count": 21,
+  "producer_count": 16,
+  "focused_producer_count": 12,
+  "accepted_donor_core_count": 4,
+  "audit_declaration_count": 34,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "executions": [
+    {
+      "source": "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean",
+      "source_sha256": "db4d71458ed1c7dd859cc729d10234fb0bbc8e0859a2485c2a017524da60baa4",
+      "audit": false,
+      "terminal_sha256": "1a06f82db35b310aeef1e2239c2d2813dca4aba1734b926f02682d08672c653a",
+      "binding_sha256": "9671857b590cf9bffe0332b9b168313ebb4587287df5cf22dbb6d64cdc416377",
+      "started": "2026-10-15T06:32:52.263673+00:00",
+      "completed": "2026-10-15T06:33:00.973143+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "4870d4027185d5110fe3aff60d9887b4cf8f5515174fa4b6f7e489f28774d338",
+      "compiler_log_bytes": 149827,
+      "setup_log_sha256": "2759658fffd059037a47ab524b3ad6bb02a9da2cf45ba1a1bf227c39d376fd2f",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2500,
+        2505
+      ],
+      "actual_compiler_execution_sha256": "f96acc6dcbcd0b400fca115ccaeaf8114862d8bbad9d1bdfeedd59a2c6045a8e",
+      "actual_compiler_source": "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean",
+      "accepted_family_receipt_sha256": "839b411bf90637b435670ab96aa9efccddad0fdf5b7bb387274a4d8b9257eb32"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean",
+      "source_sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "audit": false,
+      "terminal_sha256": "6bd7a12b76e4142bd1c3916ef7c2f8d9f1efe61300c470def4e27da63a143b02",
+      "binding_sha256": "9671857b590cf9bffe0332b9b168313ebb4587287df5cf22dbb6d64cdc416377",
+      "started": "2026-10-15T06:33:01.013288+00:00",
+      "completed": "2026-10-15T06:33:09.723902+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "2ec32c43e7cf1fe6702c37fc00341614ab1792a104b1a3543c06bbc0ae568c95",
+      "compiler_log_bytes": 169748,
+      "setup_log_sha256": "4667c15a064830419025cbbe77b3235da70d7883487334d3808e15e417f0aa70",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2635,
+        2637
+      ],
+      "actual_compiler_execution_sha256": "e365db51fed851fe6b1ef3181a06182a0af7db18051942e6d347b036c44b1a73",
+      "actual_compiler_source": "RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean",
+      "accepted_family_receipt_sha256": "4e615f259cf04605dd1cac69b5486c95b3260a4511e6aa6c192e939ffe21e9ad"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "source_sha256": "9b86723cb3ea1ebf26440eb75aebbcf0af086b609717ac1ecc867b912afdf636",
+      "audit": false,
+      "terminal_sha256": "d630977d8e67b69732040fd433a1018c3818f213ed3b5be5d6a12a04cd5ab708",
+      "binding_sha256": "9671857b590cf9bffe0332b9b168313ebb4587287df5cf22dbb6d64cdc416377",
+      "started": "2026-10-15T06:33:09.793133+00:00",
+      "completed": "2026-10-15T06:33:21.033772+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "3585e81ceca32d44641a0997a4c79f4bf7b963751f8778f46f308dc8cc15358f",
+      "compiler_log_bytes": 190958,
+      "setup_log_sha256": "f30904656f448370f2b230c005878db8e9c5da0ecad0bf47d6dfd507b562a033",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2707,
+        2712
+      ],
+      "actual_compiler_execution_sha256": "5eda490807c76a29a019fc9cd1e98a0165991c58c61db028f354716e21ba015b",
+      "actual_compiler_source": "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "accepted_family_receipt_sha256": "a3105c2312d1e0fb8a275f93aadee5bfbab462e94afc32134142abc6b9af9007"
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.lean",
+      "source_sha256": "923e0c9b44dd2b66d4ddd8d5ae9371a0303515a90a9986f91938cfe09cb62710",
+      "audit": false,
+      "terminal_sha256": "acdec3044c629705bc54618457358e260e058293a025171a2db9463bf14eeea3",
+      "binding_sha256": "577ef41e3bccb08c6d874f7a89b5d155ee19cec2a44e2b87b9974e381d3c6065",
+      "started": "2026-10-15T06:54:36.671796+00:00",
+      "completed": "2026-10-15T06:54:45.182534+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "b7349ec286d9874d3e913691175793c0667a906f3d9daa42e82d374eab935cf9",
+      "compiler_log_bytes": 234919,
+      "setup_log_sha256": "845d1f95b0215a917749ae3c5912427f8aadf5bcf38004ef170bb04cf3f2338f",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        3051,
+        3053
+      ],
+      "actual_compiler_execution_sha256": "ec86e8ba7b1a5d9f1ef9a51a9031e5e446ff4a3cd1f574e64a3fd0ea7b2c3982",
+      "actual_compiler_source": "RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.lean",
+      "accepted_family_receipt_sha256": "0fcda2cfe8f0000ef20c6ae84a79e7665c469fd4a9e17f8352507c6e21ca11fc"
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalFiniteFieldAffineNonzeroLineSection.lean",
+      "source_sha256": "902707afbb41333f24a7bdc35d752ef4cbb6d087aa55d94dc053a1e0472032d6",
+      "audit": false,
+      "terminal_sha256": "f10425d412240c6124b18726adb5096aa8f3afc146d2748c34981ea08e4ef455",
+      "binding_sha256": "577ef41e3bccb08c6d874f7a89b5d155ee19cec2a44e2b87b9974e381d3c6065",
+      "started": "2026-10-15T06:54:45.222473+00:00",
+      "completed": "2026-10-15T06:54:53.544683+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "476b387ae4387f2d304616754aeff9d27824fd8c4e6b36f4477ef905220e40d3",
+      "compiler_log_bytes": 236872,
+      "setup_log_sha256": "630df3a091bca8125a1494266dabad345d90213968b03a825dd3b54d410d0da4",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        3053,
+        3055
+      ],
+      "actual_compiler_execution_sha256": "2803d0c58cfa06342f318a99ab9831ab0ca4f1086699e38218bbd9e8711b6366",
+      "actual_compiler_source": "RequestProject/Faltings/Calculus/OriginalFiniteFieldAffineNonzeroLineSection.lean",
+      "accepted_family_receipt_sha256": "9b1dc6eb7d5e974fa997e5262b4397e0b5ff977fde1348bcd61f1785be7cc992"
+    },
+    {
+      "source": "Verification/FaltingsAffineNonzeroLineSectionGateAudit.lean",
+      "source_sha256": "b29a787d119c7652616e6a34893fa988e585746f3e4a14ddf99d1d3145170dfc",
+      "audit": true,
+      "terminal_sha256": "90b94782d10ef669fff668de806e848b1997a788f2f1d08b81666a55c660e10e",
+      "binding_sha256": "577ef41e3bccb08c6d874f7a89b5d155ee19cec2a44e2b87b9974e381d3c6065",
+      "started": "2026-10-15T06:54:53.583114+00:00",
+      "completed": "2026-10-15T06:55:02.643945+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "29b00fc9f4349220f2b20a6bba3c7669e5aad81d123ec2f6d60acc1238e7d279",
+      "compiler_log_bytes": 272,
+      "setup_log_sha256": "975548539c22fbf1b7156f8703a9b4e951670ae17f4f63d7838c05754c0e7bbf",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "complete exact audit log",
+      "reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalAffine_lineSheafSections_invertible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalAffine_lineSheaf_exists_nonzero_section",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/TwistGeneration/PreimageTwistedSectionsCore.lean",
+      "source_sha256": "724f3bf72f03887f3d946eff891ac430c49320a99cbc4b700a0f4336c4bfe48c",
+      "audit": false,
+      "terminal_sha256": "6ea1ee142f9d24071064cf14b60a7d089fb13b4e8ac98e1d57325af2ae520fcf",
+      "binding_sha256": "6f71f4a29265c5a267b35fee2bb047b9a11427ffda3b7248b6c30a1066330a8a",
+      "started": "2026-10-15T07:23:44.939381+00:00",
+      "completed": "2026-10-15T07:23:55.727112+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "6bea997df8147abbdca7a744b7f8a24789b0d6aef2c0670f5b1ba21efa3e30bc",
+      "compiler_log_bytes": 189647,
+      "setup_log_sha256": "cd3e375db84c44d83253f6e5bcf04bd47d88583d435acd90ff589c5b64a55e02",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2657,
+        2659
+      ],
+      "actual_compiler_execution_sha256": "eb8019dbab1249db4a5df9f12685efe16b6c2055c87a5007056106ac08fff1cc",
+      "actual_compiler_source": "RequestProject/TwistGeneration/PreimageTwistedSectionsCore.lean",
+      "accepted_family_receipt_sha256": "8990d8df064861705b40dc6c02e84fcaf662febd283908486cef6e56e639b521"
+    },
+    {
+      "source": "Verification/FaltingsPreimageTwistedSectionsGateAudit.lean",
+      "source_sha256": "ae07488253c97732f74c2bd334d3194de15e42e936f1b35f7c8aaa54a5844066",
+      "audit": true,
+      "terminal_sha256": "756241c7854f0c10ecd53c91edf99862ad8269e12077781e66051343ee6fb3c4",
+      "binding_sha256": "6f71f4a29265c5a267b35fee2bb047b9a11427ffda3b7248b6c30a1066330a8a",
+      "started": "2026-10-15T07:23:55.767346+00:00",
+      "completed": "2026-10-15T07:24:07.247872+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "aeb68c83eb8a698f76c0e5c16cc4f815ed46c5c2de0ed5f799e00bed6b773585",
+      "compiler_log_bytes": 1238,
+      "setup_log_sha256": "ec84615c64035bc71b68abaf03cf3c89141b08a58b9ec241a244de67599673fe",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "complete exact audit log",
+      "reports": [
+        {
+          "declaration": "ArithCoh.Geom.moduleChart_isSheaf",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartModule",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartRestrictIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartGlobalOfCompatible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartGlobalOfCompatible_coordinate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.resO_appLE",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.appLE_resO",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.ChartCocycle.comap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.pushforwardCoefficients_preimage_compatible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.preimageTwistedGlobalOfCompatible",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.preimageTwistedGlobalOfCompatible_coordinate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.preimageTwistedGlobalOfCompatible_ne_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/TwistGeneration/TwistedModuleCore.lean",
+      "source_sha256": "a2910bf781b0ac7d6ab1db23725f6e9f2874c81781df8b22efa10e2676cefff3",
+      "audit": false,
+      "terminal_sha256": "90f6c4f75792f06ff9a4b1e72d6b2ba4f16ab9ca01a2d34745396d725e6767c8",
+      "binding_sha256": "9241500760dd37900d3485a760ec3780185304d0176da1737e976c9fbbcf44bc",
+      "started": "2026-10-15T06:43:44.081157+00:00",
+      "completed": "2026-10-15T06:44:19.368612+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "b1b782ea4e387a079ff3c6f97dff1c5e8d46471a42ab934b317e300462506a24",
+      "compiler_log_bytes": 186067,
+      "setup_log_sha256": "d992312e6193403a29211bce9ceed4bfea900acedfcd5a19ac7fbe4c09641e3a",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2653,
+        2655
+      ],
+      "actual_compiler_execution_sha256": "36f151a01963750910c7a614ab07079b6e6e2b30676c37a4471dc10c29787fef",
+      "actual_compiler_source": "RequestProject/TwistGeneration/TwistedModuleCore.lean",
+      "accepted_family_receipt_sha256": "0197d64ec5849ebec1bd5d5fd04d261e0b92ab1e7a003ef40249a6f1c4916f72"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/PreimageChartCocycleCore.lean",
+      "source_sha256": "192e67730febe3352357d11bbe7af366beeefb1b2403417c57679528b0afd2be",
+      "audit": false,
+      "terminal_sha256": "f41d54c463e1a2dfb302a14d9a8c106b40623f33898d962325c81bf5d4f7f211",
+      "binding_sha256": "bf2a64e6903a591341ccd9bd65287ce6e83570bd593bb18089d6a02bcd68a38a",
+      "started": "2026-10-15T06:56:17.123578+00:00",
+      "completed": "2026-10-15T06:56:24.482040+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "9c6af4a0269c39746e035bf2fb9d7e55c54b2b84ff03b834a847a09c00c90255",
+      "compiler_log_bytes": 161361,
+      "setup_log_sha256": "4faa468491aec06dc815880954025f2a718d777f5a280fd4424f399433fbc3a7",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2583,
+        2585
+      ],
+      "actual_compiler_execution_sha256": "2bb60650e1b941e50f633d016fc26ca973a71d63f751d166aca7af31fe9721fd",
+      "actual_compiler_source": "RequestProject/TwistGeneration/PreimageChartCocycleCore.lean",
+      "accepted_family_receipt_sha256": "e4233e0c097b4c87b07057654eea20fe3a9c03adf99e5817dd9e85c14a1f4f51"
+    },
+    {
+      "source": "RequestProject/TwistGeneration/ModuleChartTensorCore.lean",
+      "source_sha256": "6714a7003e3b6cf279959452eb509e6c2d35d90bfc1c57d3a380a0fe5d6779a4",
+      "audit": false,
+      "terminal_sha256": "c4dc4b72290d2f01cc80d4dbe419948bcae437f51b51b6a672456da0cb1b6899",
+      "binding_sha256": "91fb53a57231c066b40d1358dd98214f89462310966769941b7012c8b57f7dc2",
+      "started": "2026-10-15T07:27:43.931273+00:00",
+      "completed": "2026-10-15T07:27:56.123897+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "c96a47b31a61d10967e96b63c846cf886c942b3c161ebb8de7bcd7c43e2bece8",
+      "compiler_log_bytes": 213789,
+      "setup_log_sha256": "348e8bd118dfc45a1a0d29576299c6a8deca26c1d3999e87dac3e67bbbb1b2bb",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2693,
+        2695
+      ],
+      "actual_compiler_execution_sha256": "b8ecb406beeee49dabb9463631851a5604636f828711ca07bb78bb1bb25716c7",
+      "actual_compiler_source": "RequestProject/TwistGeneration/ModuleChartTensorCore.lean",
+      "accepted_family_receipt_sha256": "e8840ca200b31f7e0bc87b519005b96ba4b66cf58a668d7a968611c96cd72435"
+    },
+    {
+      "source": "Verification/FaltingsModuleChartTensorGateAudit.lean",
+      "source_sha256": "8a38833a1ac56ea70328ee56e6ec95e0079f3bca6664be87a2bdb5a0e34c08c1",
+      "audit": true,
+      "terminal_sha256": "5ec3e2b0d3d3e62679ffb804dfc91c71a621252fd9901b4a6135be6b055e8f98",
+      "binding_sha256": "91fb53a57231c066b40d1358dd98214f89462310966769941b7012c8b57f7dc2",
+      "started": "2026-10-15T07:27:56.164845+00:00",
+      "completed": "2026-10-15T07:28:07.883414+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "d05f6b9f372fbd2a9182e8c8681abfc1b3cc7815ddf6cfe1ad3c0dd57b843826",
+      "compiler_log_bytes": 1006,
+      "setup_log_sha256": "0f2472d89332761beb154bee240779e94cfe371e164ed6c9cf95fcb3184a4b87",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "complete exact audit log",
+      "reports": [
+        {
+          "declaration": "ArithCoh.Geom.moduleChartMul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartMulLinear",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartMul_res",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartMul_coordinate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartTensorPresheafMap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartTensorPresheafMap_tmul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartTensorPresheafMap_bijective",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartTensorIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartModule_locallyRankOne",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Geom.moduleChartUnitIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean",
+      "source_sha256": "ee518ff8146039c13b37e7173cafaec825e6ccb1187e0da4b1c8cb18e57d5cfd",
+      "audit": false,
+      "terminal_sha256": "529e615bccfda54e1cbbdc6bd8351896f46935512a5527d86f5183d5e1e85359",
+      "binding_sha256": "c0b28dad09ff1bbd9e09ffb1c626f26120bdcc36ac98c84ef101fe491eb36359",
+      "started": "2026-10-15T07:19:36.394322+00:00",
+      "completed": "2026-10-15T07:19:46.429042+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "8913445eaec8d0dee6ac5e9835f7a455dc9f99d3b004a3515bf96609bb2e570b",
+      "compiler_log_bytes": 259794,
+      "setup_log_sha256": "527662bd43b6a48d8cf4f4b6e912c22a9b5f2e5a3d97610c6fdc0dad2fd80ca6",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        3932,
+        3934
+      ],
+      "actual_compiler_execution_sha256": "50642bad53c4928e0607619dda2ce8d07f7e89dc9cc10cb2541e0b17c79417e6",
+      "actual_compiler_source": "RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean",
+      "accepted_family_receipt_sha256": "4d5a1010bc9a2a3d69a90335dbf108f63e2d44564b979f7220ee2e7786be78c2"
+    },
+    {
+      "source": "Verification/FaltingsOriginalVerticalComponentIntegralGateAudit.lean",
+      "source_sha256": "cbea32f2bb6a0d75ebe57026eecd1b03f5f13d08ac9dff0436b040c0647ffb16",
+      "audit": true,
+      "terminal_sha256": "af977eb783b736aed50e5afff86ee783a5db25f6637062daa581c7c419410399",
+      "binding_sha256": "c0b28dad09ff1bbd9e09ffb1c626f26120bdcc36ac98c84ef101fe491eb36359",
+      "started": "2026-10-15T07:19:46.477286+00:00",
+      "completed": "2026-10-15T07:19:58.177196+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "3578048a8fc035852dfb7899c10543b132d81247ded2bbc4976bc4d1d2c68283",
+      "compiler_log_bytes": 260,
+      "setup_log_sha256": "c7c8f7ba57f4e010356fff84076f5e3f0fbfff1e4ed335b78e7a8ca125bfb5e2",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "complete exact audit log",
+      "reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_irreducibleSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_isIntegral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "Verification/FaltingsOriginalVerticalComponentPositiveSectionsGateAudit.lean",
+      "source_sha256": "a245dcbe983b827b031f8c4136b586e26213b64aa1b15d9d276b9cde8ac3d19d",
+      "audit": true,
+      "terminal_sha256": "4cbd706b3cd715a3d08527bad6059a02ad184c2f5e3d8254a71eee7b90ecd204",
+      "binding_sha256": "fd8016dd5390131d46500e04e6483fa69de69709a0b2fdf75ab32ce91a04daea",
+      "started": "2026-10-15T07:37:28.019843+00:00",
+      "completed": "2026-10-15T07:37:47.990520+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "99ee158690907b65ba93e0a030bada50ce3e8fcf6b8648b5f41865dde86fab79",
+      "compiler_log_bytes": 1043,
+      "setup_log_sha256": "7e56adbdcb2a3c3559fa301b533a83828d9055fc7e17bd655dcf74afbf45ea57",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "complete exact audit log",
+      "reports": [
+        {
+          "declaration": "ArithCoh.TwistGeneration.line_restrict_locallyRankOne",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.exists_nonzero_line_section_on_affine_open",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.preimageProjectiveTwistedModule",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.TwistGeneration.exists_eventually_nonzero_preimage_twisted_section",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_nonempty",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_eventually_nonzero_twisted_section",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalUnit_locallyRankOne",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_common_nonzero_twisted_sections",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/TwistGeneration/NonzeroPreimageTwistedSectionsCore.lean",
+      "source_sha256": "96faf672351d5595bdc708135469f44b98d193ee419e535ca96118eda296cbf3",
+      "audit": false,
+      "terminal_sha256": "af0939a3b742d425af8198794c98c0fb19eb0f9f841d1dbc32419805b4372060",
+      "binding_sha256": "6448a3f9cd9197616030be9c6151d99630bd67a0ae96696516093a92b0302637",
+      "started": "2026-10-15T07:31:41.697872+00:00",
+      "completed": "2026-10-15T07:31:51.275125+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "1b90272c3553b0a776ab9ad60de55713710105b59fd5233a5f1381ebe33d8364",
+      "compiler_log_bytes": 280977,
+      "setup_log_sha256": "02162fdd9b7730184143a2a33830d3d3fa60e77d1b4ab73d7c88e384443ef5cd",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        3145,
+        3147
+      ],
+      "actual_compiler_execution_sha256": "3c9cd13495344f6f76f688b362c6d893ed1ce018e8d0e453414dc4f2a7788d1c",
+      "actual_compiler_source": "RequestProject/TwistGeneration/NonzeroPreimageTwistedSectionsCore.lean",
+      "accepted_family_receipt_sha256": "c67657714617c31c6e07e6af73ca72a4a1629076d93ef240a86730f920625de1"
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.lean",
+      "source_sha256": "c251cfae362914db9f54c337d9559a73e7029e7274ea3668d28cc0b87c7f35f5",
+      "audit": false,
+      "terminal_sha256": "d03ce822f12334596eea895fd971b5a3ae6260b85c0cf630e8a7588b3951e9d5",
+      "binding_sha256": "6448a3f9cd9197616030be9c6151d99630bd67a0ae96696516093a92b0302637",
+      "started": "2026-10-15T07:31:51.315030+00:00",
+      "completed": "2026-10-15T07:32:02.802186+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "ae2177ff815c43006d040f1c401a066056db52e98b4e529e05f5b007f5ac7a69",
+      "compiler_log_bytes": 381172,
+      "setup_log_sha256": "19ae5bd416d286ede961a459e6a8c9a2ac46d5a8ca4294782942abce06121c61",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        4289,
+        4291
+      ],
+      "actual_compiler_execution_sha256": "eca8342110841d28f0718ab5ed923edf92b5a7c0e394833dfbadce05f92ca042",
+      "actual_compiler_source": "RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.lean",
+      "accepted_family_receipt_sha256": "a1a3a983aa6f8548c7a58f69372b2b5f38b1f36af393d0d236e2c0cfc7b2667c"
+    },
+    {
+      "source": "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "source_sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8",
+      "audit": false,
+      "terminal_sha256": "019cec1bebd14564d7f71dc4dcb57ccdea3f4417f911a127e315f89e3a219f0f",
+      "binding_sha256": "c3f9c774f7861593252f83b38924301493e15c4b9b041b2ba400a2c8188ae157",
+      "started": "2026-10-14T04:54:02.533064+00:00",
+      "completed": "2026-10-14T04:54:11.339089+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "55182c0fbd32df8bfe19d4fe9874374db6974780038e270b76597f413b29d1b7",
+      "compiler_log_bytes": 170585,
+      "setup_log_sha256": "246ff4641614a9e2f4295987b032fb9b70e24ea239c611e7715cb96d7f40040a",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2699,
+        2701
+      ],
+      "actual_compiler_execution_sha256": "0f20a85293bbeac6807a5db35d75f6dd9240f5370bd0b5a2d6a97435c40cd8af",
+      "actual_compiler_source": "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "accepted_family_receipt_sha256": "746aba59cf9d7ddfd7697e6a4c536ea690c7e6c1c5d22128f2a1006e0bcb5789"
+    },
+    {
+      "source": "RequestProject/DRR/Divisor/AffineChartSectionsCore.lean",
+      "source_sha256": "aadf020fea29df2bb48cf9639bddadb30968d1a558263ee543af389832d04466",
+      "audit": false,
+      "terminal_sha256": "7dcd8237642c34f018efae81bc75394f37ca0dc944e52c59aeeab5b069655af4",
+      "binding_sha256": "df1739eb5fdb976b6a0ed11a42d216623f29ec88c18b3639780737e7cfdb1304",
+      "started": "2026-10-14T06:57:42.571111+00:00",
+      "completed": "2026-10-14T06:57:58.914981+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "c934e96b9411d327f84b436f591af20b0f948348a2cf7e6a751cf55362a9e14b",
+      "compiler_log_bytes": 209050,
+      "setup_log_sha256": "6ff41734b55736eb7cf69e0cf62cdb161704e455054cfe94469bc1af4b184f5f",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2966,
+        2968
+      ],
+      "actual_compiler_execution_sha256": "feabf16fd7ac751fd2e1c842a35d8da6d302f5d86599baa9fc0c02e8cdc5c82c",
+      "actual_compiler_source": "RequestProject/DRR/Divisor/AffineChartSectionsCore.lean",
+      "accepted_family_receipt_sha256": "40f731e25f885141610d20c85795d181674365ba7f5cadec1cace321270240dd"
+    },
+    {
+      "source": "RequestProject/DRR/Divisor/H0LinearSectionsCore.lean",
+      "source_sha256": "c222625352cf7fbba24566ec74cbf09d4e7ad4435724bda0f2bdb47b182a3c8e",
+      "audit": false,
+      "terminal_sha256": "ccaf365ddbff3e6650cfab603b5acf45f2374ed1fd25e33ff15df3438ef6c682",
+      "binding_sha256": "2317a24ca7e7c5fc035af446a0f3ef8174892758ffc0c831d02a456796aba366",
+      "started": "2026-10-14T05:01:46.631952+00:00",
+      "completed": "2026-10-14T05:01:58.146292+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "215168e0334fddede23488af4f1da0560803be966ca9620219c24b2281ebf2bb",
+      "compiler_log_bytes": 174181,
+      "setup_log_sha256": "67013017f712d68ab42210c281345f8827bc796c8657b6ec80e30614c3a387b9",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2704,
+        2706
+      ],
+      "actual_compiler_execution_sha256": "b158be2633f5fe6a51ae218e927fe430409ece5440a402f594a09ff9de2a8283",
+      "actual_compiler_source": "RequestProject/DRR/Divisor/H0LinearSectionsCore.lean",
+      "accepted_family_receipt_sha256": "bbc274426e8a4b558779900cfff20f35ce5ecaca1f48c13d9354bd0bfd5b2a5b"
+    },
+    {
+      "source": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "source_sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761",
+      "audit": false,
+      "terminal_sha256": "edbbe91b5cb8f83f3d4013563096742a72e14bfdf292d59c85f5b8eb583ad89d",
+      "binding_sha256": "47eba31b90be587723b3cebe5cf9ff8ef2a2c6b53d211e24bdbc039f29bb96a8",
+      "started": "2026-10-14T04:48:05.009458+00:00",
+      "completed": "2026-10-14T04:48:25.576660+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "cd7844f4677a42867e8ba222233b7c744b009073fc28e94b139385e237b55494",
+      "compiler_log_bytes": 131637,
+      "setup_log_sha256": "b254a65d3f91f1a342902f7053b1568fd216d2035eb717c4982b080777e8eafd",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_POSITIVE_SECTIONS_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2157,
+        2159
+      ],
+      "actual_compiler_execution_sha256": "0521dd180b1f2a37962bcfcc2153a03b582c46ed1de4a0df2aebfc8b45a95c8e",
+      "actual_compiler_source": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "accepted_family_receipt_sha256": "9e46d8ead89a61ed3e030b30cc2703ad2ac58d2794713f2ed86bb4b4e2413a41"
+    }
+  ],
+  "source_closure": [
+    {
+      "path": "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean",
+      "sha256": "db4d71458ed1c7dd859cc729d10234fb0bbc8e0859a2485c2a017524da60baa4"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/CoordinateBasicOpenCore.lean",
+      "sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b"
+    },
+    {
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean",
+      "sha256": "9b86723cb3ea1ebf26440eb75aebbcf0af086b609717ac1ecc867b912afdf636"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "sha256": "af755ff5b51b7aa5d92c8d202c7154140d466421568d95e5e024ecbb5c3bcc3a"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/PNTwist.lean",
+      "sha256": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+      "sha256": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/IntersectionFrame.lean",
+      "sha256": "50691c6e4caa9de85a3904610fcf8979746023481f507368b5aa989dc831340b"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/CoordinateFrame.lean",
+      "sha256": "9a3f46662810f82ec48f6e40bb332dcd8a762ee82b070360339053cf7bc54d85"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+      "sha256": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.lean",
+      "sha256": "923e0c9b44dd2b66d4ddd8d5ae9371a0303515a90a9986f91938cfe09cb62710"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/AffineChartSectionsCore.lean",
+      "sha256": "aadf020fea29df2bb48cf9639bddadb30968d1a558263ee543af389832d04466"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/PositiveTwistCocycleCore.lean",
+      "sha256": "7a3c4d5d7146e106efdd4bda8578fd1df73b183d6f0d2c70efb519c750e833aa"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/ChartSectionMultiplicationCore.lean",
+      "sha256": "603e8d1ec00ad3bc9eb5c916d4cbb5cdc094e21ecd4008c53f38d13792560ba3"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ProductChartCocycleCore.lean",
+      "sha256": "9d4dfd73ea1f66d319085c2566d75691944e17b12da35917cdf3f3aca0bd1c88"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LineRepresentationCore.lean",
+      "sha256": "f4fd62b96eae5ca301dba388ee16537ed23fec5eb72e7bd3aec35779e2cd389f"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LocalIsomorphismCore.lean",
+      "sha256": "54c8b4605f290938383e2ef05bac28b7ada4ae4554dcfd6b870b3d932dfcf6b4"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ChartMapCore.lean",
+      "sha256": "63d65fc96cafc2ebf49b931c740b2a4fc67d5bfb0aeb654de0198b47a1dd5da6"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/H0LinearSectionsCore.lean",
+      "sha256": "c222625352cf7fbba24566ec74cbf09d4e7ad4435724bda0f2bdb47b182a3c8e"
+    },
+    {
+      "path": "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2"
+    },
+    {
+      "path": "RequestProject/Curves/ModuleAbSheaf.lean",
+      "sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734"
+    },
+    {
+      "path": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.lean",
+      "sha256": "77f1dbc142d51b12550d3cce11a4e7e85c67ec859972a2fee94b48daeea7a80f"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LineBundleCoherenceCore.lean",
+      "sha256": "6ed6b03f0266f46937cbc5b3804395a51660c4bdfb5352eb34cb99df79d04804"
+    },
+    {
+      "path": "RequestProject/Curves/FiniteAffineCoverCore.lean",
+      "sha256": "cbaffa751176480ec6844b2a561a33326ef41a5347c4a304c9891437b136c5fa"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "sha256": "96326951ce717d6ab7ed289a8fc05e8ef5d05a4f28b682793fc2fbc57c7c390d"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "sha256": "6eaed99d91021c9e7b638e4e54d0febd316ad963bffe7a09fb1f88cbbef2bf91"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFiniteFieldAffineNonzeroLineSection.lean",
+      "sha256": "902707afbb41333f24a7bdc35d752ef4cbb6d087aa55d94dc053a1e0472032d6"
+    },
+    {
+      "path": "Verification/FaltingsAffineNonzeroLineSectionGateAudit.lean",
+      "sha256": "b29a787d119c7652616e6a34893fa988e585746f3e4a14ddf99d1d3145170dfc"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/TwistedModuleCore.lean",
+      "sha256": "a2910bf781b0ac7d6ab1db23725f6e9f2874c81781df8b22efa10e2676cefff3"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/PreimageChartCocycleCore.lean",
+      "sha256": "192e67730febe3352357d11bbe7af366beeefb1b2403417c57679528b0afd2be"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/PreimageTwistedSectionsCore.lean",
+      "sha256": "724f3bf72f03887f3d946eff891ac430c49320a99cbc4b700a0f4336c4bfe48c"
+    },
+    {
+      "path": "Verification/FaltingsPreimageTwistedSectionsGateAudit.lean",
+      "sha256": "ae07488253c97732f74c2bd334d3194de15e42e936f1b35f7c8aaa54a5844066"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/ModuleChartTensorCore.lean",
+      "sha256": "6714a7003e3b6cf279959452eb509e6c2d35d90bfc1c57d3a380a0fe5d6779a4"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/TensorLocalFramesCore.lean",
+      "sha256": "da71b06076dd53937a7e9c57e5d7dbdc7c49d402ca07401951739449a46c02ce"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ChartTensorCore.lean",
+      "sha256": "bef7fdf3942f222331ca92af73f93d8632b93c6182d8d5b291311b1b65ed3872"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/SheafTensor.lean",
+      "sha256": "16994e63e2154dfc755992c10f0df1629b7f28fa821b74fc4aa79c897dce88c2"
+    },
+    {
+      "path": "Verification/FaltingsModuleChartTensorGateAudit.lean",
+      "sha256": "8a38833a1ac56ea70328ee56e6ec95e0079f3bca6664be87a2bdb5a0e34c08c1"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentIntegral.lean",
+      "sha256": "ee518ff8146039c13b37e7173cafaec825e6ccb1187e0da4b1c8cb18e57d5cfd"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.lean",
+      "sha256": "873610a3f1dd7ceaf142dff8f6151210d5128f25a45f3fc41ce700d79d75b174"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.lean",
+      "sha256": "62d051381dfd35b42dd6abed2364bc228d13f100268d34792d79a15a30b431a3"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalLocalCore.lean",
+      "sha256": "b250abd075dce4461d07d512a6fa07e1d2bade2978e5b07cf4da1f5863a4172e"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/RelativeCartierCore.lean",
+      "sha256": "f9d18eb0541da9593d1c5302dc49503b7af2152b978341d685a2aed022cd62d9"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec"
+    },
+    {
+      "path": "Verification/FaltingsOriginalVerticalComponentIntegralGateAudit.lean",
+      "sha256": "cbea32f2bb6a0d75ebe57026eecd1b03f5f13d08ac9dff0436b040c0647ffb16"
+    },
+    {
+      "path": "RequestProject/TwistGeneration/NonzeroPreimageTwistedSectionsCore.lean",
+      "sha256": "96faf672351d5595bdc708135469f44b98d193ee419e535ca96118eda296cbf3"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentPositiveSections.lean",
+      "sha256": "c251cfae362914db9f54c337d9559a73e7029e7274ea3668d28cc0b87c7f35f5"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentProjectiveLineFP.lean",
+      "sha256": "6f43dfbbfb6789ca90be12c3a9ada2dbba380046a8efc038d2a55b20374ac435"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.lean",
+      "sha256": "80c83e75817266a7753c51356a139f7c472be5daafe260088bc4a62b82a6b84b"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LinePushforwardFinitePresentationCore.lean",
+      "sha256": "049759eaa2ba0eadb392a211eb1bea43646cf144b2f2c1c7131b58c0d564c2ec"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineBaseChange.lean",
+      "sha256": "41183b8a218b9c7d063a298411abc217b0a09e0c1cf5114dadf47625a34486b4"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+      "sha256": "410a1f982b0f02b0d1261a00079e8ad25638f52af3b1a1ebe292b37c7261fa71"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LineChartModulesCore.lean",
+      "sha256": "7a9f6cbf17bfb9b67b06ed5173a5614d1549351a72f0207470f49b8b12daa569"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLineBundleCore.lean",
+      "sha256": "6ebce64a50ace1f1666096d1bb29704388706190162356ef1573ac21d63caa15"
+    },
+    {
+      "path": "Verification/FaltingsOriginalVerticalComponentPositiveSectionsGateAudit.lean",
+      "sha256": "a245dcbe983b827b031f8c4136b586e26213b64aa1b15d9d276b9cde8ac3d19d"
+    }
+  ],
+  "project_configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "all_other_required_source_blobs_equal_receiving_parent": true,
+  "held_insertion_dependency_excluded": true,
+  "no_compiled_artifacts_published": true,
+  "no_compiler_calls_during_publication_preparation": true,
+  "not_claimed": [
+    "Held native canonical insertion/exact row and TwistTensorCore",
+    "Construction or finiteness of Cartier zero schemes",
+    "Point avoidance or constants-field normalization",
+    "Component cohomology/RR or arithmetic RR",
+    "Whole-branch or CI acceptance"
+  ]
+}

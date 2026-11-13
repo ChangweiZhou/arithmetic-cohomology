@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+  "run": "current222_requestproject_serrelambda_integraldeterminantcomposition",
+  "status": "ORDINARY_KERNEL_CHECKED_EXACT_RECEIPT_SOURCE",
+  "source_scope": "Exact full current integral two-term determinant transport continuation and finite-cone comparison dependency chain, with mandatory audits221 and225.",
+  "compiled_original_source_sha256": "aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb",
+  "comment_clean_source_evidence_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current222_requestproject_serrelambda_integraldeterminantcomposition/source/IntegralDeterminantComposition.lean",
+  "original_source_reconstruction_diff": null,
+  "published_source_sha256": "aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb",
+  "published_source_path": "verification/faltings-rr-20261024-current294/transport-finitecone/source/aea9eaebb1775749502275a97054b2f6dbecf6595c52842cd4f132437c94b8cb/IntegralDeterminantComposition.lean",
+  "receipt_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current222_requestproject_serrelambda_integraldeterminantcomposition/receipt.json",
+  "receipt_sha256": "f34f9a324383c973958c9c5768c3df586b21a55c5a08075e5ce39a2f14c3b3d7",
+  "log_index_path": "verification/faltings-rr-20261024-current294/transport-finitecone/evidence/current222_requestproject_serrelambda_integraldeterminantcomposition/LOG_EXTRACTS.json",
+  "environment_path": "verification/faltings-rr-20261024-current294/environment/9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a.json",
+  "artifact_sha256_not_included": "6d893a5650361a99ac6ea31494673763b31848aade9fcfffc50a335a81fb3467",
+  "required_group_audits": [
+    "current221_faltingsrrcurrenttransportcontinuationaudit",
+    "current225_faltingsrrcurrentfiniteconecomparisonaudit"
+  ],
+  "exact_importing_audit_linkages": [
+    {
+      "audit_run": "current225_faltingsrrcurrentfiniteconecomparisonaudit",
+      "named_result_count": 4,
+      "audit_summary_path": "verification/faltings-rr-20261024-current294/transport-finitecone/audits/current225-NAMED_AXIOM_AUDIT.json",
+      "exact_artifact_dependency_path": [
+        {
+          "consumer_run": "current225",
+          "module": "RequestProject.DRR.ComplexComparison.FiniteCone",
+          "artifact_sha256": "dc9c3199f3427d4d28e0603a15023787daa334b131ec0a16f818663e5b04abf1"
+        },
+        {
+          "consumer_run": "current224",
+          "module": "RequestProject.DRR.ComplexComparison.BaseChange",
+          "artifact_sha256": "d753af6570b9319b40ac772f8d94adc50ed5f1cebb62481d2e47385879965dfe"
+        },
+        {
+          "consumer_run": "current223",
+          "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+          "artifact_sha256": "6d893a5650361a99ac6ea31494673763b31848aade9fcfffc50a335a81fb3467"
+        }
+      ],
+      "scope": "This proves the importing audit used this artifact, not that every declaration in this module was individually named by the audit."
+    }
+  ],
+  "no_whole_owner_or_project_acceptance_inferred": true,
+  "comment_only_cleanup": {
+    "changed": false,
+    "removed_exact_status_strings": [],
+    "comment_erased_byte_stream_identical": true,
+    "comment_erased_sha256": "75aeaf8890835812dc6d5234e5e1cba5504d5a3b1ebfd7bba8d679475bf67886",
+    "proof_tokens_changed": false,
+    "diff_path": null,
+    "cleaned_bytes_recompiled": null,
+    "published_source_is_exact_compiled_bytes": true
+  },
+  "original_receipt_sha256": "c41a231f04961b03f82ace74fb346e6d97d54f11cf91b5868015aaf98e8fe3aa",
+  "receipt_representation": "PORTABLE_SUMMARY_NOT_RAW_ORIGINAL"
+}

@@ -1,0 +1,31 @@
+{
+  "phase": "rank",
+  "source": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source-rank05/FaltingsOriginalSupportedQuotientRank.lean",
+  "source_sha256": "cab059e904d3ef990dbfff2e7abf7947d3abc54b203b05df39852998414d71bb",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-rr-native-quotient-rank02-20261021/build/FaltingsOriginalSupportedQuotientRank.olean",
+    "FaltingsOriginalSupportedQuotientRank.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 21.314,
+  "log": "<temporary-check>/faltings-rr-native-quotient-rank02-20261021/logs/rank05/rank.log",
+  "log_sha256": "bad998d31751f902cf97d5673ff2b702c8f4d79d1d2adb4ae6a50d9506ef5239",
+  "artifact": "<temporary-check>/faltings-rr-native-quotient-rank02-20261021/build/FaltingsOriginalSupportedQuotientRank.olean",
+  "artifact_sha256": "2bffd3d02afd5bb4000d21f0a486590a11db02d1f50b5d5c33ccfdaddd978215",
+  "finished_utc": "2026-10-21T23:27:25.733323+00:00",
+  "job": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_QUOTIENT_RANK_FROZEN_JOB05.json",
+  "job_sha256": "9470bd4f06258c06c85ad4a2d27c55c169a823db32ecf66ef1b4752e4a3ba36b",
+  "no_dependency_rebuild": true,
+  "named_audit_accepted": false
+}

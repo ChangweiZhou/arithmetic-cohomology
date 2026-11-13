@@ -4,6 +4,7 @@ public import RequestProject.PNSerreDuality.Trace
 /-! The projective-space pairing is actual cup multiplication followed by the normalized trace. -/
 @[expose] public section
 noncomputable section
+set_option synthInstance.maxHeartbeats 200000
 open ArithCoh.Projective ArithCoh.PNCoh ArithCoh.Curves
 namespace ArithCoh.PNSerre
 variable (R : Type) [CommRing R]

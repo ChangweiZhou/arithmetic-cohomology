@@ -1,0 +1,112 @@
+{
+  "order": 21,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualAmbientConnecting",
+  "source": "<temporary-check>/faltings-horizontal-ambient-comment02-uncompiled-20261023/source/FaltingsRRActualAmbientConnecting.lean",
+  "source_sha256": "af157b536e01e663833177fe89b22858d48397bd18b7af821b20ffa222c1bed2",
+  "source_root": "<temporary-check>/faltings-horizontal-ambient-comment02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualAmbientConnecting.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionSequence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionSequence.olean",
+      "sha256": "b4516074bb813a014c18d22a6650594b115bf59191b3f9c4dba527bcfce70535",
+      "source": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionSequence.lean",
+      "source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual685_horizontal_curve_insertion_sequence_compatible/receipt.json",
+      "receipt_sha256": "82284f8c3f1955764d98599bb68fdbbd3849fdd9d8f835ae6367beec52986fb4"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/DerivedTransport.olean",
+      "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb",
+      "bytes": 263072,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED",
+      "existing_verified_binding": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/actual302_vertical_cartier_row_owner_BOUND_JOB.json",
+      "existing_verified_binding_sha256": "1b04158eff5ce28be643bae7e3a2c3989765aa5f962cc93b3ce26e7a9782eb66"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/SheafLinearH0ExactCore.olean",
+      "sha256": "67f8a2675aea8fd4127b59cfff0708c44c6f1ea28f83ea01190b5519e98ebc5c",
+      "source": "<checked-workspace>/repair-variant/source/RequestProject/DRR/Divisor/SheafLinearH0ExactCore.lean",
+      "source_sha256": "8a336075dc72e1de8c8f4e03a6e800de3688d2fd2f800c59c774e23d96c1a0ae",
+      "receipt": "<temporary-check>/faltings-horizontal-ambient-current01-metadata-only-20261023/provenance/SheafLinearH0ExactCore.receipt.json",
+      "receipt_sha256": "d03cde5b64c37fb087d61dc9746657818378a15f7f2bd68d1d1edc0fcc74faa1",
+      "receipt_origin": "<checked-workspace>/repair-variant/logs/gate-1792281510.jsonl",
+      "receipt_origin_sha256": "66010df02f6749441e7eb7e181483c036b8bf983b84d5cfe82397cc4032890f1",
+      "receipt_origin_line": 40,
+      "receipt_record_extracted_verbatim": true,
+      "status": "EXISTING_ACCEPTED_HISTORICAL_ROOT_EXACT_SOURCE_ARTIFACT_RECEIPT_VERIFIED"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.KernelSequences",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/KernelSequences.olean",
+      "sha256": "ea5d499022db928606d9191410845ec068682feaaf0f39d6437bb08fca0a576e",
+      "source": "<checked-workspace>/repair-variant/source/RequestProject/TwistGeneration/KernelSequences.lean",
+      "source_sha256": "aeac84070921a916090e76136b2d281e995b33d1d45b41b6a7fe485af3ed79ad",
+      "receipt": "<temporary-check>/faltings-horizontal-projective-cech-current01-metadata-only-20261023/provenance/RequestProject_TwistGeneration_KernelSequences.receipt.json",
+      "receipt_sha256": "7f9630c13b67a6233e5faf09435dcd7ce653f710428099dea05694e61b8c77d0",
+      "receipt_origin": "<checked-workspace>/repair-variant/logs/gate-1792281510.jsonl",
+      "receipt_origin_sha256": "66010df02f6749441e7eb7e181483c036b8bf983b84d5cfe82397cc4032890f1",
+      "receipt_origin_line": 33,
+      "receipt_record_extracted_verbatim": true,
+      "status": "EXISTING_ACCEPTED_HISTORICAL_ROOT_EXACT_SOURCE_ARTIFACT_RECEIPT_VERIFIED"
+    }
+  ],
+  "predecessor": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRActualAmbientConnecting.lean",
+  "predecessor_sha256": "fe045f5593d0ff4d7bcd4f9e3256c41dc7d3bdc77ddaf2e7462d0974a3741d53",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalAmbientCohomology_connecting"
+  ],
+  "reason": "Only the leading module doc-comment is changed to an ordinary block comment so the original four imports remain first commands. Mathematical source, all declarations and proofs unchanged.",
+  "all_direct_imports_accepted": true,
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "pending_direct_dependencies": [],
+  "predecessor_job": "<temporary-check>/faltings-horizontal-ambient-current01-metadata-only-20261023/01-PRIMARY_JOB.json",
+  "predecessor_job_sha256": "1b7529401421093398ce580d33b94f44b4c8ba6092fd528dc817ebb9a75066c8",
+  "audit_source": "<temporary-check>/faltings-horizontal-ambient-current01-metadata-only-20261023/source/FaltingsRRHorizontalAmbientConnectingAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-ambient-current01-metadata-only-20261023/source/FaltingsRRHorizontalAmbientConnectingAudit.lean",
+  "audit_source_sha256": "7608835e3bf139d38ec3090dacdd24480769268986d12e07191600581507fdd6",
+  "source_local_resource_overrides": [],
+  "predecessor_source": "<temporary-check>/faltings-horizontal-arithmetic-row-packet02-uncompiled-20261023/source/FaltingsRRActualAmbientConnecting.lean",
+  "predecessor_source_sha256": "11e197dc04c83837a694f4afc6c8f6198436082dec2a67f563b3698c9deed467",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.CurveInsertionSequence",
+    "RequestProject.ClosedImmersion.DerivedTransport",
+    "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+    "RequestProject.TwistGeneration.KernelSequences"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualAmbientConnecting.olean",
+    "FaltingsRRActualAmbientConnecting.lean"
+  ],
+  "started_utc": "2026-10-23T18:53:56.113684+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4042012,
+  "elapsed_seconds": 24.961,
+  "finished_utc": "2026-10-23T18:54:21.075166+00:00",
+  "log_sha256": "6ff039e4454b18a91f31c601e7032833460027379d2ab5dea46a364876b8f1c2",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualAmbientConnecting.olean",
+      "sha256": "a3378795a8abbc53e5c74444b400d8f020719dd8f1ea24b22645873b45f0f722",
+      "bytes": 952368
+    }
+  ]
+}

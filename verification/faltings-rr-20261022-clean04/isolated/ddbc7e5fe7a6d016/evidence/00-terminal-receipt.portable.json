@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.Arith.CompactConeQuasiIso",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Arith/CompactConeQuasiIso.lean",
+  "source_sha256": "ddbc7e5fe7a6d016d3ad130745e571a978978f3660ca10bd774df00103030404",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/CompactConeQuasiIso.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIso",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIso.olean",
+      "sha256": "6008a5a0137946e76c8fa54019dc19393d59caa1f670c3f9e671ac7ed66b6f72"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalAdjunctionProductFormula -> FaltingsRRActualCanonicalResidueDeterminant -> FaltingsRRActualAdjunctionComplexScalar -> FaltingsRRActualAdjunctionPointCoordinate -> FaltingsRRActualArithmeticPointDeterminant04 -> FaltingsRRActualIntegralConeExterior -> FaltingsRRActualConeScalarExtension -> RequestProject.SerreLambda.IntegralDualNaturality -> RequestProject.Curves.PerfectModel -> RequestProject.Arith.CompactConeQuasiIso",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/CompactConeQuasiIso.olean",
+    "RequestProject/Arith/CompactConeQuasiIso.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:18:47.739463+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 45.906,
+  "finished_utc": "2026-10-22T15:19:33.645206+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/CompactConeQuasiIso.olean.private",
+      "sha256": "7bcd383128d87bfb1d1f291a64f0b388b79f097604b0a6791ba9dd60ce2784dc",
+      "bytes": 1624816
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/CompactConeQuasiIso.olean.server",
+      "sha256": "b288e4d8cf347f8f5878ffbdd9ceebd040e52a3636e4adb6902cb66ece501892",
+      "bytes": 31760
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/CompactConeQuasiIso.olean",
+      "sha256": "872996950d7a03a0653c2b3ee0acbb3f8202e5c239de61f0580ae19907b3f4ce",
+      "bytes": 904416
+    }
+  ]
+}

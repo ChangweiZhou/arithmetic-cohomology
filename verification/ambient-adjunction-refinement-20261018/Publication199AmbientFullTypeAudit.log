@@ -1,0 +1,112 @@
+'ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge_one_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ActualAmbientCanonicalSectionNormalization.actualAmbientCanonicalBridge_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ActualAmbientCanonicalSectionNormalization.actualAmbientCanonicalBridge_signed_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ActualAmbientCanonicalDifferentialSquare.actualAmbientCanonicalBridge_differential_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            {T : CommRingCat} →
+              (f :
+                  ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T) →
+                [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)] →
+                  AlgebraicGeometry.tilde
+                      (ArithCoh.Archimedean.ComplexRefinedAmbientTopComparison.actualOriginalTopDifferentialModule C σ i
+                        f) ⟶
+                    (ArithCoh.Archimedean.complexLine C.toProjectiveFlatRelativeCurve σ
+                          (ArithCoh.RelativeCanonical.arithmeticAmbientCanonical C)).restrict
+                      (ArithCoh.Archimedean.ComplexFibreExtendedConormal.refinedChartMap C.toProjectiveFlatRelativeCurve
+                        σ i f)
+@ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge_one_tmul : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)]
+  (x : ↑(ArithCoh.Archimedean.ComplexRefinedAmbientTopComparison.originalTopDifferentialModule C i)),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge C σ i f) ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.tilde.toOpen
+            (ArithCoh.Archimedean.ComplexRefinedAmbientTopComparison.actualOriginalTopDifferentialModule C σ i f) ⊤))
+        (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexProjectiveAmbientDifferentialTransport.originalChartRing
+              C.toProjectiveFlatRelativeCurve i)]
+          x)) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalAmbientPullbackIso C σ i f).inv ⊤))
+      (ArithCoh.Archimedean.CanonicalAmbientSectionAdjunction.canonicalPullbackSection
+        (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalAmbientMap C σ i f)
+        (ArithCoh.Projective.omegaPN (NumberField.RingOfIntegers K) C.dimension)
+        (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i)
+        (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalAmbientMap_top C σ i f)
+        ((CategoryTheory.ConcreteCategory.hom
+            (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalCanonicalSectionMap C i))
+          x))
+@ArithCoh.Archimedean.ActualAmbientCanonicalSectionNormalization.actualAmbientCanonicalBridge_coordinate : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)]
+  (x : ↑(ArithCoh.Archimedean.ComplexRefinedAmbientTopComparison.originalTopDifferentialModule C i)),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.refinedOriginalAmbientFrame C σ i f).hom ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge C σ i f) ⊤))
+        ((CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.tilde.toOpen
+              (ArithCoh.Archimedean.ComplexRefinedAmbientTopComparison.actualOriginalTopDifferentialModule C σ i f) ⊤))
+          (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexProjectiveAmbientDifferentialTransport.originalChartRing
+                C.toProjectiveFlatRelativeCurve i)]
+            x))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.appLE
+          (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalAmbientMap C σ i f)
+          (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i) ⊤
+          (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalAmbientMap_top C σ i f)))
+      ((ArithCoh.Projective.twistChartSections (NumberField.RingOfIntegers K) C.dimension (-(↑C.dimension + 1)) i
+          le_rfl)
+        ((CategoryTheory.ConcreteCategory.hom
+            (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalCanonicalSectionMap C i))
+          x))
+@ArithCoh.Archimedean.ActualAmbientCanonicalSectionNormalization.actualAmbientCanonicalBridge_signed_generator : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)],
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge C σ i f) ⊤))
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.tilde.toOpen
+            (ArithCoh.Archimedean.ComplexRefinedAmbientTopComparison.actualOriginalTopDifferentialModule C σ i f) ⊤))
+        (1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexProjectiveAmbientDifferentialTransport.originalChartRing
+              C.toProjectiveFlatRelativeCurve i)]
+          ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.originalSignedTopDifferential C i)) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app (ArithCoh.Archimedean.refinedOriginalAmbientFrame C σ i f).inv ⊤))
+      1
+@ArithCoh.Archimedean.ActualAmbientCanonicalDifferentialSquare.actualAmbientCanonicalBridge_differential_square : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (σ : K →+* ℂ) (i : Fin (C.dimension + 1)) {T : CommRingCat}
+  (f : ArithCoh.Archimedean.ComplexFibreExtendedConormal.chartRing C.toProjectiveFlatRelativeCurve σ i ⟶ T)
+  [inst_2 : AlgebraicGeometry.IsOpenImmersion (AlgebraicGeometry.Spec.map f)],
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ActualAmbientCanonicalSectionBridge.actualAmbientCanonicalBridge C σ i f)
+      (ArithCoh.Archimedean.ComplexFibreAmbientCanonicalFactor.ambientFactorIso C σ i f).hom =
+    (AlgebraicGeometry.tilde.functor T).map
+      (ArithCoh.Archimedean.ComplexRefinedAmbientTopComparison.actualTopDifferentialComparison C σ i f)

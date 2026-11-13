@@ -1,0 +1,20 @@
+@ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalAmbientCohomology_connecting : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  let q := E.ι;
+  let M := N;
+  let S :=
+    ArithCoh.TwistGeneration.abelianKernelSequence
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction q).unit.app M);
+  have hS := ⋯;
+  let i := C.embedding;
+  let R := TopCat.Sheaf.pushforward AddCommGrpCat i.base;
+  ∀ (x : ↑(CategoryTheory.Sheaf.H' (R.obj S.X₃) 0 ⊤)),
+    (ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv i.base ⋯ S.X₁ 1 ⊤)
+        (CategoryTheory.Abelian.Ext.comp x ⋯.extClass ⋯) =
+      CategoryTheory.Abelian.Ext.comp ((ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv i.base ⋯ S.X₃ 0 ⊤) x)
+        hS.extClass ⋯
+ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalAmbientCohomology_connecting: [propext,
+ Quot.sound,
+ Classical.choice]

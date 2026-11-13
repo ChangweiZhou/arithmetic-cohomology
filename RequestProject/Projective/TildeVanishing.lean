@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Projective.QcohAffineVanishing
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import RequestProject.SheafCohomology.P1SheafCohomology
 
 /-!

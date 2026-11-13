@@ -1,0 +1,119 @@
+{
+  "status": "EXPLICIT_NEW_SOURCE_AND_FRESH_EVIDENCE_WITH_OLD_DONOR_PRESERVED",
+  "module": "RequestProject.ClosedImmersion.DerivedTransport",
+  "historical_source": {
+    "repository_path": "verification/faltings-projective-cohomology-transport-20261019/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+    "commit": "7b367caf0c78da42511f5f5b06072ea36d894348",
+    "sha256": "21f4e8b00efc1b1d5ccf1bd856255ada91284a3117cfbc64a59df9bfc02a1bd7",
+    "git_blob": "6662155c28ec8a74ff0295a9a22be57adcfdfe2b"
+  },
+  "current_source": {
+    "repository_path": "verification/faltings-complex-line-cohomology-20261020/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+    "sha256": "55ad3fad39679eed24bbfa3ac0fbff4ce98b299af9e16a6ad14eb90f1aee08a8",
+    "git_blob": "e7588b5bc3a7c80c5780a8cc13e378d7314a5dcd"
+  },
+  "exact_change": "Only give the local Abelian instance the explicit name derivedTransportAbelianSheaf.",
+  "reason": "The old anonymous local Abelian instance collides when co-importing the original insertion branch. The named successor and both unchanged consumers were freshly built in the coherent namespace view.",
+  "old_accepted_record": {
+    "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+    "source_bytes": 9830,
+    "source_sha256": "21f4e8b00efc1b1d5ccf1bd856255ada91284a3117cfbc64a59df9bfc02a1bd7",
+    "is_module": true,
+    "imports": [
+      "RequestProject.ClosedImmersion.ExactPushforward",
+      "RequestProject.ClosedImmersion.DerivedAdjunction",
+      "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+      "RequestProject.SheafCohomology.H0SectionsCore"
+    ],
+    "artifact_facets": {
+      ".olean": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+        "sha256": "a4cc8c145edd90d1d33eca924f0c283c448e40dab087c6f3425acbdd8edda0de",
+        "bytes": 263088
+      },
+      ".olean.private": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean.private",
+        "sha256": "92777fae02a4ea6d178ba1c90186b33113c68dcfcfe7697b5874b54d38d16f55",
+        "bytes": 206560
+      },
+      ".olean.server": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean.server",
+        "sha256": "d576e0a15da52b43986c6c41541fe7d27c8f4492878a12315f414b63696e5f8c",
+        "bytes": 8344
+      },
+      ".ir": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.ir",
+        "sha256": "10d19360f2842ddfd091eb42205e4c893346fa04e9e1dab11381371bcc9433a6",
+        "bytes": 14152
+      }
+    },
+    "receipt": {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "source": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source/RequestProject/ClosedImmersion/DerivedTransport.lean",
+      "source_sha256": "21f4e8b00efc1b1d5ccf1bd856255ada91284a3117cfbc64a59df9bfc02a1bd7",
+      "command": [
+        "/usr/bin/timeout",
+        "180",
+        "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+        "-j1",
+        "-M6500",
+        "-DmaxHeartbeats=200000",
+        "-DsynthInstance.maxHeartbeats=20000",
+        "-DmaxErrors=1",
+        "-o",
+        "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+        "RequestProject/ClosedImmersion/DerivedTransport.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 8.67,
+      "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/producer.log",
+      "output_exists": true,
+      "exception": null,
+      "producer_was_launched": true
+    },
+    "receipt_origin": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/gate.receipt.jsonl",
+      "sha256": "fbd1e2d47b24de535542a9623ca543daa61df8d038e917b2007ac2ae1b22284e",
+      "bytes": 1038,
+      "line": 1,
+      "line_sha256": "73b0edf95db28cee10357f93dddcdc66349e88cee7d150eac4e58bd4c921cb29"
+    },
+    "log": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/producer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "accepted_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "producer_capture": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/derived-transport-continuation02/run01/01-DerivedTransport/PRODUCER_CAPTURE.json",
+      "sha256": "6989787a201d13b87bb04cce8897fe442eb87637a723650583249f86fdf9f100",
+      "bytes": 6381
+    },
+    "qualification": "FRESH_NORMAL_LIMIT_PRODUCER_AND_COMPLETE_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_RECURSIVE_ACCEPTANCE",
+    "producer_diagnostic_result": {
+      "policy": "ALLOW_ONLY_EXACT_UNUSED_VARIABLE_OR_UNNECESSARY_SIMPA_DIAGNOSTICS_V2",
+      "allowed_diagnostic_kinds": [
+        "linter.unusedVariables",
+        "linter.unnecessarySimpa"
+      ],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_bytes": 0,
+      "diagnostics": [],
+      "diagnostic_count": 0,
+      "all_nonempty_log_content_accounted": true
+    },
+    "producer_diagnostic_policy": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/known-lint-classifier-preparation02/CLASSIFIER_REVIEW.json",
+      "sha256": "7a536b7aca69806a435d2ab7b76d2220ce8ee66550bd8450f7eb2f541a0e4071",
+      "bytes": 1736
+    },
+    "standard_axioms_audit": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/projective-finiteness-transport-audit-preparation01/run01/AUDIT_CAPTURE.json",
+      "sha256": "1217a600bb085d22f27e64213d96c459d0bdb5246c231ae4540c8c02d8c5902d",
+      "bytes": 43316
+    }
+  },
+  "old_receipts_and_artifacts_not_substituted": true,
+  "new_evidence": "provenance/FRESH_COHERENT_CHAIN_PRODUCERS.json",
+  "prior_capsule_untouched": true
+}

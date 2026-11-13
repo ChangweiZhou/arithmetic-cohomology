@@ -3,6 +3,7 @@ module
 public import RequestProject.SerreLambda.IntegralDualDeterminant
 public import RequestProject.Curves.PerfectModel
 public import RequestProject.SerreLambda.IntegralDualConeNaturalityCore
+public import RequestProject.SerreLambda.ProjectiveQuasiIsoHomotopyData
 
 /-!
 # Reversal and negative-transpose cone naturality

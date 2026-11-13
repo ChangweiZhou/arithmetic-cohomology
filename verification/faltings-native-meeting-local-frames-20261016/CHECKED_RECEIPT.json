@@ -1,0 +1,356 @@
+{
+  "schema": "faltings.original_horizontal_meeting_local_frames_checked.v1",
+  "parent": "9693dbfbbf3b423f8ea9173d4c37cb392fcc4a77",
+  "base_tree": "ad4dcd287331afff15338cf7b378203ed778f011",
+  "scope": "The ideal sheaf of the actual horizontal/full-fibre meeting m:E_v→X_v is LocallyRankOne. This uses the actual Cartesian square, native affine kernel comparison, affine tilde/pullback transport and local-frame descent from E.cartier.",
+  "assumptions": [
+    "K is a number field.",
+    "C : ProjectiveFlatRelativeCurve K.",
+    "E : RelEffCartierDivisor C.f, supplying its Cartier ideal and flatness over Spec(O_K).",
+    "v is any point of Spec(O_K)."
+  ],
+  "new_assumptions": [],
+  "proof_route": [
+    "Derive the actual meeting map is a closed immersion from the checked Cartesian square.",
+    "Convert the native affine kernel/tensor equivalence to a local ideal-sheaf comparison via tilde and pullback.",
+    "Refine E.cartier local frames to affine surface opens and their actual affine inverse images.",
+    "Descend the comparison through isoSpec to the literal open subschemes and pull back the original frame."
+  ],
+  "remaining": [
+    "Global ideal-sheaf isomorphism and compatibility/gluing of the chart comparisons.",
+    "Identification of the actual Euler restriction kernel with the intended Cartier/invertible twist.",
+    "Separate individual-component insertion carrier/zero-scheme/cycle comparison and global arithmetic RR."
+  ],
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.lean",
+    "sha256": "92c4b58de9cfecbc33c1f7ccbafed6e04d47d6e09fbd477c40a4fba5525f5828",
+    "bytes": 5579
+  },
+  "audit_source": {
+    "path": "Verification/OriginalHorizontalMeetingLocalFramesAudit.lean",
+    "sha256": "6a5679236217616d692b8126a66c5db7c8b590a6eecf83b71f2133f645a09772",
+    "bytes": 402
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalMeetingLocalFramesCore.json",
+    "sha256": "539534e1f94c63314a62d22c18539e1b408cc563827a896f0e4a1a7fec40e7cf",
+    "bytes": 4733
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.olean.private.hash": "51294fe8f16153c02774fba0d45a5db2803434bbe2046e97c542cb6ce6ab0b95",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.olean.hash": "dff6474043bca6e170c77939ff0053664bbcb0f84c62d7d7cdf39b08a0a30bae",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.olean.server": "0bbb7a686e57d679bffeab751067bc65a1e5a1c3bf4e201e01953d55431def51",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.olean.private": "9865aa277a9abe2ef493ef65e9ebfd6d9410fd47800c29d640ccdb1016779aff",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.ir.hash": "3187a9318c2c11e3d6ee67c98510e3f2142676eac38745b8d73ed740025191f8",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.ilean.hash": "606bbb9f334d909507292fc112feb88ce3d234eb451da7630a69530b31978399",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.ilean": "bb6215e40d2bacae771ce4b70e7c4527193b0ae42e5e6c3ba91219b4b4be170b",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.trace": "b7761ae459700c47ccf2ea1295127fab1bf54ef3230c047c8e8f26dcee9cb7ae",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.ir": "03fd7e801b64f8594f307049eec8e492dd72884e71bb390e2fe5e3d4c59526a3",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.olean": "bb7ce0aa71f5168f4097bf3e02cb3f6d3b8ae0d01c67a1b826c17c4ac710d2bb",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.olean.server.hash": "a2dd0db1b78c81fbd15c1296e3b7dbbf0990c6931964e45f8de97478c162bff3",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.c.hash": "883b939d5c6ea311722189011037aa17187dbfa7d04e572e06bba50eb51dfca8",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.c": "efd5b2e12052371e67953134647dc179939a73abf851c67cf974cb287b681e27",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.setup.json": "36e7c40f7cf014a2026923d8724635b4ce65151fc7a3eaa8c55927c5d2971c42"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "producer_setup_sha256": "5fd7429c71b2b9b92a99511a5ad5942bacae658c0fb910acb0ad29b8ccac67ea",
+  "producer_actual_imports_sha256": "7c7dda3a5e02b72412833663c273af8bd34c0cdddb786e23d2b062b898f53085",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-native-meeting-local-frames-repair2009-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.lean",
+      "completed": "2026-10-16T20:09:54.639472+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "compiler_stderr_empty": true,
+      "setup_stderr_empty": false,
+      "setup_warning_locations": [
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:"
+      ],
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-1/compiler.log",
+          "sha256": "c8b3a4edb2df2d65fc773f77cedd8354085caebd6e61caf5b0334ae01dd1adf3",
+          "bytes": 250356
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-1/setup.stderr",
+          "sha256": "19f005728ee140839ae39d6b26de045613135562198a0e9661c40e4ecc2305da",
+          "bytes": 1273
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "7c7dda3a5e02b72412833663c273af8bd34c0cdddb786e23d2b062b898f53085",
+          "bytes": 1648613
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "b923b97cdf449d20c7f53653c436f7abd7554ab352d69ad930bea80ccddc60d5",
+          "bytes": 1091
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-1/TERMINAL.json",
+          "sha256": "f2f1f81a122566c309b0d16263b6ece324840678e5c98829b63da1862e04eb07",
+          "bytes": 2126
+        },
+        "setup.log": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-1/setup.log",
+          "sha256": "5fd7429c71b2b9b92a99511a5ad5942bacae658c0fb910acb0ad29b8ccac67ea",
+          "bytes": 1152960
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "attempt": "faltings-native-meeting-local-frames-repair2009-audit",
+      "source": "Verification/OriginalHorizontalMeetingLocalFramesAudit.lean",
+      "completed": "2026-10-16T20:10:08.512056+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "compiler_stderr_empty": true,
+      "setup_stderr_empty": false,
+      "setup_warning_locations": [
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:"
+      ],
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-audit/compiler.log",
+          "sha256": "46176cc730128ddcecc10ea0faa98e0b72d0d21eb0abe578e168943aa5b41acf",
+          "bytes": 512
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-audit/setup.stderr",
+          "sha256": "49528beba45460c15573fe218f6dfae4f716fa7418a51e594264b631b555008a",
+          "bytes": 1273
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "7b8c816aa182a5576419d2d917e615921234d09849297dc4a4999c3092db2c7b",
+          "bytes": 2224347
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-audit/TERMINAL.json",
+          "sha256": "55d434b12d3e9b21455643c38fc366122eefef3625fda90a0cdb6db6fda43e5d",
+          "bytes": 2297
+        },
+        "setup.log": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-audit/setup.log",
+          "sha256": "1fdf236cb778cce9d92e38d5c581c131624373d5925121c13fc458c37b1253c3",
+          "bytes": 1523825
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-native-meeting-local-frames-repair2009-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/AUDIT_VALIDATION.json",
+    "sha256": "45dc6cdc0dd85839e334ae2c48387405c8bb8a5293445272a0c90fb7e66fb9e3",
+    "bytes": 912
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_affineKernelTensorEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.RelativeCanonical.idealAffineTildeIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.RelativeCanonical.affineTildePullbackIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_ideal_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/PROOF_GATE_TERMINAL.json",
+    "sha256": "329ed98a1a25ed9c8b2e1a0d41e8cd5dbf0fdb287ee35165892fcd6e67abc79b",
+    "bytes": 5074
+  },
+  "postcheck": {
+    "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/PROOF_POSTCHECK.json",
+    "sha256": "2126659ffa8fcbf0b728ee7b0633f4c0845e76a967e376549d086fa19d41ae9f",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/ACCEPTED_HANDOFF.json",
+    "sha256": "a04dee2fa3b82ac3cf4cd2dae66ee6b765dcaf8cc2b2a9933c4a3599de04b948",
+    "bytes": 19701
+  },
+  "binding": {
+    "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "e3a9b811716ca69399a2fa81fff7f0de2f120366d85f25d9ad79e4927e029552",
+    "bytes": 64587
+  },
+  "source_closure_binding": {
+    "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/SOURCE_CLOSURE_SUCCESSOR.json",
+    "sha256": "8c63baba04e9870fbcef24cc6cce6a3c0400935c801712a818e500eab22f6cce",
+    "bytes": 62999
+  },
+  "source_closure_comparison": {
+    "bound_sources": 211,
+    "retained_remote_identical": 209,
+    "active_project_closure": 41,
+    "active_retained_remote_identical": 39,
+    "accepted_dependency_receipts_rehashed": {
+      "verification/accepted-families/RequestProject.ClosedImmersion.AffineBaseChange.json": "ea653f2856c1c83ac80ec237f4b53396f9360b40ec4f3c77bfc3cd946f52952d",
+      "verification/accepted-families/RequestProject.ClosedImmersion.AffineLocalization.json": "6b2390c79a7fce41e707cb3fe41fdf35f3233654090aa16743fa2b9d31038b32",
+      "verification/accepted-families/RequestProject.ClosedImmersion.AffineLocalizing.json": "decf27d96c4f24c8c4bfdc2324f2e10e33f641403493405e15a6afdb3fb4d80a",
+      "verification/accepted-families/RequestProject.ClosedImmersion.AffineOpenSectionsCore.json": "826f9709afb7b233bc48858f7551c09b1f8d415c8905fb6af90f125d9c4c5e01",
+      "verification/accepted-families/RequestProject.ClosedImmersion.AffinePresentation.json": "7de0e98f3cec193669016cef735f12b6a5dc304a7720c50aa0ff10f0c0aaa885",
+      "verification/accepted-families/RequestProject.ClosedImmersion.AffinePushforward.json": "860d482988013fd9c0c0f1fc1e84d2080decd935ae18ba9df29a0cc035b960ce",
+      "verification/accepted-families/RequestProject.ClosedImmersion.AffineQuasicoherent.json": "ba2635cd995c8bd24392c66ce3ee7f9f817ad576e3ffbfa754d055b34ea254fb",
+      "verification/accepted-families/RequestProject.ClosedImmersion.ClosedImmersionPushforwardQuasicoherentCore.json": "7d479cb20bfe1df971eaadc3a9559377eb09be6df1f7abbcb26b13645d3dfca6",
+      "verification/accepted-families/RequestProject.ClosedImmersion.CoherenceDescent.json": "3bf3af285b30460c36c6b4a81c33041d74fae5444ce599c4400c82ad40bd7751",
+      "verification/accepted-families/RequestProject.ClosedImmersion.FinitePresentation.json": "9e96b642e148568e87ab6e6006575a448cdbfbe1ee2ca488435e18e68a16ad78",
+      "verification/accepted-families/RequestProject.ClosedImmersion.OpenRestriction.json": "969236678271ec12663da7fd2756cec9d262e18b4417612e8cc8abdf44f707f0",
+      "verification/accepted-families/RequestProject.ClosedImmersion.RestrictionPushforward.json": "2c29353a4f67025efaccc33b5e9759e33c0a4c67bb035ddf6716f2c10e4a0079",
+      "verification/accepted-families/RequestProject.DRR.Divisor.RelativeCartierCore.json": "88cecdf12410f8a78df4dad5a5eedd02d87433adc6b7892d08e68f00ce3b7c48",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalMeetingAffineKernelCore.json": "d108b7ac10877722f389cc108f2c1cad0a72cebb79dc7f7b081d16a252fa44d0",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalLocalCore.json": "f565a3ddfba7712a24d80bca172647abecc722d0f8155e6de619e0e2c1339d1a",
+      "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalHorizontalVerticalMeetingCartesianCore.json": "c86bc9d774ac1e989a5b724cda45bc7e12be26a90bb70ebf8c63e653d7142d3f",
+      "verification/accepted-families/RequestProject.RelativeCanonical.AffineConormalComparison.json": "afa79954f33d55c6ba135255ff252bf965b9ad732aaf89c41f57bce8d078c7e5",
+      "verification/accepted-families/RequestProject.RelativeCanonical.AffinePullback.json": "6ea5b26cc73e1561befbd0ee8e6e4ccb5f0e639181970075dadc6795ded4234e",
+      "verification/accepted-families/RequestProject.RelativeCanonical.AffineSourceConormal.json": "757cb5b1a71dd2196f0feae372912600b69bdaa3470107f54856f47b82620068",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalBaseChange.json": "96ac0935fbc44c6d9ed9164f8135f5fbe14888dc71f830b7799a058465855d2b",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalBasis.json": "e8c7085d53c09247c605f033ad027b663529ae93278e796e360137cd93fa60c8",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalChartFrameCore.json": "3a3fe72839b6b7b32d4c33b25b522ffcc17e6628dc9d03ed3dee5ecfd81ec915",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ConormalSheaf.json": "1f60187a677d4891f992ee0938f7b51a414bae86f2cd0fdfa429aef55601745c",
+      "verification/accepted-families/RequestProject.RelativeCanonical.LCIAtlasCore.json": "74bb1a9cd6519493eb1797e5cab2a82b917dd7deba501de78557f2ee7dfcc764",
+      "verification/accepted-families/RequestProject.RelativeCanonical.ListConormalBasis.json": "7d9b9ae09c4849d092a937b1213ceeeefe18e2c822f33bb6611c5e3c9220e605",
+      "verification/accepted-families/RequestProject.RelativeCanonical.OriginalRelativeConormalFramesCore.json": "31dc87d913aa91359e7689d022fc7099affe969401e050d81e2b20a8ca7c1f92",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackLocalFramesCore.json": "8027cc7704ffaae811657f28da99f4c35fbadb9d20e3a410fb47186fcb47e6b8",
+      "verification/accepted-families/RequestProject.RelativeCanonical.PullbackUnit.json": "08f0bc527c34fda39d00b357e53f420736a2aa087faa1df56e0967a5b823ab85",
+      "verification/accepted-families/RequestProject.RelativeCanonical.RegularImmersionConormalChartsCore.json": "c93a9b5755e8d8fa090797b71bca1f5a51879990bb7949c91f68fe63934f0521",
+      "verification/accepted-families/RequestProject.RelativeCanonical.RegularRelations.json": "e740c44a904ce914fbc1da0c3b3d0e05952ee3df9932ae882fd28a93cf2576b0",
+      "verification/accepted-families/RequestProject.RelativeCanonical.RegularSequenceBridge.json": "32d793ec574b941da11d4d8e115bf5ea55e60c13722d758e698ebcd3a13ce01c",
+      "verification/accepted-families/RequestProject.Round4E.GradedPieces.json": "909f2e56efee3b557eca838513fbaa1527912408f315927881707a36923bb5dd",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveCurve.json": "362b2ffc44b8d2935c77a1bb0396247465b25b1c4153ddb2178ac919ac32263b",
+      "verification/accepted-families/RequestProject.Round4E.ProjectiveSpaceCover.json": "bc5d8abe3208c78a9abf19dd7e6f4f3b9e25f3f0652ee47d367233ae8f19d965",
+      "verification/accepted-families/RequestProject.TwistGeneration.AffineDenominators.json": "de1a7d804124b8503cb7057417c37b2d03fba2a34748a921836b9b2f01dbe448",
+      "verification/accepted-families/RequestProject.TwistGeneration.AffineKernelPresentationCore.json": "283127edeaceb630835c433703066b3ca0503383bad46f908efadc7d59cd76cc",
+      "verification/accepted-families/RequestProject.TwistGeneration.AffineKernels.json": "80637b45a8e3f12d07acea299073f3e19b99553700428cd447ec49a2d775c4a6",
+      "verification/accepted-families/RequestProject.TwistGeneration.KernelQuasicoherentCore.json": "50d04cddd7ca168c4b8b5931ac6be48c05dd01ced541859ae9f83b9a44784556",
+      "verification/accepted-families/RequestProject.TwistGeneration.RestrictionKernelsCore.json": "299620d3f075118f0a0064576a8592bc35ee5cf54bff0bfc1297a3c711ff0f8f"
+    },
+    "comparison": {
+      "path": "preparation/publish-native-meeting-local-frames-20261016T2011/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "e3310906325fc07c58eec50f20305f7c5194f29c7b2b583acb580369e46da712",
+      "bytes": 141625
+    }
+  },
+  "failure_chain": {
+    "preparation/verify-native-meeting-local-frames-20261016T2005/PROOF_GATE_CONTROL.json": "f8f6dddf07fcc34262d5845c22c69a05715530afbe968dee543eefeae47ee0b2",
+    "preparation/verify-native-meeting-local-frames-20261016T2005/PROOF_GATE_TERMINAL.json": "10ac62c9c840bdde3ace24c46f978be3e1e7f2f8865abb583124f0cc1af0f77d",
+    "preparation/verify-native-meeting-local-frames-20261016T2005/PROOF_POSTCHECK.json": "eecb5d5ae4795e28c23bd41de6b908a76e073393f98cf5179a136e10be7d341d",
+    "preparation/verify-native-meeting-local-frames-repair-20261016T2009/FAILED_SOURCE.lean.txt": "1da9ae1cd46c74ea89c0814b687c9b9f3d38bad6d8561a183516f24d5ea54e4b",
+    "preparation/review-native-meeting-local-frames-repair-20261016T2009/REPAIR.diff": "bee757505ce2beaac26b2a79232d976ad3df78c2e26d33bf4423625f3009332c",
+    "preparation/review-native-meeting-local-frames-repair-20261016T2009/REPAIR_REVIEW.json": "87004a51a4b5a9f0505a4c2b196d1a673895ca27e30fb23875d012c29e6ecb3c",
+    "preparation/review-native-meeting-local-frames-repair-20261016T2009/COMPILER_ERRORS.txt": "14922cfa4e73d973d3202086ab9aa105986318b6b1951404254a971162cc4b39",
+    "preparation/verify-native-meeting-local-frames-repair-20261016T2009/preserved-failed-artifacts/ir/RequestProject/Faltings/Calculus/OriginalHorizontalMeetingLocalFramesCore.setup.json": "36e7c40f7cf014a2026923d8724635b4ce65151fc7a3eaa8c55927c5d2971c42",
+    "verification/faltings-native-meeting-local-frames2005-1/TERMINAL.json": "2e51ad53599e61e1e88d42acdd3d44610e0d58f0a894f4dfd9eac8a6560d887e",
+    "verification/faltings-native-meeting-local-frames2005-1/compiler.log": "83dd02e285c56aac6071d7fd5f94ebf4746a925d7a1e299bf45975355872ae4f",
+    "verification/faltings-native-meeting-local-frames2005-1/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/faltings-native-meeting-local-frames2005-1/setup.log": "5fd7429c71b2b9b92a99511a5ad5942bacae658c0fb910acb0ad29b8ccac67ea",
+    "verification/faltings-native-meeting-local-frames2005-1/setup.stderr": "19f005728ee140839ae39d6b26de045613135562198a0e9661c40e4ecc2305da",
+    "verification/faltings-native-meeting-local-frames2005-1/ACTUAL_IMPORT_ARTIFACTS.json": "7c7dda3a5e02b72412833663c273af8bd34c0cdddb786e23d2b062b898f53085"
+  },
+  "repair_summary": "Add only local j to the existing simp-only list. This normalizes both appearances of the actual fibre inclusion before Scheme.Hom.appLE_eq_app. Public statement, native scalar actions, imports, hypotheses, private comparison and frame-descent route unchanged.",
+  "only_source_change": "Add j to the existing simpa-only list in hsquare. Exact whole-source replacement comparison verified.",
+  "public_signatures_imports_assumptions_native_actions_and_heartbeats_unchanged": true,
+  "obsolete_header_clarification": "Source-only/uncompiled labels in the retained repair review describe preparation before the successful final producer and audit executions, not the final checked source.",
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "ledger": {
+      "path": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T2003.json",
+      "sha256": "6430aac823209b8cedc74c487120ae2387cab39366dae4cf1c05db29b675ae45",
+      "bytes": 3631
+    },
+    "F_cap_bytes": 671088640,
+    "reserve_floor_bytes": 268435456,
+    "cumulative_gate_cap_bytes": 25165824,
+    "same_allocation_origin": 603729920,
+    "failed_and_successful_attempts_accounted_together": true,
+    "terminal_capacity": {
+      "captured": "2026-10-16T20:10:09.890071+00:00",
+      "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T2003.json",
+      "ledger_sha256": "6430aac823209b8cedc74c487120ae2387cab39366dae4cf1c05db29b675ae45",
+      "F_actual_used": 617541632,
+      "F_remaining": 53547008,
+      "other_frozen_remaining": 552513536,
+      "free_bytes": 6044270592,
+      "required_free_bytes": 874496000,
+      "projected_reserve": 5438210048,
+      "reserve_floor": 268435456,
+      "allowed": true,
+      "charged_paths": 5834,
+      "gate_phase": "receipt-persisted",
+      "gate_allocation_delta": 13811712
+    },
+    "capacity_successor": {
+      "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/capacity_successor.py",
+      "sha256": "b6ed73cac2ddf46aacae3a25fa8515ed9f072195bab98b187ef4577c3181598d",
+      "bytes": 10985
+    },
+    "capacity_successor_diff": {
+      "path": "preparation/verify-native-meeting-local-frames-repair-20261016T2009/capacity_successor.diff",
+      "sha256": "0ecc3bed6772890c0c1a8706e2f5b384b8ddffb0391cdaf6cb27a9868c4e8a1f",
+      "bytes": 7492
+    }
+  },
+  "checks": {
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "compiler_stderr_empty": true,
+    "setup_stderr_empty": false,
+    "setup_warning": "Two replayed dependency linter warnings, with exact locations and evidence hashes in the accepted execution records.",
+    "audit_report_count": 4,
+    "sorryAx": false
+  },
+  "qualification": "LocallyRankOne of the actual full-fibre horizontal-meeting ideal. Global gluing/naturality and Cartier-kernel identification remain open. No whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, unfinished candidates, unrelated source changes, aggregate facades and compatibility files."
+}

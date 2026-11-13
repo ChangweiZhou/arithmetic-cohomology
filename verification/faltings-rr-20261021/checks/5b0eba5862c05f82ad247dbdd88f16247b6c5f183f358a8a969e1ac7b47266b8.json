@@ -1,0 +1,51 @@
+{
+  "module": "RequestProject.Faltings.OriginalSupportedQuotientCoordinateFlag",
+  "source_sha256": "5b0eba5862c05f82ad247dbdd88f16247b6c5f183f358a8a969e1ac7b47266b8",
+  "publication_path": "verification/faltings-rr-20261021/isolated/5b0eba5862c0/RequestProject/Faltings/OriginalSupportedQuotientCoordinateFlag.lean",
+  "source_bytes": 5259,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "87fd25fd95b08e905ca1fd39708eab4978df8988a18f2fce940ae591686061df",
+    "original_log_sha256": "26f2f93d93a66242fd01a1231a514ae20854ba48cec4da89ec55414bb85aa9c9",
+    "portable_log": "verification/faltings-rr-20261021/logs/26f2f93d93a66242fd01a1231a514ae20854ba48cec4da89ec55414bb85aa9c9.log",
+    "portable_log_sha256": "26f2f93d93a66242fd01a1231a514ae20854ba48cec4da89ec55414bb85aa9c9",
+    "compiler_source_argument": "RequestProject/Faltings/OriginalSupportedQuotientCoordinateFlag.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlagRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalQuotientFlagSection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "checked complete source unit",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: RequestProject.Faltings.OriginalSupportedQuotientDeterminantCoordinates",
+  "imports": [
+    "RequestProject.Faltings.OriginalSupportedQuotientDeterminantCoordinates",
+    "RequestProject.DRR.InsertionMaps.ExactRowDeterminantCore",
+    "Mathlib.RingTheory.Flat.TorsionFree",
+    "Mathlib.RingTheory.Flat.EquationalCriterion"
+  ],
+  "joint_final_RR_checked": false
+}

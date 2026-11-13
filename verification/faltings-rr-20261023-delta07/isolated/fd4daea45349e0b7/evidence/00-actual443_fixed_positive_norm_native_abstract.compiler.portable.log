@@ -1,0 +1,61 @@
+BEGIN FaltingsRRVerticalFixedPositiveHead.(w
+BEGIN FaltingsRRVerticalFixedPositiveHead.(w
+BEGIN FaltingsRRVerticalFixedPositiveHead.actualRRVerticalFixedPositiveHeadNorm_native
+FIXED POSITIVE NORM NATIVE: pointwise goal formed
+FIXED POSITIVE NORM NATIVE: before abstract original evaluation
+FIXED POSITIVE NORM NATIVE DECLARATION COMPLETE
+FaltingsRRVerticalFixedPositiveNormNative.lean:110:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "FIXED POSITIVE NORM NATIVE: pointwise goal formed"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalFixedPositiveNormNative.lean:122:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "FIXED POSITIVE NORM NATIVE: before abstract original evaluation"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm_native : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P :
+    (w : InfinitePlace K) →
+      ComplexFibreFiniteFramePartition C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    (w : InfinitePlace K) → ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : ∀ (w : InfinitePlace K), PreconnectedSpace (ComplexRationalPoint C w.embedding))
+  (ν0 :
+    (w : InfinitePlace K) →
+      pointLambda C w.embedding (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
+  (hν0Hom :
+    ∀ (w : InfinitePlace K) (c : ℂ)
+      (x : pointLambda C w.embedding (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      ν0 w (c • x) = ‖c‖ * ν0 w x)
+  (hν0Pos :
+    ∀ (w : InfinitePlace K)
+      (x : pointLambda C w.embedding (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      x ≠ 0 → 0 < ν0 w x)
+  (d : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C →₀ ℤ)
+  (ps : List (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C))
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C) (hp : (C.f ↑p).asIdeal ≠ ⊥),
+  (fun w x =>
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm C hregular hdim hSmooth P A
+        hConnected ν0 hν0Hom hν0Pos d ps p hp w
+        ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+            ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso
+              (ArithCoh.Faltings.RiemannRochConstruction.verticalNativeFixedPositiveTwistIso C hregular hdim p hp
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList✝ C hregular hdim d ps) ⋯)))
+          x)) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNativeHeadNorm C hregular hdim hSmooth P A hConnected ν0
+      hν0Hom hν0Pos d ps p hp
+_private.FaltingsRRVerticalFixedPositiveNormNative.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm_native: [propext,
+ Quot.sound,
+ Classical.choice]

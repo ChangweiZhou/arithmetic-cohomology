@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.ImmersionIdealStalkLocalization
+
+#print axioms ArithCoh.Faltings.Calculus.affineIdealToNativeStalkKernel_isLocalizedModule
+#print axioms ArithCoh.Faltings.Calculus.immersionIdealSectionsToNativeStalkKernel_isLocalizedModule
+#print axioms ArithCoh.Faltings.Calculus.immersionIdealSectionsToNativeStalkKernel_inclusion

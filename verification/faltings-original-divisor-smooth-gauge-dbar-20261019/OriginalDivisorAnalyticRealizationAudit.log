@@ -1,0 +1,439 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ → Type
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) : Type
+number of parameters: 7
+fields:
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.b : ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme
+              C σ hSmooth p).presheaf.obj
+        (Opposite.op ⊤))
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.v : ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme
+              C σ hSmooth p).presheaf.obj
+        (Opposite.op
+          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen self.b)))
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.τ : ↑((AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                  p)).toModules.presheaf.obj
+        (Opposite.op
+          ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen self.v)))
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.frame : AlgebraicGeometry.Scheme.Modules.IsFrameOn
+      self.τ ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen self.v)
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.equation : (CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            (AlgebraicGeometry.Scheme.Hom.ker
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+            ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen self.v)))
+        self.τ =
+      ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p self.b self.v
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.r : ℝ
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.positive : 0 < self.r
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.target : Metric.ball 0 self.r ⊆
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.membership : ∀
+      w ∈ Metric.ball 0 self.r ×ˢ Metric.ball 0 self.r,
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w) default ∈
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen self.v
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice.mk {K : Type} [Field K] [NumberField K]
+    {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ}
+    {hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)}
+    {p : ArithCoh.Archimedean.ComplexRationalPoint C σ}
+    (b :
+      ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj (Opposite.op ⊤)))
+    (v :
+      ↑((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).presheaf.obj
+          (Opposite.op ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen b))))
+    (τ :
+      ↑((AlgebraicGeometry.Scheme.Hom.ker
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth
+                    p)).toModules.presheaf.obj
+          (Opposite.op ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))))
+    (frame :
+      AlgebraicGeometry.Scheme.Modules.IsFrameOn τ
+        ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v))
+    (equation :
+      (CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Modules.Hom.app
+              (AlgebraicGeometry.Scheme.Hom.ker
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)).toModulesι
+              ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v)))
+          τ =
+        ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v)
+    (r : ℝ) (positive : 0 < r)
+    (target : Metric.ball 0 r ⊆ (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.target)
+    (membership :
+      ∀ w ∈ Metric.ball 0 r ×ˢ Metric.ball 0 r,
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w) default ∈
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p).basicOpen v) :
+    ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice C σ hSmooth p
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.OriginalDivisorFrameChoice C σ hSmooth p
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ hSmooth p
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres C σ hSmooth p
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ hSmooth p
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres C σ hSmooth p
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalTwoFrameData C σ hSmooth p
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).b
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).v
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).τ
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData._proof_1 C σ hSmooth p)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData._proof_3 C σ hSmooth p)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData._proof_4 C σ hSmooth p)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData._proof_5 C σ hSmooth p)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData._proof_6 C σ hSmooth p)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              TopCat.Sheaf Type
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              TopCat.Sheaf Type
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ hSmooth p
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).opens
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).familyCoord
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+      ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              TopCat.Sheaf Type
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              TopCat.Sheaf Type
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheaf
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres C σ hSmooth p
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).opens
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).originalCoord
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+      ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealizationIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf C σ hSmooth p ≅
+                ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf C σ hSmooth p
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealizationIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealizationIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamilyAnalyticSheaf C σ hSmooth p ≅
+                ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamilyAnalyticSheaf C σ hSmooth p :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p =>
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSheafIso
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p)
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+      ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealization_transition_analytic : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+        ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ))).pred
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).transition
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealization_transition_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_coordinate : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (i : Bool)
+  (x : ↥((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).opens i))
+  (v :
+    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ hSmooth p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r ↑x)),
+  ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).originalCoord i x)
+      ((ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p) ↑x)
+        v) =
+    ((ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).familyCoord i x)
+      v
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamily_localTrivialization : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (i : Bool) →
+                (V :
+                    TopologicalSpace.Opens
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth
+                              p).r)) →
+                  V ≤
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth
+                            p).opens
+                        i →
+                    ↥(ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ
+                            hSmooth p
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth
+                                p).r)
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ
+                              hSmooth p).opens
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ
+                              hSmooth p).familyCoord
+                          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+                            ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+                          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear
+                            ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+                          V) ≃ₗ[ℂ]
+                      ↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule
+                          ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)) V)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFamily_localTrivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_localTrivialization : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (i : Bool) →
+                (V :
+                    TopologicalSpace.Opens
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth
+                              p).r)) →
+                  V ≤
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth
+                            p).opens
+                        i →
+                    ↥(ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres C σ
+                            hSmooth p
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth
+                                p).r)
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ
+                              hSmooth p).opens
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ
+                              hSmooth p).originalCoord
+                          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+                            ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+                          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear
+                            ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+                          V) ≃ₗ[ℂ]
+                      ↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule
+                          ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)) V)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_localTrivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_scalar : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (V :
+    TopologicalSpace.Opens
+      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r))
+  (a :
+    ↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule
+        ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)) V))
+  (s :
+    ↥(ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ hSmooth p
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).opens
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).familyCoord
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+          ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear
+          ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+        V))
+  (x : ↥V),
+  (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p) ↑x)
+      (↑a x • ↑s x) =
+    ↑a x •
+      (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.fibreEquiv
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p) ↑x)
+        (↑s x)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_parameter_square : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (ha : ‖a‖ < (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r / 4)
+  (V :
+    TopologicalSpace.Opens
+      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalBase C σ
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r))
+  (s :
+    ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ hSmooth p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).opens
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).familyCoord
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+        ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+      V),
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha)
+      (ContMDiff.continuous
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha))
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres C σ hSmooth p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).opens
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).originalCoord
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+        ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (modelWithCornersSelf ℂ ℂ))
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves C σ hSmooth
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha)
+      V
+      ((ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p)
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+            ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+          V)
+        s) =
+    (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv
+        (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha)
+          (ContMDiff.continuous
+            (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha))
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p))
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (modelWithCornersSelf ℂ ℂ))
+        (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.preimageOpen
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha)
+          (ContMDiff.continuous
+            (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha))
+          V))
+      (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha)
+        (ContMDiff.continuous
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha))
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalFamilyFibres C σ hSmooth p
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r)
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).opens
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorRealizationData C σ hSmooth p).familyCoord
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+          ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (modelWithCornersSelf ℂ ℂ))
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves C σ hSmooth
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha)
+        V s)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorAnalyticRealization_parameter_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_slice_carrier : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ)
+  (ha : ‖a‖ < (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r / 4)
+  (x : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorPhysicalPointFibres C σ hSmooth p
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalDivisorFrameChoice C σ hSmooth p).r a ha x) =
+    ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+      (ArithCoh.Archimedean.ThetaFamily.originalPointDivisorLine C σ p
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a))
+      ↑x
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointFamily_slice_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

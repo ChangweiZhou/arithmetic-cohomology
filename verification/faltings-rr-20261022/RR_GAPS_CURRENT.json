@@ -1,0 +1,238 @@
+{
+  "schema": "faltings_actual_rr_normalized_gap_map_20261022",
+  "prepared_utc": "2026-10-22T00:34:48.236005+00:00",
+  "previous_publication": "a8f71b5545c7975e45b1aeb5a56b89e482e61e94",
+  "publication_anchor": "The commit containing this report; source packet SHA256s below are the exact check anchors.",
+  "actual_RR_proved": false,
+  "full_horizontal_increment_checked": false,
+  "full_vertical_increment_checked": false,
+  "full_infinite_increment_checked": false,
+  "joint_library_build": false,
+  "endpoint": {
+    "formula": "chi_R D = I.pair D (D - omega_rel) / 2 + chi_R 0",
+    "carrier": "FormalArakelovDivisor {p : C.X // ringKrullDim (C.X.presheaf.stalk p) = 1} (InfinitePlace K)",
+    "declaration": "ArithCoh.Faltings.rr_of_three_local_insertion_rules_global",
+    "literal_call": "rr_of_three_local_insertion_rules_global I omega_rel chi_R (chi_R 0) horizontal vertical infinite rfl hHorizontal hVertical hInfinite hDecompose D",
+    "source": {
+      "module": "RequestProject.Faltings.NoetherToRRReverse",
+      "source_path": "RequestProject/Faltings/NoetherToRRReverse.lean",
+      "commit": "868295142f2171d99ca747acc42b32e15d655e9b",
+      "git_blob_sha1": "db7ed67a257b87102cebf0dd1926048c25e1f46c",
+      "source_sha256": "f7f63ad32537e7a97064daefb461e1ef866342e3ca826929f78d2d329f7e98d8"
+    },
+    "terminal_application_status": "OPEN",
+    "required_local_rule": "For each permitted signed component c and every d: chi_R (d+c)-chi_R d = I.pair c (2 \u2022 d+c-omega_rel)/2.",
+    "terminal_induction_scope": "The existing theorem proves induction from the local rules and decomposition, not those geometric rules."
+  },
+  "normalization": {
+    "base": "R = O_K, with rank_R M = dim_K (K tensor_R M).",
+    "formula": "chi_R(L) = -log(covol(H0_free)/#Tor(H0)) + log(covol(H1_free)/#Tor(H1)) + (rank_R H0-rank_R H1)*log(covol(R))",
+    "base_measure": "The existing originalBaseHaarCovolume uses the fixed 2^(number of complex places) times plain-volume Haar normalization.",
+    "source_ref": "963810ba",
+    "sign": "The base-covolume correction is PLUS the Euler rank times log(covol(R)). Both original torsion terms are retained.",
+    "norm": "Use the geometric determinant-line norm of the same fixed signed O(D), with InfinitePlace.mult weights, not a norm or chi defined by the RR formula.",
+    "canonical_line": "omega_rel is the relative dualizing line omega_(X/R), represented by a chosen actual Arakelov divisor with genuine O(omega_rel) isomorphism and matching canonical metric. It is not the absolute dualizing line.",
+    "constant": "chi_R(0) remains the actual normalized characteristic of O_X; no numerical Noether constant is needed to state this endpoint."
+  },
+  "geometric_baseline": {
+    "paper_scope": "A regular integral projective flat arithmetic surface over O_K with smooth geometrically irreducible generic curve, as in Faltings sections 2 and 4.",
+    "lean_inputs": [
+      "Existing projective-flat arithmetic-curve carrier and genuine regularity/integrality hypotheses.",
+      "SmoothOfRelativeDimension 1 (genericFibreMap C).",
+      "GeometricallyIrreducible (genericFibreMap C).",
+      "Existing geometric projective embedding/LCI data for omegaAdj and the normalized S6 trace."
+    ],
+    "genus": "g is the actual dimension of generic H1(O).",
+    "h0": "H0(O)=K is derived from the geometric hypotheses, not assumed. The actual complex unit H0 and generic genus applications are already checked.",
+    "source_refs": [
+      "f3c5bb4a",
+      "624b00a0"
+    ],
+    "not_assumed": [
+      "Any RR recurrence or any of the three geometric increments.",
+      "An arbitrary finite pairing, self-intersection value, logScale, metric isometry, or trace scalar.",
+      "h0=1 or degree(omega_rel)=2g-2 as numerical hypotheses.",
+      "Smoothness of an arbitrary native vertical component."
+    ],
+    "not_prerequisites": [
+      "A new general Cartier or intersection theory.",
+      "A global sheaf IsIso(kappa) when only the induced H0/H1 identifications are needed.",
+      "A new global divisor-presentation/descent theorem or degreewise L2-isometry theorem."
+    ],
+    "canonical_area": "Not an additional RR construction project. Reuse the existing canonically normalized Green function and its O(D) metric definition. Global Bergman/basepoint-free/GAGA construction is paused; its absence in a bounded source cut is not a missing RR-foundation claim.",
+    "seed_norm_scope": "One consistent seed norm on lambda(O) may cancel in relative RR against chi(O). No requirement for a new degreewise L2 isometry is imposed; canonical measure and original-map norm compatibility remain required.",
+    "canonical_application_boundary": "The earlier proposed global nonvanishing/GAGA route is withdrawn as a prerequisite for the RR identity. No new conditional theorem assumptions replace prior completed geometric producers. Cross-branch source lookup is limited to identifying the existing producers and exact original-carrier consumers."
+  },
+  "closed_producers": [
+    {
+      "declaration": "originalNormalizedAdjunction_lift",
+      "scope": "The actual normalized local adjunction lift is established; it is not reopened as a missing scalar normalization."
+    },
+    {
+      "declaration": "HorizontalIteration.horizontal_adjunction",
+      "scope": "The algebraic Picard equality from Serre duality and insertion is established. Its use with the actual geometric metrics is a separate application."
+    },
+    {
+      "certificate": "S6_FINAL_SERRE_NORMALIZATION_2026-10-05.md",
+      "git_blob_sha1": "fd00f2c8ebafc8950ccbd8c9edfe159d75a8006d",
+      "scope": "Actual normalized geometric trace, naturality, model/cover independence, and integral P1 +1 normalization are authoritative completed work."
+    },
+    {
+      "declarations": [
+        "pointDownNorm_two_order",
+        "pointUpNorm_downNorm",
+        "pointDownNorm_upNorm",
+        "sequenceImageInsertion_naturality"
+      ],
+      "scope": "Green symmetry, insertion order independence, cancellation and insertion naturality are permanently closed; not reconstructed here."
+    },
+    {
+      "scope": "O(D) Green metric and existing restriction/intersection definitions are reused by definition, not new missing foundations."
+    }
+  ],
+  "new_checked_applications": [
+    {
+      "scope": "original receiving quotient section",
+      "declaration": "arithmeticOriginalReceivingQuotientSection",
+      "source_sha256": "f8deea8017a5ffe50257df858f522f73b313a4bfef4ab88e4d454778b1a0fb07",
+      "source_path": "verification/faltings-rr-20261022/isolated/f8deea8017a5/FaltingsOriginalReceivingQuotientSectionApplication.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/f8deea8017a5/CHECK.json"
+    },
+    {
+      "scope": "original fixed arithmetic generator and Green norm",
+      "declaration": "actualRRHorizontalAffine_frozenGreen_norm_arithmeticEquation",
+      "source_sha256": "f634e5889587b2baac0573662244a83de41ce6b9423bb0b60ebf5632b961f388",
+      "source_path": "verification/faltings-rr-20261022/isolated/f634e5889587/FaltingsRRActualHorizontalGreenUnit.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/f634e5889587/CHECK.json"
+    },
+    {
+      "scope": "original arithmetic away-point support",
+      "declaration": "actualRRHorizontalAffine_originalPrimeAwayCore",
+      "source_sha256": "5c0b36cafa593c74c340c4b638541369329c36e28068b9558c43f0b9cf9970ef",
+      "source_path": "verification/faltings-rr-20261022/isolated/5c0b36cafa59/FaltingsRRActualHorizontalArithmeticAwayGreen.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/5c0b36cafa59/CHECK.json"
+    },
+    {
+      "scope": "actual signed O(D) Euler rank and actual genus",
+      "declaration": "actualOriginalDivisorEulerRank_finiteDegree",
+      "source_sha256": "a4ebdb86c7b48443dd865b69f1a20c34e53269daea4702a26173e51176df1346",
+      "source_path": "verification/faltings-rr-20261022/isolated/a4ebdb86c7b4/FaltingsActualNativeDivisorEuler.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/a4ebdb86c7b4/CHECK.json"
+    },
+    {
+      "scope": "weighted original Haar scaling with explicit norm parameter",
+      "declaration": "actualOriginalDivisorHaarChi_infiniteRescale",
+      "source_sha256": "46e7b5d8f8024a0bb97f23c248ce50acd7c850013c9a4ced678433e07eb03d98",
+      "source_path": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/FaltingsActualNativeInfinityHaar.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/46e7b5d8f802/CHECK.json"
+    },
+    {
+      "scope": "original vertical determinant volume",
+      "declaration": "originalVerticalHaarPointLambda_volume",
+      "source_sha256": "e0678cae1f90b88e8a29e676e00ce0ad762aaea18c329461b74aca825dcdb21a",
+      "source_path": "verification/faltings-rr-20261022/isolated/e0678cae1f90/RequestProject/Faltings/OriginalVerticalHaarPointVolume.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/e0678cae1f90/CHECK.json"
+    },
+    {
+      "scope": "original vertical Haar readback with transported norm",
+      "declaration": "originalVerticalHaarChi_transported",
+      "source_sha256": "d9884d31647c76c14c46a57ca57738e98a266b33ed3c3d92b88dcf4eb1985d2f",
+      "source_path": "verification/faltings-rr-20261022/isolated/d9884d31647c/RequestProject/Faltings/OriginalVerticalHaarTransportedNorm.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/d9884d31647c/CHECK.json"
+    },
+    {
+      "scope": "original point global-unit augmentation",
+      "declaration": "primeHorizontalOriginalPoint_unitAugmentation",
+      "source_sha256": "122c3ccd8278a2abd4a320d4dd5a7c1bb741cf3a72e693e7287737aa7c282c29",
+      "source_path": "verification/faltings-rr-20261022/isolated/122c3ccd8278/OriginalPointUnitAugmentation.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/122c3ccd8278/CHECK.json"
+    },
+    {
+      "scope": "original restriction canonical point frames",
+      "declaration": "See four named audits in the source packet.",
+      "source_sha256": "e8cc0071d709709a1c8bbd9d496051eec574081082e494f2b6fcd3e9493b39ae",
+      "source_path": "verification/faltings-rr-20261022/isolated/e8cc0071d709/FaltingsOriginalRestrictionCanonicalPointFrames.lean",
+      "check_path": "verification/faltings-rr-20261022/isolated/e8cc0071d709/CHECK.json"
+    }
+  ],
+  "remaining_applications": [
+    {
+      "id": "actual_row_to_determinant",
+      "status": "OPEN_EXACT_APPLICATION",
+      "first_uncompleted": "The canonical augmented hbaPrime equality for the same original row; then the existing RectangleConnectingClass connecting square and required induced H0/H1 bijectivity of kappa.",
+      "closed_before_it": [
+        "Original inclusion maps",
+        "Original positive tensor differential and naturality",
+        "Original quotient unit13 and receiving quotient19",
+        "QH0 pure-tensor readback"
+      ],
+      "consumer": "Apply imageFiveTermInsertion_naturality to this same row and the existing integral scalar-extension determinant square. A proved Koszul sign is allowed, an arbitrary scalar is not.",
+      "not_required": "No stronger global sheaf IsIso(kappa), no new Cech or determinant theory."
+    },
+    {
+      "id": "same_signed_family",
+      "status": "OPEN_LITERAL_COMPOSITION",
+      "first_uncompleted": "Use the accepted arithmetic local generator/Green norm and away-point receivers in the existing positive/negative signed-fold recursion, then the SAME original cohomology determinant maps.",
+      "closed_before_it": [
+        "Green order/cancellation",
+        "Original arithmetic fibre/core coordinates",
+        "Exact frozen Green norm on the arithmetic generator",
+        "Away-point Green factor product positivity",
+        "Signed inclusion/fold cohomology squares"
+      ],
+      "execution_boundary": "The literal signed tensor-fibre receiver reached the existing heartbeat limit; no mathematical obstruction or fresh norm axiom follows from that elaboration failure.",
+      "not_claimed": "A local constructed core is not yet identified with the total signed determinant family."
+    },
+    {
+      "id": "particular_trace_and_horizontal_readback",
+      "status": "OPEN_PARTICULAR_REPRESENTATIVE_APPLICATION",
+      "first_uncompleted": "Compare the actual higher original connecting class for the finite point quotient with its point-equation Laurent class through the existing common-resolution trace maps. Then read the existing algebraic adjunction through the SAME restriction-degree pairing.",
+      "literal_trace_target": "ev_unit(Trace_O.H1map(delta eta_j)) = 1, or an explicitly proved common sign of norm one.",
+      "literal_adjunction_target": "2 * degree(baseDet E) + I.pair E (E + omega_rel) = 0",
+      "closed_before_it": [
+        "Normalized S6 geometric trace and naturality",
+        "originalNormalizedAdjunction_lift",
+        "HorizontalIteration.horizontal_adjunction",
+        "Original indexed point ideal, equation augmentation and global-unit augmentation"
+      ],
+      "excluded_wrong_application": "The curve c+1=N generator theorem does not normalize the finite point Ext degree c=N."
+    },
+    {
+      "id": "vertical_original_unit_and_correction",
+      "status": "OPEN_EXACT_APPLICATION",
+      "first_uncompleted": "Identify pullback(native f) followed by the existing fixed positive unit with identity on the same original generator, then use the accepted transported Haar formula with that determinant map. Apply the existing native restriction-degree and S6 dual-row correction to the same I pairing.",
+      "closed_before_it": [
+        "Full native supported six-term row, both H0/H1 retained",
+        "Finite-field length/index readback",
+        "Original vertical lambda volume",
+        "Transported-norm original Haar chi readback",
+        "Native same-frame generator pairing equals one"
+      ],
+      "execution_boundary": "The diagnostic found unresolved metavariables in a constructed congrArg receiver, not a rejected mathematical pairing theorem. The fixed/native comparison remains unaccepted.",
+      "not_allowed": "Do not apply line duality to the supported sheaf i_*O_V as if it were locally rank one; no smooth-component genus shortcut."
+    },
+    {
+      "id": "infinity_and_final_call",
+      "status": "OPEN_SAME_FAMILY_SUBSTITUTION_AND_ASSEMBLY",
+      "first_uncompleted": "Substitute the SAME fixed geometric determinant family into the accepted original-Haar scaling theorem and use the existing canonical-degree/intersection readback, then supply all three actual increments to the established induction theorem.",
+      "closed_before_it": [
+        "Native originalO(D) Euler rank = finite degree + 1 - actual generic genus",
+        "Derived original unit H0 rank",
+        "Weighted exp(-t) Haar rescaling with InfinitePlace.mult"
+      ],
+      "retained_parameter": "The checked infinity theorem still explicitly has the norm parameter nu and its admissibility condition; it is not relabeled as the full geometric increment.",
+      "independence": "The native Euler-rank result does not require the unresolved complex delta square.",
+      "execution_only": "Recovery of exact accepted S3B dependency artifacts is compilation of existing proof, not a missing duality theorem."
+    }
+  ],
+  "decomposition": {
+    "status": "CLOSED",
+    "consumer": "rr_of_three_local_insertion_rules_global",
+    "note": "The final call is open because its actual increment premises are open, not because a new induction theorem is needed."
+  },
+  "source_reproducibility_limitations": [
+    "Sources are complete individually checked snapshots, not one jointly compiled library. Compatibility slices do not replace complete canonical owners.",
+    "The historical complete BaseChange source with SHA256 2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a is unrecovered. Existing accepted cached artifact was an explicit import dependency; no replacement source or binary is published.",
+    "Failed or unreceipted slices, candidates, compiled artifacts and private recovery archives are excluded. Source comments saying uncompiled are preserved when the exact unchanged whole file subsequently compiled successfully; CHECK records specify actual results."
+  ]
+}

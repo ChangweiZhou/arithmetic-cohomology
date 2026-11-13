@@ -1,0 +1,56 @@
+{
+  "module": "FaltingsRRActualH0TorsionDirect",
+  "source_path": "verification/faltings-rr-20261021/isolated/cc6280d27f03/FaltingsRRActualH0TorsionDirect.lean",
+  "source_sha256": "cc6280d27f038c6db6670b2905fc5a1bc1e38a0959418a967b4e5257facab04e",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "838b024f6ce2fc16bcf3467ec01126c05d23f1213fdaff55df92c0efc3f021d2",
+  "compiler_log_sha256": "56d940a1ec7e6bb54bc8b835d0b68b84b4d66dd0bfad949154ed696ae3ad7fe0",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticH0_isTorsionFree_direct",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticH0_torsion_card_direct",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 4
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      4,
+      "/-! Source-only RR-local application of the existing flat section-ring,"
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsOriginalQuotientProjectiveCut",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "after_rejected_publication": true,
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 18.037,
+    "receipt_sha256": "73003ca5b2b52abc5299d5a39e00ca1f9662ccf9468f4c02d353749ad9cc695c",
+    "compiler_log_sha256": "56d940a1ec7e6bb54bc8b835d0b68b84b4d66dd0bfad949154ed696ae3ad7fe0",
+    "same_source_bytes": true,
+    "same_original_label_lines": true,
+    "original_import_artifacts_unchanged": true,
+    "proof_source_modified": false
+  }
+}

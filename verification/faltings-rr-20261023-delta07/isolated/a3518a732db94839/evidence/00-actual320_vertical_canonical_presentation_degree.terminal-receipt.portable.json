@@ -1,0 +1,103 @@
+{
+  "order": 93,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalCanonicalPresentationDegree",
+  "source": "<temporary-check>/faltings-vertical-immediate-synchronous25-uncompiled-20261023/source/FaltingsRRVerticalCanonicalPresentationDegree.lean",
+  "source_sha256": "a3518a732db9483967378f888b2fc5219473c0c5b8ec3c03e75337d2023ca73e",
+  "source_root": "<temporary-check>/faltings-vertical-immediate-synchronous25-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-immediate-synchronous25-uncompiled-20261023/FaltingsRRVerticalCanonicalPresentationDegree.environment.json",
+  "environment_sha256": "ba68e456079ae1b2c88087290b48690a76dcdf006a8da36ad340f4664a7f5422",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalPresentationDegree.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalCanonicalCorrection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalCorrection.olean",
+      "sha256": "5cebe9ff606d556537d91b3903be0005be0bb557b9bb3d0fac814255b330c0de",
+      "binding": "BIND_FROM_SUCCESSFUL_EARLIER_JOB_RECEIPT_BEFORE_EXECUTION",
+      "pending_job_order": 92,
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual319_vertical_canonical_correction_continuation/receipt.json",
+      "binding_receipt_sha256": "63d3029abce03b4ee36956c80ec4eb29cf89aee4618d4092f80b0bc15064d5d1",
+      "binding_source_sha256": "0df212c19165fb8580e93b81d4cad706f75559e649df6703d22b7abe2dddefbe"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeDegreeWord",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeDegreeWord.olean",
+      "sha256": "6f965142c5ce088b20f5d4cd64825ef15991f8f5a16b8ef7f8412112479196f7",
+      "bytes": 631880,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-vertical-native-degree-word-explicit02-20261022/source/FaltingsRRVerticalNativeDegreeWord.lean",
+      "source_sha256": "b0516ec178ecf98ec626dfea93375592e92a24e77a42a5f0ba406b39d459c98b",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual140_vertical_native_word_explicit/receipt.json",
+      "receipt_sha256": "c3359c3f77cc861a51a6759009cb8ab225316e8d3205c7a3a672cadeec45851d"
+    },
+    {
+      "module": "FaltingsRRVerticalNativeFixedIdeal",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeFixedIdeal.olean",
+      "sha256": "4f911be537488ad994833e681a68ebcfd42ce931f252db281d2b8cee4d90bf4e",
+      "bytes": 128680,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "RequestProject.DRR.HorizontalIteration.TensorCancellation",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/HorizontalIteration/TensorCancellation.olean",
+      "sha256": "c7a19a623f2b46df6b9f502624b483c7779c7a1c14b870bf7f74a948954ef06f",
+      "bytes": 109608,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalCanonicalCorrection"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Preflight requested after312 asynchronous empty-log run: only Elab.async=false and stderrAsMessages=false plus tested flushed BEGIN boundaries at original declarations. All mathematical bytes preserved; no new prerequisites or inference changes.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalCanonicalPresentationDegree.lean",
+    "sha256": "197428c81ba308b5b49fbfd4fa10c1323057c3fca39b4a4c221ea346d87f4b8d",
+    "bytes": 8064
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRCanonicalNativeRestrictionDegree_add_prime",
+    "actualRRCanonicalNativeRestrictionDegree_word_add_prime",
+    "actualRRCanonicalNativeWeightedDegree_add_self"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-notation-projections20-uncompiled-20261023/source/FaltingsRRVerticalCanonicalPresentationDegree.lean",
+  "supersedes_uncompiled_source_sha256": "813f9de2c0697a395978c2ff2665a2bf7d52cba22be6a3a46d2aaa750faefe0e",
+  "proof_only_variable_inclusions": {
+    "actualRRCanonicalNativeRestrictionDegree_add_prime": "eOmega",
+    "actualRRCanonicalNativeRestrictionDegree_word_add_prime": "eOmega",
+    "actualRRCanonicalNativeWeightedDegree_add_self": "eOmega"
+  },
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalPresentationDegree.olean",
+    "FaltingsRRVerticalCanonicalPresentationDegree.lean"
+  ],
+  "started_utc": "2026-10-23T04:31:33.934191+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 45.566,
+  "finished_utc": "2026-10-23T04:32:19.500592+00:00",
+  "log_sha256": "179f54844e24a40551a3181b916b165e9d708ef5a9e24beb718049cddef35c3e",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalPresentationDegree.olean",
+      "sha256": "7796204fc8e6bec16003928822a00ada02feaf9bd86ffbad8ad4efeb44fbe4d1",
+      "bytes": 971568
+    }
+  ]
+}

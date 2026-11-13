@@ -1,8 +1,9 @@
 module
 
 public import RequestProject.TwistGeneration.KernelLinearSequencesCore
-public import RequestProject.PNCohomology.ModuleFiniteExactCore
+public import RequestProject.PNCohomology.LESFinitenessCore
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import RequestProject.PNCohomology.ModuleFiniteExactCore
 
 /-! Finiteness descends one actual base-linear long exact sequence at a time. -/
 @[expose] public section

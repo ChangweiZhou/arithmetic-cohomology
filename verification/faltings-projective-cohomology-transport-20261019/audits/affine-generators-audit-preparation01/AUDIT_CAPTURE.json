@@ -1,0 +1,150 @@
+{
+  "status": "AFFINE_GENERATORS_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/affine-generators-audit-preparation01/AffineGeneratorsDonorsAudit.lean",
+    "sha256": "9eb18421da841d14a3d7c3129a7db9a42d9f66daf66fe31306388b7182a79fc0",
+    "bytes": 2548
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/affine-generators-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "b431cd9f19cd18d8d6e3ab2da679bdf1e6a2781669c840bfb8625e337c57bff8",
+    "bytes": 1577
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/affine-generators-audit-preparation01/run01/audit.log",
+    "sha256": "e4149011e2cb803c100c0c7a83f217f2151f2035da4cbd695113045cc0fa788d",
+    "bytes": 6244
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.TwistGeneration.presentationRestrict_isFinite",
+      "full_type": "@ArithCoh.TwistGeneration.presentationRestrict_isFinite.{u_1} : \u2200 {X Y : AlgebraicGeometry.Scheme.{u_1}}\n  (f : Quiver.Hom.{u_1, u_1 + 1} Y X) [inst : AlgebraicGeometry.IsOpenImmersion.{u_1} f]\n  {M : AlgebraicGeometry.Scheme.Modules.{u_1} X} (P : SheafOfModules.Presentation.{u_1, u_1, u_1} M)\n  [SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P],\n  SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} (AlgebraicGeometry.Scheme.Modules.presentationRestrict.{u_1} f P)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.presentationOnSmallerOpen",
+      "full_type": "@ArithCoh.TwistGeneration.presentationOnSmallerOpen.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} X) \u2192\n    {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} \u2192\n      LE.le.{u_1} V U \u2192\n        SheafOfModules.Presentation.{u_1, u_1, u_1}\n            (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} U)) \u2192\n          SheafOfModules.Presentation.{u_1, u_1, u_1}\n            (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} V))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.exists_isOpenCover_finitePresentation",
+      "full_type": "@ArithCoh.TwistGeneration.exists_isOpenCover_finitePresentation.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} X) [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M],\n  \u2203 \u03b9 U P,\n    And (TopologicalSpace.IsOpenCover.{u_1, u_1} U)\n      (And (\u2200 (i : \u03b9), AlgebraicGeometry.IsAffineOpen.{u_1} (U i))\n        (\u2200 (i : \u03b9), SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} (P i)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "AffineGeneratorsAudit.presentationOnSmallerOpenFinite",
+      "full_type": "@AffineGeneratorsAudit.presentationOnSmallerOpenFinite.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} X) {U V : AlgebraicGeometry.Scheme.Opens.{u_1} X} (h : LE.le.{u_1} V U)\n  (P :\n    SheafOfModules.Presentation.{u_1, u_1, u_1}\n      (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} U)))\n  [SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P],\n  SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} (ArithCoh.TwistGeneration.presentationOnSmallerOpen.{u_1} M h P)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "affineFiniteSectionsHasSheafify",
+      "full_type": "@affineFiniteSectionsHasSheafify.{u_1} : \u2200 {C : Type u_1} [inst : CategoryTheory.Category.{u_1, u_1} C]\n  (J : CategoryTheory.GrothendieckTopology.{u_1, u_1} C),\n  CategoryTheory.HasSheafify.{u_1, u_1, u_1, u_1 + 1} J AddCommGrpCat.{u_1}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.finite_sections_of_affineOpenPresentation",
+      "full_type": "@ArithCoh.TwistGeneration.finite_sections_of_affineOpenPresentation.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} X),\n  AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192\n    \u2200\n      (P :\n        SheafOfModules.Presentation.{u_1, u_1, u_1}\n          (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} U)))\n      [SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P], Module.Finite.{u_1, u_1} \u2191\u0393(X, U) \u2191\u0393(M, U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.finite_sections_of_isFinitePresentation",
+      "full_type": "@ArithCoh.TwistGeneration.finite_sections_of_isFinitePresentation.{u_1} : \u2200 {R : CommRingCat.{u_1}}\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R))\n  [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M],\n  Module.Finite.{u_1, u_1} \u2191R\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpec\u0393Functor.{u_1} M)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.finitePresentation_sections_of_isFinitePresentation",
+      "full_type": "@ArithCoh.TwistGeneration.finitePresentation_sections_of_isFinitePresentation.{u_1} : \u2200 {R : CommRingCat.{u_1}}\n  [IsNoetherianRing.{u_1} \u2191R] (M : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R))\n  [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M],\n  Module.FinitePresentation.{u_1, u_1} \u2191R\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpec\u0393Functor.{u_1} M)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.restrict_isFinitePresentation",
+      "full_type": "@ArithCoh.TwistGeneration.restrict_isFinitePresentation.{u_1} : \u2200 {X Y : AlgebraicGeometry.Scheme.{u_1}}\n  (M : AlgebraicGeometry.Scheme.Modules.{u_1} X) [SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} M]\n  (g : Quiver.Hom.{u_1, u_1 + 1} Y X) [inst : AlgebraicGeometry.IsOpenImmersion.{u_1} g],\n  SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} M g)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.standardSections_finite",
+      "full_type": "ArithCoh.TwistGeneration.standardSections_finite : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat)\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsFinitePresentation.{0, 0, 0} F] (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),\n  Module.Finite.{0, 0} \u2191\u0393(ArithCoh.Projective.space R N, ArithCoh.Projective.standardOpen R N i)\n    \u2191\u0393(F, ArithCoh.Projective.standardOpen R N i)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.TwistGeneration.exists_standard_generators",
+      "full_type": "ArithCoh.TwistGeneration.exists_standard_generators : \u2200 (R : Type) [inst : CommRing.{0} R] (N : Nat)\n  (F : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Projective.space R N))\n  [SheafOfModules.IsFinitePresentation.{0, 0, 0} F],\n  \u2203 n s,\n    \u2200 (i : Fin (HAdd.hAdd.{0, 0, 0} N 1)),\n      Eq.{1}\n        (Submodule.span.{0, 0} (\u2191\u0393(ArithCoh.Projective.space R N, ArithCoh.Projective.standardOpen R N i))\n          (Set.range.{0, 1} (s i)))\n        Top.top.{0}",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/affine-generators-audit-preparation01/run01/AffineGeneratorsDonorsAudit.olean",
+      "sha256": "450044a661a161e67addb41818f95a4a050fcff1241098ac779485dd696690fe",
+      "bytes": 86080
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/affine-generators-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "d0ecf9b6442214d3ece8f93ce1dfcd7fc62571ec046ba94adf57c7eb9ba83d2f",
+    "bytes": 92575
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/affine-generators-audit-preparation01/run_audit_once.py",
+    "sha256": "36ce1ec3c222748e8da807deb1741d38b214fc516c12b62e84ac69f2e1726f84",
+    "bytes": 5197
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

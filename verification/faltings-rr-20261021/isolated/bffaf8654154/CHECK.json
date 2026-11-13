@@ -1,0 +1,244 @@
+{
+  "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentActualAffineCycle",
+  "source_sha256": "bffaf865415469aa9f26291a2c5d49997d9de3d437171135fd8899829592d88f",
+  "publication_path": "verification/faltings-rr-20261021/isolated/bffaf8654154/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.lean",
+  "source_bytes": 6910,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private source-only exact degree-application cut. Not compiled. -/"
+    ],
+    [
+      39,
+      "SOURCE ONLY: no Lean/Lake/kernel CI acceptance in this iteration."
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "12478a0cecc8df1bb41ce5a2cfd69f0071fd1226793222de501886cd63566167",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/bffaf8654154/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalFiniteFieldActualAffineLineSections",
+    "RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields",
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+    "Mathlib.AlgebraicGeometry.Morphisms.Proper",
+    "Mathlib.AlgebraicGeometry.Morphisms.Finite",
+    "Mathlib.RingTheory.Finiteness.Cardinality"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/bffaf8654154/RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.lean",
+  "historical_CHECK_sha256": "f62c163823af54d047ccbdd8722e70155f459879c261d8c4288798f28148f80f",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/bffaf8654154/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 3.323193349991925,
+    "receipt_sha256": "375c67160f9f2208358fbdddeb4bca0f20312b280d3be9bdc108b533d1643c8c",
+    "job_sha256": "6de4616931a9a93db733f453157842990265a64cf972dc7bd0f1f1194d47c3e9",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/bffaf8654154/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/Faltings/Calculus/OriginalVerticalComponentActualAffineCycle.lean"
+    ],
+    "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source-cycle01",
+    "environment_sha256": "b45c19c71ffa5ac8b102e6acfc9a733d3aaeac4aece17cabbdd797821d310d8f",
+    "context_provenance": {
+      "original_manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/cycle-degree-second-manifest.json",
+      "original_manifest_sha256": "08e7fa47f9a7b01c7ecd65563ac4a18a6878e9fbfce73ef54e082b538e0fc1d9",
+      "original_runner": "<checked-workspace>/rr-actual-construction01/signed-decomposition/check_degree_residue_cut.py",
+      "original_runner_sha256": "7c7af0668652e1d26ab93c6e7d259c5c1738da224749e97cc9a47b4b5bd1cf49",
+      "explanation": "Exact source appears in preserved prior manifest; original runner sets LEAN_PATH to complete_view. This uses the existing view without merge or artifact writes."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalFiniteFieldActualAffineLineSections",
+        "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.olean",
+        "sha256": "89f426324f0aa17201e25c3fe6504fb2e828d061ab0bf87209fc8022906b68bf",
+        "owner_evidence": {
+          "kind": "source_receipt_output",
+          "receipt_sha256": "c009e493ad7a0854fa9d1af79231218407daa8304ec543865dc25c26362ebd97"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.olean.private",
+            "sha256": "1733aedacdaf7edf40e2971884e17b155a43dc00826d33076d6e291f4e9db328"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.olean.server",
+            "sha256": "5d54af50a9736ad200869091abb7665362cec0944cf04419921ccf61422b5ea6"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFiniteFieldActualAffineLineSections.olean"
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalFinitePlaceResidueFields",
+        "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.olean",
+        "sha256": "429b6edd3306d050ffd1fa677757f1eba25818b02aeabf6d0593cfdf1b8ba458",
+        "owner_evidence": {
+          "kind": "original_hash_gated_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-degree-final-first-manifest.json",
+          "manifest_sha256": "8471115582c47f1f2dc96447e2f7d15bbde2f2670f56ee912468bf64f21826db"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.olean.private",
+            "sha256": "0a16a32adc0132f62f6f7a051d2f19b02ff0ddb54a0719e3be2c9286890af964"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.olean.server",
+            "sha256": "97f08efadf7c84783389e6f0f938279a3ba44988b08b9d55771a665d219c4db3"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.olean"
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.OriginalVerticalComponentGeometry",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean",
+        "sha256": "cc11b651e81589fcbc69a681acd7f6aebc1ca7b293489277293ce72162066456",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/vertical-fold-determinant-first-manifest.json",
+          "manifest_sha256": "b3aab5c4205b0ce316bb84a7c0a2f75fb25115389a8fdc6f4a876243ab033180"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.private",
+            "sha256": "541d791692aedba06d1ab713dd7fd0b65ece57d1db4f7997f2f1fb9417768722"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean.server",
+            "sha256": "5b3139e29d74316e8cf1fc3a5307c7b3c93df5795962993c0970f0618903e5c4"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.olean"
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.Morphisms.Proper",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean",
+        "sha256": "509f4f754ea241f5a86ee0e3f7508ac8f02e837e35056dafb98a52574dfff17d",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-degree-final-first-manifest.json",
+          "manifest_sha256": "8471115582c47f1f2dc96447e2f7d15bbde2f2670f56ee912468bf64f21826db"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.private",
+            "sha256": "ee86fedf5d90b0abb4093bb76bf3e6447c136eb1036d40113f1f91718a3ace27"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean.server",
+            "sha256": "81ad385dc0d58ef97abb0c05f622e42b1a6966fbccf22c1a0d3134aa55a77475"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Proper.olean"
+      },
+      {
+        "module": "Mathlib.AlgebraicGeometry.Morphisms.Finite",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Finite.olean",
+        "sha256": "b608dd2a78f49cd19089f8478f07add3f1ecd3bf10abf6ba95aed17dec019e5b",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Finite.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Finite.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Finite.olean.private",
+            "sha256": "5338a72f7206e73178dfdaddee067f5ae821c73549883f9a601f23931e18185a"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Finite.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Finite.olean.server",
+            "sha256": "9e0dc5ae8e953f4b2ba79e1958b91823cd22294362320e5bd4c98e399b9f5531"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/AlgebraicGeometry/Morphisms/Finite.olean"
+      },
+      {
+        "module": "Mathlib.RingTheory.Finiteness.Cardinality",
+        "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Cardinality.olean",
+        "sha256": "f7775faecb502bdeb2fb8ef0ea04c03c0b008bd148a44b77fc68549c8a1dccac",
+        "owner_evidence": {
+          "kind": "original_installed_runtime_owner",
+          "path": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Cardinality.olean",
+          "note": "Original runner selects this existing runtime; no independent historical artifact-hash receipt was found. Current bytes are pinned for the fresh check."
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Finiteness/Cardinality.olean.private",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Cardinality.olean.private",
+            "sha256": "f4620a52f10c0bcef67b7af0943c59b0283d4faa17a40887f02cf05e0164ee18"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Finiteness/Cardinality.olean.server",
+            "resolved_owner": "<checked-workspace>/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Cardinality.olean.server",
+            "sha256": "f94dedda38fce3047fdc64c4359c6096fd063127cb580694c1433ba4f9792286"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/Mathlib/RingTheory/Finiteness/Cardinality.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "theorem": 4
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

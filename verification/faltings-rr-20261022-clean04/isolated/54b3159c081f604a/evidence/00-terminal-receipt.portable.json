@@ -1,0 +1,53 @@
+{
+  "module": "FaltingsRRActualHorizontalSelectedSupportCoordinate",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/source/FaltingsRRActualHorizontalSelectedSupportCoordinate.lean",
+  "source_sha256": "54b3159c081f604a1224cbce826fe37b62cf6ce152c0b4934eb0825a71ab6ef2",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHorizontalSelectedSupportCoordinate.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualHorizontalChartAvailability",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHorizontalChartAvailability.olean",
+      "sha256": "55e92472fdc6b96dd9a555a96d863d05ddb50b33da787c863688d9dcebf38d3d"
+    },
+    {
+      "module": "FaltingsRRActualHorizontalGreenUnit",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHorizontalGreenUnit.olean",
+      "sha256": "faa809edfc1218d53eb765a73a558535775cb0516dc8b1c3169dbf0429e21ccf"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualCanonicalPresentation -> FaltingsRRActualFiniteSignedPointGreenNorm -> FaltingsRRActualHorizontalSelectedSupportCoordinate",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings10-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "3b0c8203ae461c3a01bdb987bf5cae169089e97b7f80a07bcaa56c84a567142c",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHorizontalSelectedSupportCoordinate.olean",
+    "FaltingsRRActualHorizontalSelectedSupportCoordinate.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:49:06.140650+00:00",
+  "environment_sha256": "4df654f4c42b1663a55cf639ae033bcac9e92a9af6e0dd7acf1402cf1391791e",
+  "exit_code": 0,
+  "elapsed_seconds": 38.471,
+  "finished_utc": "2026-10-22T11:49:44.612291+00:00",
+  "log_sha256": "03a8ff2671e0e99bccfba92c0d3ffc8e5da499ca64fd4a28545f265d7a3922a7",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualHorizontalSelectedSupportCoordinate.olean",
+      "sha256": "596cf34136aa8f7c099f80c927232967e683b2eed20e061903623d6d0552d8b8",
+      "bytes": 1827136
+    }
+  ]
+}

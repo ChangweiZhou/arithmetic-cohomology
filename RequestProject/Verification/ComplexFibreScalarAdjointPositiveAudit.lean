@@ -1,0 +1,26 @@
+import RequestProject.Archimedean.ComplexFibreScalarPositiveOperator
+
+/-! Declaration-free recursive trust audit of the actual scalar adjoint,
+literal partial composition, and independent smooth scalar integral energy. -/
+
+#print axioms ArithCoh.Archimedean.linearPMapAdjoint_graph_unitary_iff
+#print axioms ArithCoh.Archimedean.linearPMapAdjoint_domain_unitary_iff
+#print axioms ArithCoh.Archimedean.linearPMapActualComposition_graph
+#print axioms ArithCoh.Archimedean.linearPMapActualComposition_domain
+#print axioms ArithCoh.Archimedean.linearPMapCompositionGraph_unitary_iff
+#print axioms ArithCoh.Archimedean.linearPMapAdjointCompositionGraph_energy
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarAdjoint_isClosed
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarAdjoint_graph_unit_iff
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarAdjoint_domain_unit_iff
+#print axioms ArithCoh.Archimedean.complexFibreScalarDbarAdjoint_apply_unit
+#print axioms ArithCoh.Archimedean.complexFibreScalarAdjointGraph_map_unit
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_graph
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_domain
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_graph_unit_iff
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_domain_unit_iff
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_apply_unit
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_energy
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_nonneg
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedScalarFormPairing_dbar_self
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalarDbar_norm_sq
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveDbar_smooth_energy

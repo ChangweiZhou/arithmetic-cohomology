@@ -1,0 +1,184 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsOriginalCoefficientHomNaturality",
+  "source_path": "verification/faltings-rr-20261022/isolated/9e377a559b13/FaltingsOriginalCoefficientHomNaturality.lean",
+  "source_sha256": "9e377a559b13ea8f70cdb1402fd0d1b3860248db886380bcac3358c6f6f9cc4b",
+  "source_bytes": 2612,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/9e377a559b13/evidence/00-receipt.json",
+      "original_receipt_sha256": "99420a72dcf0bc201a5d50814b5870e1989d2616dd5832f1a035fcfeb9a96fbe",
+      "exit_code": 0,
+      "receipt_source_sha256": "9e377a559b13ea8f70cdb1402fd0d1b3860248db886380bcac3358c6f6f9cc4b",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/9e377a559b13/evidence/00-compiler.log",
+      "original_log_sha256": "ffb79c66d09ded5f1e16f0e6f1787aca0f7e30288d762d47076db85558804fff",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/9e377a559b13/FaltingsOriginalCoefficientHomNaturality.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsOriginalCoefficientHomNaturality",
+    "source_sha256": "9e377a559b13ea8f70cdb1402fd0d1b3860248db886380bcac3358c6f6f9cc4b",
+    "source_bytes": 2612,
+    "role": "completed_source",
+    "whole_source_accepted": true,
+    "source_hash_reverified": true,
+    "already_in_final338_manifest": false,
+    "receipt_sha256": "99420a72dcf0bc201a5d50814b5870e1989d2616dd5832f1a035fcfeb9a96fbe",
+    "exit_code": 0,
+    "log_sha256": "ffb79c66d09ded5f1e16f0e6f1787aca0f7e30288d762d47076db85558804fff",
+    "named_axiom_audits": [
+      {
+        "declaration": "_private.FaltingsOriginalCoefficientHomNaturality.0.ArithCoh.Faltings.RiemannRochConstruction.originalCoefficientMap_naturality",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "audit_scope": "named_declarations_printed_in_whole_source_log",
+    "direct_imports": [
+      "FaltingsOriginalCoefficientPastedNaturality",
+      "FaltingsOriginalCoefficientHomRules"
+    ],
+    "recorded_import_owners": [],
+    "joint_final_RR_acceptance": false,
+    "publish_compiled_artifacts": false,
+    "elapsed_seconds": 4.899271748960018,
+    "job": "<temporary-check>/faltings-rr-resumed-coefficient-alias-20261021/objects19.job.json",
+    "job_sha256": "05a181b3ab3f3a2aa72ce4f0c6d926808c9e91d3d51e4d5788afe52138e182e6",
+    "recorded_job": {
+      "module": "FaltingsOriginalCoefficientHomNaturality",
+      "source_path": "<temporary-check>/faltings-rr-resumed-coefficient-alias-20261021/source19/FaltingsOriginalCoefficientHomNaturality.lean",
+      "source_sha256": "9e377a559b13ea8f70cdb1402fd0d1b3860248db886380bcac3358c6f6f9cc4b",
+      "cwd": "<temporary-check>/faltings-rr-resumed-coefficient-alias-20261021/source19",
+      "direct_lean_argv": [
+        "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+        "-j1",
+        "-M6500",
+        "-DmaxHeartbeats=200000",
+        "-DsynthInstance.maxHeartbeats=20000",
+        "-DmaxErrors=1",
+        "FaltingsOriginalCoefficientHomNaturality.lean"
+      ],
+      "environment": {
+        "PATH": "<checked-workspace>/runtime/lean-4.28.0-linux/bin:/usr/bin:/bin",
+        "LEAN_PATH": "<temporary-check>/faltings-direct-coercion-20261021:<temporary-check>/faltings-seed-constants-20261021/build:<checked-workspace>/rr-actual-construction01/arithmetic-chi/build:<checked-workspace>/rr-actual-construction01/basechange-quotient/build:<checked-workspace>/rr-actual-construction01/image-density01/build:<checked-workspace>/metric-swap/build:<checked-workspace>/rr-actual-construction01/basechange-naturality/build:<checked-workspace>/rr-actual-construction01/build:<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/producer05:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/producer-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build:<checked-workspace>/runtime/mathlib/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Cli/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Qq/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/aesop/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/batteries/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/plausible/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean",
+        "LEAN_SRC_PATH": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/source:<checked-workspace>/h1-basechange-factored/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/source:<checked-workspace>/runtime/mathlib:<checked-workspace>/runtime/mathlib/.lake/packages/Cli:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient:<checked-workspace>/runtime/mathlib/.lake/packages/Qq:<checked-workspace>/runtime/mathlib/.lake/packages/aesop:<checked-workspace>/runtime/mathlib/.lake/packages/batteries:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph:<checked-workspace>/runtime/mathlib/.lake/packages/plausible:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets:<checked-workspace>/ordered-family/source"
+      },
+      "direct_imports": [
+        {
+          "module": "FaltingsOriginalCoefficientPastedNaturality",
+          "path": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientPastedNaturality.olean",
+          "resolved_owner": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientPastedNaturality.olean",
+          "sha256": "117f9763dad142b7239febb7716c1437fe51a4bf1b05b41ec084e9f4bf867cd2",
+          "companions": [],
+          "scope": "direct_import"
+        },
+        {
+          "module": "FaltingsOriginalCoefficientHomRules",
+          "path": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientHomRules.olean",
+          "resolved_owner": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientHomRules.olean",
+          "sha256": "f6506801f91ec6b8b8df079cafaf970ae2d757925a5c6ba62c5322750fed89e4",
+          "companions": [],
+          "scope": "direct_import"
+        },
+        {
+          "module": "FaltingsOriginalCoefficientAssocTerms",
+          "path": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientAssocTerms.olean",
+          "resolved_owner": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientAssocTerms.olean",
+          "sha256": "c02ab8e478d97a44f0eeb8a3ee120df6dd0eb3e1e3b8c38ba67e6fbaf1ba2b3a",
+          "companions": [],
+          "scope": "critical_original_transitive_owner"
+        },
+        {
+          "module": "FaltingsOriginalCoefficientComponentNaturality",
+          "path": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientComponentNaturality.olean",
+          "resolved_owner": "<temporary-check>/faltings-direct-coercion-20261021/FaltingsOriginalCoefficientComponentNaturality.olean",
+          "sha256": "9f5c16e2b84469745e041495902549e4b98425425759674472d242d009177bee",
+          "companions": [],
+          "scope": "critical_original_transitive_owner"
+        },
+        {
+          "module": "RequestProject.Archimedean.AlgebraicFibres",
+          "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/Archimedean/AlgebraicFibres.olean",
+          "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/Archimedean/AlgebraicFibres.olean",
+          "sha256": "343a1d9b02023069b9fcba08ad45f0dce198cf0b9a340d5659233006db3b8df3",
+          "companions": [
+            {
+              "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/Archimedean/AlgebraicFibres.olean.private",
+              "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/Archimedean/AlgebraicFibres.olean.private",
+              "sha256": "372a817baba77600755de456d8a7247a396548c821a66468b9a20a1a13b14aef"
+            },
+            {
+              "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/Archimedean/AlgebraicFibres.olean.server",
+              "resolved_owner": "<checked-workspace>/repair-variant/build/RequestProject/Archimedean/AlgebraicFibres.olean.server",
+              "sha256": "98b5b9f9ba05593c569fbc003badc23ff80daabdc4d7e41d5bbb2382a18ec1e3"
+            }
+          ],
+          "scope": "critical_original_transitive_owner"
+        },
+        {
+          "module": "FaltingsRiemannRochBaseChange",
+          "path": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+          "resolved_owner": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+          "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+          "companions": [],
+          "scope": "critical_original_transitive_owner"
+        }
+      ],
+      "max_compiler_seconds": 180,
+      "log_path": "<temporary-check>/faltings-rr-resumed-coefficient-alias-20261021/objects19/compiler.log",
+      "receipt_path": "<temporary-check>/faltings-rr-resumed-coefficient-alias-20261021/objects19/receipt.json",
+      "original_success_receipt": null,
+      "previous_failed_receipt": "<temporary-check>/faltings-rr-resumed-coefficient-alias-20261021/nodes17/receipt.json",
+      "previous_failed_receipt_sha256": "95f68fc668fce35294b05b35377ba93d2abb2dbb14fd9cfeff3f8009fc5f536f",
+      "previous_failed_source_sha256": "768aa92a1d5c3682fe77e00ae96730e7c6b438adc15ad1bfceda81b561939fab",
+      "source_change": "Preserve six successful arrow rewrites. Immediately before applying the cached component proofs, definitionally normalize only complexLine and Functor.comp_obj in local hL/hL-prime. These are exactly the two object-node presentations seen in diagnostic18, not equality of different schemes. No map implementation unfolding, proof-export helper or whole-proposition HEq.",
+      "status": "PREPARED_NOT_RUN",
+      "scope": "Literal original coefficient square only; no assumption that all remaining differences are proof-only; no cohomology or delta endpoint inferred.",
+      "artifact_output": null,
+      "environment_origin": {
+        "frozen_runner": "<checked-workspace>/rr-actual-construction01/image-density01/run_coefficient_hom_naturality10.py",
+        "sha256": "d413187a228db53640dd4ac5b6a1637656c6a013788f341805b6111eddc96aeb",
+        "base_environment_sha256": "dbb603e67c680a4f361ebf3d75e51cd6b18bf8da579df35b383e74bc1916cf5a",
+        "view_or_artifact_mutations": false
+      },
+      "expected_audit": "Whole source exit zero, exact originalCoefficientMap_naturality printed type and standard-only named axiom audit.",
+      "diagnostic_receipt": "<temporary-check>/faltings-rr-resumed-coefficient-alias-20261021/diagnostic18/receipt.json",
+      "diagnostic_receipt_sha256": "f2d8b14ad0e8391494f6a71a43b00bc5d4744517df72f875428a0a840ca9d56b",
+      "diagnostic_log_sha256": "e5ecdbff48ce812c56b99d336f0380645c82f34bc8b6e6943f7810d91a9d047e"
+    }
+  },
+  "source_inventory_sha256": "534dcea53e4bf01b04ee7ca27b0bafada08d05fa7d924c14f5369522856cb29b",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim.",
+  "execution_record_interpretation": {
+    "frozen_job_role": "Immutable pre-execution command/import specification. A stored status such as PREPARED_NOT_RUN describes preparation, not the later compiler result. The job is preserved to validate the terminal receipt job hash.",
+    "terminal_receipt_role": "The source-matched exit-zero terminal receipt and compiler log below establish the subsequent completed execution. No unrun source is admitted by a preparation record.",
+    "completed_executions": [
+      {
+        "terminal_receipt": "verification/faltings-rr-20261022/isolated/9e377a559b13/evidence/00-receipt.json",
+        "exit_code": 0,
+        "source_sha256": "9e377a559b13ea8f70cdb1402fd0d1b3860248db886380bcac3358c6f6f9cc4b",
+        "started_utc": null,
+        "ended_utc": null,
+        "record_role": "Actual completed compiler execution, authoritative for acceptance of this exact source."
+      }
+    ],
+    "preserved_preparation_status": "PREPARED_NOT_RUN"
+  }
+}

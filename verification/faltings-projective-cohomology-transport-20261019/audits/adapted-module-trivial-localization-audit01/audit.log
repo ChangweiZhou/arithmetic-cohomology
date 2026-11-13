@@ -1,0 +1,5 @@
+@ArithCoh.Projective.ModuleTrivialOn.localizesOn.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {U : AlgebraicGeometry.Scheme.Opens.{u_1} X},
+  AlgebraicGeometry.IsAffineOpen.{u_1} U →
+    ∀ (t : ArithCoh.Curves.ModuleTrivialOn.{u_1} L U), ArithCoh.Projective.LocalizesOn.{u_1} L U
+'ArithCoh.Projective.ModuleTrivialOn.localizesOn' depends on axioms: [propext, Classical.choice, Quot.sound]

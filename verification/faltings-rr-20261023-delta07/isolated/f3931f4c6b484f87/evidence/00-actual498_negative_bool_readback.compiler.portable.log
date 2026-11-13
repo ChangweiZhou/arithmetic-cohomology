@@ -1,0 +1,10 @@
+ABSTRACT LITERAL BOOL / HAS-EXT DOUBLE DETERMINANT READBACK RETURNED
+ArithCoh.Faltings.RiemannRochConstruction.verticalSignedNormBoolDeterminant_readback : ∀ (X Y : Scheme)
+  (h₁ h₂ : HasExt (Sheaf (Opens.grothendieckTopology ↥Y) AddCommGrpCat)) (F : X.Modules ⥤ Y.Modules)
+  (φ : ℂ →+* ↑Γ(Y, ⊤)) (P I N : X.Modules) (f : F.obj (sheafTensor P (sheafTensor I N)) ≅ F.obj (sheafTensor I N))
+  (g : F.obj (sheafTensor I N) ≅ F.obj N) (ν : cohomologyLine φ (F.obj N) → ℝ)
+  (t : cohomologyLine φ (F.obj (sheafTensor P (sheafTensor I N)))),
+  ν ((determinantEquiv φ g) ((determinantEquiv φ f) t)) = ν ((determinantEquiv φ g) ((determinantEquiv φ f) t))
+ArithCoh.Faltings.RiemannRochConstruction.verticalSignedNormBoolDeterminant_readback: [propext,
+ Quot.sound,
+ Classical.choice]

@@ -1,0 +1,15 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalIdealTensorKernelIso
+
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap_isIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelMap_isIso
+#check @ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso
+#check @ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso_inclusion
+
+#print ArithCoh.Archimedean.ThetaFamily.originalIdealTensorKernelIso

@@ -1,0 +1,53 @@
+{
+  "module": "RequestProject.PNSerreDuality.MatrixPerfectness",
+  "source": "<temporary-check>/faltings-canonical-laurent-import07-20261022/source/RequestProject/PNSerreDuality/MatrixPerfectness.lean",
+  "source_sha256": "93f21879a4ef8df049014cd89804bfea768357e1e7a5cbf643dd49960ebe74b7",
+  "manifest_sha256": "ad0800bbbef1ff156d06f505f654cf69f40aaa2537ce6e79ee2779280d8d77cf",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "169",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-canonical-laurent-import07-20261022/build/RequestProject/PNSerreDuality/MatrixPerfectness.olean",
+    "RequestProject/PNSerreDuality/MatrixPerfectness.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "elapsed_seconds": 1.462,
+  "memory_available_before_bytes": 8091578368,
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-import07-20261022/build/RequestProject/PNSerreDuality/MatrixPerfectness.ir",
+      "bytes": 1024,
+      "sha256": "2d81e81c53101179338ff5c4145d96060845d1b418121462eeda386228b3ab15"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-import07-20261022/build/RequestProject/PNSerreDuality/MatrixPerfectness.olean",
+      "bytes": 83288,
+      "sha256": "d057d2239fae7b84c911013b72faba732069d6e6ceed2fce03353d92b55fdbf2"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-import07-20261022/build/RequestProject/PNSerreDuality/MatrixPerfectness.olean.private",
+      "bytes": 48912,
+      "sha256": "393a22cfa6d29f3db526cb50ed7e24470bbac64fdfb526200cf39cbba029b263"
+    },
+    {
+      "path": "<temporary-check>/faltings-canonical-laurent-import07-20261022/build/RequestProject/PNSerreDuality/MatrixPerfectness.olean.server",
+      "bytes": 3280,
+      "sha256": "06c3c4ca84792c7607080439c63452504667d70aa10bec131603ebdd61c436da"
+    }
+  ],
+  "log": "<temporary-check>/faltings-canonical-laurent-import07-20261022/logs/laurent03/1_RequestProject_PNSerreDuality_MatrixPerfectness.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "temporary_bytes_before": 2453504,
+  "temporary_bytes_after": 2596864,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T00:52:42.624191+00:00"
+}

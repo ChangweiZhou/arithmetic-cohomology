@@ -1,0 +1,84 @@
+{
+  "order": 117,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalI04GermKernelReadback",
+  "source": "<temporary-check>/faltings-vertical-i04-abstract-kernel-readback130-uncompiled-20261023/source/FaltingsRROriginalI04GermKernelReadback.lean",
+  "source_sha256": "cafe02e4ae0d803cecf0ac94be08e411f154e377fa1132ddb87069ffb367ce8d",
+  "source_root": "<temporary-check>/faltings-vertical-i04-abstract-kernel-readback130-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-i04-abstract-kernel-readback130-uncompiled-20261023/FaltingsRROriginalI04GermKernelReadback.environment.json",
+  "environment_sha256": "3c1561eabaeb2c7f35bfccdc49cb3f186601f97a69e1351d7e570dee8d830ada",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalI04GermKernelReadback.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.IdealSheafStalkComap",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafStalkComap.olean",
+      "sha256": "e0d11e12783033d18aa4fad71a3a023e8093d7e0a04278e50fd9b89c68ff25bb",
+      "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/Faltings/Calculus/IdealSheafStalkComap.lean",
+      "source_sha256": "8559a9c2d3b9b83b8b2fb03a571315f2c4f09c123996f021184147554d212975",
+      "accepted_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library545_vertical_intersection112/receipt.json",
+      "accepted_receipt_sha256": "52af1d3aa047c6cb2b28206f872d689178d6a72d481dcc4faf24cc820638da75"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Abstract original ideal-sheaf equality through .ideal U and germ Ideal.map, before actual instantiation; equality symmetry only.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalMeetingLogCardReadback.lean",
+    "sha256": "688eb37f1fcd9a16b9fad4669a1184a9b0f70ec2d24d1b5885abbb33752f6356",
+    "bytes": 10867
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "originalIdealSheaf_germ_kernelReadback"
+  ],
+  "predecessor_job": "<temporary-check>/faltings-vertical-i04-original-germs129-uncompiled-20261023/03-FaltingsRROriginalMeetingI04StalkIdeals.JOB.json",
+  "predecessor_job_sha256": "b0a757bbf0074a4ef28f84bc7988751a4f5593414fbd3e2a0f40b9f2f176fcb2",
+  "source_bytes_unchanged": false,
+  "direct_import_coverage_verified": [
+    "RequestProject.Faltings.Calculus.IdealSheafStalkComap"
+  ],
+  "suborder": 0,
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "fatal_axiom_gate": true,
+  "direct_source_imports_verified": [
+    "RequestProject.Faltings.Calculus.IdealSheafStalkComap"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalI04GermKernelReadback.olean",
+    "FaltingsRROriginalI04GermKernelReadback.lean"
+  ],
+  "started_utc": "2026-10-23T12:46:01.710548+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3061128,
+  "elapsed_seconds": 7.304,
+  "finished_utc": "2026-10-23T12:46:09.014736+00:00",
+  "log_sha256": "77c058276a0ede39caf217b212884c0eba8d5c92a9c55f7209f31ebc0700b44f",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalI04GermKernelReadback.olean",
+      "sha256": "62be134b0b7658199e1833915fd5f99857ec4819220b19cdf127cc65db54bc2f",
+      "bytes": 70920
+    }
+  ]
+}

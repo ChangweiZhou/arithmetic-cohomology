@@ -1,0 +1,19 @@
+import RequestProject.Faltings.Calculus.ForwardTransverseResidueGlue
+
+/-! Faltings 1984 forward §2: focused transverse/disjoint Cartier check.
+No broad umbrella import; this file is a PENDING checker, not a receipt. -/
+
+#check ArithCoh.Faltings.Calculus.finiteCartierIntersectionLength_eq_one_of_transverse
+#check ArithCoh.Faltings.Calculus.finiteCartierIntersectionLength_zero_or_one
+#check ArithCoh.Faltings.Calculus.schemeCartierMultiplicity_eq_one_of_transverse
+#check ArithCoh.Faltings.Calculus.schemeCartierMultiplicity_eq_zero_of_disjoint
+#check ArithCoh.Faltings.Calculus.schemeCartierMultiplicity_zero_or_one
+#check ArithCoh.Faltings.Calculus.transverseArithmeticLocalWeight
+#check ArithCoh.Faltings.Calculus.schemeResidueFinitePrimeKernel_eq_disjoint_transverse_sum
+#check ArithCoh.Faltings.Calculus.schemeCartier_length_finite_of_disjoint_or_transverse
+#check ArithCoh.Faltings.Calculus.originalSurface_residue_forward_reverse_glue_of_transverse
+
+#print axioms ArithCoh.Faltings.Calculus.finiteCartierIntersectionLength_eq_one_of_transverse
+#print axioms ArithCoh.Faltings.Calculus.schemeCartierMultiplicity_eq_one_of_transverse
+#print axioms ArithCoh.Faltings.Calculus.schemeResidueFinitePrimeKernel_eq_disjoint_transverse_sum
+#print axioms ArithCoh.Faltings.Calculus.originalSurface_residue_forward_reverse_glue_of_transverse

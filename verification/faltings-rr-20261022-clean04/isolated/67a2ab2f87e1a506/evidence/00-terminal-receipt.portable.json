@@ -1,0 +1,71 @@
+{
+  "module": "FaltingsRRActualRestrictionGreenFrame",
+  "source": "<temporary-check>/faltings-restrictiongreenframe-importonly01-uncompiled-20261022/source/FaltingsRRActualRestrictionGreenFrame.lean",
+  "source_sha256": "67a2ab2f87e1a506deb339ccbac335c4929fe4e480043c7dc0ee002f0ef6022f",
+  "source_root": "<temporary-check>/faltings-restrictiongreenframe-importonly01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionGreenFrame.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.ActualArithmeticChiFinite",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/ActualArithmeticChiFinite.olean",
+      "sha256": "82b7256626bf11dc9a67a5eb4fea41b5e6e871d0de386614aea044e8d5bafdcb"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalRestrictionCanonicalPointFrames.olean",
+      "sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "FaltingsRRActualFiniteSignedPointGreenNorm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualFiniteSignedPointGreenNorm.olean",
+      "sha256": "167719c1d7ccf290b832a4d6fb8113666e878b3a0b86cf64f42911b0bf75de77"
+    },
+    {
+      "module": "FaltingsPrimeHorizontalSupportAttachment",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsPrimeHorizontalSupportAttachment.olean",
+      "sha256": "e2af55c592eecb27fd0b1cbb5c947906b26fa3caee4c2b9ece7a770fd176bbf2"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalSupportedNormLineCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/OriginalSupportedNormLineCoordinates.olean",
+      "sha256": "70a8044e5cf22f5cf7127a8761a4f4a411e7934ae8571c76ae6ad1490521d1f6"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.ArakelovFractionalLineDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFractionalLineDegree.olean",
+      "sha256": "b93bddeafdb4b665207cc840f56e5297ef3353e3f91d9b736abf42e6cef2c2a5"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One missing import of already accepted public fractionalCoordinates definition restored; all existing actual Green restriction frame declaration bytes unchanged.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionGreenFrame.olean",
+    "FaltingsRRActualRestrictionGreenFrame.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:52:32.951047+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 8.32,
+  "finished_utc": "2026-10-22T15:52:41.271161+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualRestrictionGreenFrame.olean",
+      "sha256": "ca6395eb528d68f246d84dc8d2058d8c3f2d4973e9d41fa6f2ef89f4f7111046",
+      "bytes": 448896
+    }
+  ]
+}

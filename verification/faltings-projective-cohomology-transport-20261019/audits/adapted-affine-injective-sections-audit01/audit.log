@@ -1,0 +1,45 @@
+@ArithCoh.AffineAcyclic.sres_index_congr.{u_1,
+    u_2} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {F :
+    CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1}
+      (Opens.grothendieckTopology.{u_1}
+        ↑(AlgebraicGeometry.LocallyRingedSpace.toTopCat.{u_1} (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X)))
+      AddCommGrpCat.{u_1}}
+  {κ : Type u_2} {W : κ → AlgebraicGeometry.Scheme.Opens.{u_1} X}
+  (P :
+    (k : κ) →
+      ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1} (CategoryTheory.Sheaf.val.{u_1, u_1, u_1, u_1 + 1} F)
+          (Opposite.op.{u_1 + 1} (W k))))
+  {Z : AlgebraicGeometry.Scheme.Opens.{u_1} X} {a b : κ},
+  Eq.{u_2 + 1} a b →
+    ∀ (h₁ : LE.le.{u_1} Z (W a)) (h₂ : LE.le.{u_1} Z (W b)),
+      Eq.{u_1 + 1} ((ArithCoh.SheafCoh.sres.{u_1} F h₁) (P a)) ((ArithCoh.SheafCoh.sres.{u_1} F h₂) (P b))
+'ArithCoh.AffineAcyclic.sres_index_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.AffineAcyclic.sections_surjective_of_basicAcyclic.{u_1} : ∀ {X : AlgebraicGeometry.Scheme.{u_1}}
+  {S :
+    CategoryTheory.ShortComplex.{u_1, u_1 + 1}
+      (CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1}
+        (Opens.grothendieckTopology.{u_1}
+          ↑(AlgebraicGeometry.LocallyRingedSpace.toTopCat.{u_1}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X)))
+        AddCommGrpCat.{u_1})}
+  {U : AlgebraicGeometry.Scheme.Opens.{u_1} X},
+  AlgebraicGeometry.IsAffineOpen.{u_1} U →
+    CategoryTheory.ShortComplex.ShortExact.{u_1, u_1 + 1} S →
+      ∀ [CategoryTheory.Injective.{u_1, u_1 + 1} (CategoryTheory.ShortComplex.X₂.{u_1, u_1 + 1} S)],
+        ArithCoh.AffineAcyclic.BasicAcyclic.{u_1} U (CategoryTheory.ShortComplex.X₁.{u_1, u_1 + 1} S) →
+          ∀
+            (g :
+              ↑(CategoryTheory.Functor.obj.{u_1, u_1, u_1, u_1 + 1}
+                  (AlgebraicGeometry.PresheafedSpace.presheaf.{u_1, u_1 + 1, u_1}
+                    (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{u_1 + 1, u_1, u_1}
+                      (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{u_1}
+                        (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{u_1} X))))
+                  (Opposite.op.{u_1 + 1} U))),
+            Function.Surjective.{u_1 + 1, u_1 + 1}
+              ⇑(CategoryTheory.ConcreteCategory.hom.{u_1, u_1, u_1 + 1, u_1}
+                  (CategoryTheory.NatTrans.app.{u_1, u_1, u_1, u_1 + 1}
+                    (CategoryTheory.Sheaf.Hom.val.{u_1, u_1, u_1, u_1 + 1}
+                      (CategoryTheory.ShortComplex.g.{u_1, u_1 + 1} S))
+                    (Opposite.op.{u_1 + 1} (AlgebraicGeometry.Scheme.basicOpen.{u_1} X g))))
+'ArithCoh.AffineAcyclic.sections_surjective_of_basicAcyclic' depends on axioms: [propext, Classical.choice, Quot.sound]

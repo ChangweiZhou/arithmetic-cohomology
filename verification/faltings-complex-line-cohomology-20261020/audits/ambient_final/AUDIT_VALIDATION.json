@@ -1,0 +1,181 @@
+{
+  "status": "PASS_FIFTEEN_COMPLETE_TYPES_STANDARD_AXIOMS_FOUR_ACTUAL_ORIGINS_NO_ELISION",
+  "audit_source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/final-comparison-gate-preparation01/final-inverse-preimage-repair03/final-audit-exposure-preparation01/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonAudit.lean",
+    "sha256": "4e2162f678c4965f71b67e2f3eed14ae616baae965d12b56ad16ceb0e3903938",
+    "bytes": 3006
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/complex-projective-ambient-comparison01/final-comparison-gate-preparation01/final-inverse-preimage-repair03/final-audit-exposure-preparation01/audit-attempt01/terminal.log",
+    "sha256": "16f7d4195f3b4599b134577ea3f48571b410232e10439ff5e6623825f7c22e95",
+    "bytes": 17251
+  },
+  "complete_type_count": 15,
+  "axiom_report_count": 15,
+  "definition_origin_count": 4,
+  "reports": [
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          Quiver.Hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom_chart",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom_chart : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))\n      (ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom C σ))\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n      (AlgebraicGeometry.Scheme.Opens.ι.{0}\n        (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_chart_hom",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_chart_hom : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n      (CategoryTheory.CategoryStruct.comp.{0, 1}\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))\n        (ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom C σ)))\n    (AlgebraicGeometry.Scheme.Opens.ι.{0}\n      (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_preimage",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_preimage : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)\n  (i j : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),\n  Eq.{1}\n    (CategoryTheory.Functor.obj.{0, 0, 0, 0}\n      (TopologicalSpace.Opens.map.{0}\n        (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}\n          (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}\n            (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}\n              (CategoryTheory.CategoryStruct.comp.{0, 1}\n                (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n                (AlgebraicGeometry.Scheme.Opens.ι.{0}\n                  (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i)))))))\n      (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ j))\n    (CategoryTheory.Functor.obj.{0, 0, 0, 0}\n      (TopologicalSpace.Opens.map.{0}\n        (AlgebraicGeometry.PresheafedSpace.Hom.base.{0, 1, 0}\n          (AlgebraicGeometry.LocallyRingedSpace.Hom.toHom.{0}\n            (AlgebraicGeometry.Scheme.Hom.toLRSHom'.{0}\n              (AlgebraicGeometry.Scheme.Opens.ι.{0}\n                (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)\n                  i))))))\n      (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) j))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility_inf",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility_inf : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)\n  (i j : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (AlgebraicGeometry.Scheme.homOfLE.{0}\n        (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n        (have this := inf_le_left.{0};\n        this))\n      (CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))))\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (AlgebraicGeometry.Scheme.homOfLE.{0}\n        (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n        (have this := inf_le_right.{0};\n        this))\n      (CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ j))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ j))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility_inf : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)\n  (i j : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (AlgebraicGeometry.Scheme.homOfLE.{0}\n        (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n        (have this := inf_le_left.{0};\n        this))\n      (CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))))\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (AlgebraicGeometry.Scheme.homOfLE.{0}\n        (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n        (have this := inf_le_right.{0};\n        this))\n      (CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ j))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ j))))\n'ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility_inf' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n@ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)\n  (i j : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (CategoryTheory.Limits.pullback.fst.{0, 1}\n        (AlgebraicGeometry.Scheme.Opens.ι.{0}\n          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0}\n          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) j)))\n      (CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i))))\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (CategoryTheory.Limits.pullback.snd.{0, 1}\n        (AlgebraicGeometry.Scheme.Opens.ι.{0}\n          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0}\n          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) j)))\n      (CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ j))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ j))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          Quiver.Hom.{0, 1}\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n            (ArithCoh.Archimedean.complexProjectiveAmbient C σ)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv_chart",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv_chart : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)\n  (i : Fin (HAdd.hAdd.{0, 0, 0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) 1)),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (AlgebraicGeometry.Scheme.Opens.ι.{0}\n        (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i))\n      (ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv C σ))\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n      (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparison_hom_inv",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparison_hom_inv : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom C σ)\n      (ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv C σ))\n    (CategoryTheory.CategoryStruct.id.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbient C σ))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_hom",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_hom : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv C σ)\n      (ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom C σ))\n    (CategoryTheory.CategoryStruct.id.{0, 1}\n      (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          CategoryTheory.Iso.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso_over",
+      "full_type": "@ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso_over : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1}\n      (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso C σ))\n      (ArithCoh.Projective.structureMap Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)))\n    (CategoryTheory.Limits.pullback.snd.{0, 1}\n      (ArithCoh.Projective.structureMap (NumberField.RingOfIntegers.{0} K)\n        (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n      (ArithCoh.Archimedean.complexArithmeticBaseMap K σ))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding",
+      "full_type": "@ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          Quiver.Hom.{0, 1} (ArithCoh.Archimedean.complexFibre C σ)\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_isClosedImmersion",
+      "full_type": "@ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_isClosedImmersion : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),\n  AlgebraicGeometry.IsClosedImmersion.{0} (ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding C σ)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_over",
+      "full_type": "@ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding_over : ∀ {K : Type} [inst : Field.{0} K]\n  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex),\n  Eq.{1}\n    (CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding C σ)\n      (ArithCoh.Projective.structureMap Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)))\n    (ArithCoh.Archimedean.complexFibreMap C σ)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "origins": [
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom",
+      "full_definition": "def ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          Quiver.Hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)) :=\nfun {K} [Field.{0} K] [NumberField.{0} K] C σ =>\n  AlgebraicGeometry.Scheme.Cover.glueMorphisms.{0, 0} (ArithCoh.Archimedean.complexProjectiveAmbientComparisonCover C σ)\n    (fun i =>\n      CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0}\n          (ArithCoh.Projective.standardOpen Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C) i)))\n    fun i j => ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_compatibility C σ i j"
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv",
+      "full_definition": "def ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          Quiver.Hom.{0, 1}\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n            (ArithCoh.Archimedean.complexProjectiveAmbient C σ) :=\nfun {K} [Field.{0} K] [NumberField.{0} K] C σ =>\n  AlgebraicGeometry.Scheme.Cover.glueMorphisms.{0, 0}\n    (ArithCoh.Projective.standardCover Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C))\n    (fun i =>\n      CategoryTheory.CategoryStruct.comp.{0, 1}\n        (CategoryTheory.Iso.inv.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientChartComparisonIso C σ i))\n        (AlgebraicGeometry.Scheme.Opens.ι.{0} (ArithCoh.Archimedean.complexProjectiveAmbientChartOpen C σ i)))\n    fun i j => ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_inv_compatibility C σ i j"
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso",
+      "full_definition": "def ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          CategoryTheory.Iso.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbient C σ)\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)) :=\nfun {K} [Field.{0} K] [NumberField.{0} K] C σ =>\n  CategoryTheory.Iso.mk.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientComparisonHom C σ)\n    (ArithCoh.Archimedean.complexProjectiveAmbientComparisonInv C σ)\n    (ArithCoh.Archimedean.complexProjectiveAmbientComparison_hom_inv C σ)\n    (ArithCoh.Archimedean.complexProjectiveAmbientComparison_inv_hom C σ)"
+    },
+    {
+      "name": "ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding",
+      "full_definition": "def ArithCoh.Archimedean.complexFibreCanonicalProjectiveEmbedding : {K : Type} →\n  [inst : Field.{0} K] →\n    [inst_1 : NumberField.{0} K] →\n      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →\n        (σ : RingHom.{0, 0} K Complex) →\n          Quiver.Hom.{0, 1} (ArithCoh.Archimedean.complexFibre C σ)\n            (ArithCoh.Projective.space Complex (ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension C)) :=\nfun {K} [Field.{0} K] [NumberField.{0} K] C σ =>\n  CategoryTheory.CategoryStruct.comp.{0, 1} (ArithCoh.Archimedean.complexFibreProjectiveEmbedding C σ)\n    (CategoryTheory.Iso.hom.{0, 1} (ArithCoh.Archimedean.complexProjectiveAmbientComparisonIso C σ))"
+    }
+  ],
+  "no_elision_markers_or_diagnostics": true,
+  "display_options_only": [
+    "set_option pp.proofs true",
+    "set_option pp.proofs.threshold 1000000",
+    "set_option pp.deepTerms true",
+    "set_option pp.maxSteps 1000000",
+    "set_option pp.universes true"
+  ],
+  "endpoint_review": "The final iso and canonical embedding depend only on the existing K/Field/NumberField/C/σ inputs. Their over-base equalities use literal pullback.snd and existing complexFibreMap; the actual map has IsClosedImmersion. No supplied comparison, overlap or scalar-square premise appears.",
+  "independent_review_pending": true
+}

@@ -1,0 +1,21 @@
+import RequestProject.ProjectiveFiniteness.ProjectiveCohomologyCore
+
+#print axioms ArithCoh.TwistGeneration.module_baseAct_naturality
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMapOn
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMap
+#print axioms ArithCoh.TwistGeneration.cohomologyLinearMap_apply
+#print axioms ArithCoh.TwistGeneration.abelianKernelScalar
+#print axioms ArithCoh.TwistGeneration.kernelConnectingLinearMapOn
+#print axioms ArithCoh.TwistGeneration.kernelConnectingLinearMap
+#print axioms ArithCoh.TwistGeneration.kernelConnectingLinearMap_apply
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget
+#print axioms ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact
+#print axioms ArithCoh.SheafCoh.module_finite_of_exact
+#print axioms ArithCoh.ProjectiveFiniteness.cohomology_finite_of_kernel_step
+#print axioms ArithCoh.SheafCoh.H'map_sum
+#print axioms ArithCoh.ProjectiveFiniteness.biproduct_cohomology_finite
+#print axioms ArithCoh.ProjectiveFiniteness.twistSum_cohomology_finite
+#print axioms ArithCoh.ProjectiveFiniteness.resolutionTerm_cohomology_finite
+#print axioms ArithCoh.ProjectiveFiniteness.resolutionKernel_cohomology_finite_of_terminal
+#print axioms ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite

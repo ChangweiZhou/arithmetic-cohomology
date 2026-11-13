@@ -1,0 +1,70 @@
+@ArithCoh.DRR.Divisor.curveInsertionQuotientData : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            ArithCoh.RelativeCanonical.LocallyRankOne N →
+              ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K
+                ↥(ArithCoh.TwoTermH0
+                    (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)))
+ArithCoh.DRR.Divisor.curveInsertionQuotientData: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionQuotientData_lattice : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N),
+  (ArithCoh.DRR.Divisor.curveInsertionQuotientData C E N hN).lattice =
+    (ArithCoh.DRR.Divisor.curveAcyclicQuotientData C E N hN).lattice
+ArithCoh.DRR.Divisor.curveInsertionQuotientData_lattice: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionToModel : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              (M :
+                  ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                    (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N))) →
+                (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0) →
+                  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1) →
+                    (T :
+                        ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+                          (ArithCoh.SerreLambda.commonCechTruncation C N)) →
+                      (t0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K T.P0) →
+                        (t1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K T.P1) →
+                          TensorProduct (NumberField.RingOfIntegers K)
+                              (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice)
+                              ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C E N
+                                      hN).lattice ≃ₗ[NumberField.RingOfIntegers K]
+                            ArithCoh.SerreLambda.LambdaLine t0.lattice t1.lattice
+ArithCoh.DRR.Divisor.curveInsertionToModel: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.curveInsertionToModel_targetChange : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (N : C.X.Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (M :
+    ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K)
+      (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.twistDown E.ι N)))
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K M.P1)
+  (T U : ArithCoh.FiniteProjectiveModel (NumberField.RingOfIntegers K) (ArithCoh.SerreLambda.commonCechTruncation C N))
+  (t0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K T.P0)
+  (t1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K T.P1)
+  (u0 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K U.P0)
+  (u1 : ArithCoh.SerreLambda.IntegralDeterminantData (NumberField.RingOfIntegers K) K U.P1),
+  ArithCoh.DRR.Divisor.curveInsertionToModel C E N hN M p0 p1 T t0 t1 ≪≫ₗ
+      ArithCoh.SerreLambda.modelDeterminantComparison T U t0 t1 u0 u1 =
+    ArithCoh.DRR.Divisor.curveInsertionToModel C E N hN M p0 p1 U u0 u1
+ArithCoh.DRR.Divisor.curveInsertionToModel_targetChange: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.arithmeticInsertion : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (N : C.X.Modules) →
+            (hN : ArithCoh.RelativeCanonical.LocallyRankOne N) →
+              TensorProduct (NumberField.RingOfIntegers K)
+                  (ArithCoh.SerreLambda.arithmeticLambdaLine C (ArithCoh.DRR.Divisor.twistDown E.ι N) ⋯)
+                  ↥↑(ArithCoh.DRR.Divisor.curveAcyclicQuotientData C.toProjectiveFlatRelativeCurve E N
+                          hN).lattice ≃ₗ[NumberField.RingOfIntegers K]
+                ArithCoh.SerreLambda.arithmeticLambdaLine C N hN
+ArithCoh.DRR.Divisor.arithmeticInsertion: [propext, Quot.sound, Classical.choice]

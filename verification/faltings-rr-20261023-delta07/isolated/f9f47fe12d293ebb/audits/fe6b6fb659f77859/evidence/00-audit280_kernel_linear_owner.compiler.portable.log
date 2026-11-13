@@ -1,0 +1,1467 @@
+theorem ArithCoh.TwistGeneration.module_baseAct_naturality.{u} : ∀ {X : AlgebraicGeometry.Scheme} {R : Type u}
+  [inst : CommRing R] (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) {M N : X.Modules} (g : M ⟶ N) (r : R),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Curves.baseAct φ M r)
+      ((ArithCoh.TwistGeneration.moduleSheafToAb X).map g) =
+    CategoryTheory.CategoryStruct.comp ((ArithCoh.TwistGeneration.moduleSheafToAb X).map g)
+      (ArithCoh.Curves.baseAct φ N r) :=
+fun {X} {R} [CommRing R] φ {M N} g r =>
+  CategoryTheory.Sheaf.hom_ext
+    (CategoryTheory.CategoryStruct.comp (ArithCoh.Curves.baseAct φ M r)
+      ((ArithCoh.TwistGeneration.moduleSheafToAb X).map g))
+    (CategoryTheory.CategoryStruct.comp ((ArithCoh.TwistGeneration.moduleSheafToAb X).map g)
+      (ArithCoh.Curves.baseAct φ N r))
+    (CategoryTheory.NatTrans.ext'
+      (funext fun U =>
+        AddCommGrpCat.hom_ext
+          (AddMonoidHom.ext fun s =>
+            id
+              (fun s =>
+                id (AlgebraicGeometry.Scheme.Modules.Hom.app_smul g (ArithCoh.Curves.baseSec φ (Opposite.unop U) r) s))
+              s)))
+'ArithCoh.TwistGeneration.module_baseAct_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.TwistGeneration.cohomologyLinearMapOn.{u} : {X : AlgebraicGeometry.Scheme} →
+  {R : Type u} →
+    [inst : CommRing R] →
+      (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) →
+        {M N : X.Modules} →
+          (M ⟶ N) →
+            (q : ℕ) →
+              (U : X.Opens) →
+                ArithCoh.SheafCoh.RH (ArithCoh.Curves.baseAction φ M) q U →ₗ[R]
+                  ArithCoh.SheafCoh.RH (ArithCoh.Curves.baseAction φ N) q U :=
+fun {X} {R} [CommRing R] φ {M N} g q U =>
+  { toFun := ⇑(ArithCoh.SheafCoh.H'map ((ArithCoh.TwistGeneration.moduleSheafToAb X).map g) q U), map_add' := ⋯,
+    map_smul' := ⋯ }
+'ArithCoh.TwistGeneration.cohomologyLinearMapOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def ArithCoh.TwistGeneration.cohomologyLinearMap.{u} : {X : AlgebraicGeometry.Scheme} →
+  {R : Type u} →
+    [inst : CommRing R] →
+      (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) →
+        {M N : X.Modules} → (M ⟶ N) → (q : ℕ) → ArithCoh.Curves.HR φ M q →ₗ[R] ArithCoh.Curves.HR φ N q :=
+fun {X} {R} [CommRing R] φ {M N} g q => ArithCoh.TwistGeneration.cohomologyLinearMapOn φ g q ⊤
+'ArithCoh.TwistGeneration.cohomologyLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[defeq] theorem ArithCoh.TwistGeneration.cohomologyLinearMap_apply.{u} : ∀ {X : AlgebraicGeometry.Scheme} {R : Type u}
+  [inst : CommRing R] (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) {M N : X.Modules} (g : M ⟶ N) (q : ℕ)
+  (x : ArithCoh.Curves.HR φ M q),
+  (ArithCoh.TwistGeneration.cohomologyLinearMap φ g q) x =
+    (ArithCoh.SheafCoh.H'map ((ArithCoh.TwistGeneration.moduleSheafToAb X).map g) q ⊤) x :=
+fun {X} {R} [CommRing R] φ {M N} g q x => rfl
+'ArithCoh.TwistGeneration.cohomologyLinearMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.TwistGeneration.abelianKernelScalar.{u} : {X : AlgebraicGeometry.Scheme} →
+  {R : Type u} →
+    [inst : CommRing R] →
+      (R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) →
+        {E F : X.Modules} →
+          (f : E ⟶ F) →
+            R → (ArithCoh.TwistGeneration.abelianKernelSequence f ⟶ ArithCoh.TwistGeneration.abelianKernelSequence f) :=
+fun {X} {R} [CommRing R] φ {E F} f r =>
+  { τ₁ := ArithCoh.Curves.baseAct φ (CategoryTheory.Limits.kernel f) r, τ₂ := ArithCoh.Curves.baseAct φ E r,
+    τ₃ := ArithCoh.Curves.baseAct φ F r, comm₁₂ := ⋯, comm₂₃ := ⋯ }
+'ArithCoh.TwistGeneration.abelianKernelScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.TwistGeneration.kernelConnectingLinearMapOn.{u} : {X : AlgebraicGeometry.Scheme} →
+  {R : Type u} →
+    [inst : CommRing R] →
+      (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) →
+        {E F : X.Modules} →
+          (f : E ⟶ F) →
+            [CategoryTheory.Epi f] →
+              (q : ℕ) →
+                (U : X.Opens) →
+                  ArithCoh.SheafCoh.RH (ArithCoh.Curves.baseAction φ F) q U →ₗ[R]
+                    ArithCoh.SheafCoh.RH (ArithCoh.Curves.baseAction φ (CategoryTheory.Limits.kernel f)) (q + 1) U :=
+fun {X} {R} [CommRing R] φ {E F} f [CategoryTheory.Epi f] q U =>
+  { toFun := ⇑(ArithCoh.TwistGeneration.kernelConnecting f q U), map_add' := ⋯, map_smul' := ⋯ }
+'ArithCoh.TwistGeneration.kernelConnectingLinearMapOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def ArithCoh.TwistGeneration.kernelConnectingLinearMap.{u} : {X : AlgebraicGeometry.Scheme} →
+  {R : Type u} →
+    [inst : CommRing R] →
+      (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) →
+        {E F : X.Modules} →
+          (f : E ⟶ F) →
+            [CategoryTheory.Epi f] →
+              (q : ℕ) → ArithCoh.Curves.HR φ F q →ₗ[R] ArithCoh.Curves.HR φ (CategoryTheory.Limits.kernel f) (q + 1) :=
+fun {X} {R} [CommRing R] φ {E F} f [CategoryTheory.Epi f] q =>
+  ArithCoh.TwistGeneration.kernelConnectingLinearMapOn φ f q ⊤
+'ArithCoh.TwistGeneration.kernelConnectingLinearMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[defeq] theorem ArithCoh.TwistGeneration.kernelConnectingLinearMap_apply.{u} : ∀ {X : AlgebraicGeometry.Scheme}
+  {R : Type u} [inst : CommRing R] (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) {E F : X.Modules} (f : E ⟶ F)
+  [inst_1 : CategoryTheory.Epi f] (q : ℕ) (x : ArithCoh.Curves.HR φ F q),
+  (ArithCoh.TwistGeneration.kernelConnectingLinearMap φ f q) x = (ArithCoh.TwistGeneration.kernelConnecting f q ⊤) x :=
+fun {X} {R} [CommRing R] φ {E F} f [CategoryTheory.Epi f] q x => rfl
+'ArithCoh.TwistGeneration.kernelConnectingLinearMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.TwistGeneration.kernelCohomologyLinearSequence.{u} : {X : AlgebraicGeometry.Scheme} →
+  {R : Type u} →
+    [inst : CommRing R] →
+      (R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) →
+        {E F : X.Modules} →
+          (f : E ⟶ F) → [CategoryTheory.Epi f] → ℕ → CategoryTheory.ComposableArrows (ModuleCat R) 5 :=
+fun {X} {R} [CommRing R] φ {E F} f [CategoryTheory.Epi f] q =>
+  CategoryTheory.ComposableArrows.mk₅
+    (ModuleCat.ofHom (ArithCoh.TwistGeneration.cohomologyLinearMap φ (CategoryTheory.Limits.kernel.ι f) q))
+    (ModuleCat.ofHom (ArithCoh.TwistGeneration.cohomologyLinearMap φ f q))
+    (ModuleCat.ofHom (ArithCoh.TwistGeneration.kernelConnectingLinearMap φ f q))
+    (ModuleCat.ofHom (ArithCoh.TwistGeneration.cohomologyLinearMap φ (CategoryTheory.Limits.kernel.ι f) (q + 1)))
+    (ModuleCat.ofHom (ArithCoh.TwistGeneration.cohomologyLinearMap φ f (q + 1)))
+'ArithCoh.TwistGeneration.kernelCohomologyLinearSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget.{u} : ∀ {X : AlgebraicGeometry.Scheme}
+  {R : Type u} [inst : CommRing R] (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) {E F : X.Modules} (f : E ⟶ F)
+  [inst_1 : CategoryTheory.Epi f] (q : ℕ),
+  CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+      (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat) =
+    ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤ :=
+fun {X} {R} [⋯] φ {E F} f [⋯] q =>
+  CategoryTheory.ComposableArrows.ext
+    (fun i =>
+      List.Mem.casesOn (motive := fun a x =>
+        List.finRange (5 + 1) = a →
+          Fintype.complete i ≍ x →
+            (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                    (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                i =
+              (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+        (Fintype.complete i)
+        (fun as h =>
+          List.cons.noConfusion h fun head_eq =>
+            Eq.ndrec (motive := fun i =>
+              ∀ (this : i ∈ Fintype.elems),
+                (fun x1 x2 => (fun i => i) x1 :: x2)
+                      ⟨1, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                        ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                          ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                            ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))) ≍
+                    as →
+                  this ≍ List.Mem.head as →
+                    (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                            (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                        i =
+                      (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+              (fun this tail_eq =>
+                Eq.ndrec (motive := fun as =>
+                  this ≍ List.Mem.head as →
+                    (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                            (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                        ((fun i => i)
+                          ⟨0,
+                            Nat.le_of_lt
+                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩) =
+                      (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                        ((fun i => i)
+                          ⟨0,
+                            Nat.le_of_lt
+                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩))
+                  (fun h =>
+                    Eq.refl
+                      ((CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                            (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                        ((fun i => i)
+                          ⟨0,
+                            Nat.le_of_lt
+                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩)))
+                  (eq_of_heq tail_eq))
+              (eq_of_heq head_eq) (Fintype.complete i))
+        (fun b {as} a h =>
+          List.cons.noConfusion h fun head_eq =>
+            Eq.ndrec (motive := fun b =>
+              (fun x1 x2 => (fun i => i) x1 :: x2)
+                    ⟨1, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                      ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                      ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                          ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))) ≍
+                  as →
+                Fintype.complete i ≍ List.Mem.tail b a →
+                  (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                      i =
+                    (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+              (fun tail_eq =>
+                Eq.ndrec (motive := fun {as} =>
+                  ∀ (a : List.Mem i as),
+                    Fintype.complete i ≍
+                        List.Mem.tail
+                          ((fun i => i)
+                            ⟨0,
+                              Nat.le_of_lt
+                                (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩)
+                          a →
+                      (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                              (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                          i =
+                        (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                  (fun a h =>
+                    List.Mem.casesOn (motive := fun a_1 x =>
+                      (fun x1 x2 => (fun i => i) x1 :: x2)
+                            ⟨1, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                              ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                  ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))) =
+                          a_1 →
+                        a ≍ x →
+                          (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                  (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                              i =
+                            (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                      a
+                      (fun as h =>
+                        List.cons.noConfusion h fun head_eq =>
+                          Eq.ndrec (motive := fun i =>
+                            ∀
+                              (a :
+                                List.Mem i
+                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                    ⟨1, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                      ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                        ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                          ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))))),
+                              (fun x1 x2 => (fun i => i) x1 :: x2)
+                                    ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                      ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                      ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ []))) ≍
+                                  as →
+                                a ≍ List.Mem.head as →
+                                  (CategoryTheory.Functor.comp
+                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                      i =
+                                    (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                            (fun a tail_eq =>
+                              Eq.ndrec (motive := fun as =>
+                                a ≍ List.Mem.head as →
+                                  (CategoryTheory.Functor.comp
+                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                      ((fun i => i)
+                                        ⟨1,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩) =
+                                    (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                      ((fun i => i)
+                                        ⟨1,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩))
+                                (fun h =>
+                                  Eq.refl
+                                    ((CategoryTheory.Functor.comp
+                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                      ((fun i => i)
+                                        ⟨1,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩)))
+                                (eq_of_heq tail_eq))
+                            (eq_of_heq head_eq) a)
+                      (fun b {as} a_1 h =>
+                        List.cons.noConfusion h fun head_eq =>
+                          Eq.ndrec (motive := fun b =>
+                            (fun x1 x2 => (fun i => i) x1 :: x2)
+                                  ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                    ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                    ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                      ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ []))) ≍
+                                as →
+                              a ≍ List.Mem.tail b a_1 →
+                                (CategoryTheory.Functor.comp
+                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                    i =
+                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                            (fun tail_eq =>
+                              Eq.ndrec (motive := fun {as} =>
+                                ∀ (a_2 : List.Mem i as),
+                                  a ≍
+                                      List.Mem.tail
+                                        ((fun i => i)
+                                          ⟨1,
+                                            Nat.le_of_lt
+                                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩)
+                                        a_2 →
+                                    (CategoryTheory.Functor.comp
+                                            (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                            (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                        i =
+                                      (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                (fun a_2 h =>
+                                  List.Mem.casesOn (motive := fun a x =>
+                                    (fun x1 x2 => (fun i => i) x1 :: x2)
+                                          ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                          ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                            ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                              ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                              ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ []))) =
+                                        a →
+                                      a_2 ≍ x →
+                                        (CategoryTheory.Functor.comp
+                                                (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                            i =
+                                          (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                    a_2
+                                    (fun as h =>
+                                      List.cons.noConfusion h fun head_eq =>
+                                        Eq.ndrec (motive := fun i =>
+                                          ∀
+                                            (a :
+                                              List.Mem i
+                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                  ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                    ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                      ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                      ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                        []))))),
+                                            (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                  ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                    ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                    ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                      [])) ≍
+                                                as →
+                                              a ≍ List.Mem.head as →
+                                                (CategoryTheory.Functor.comp
+                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                    i =
+                                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                          (fun a tail_eq =>
+                                            Eq.ndrec (motive := fun as =>
+                                              a ≍ List.Mem.head as →
+                                                (CategoryTheory.Functor.comp
+                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                    ((fun i => i)
+                                                      ⟨2,
+                                                        Nat.le_of_lt
+                                                          (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩) =
+                                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                                    ((fun i => i)
+                                                      ⟨2,
+                                                        Nat.le_of_lt
+                                                          (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩))
+                                              (fun h =>
+                                                Eq.refl
+                                                  ((CategoryTheory.Functor.comp
+                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                    ((fun i => i)
+                                                      ⟨2,
+                                                        Nat.le_of_lt
+                                                          (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩)))
+                                              (eq_of_heq tail_eq))
+                                          (eq_of_heq head_eq) a_2)
+                                    (fun b {as} a h =>
+                                      List.cons.noConfusion h fun head_eq =>
+                                        Eq.ndrec (motive := fun b =>
+                                          (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                  ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                  ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])) ≍
+                                              as →
+                                            a_2 ≍ List.Mem.tail b a →
+                                              (CategoryTheory.Functor.comp
+                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                      (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                  i =
+                                                (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                          (fun tail_eq =>
+                                            Eq.ndrec (motive := fun {as} =>
+                                              ∀ (a : List.Mem i as),
+                                                a_2 ≍
+                                                    List.Mem.tail
+                                                      ((fun i => i)
+                                                        ⟨2,
+                                                          Nat.le_of_lt
+                                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩)
+                                                      a →
+                                                  (CategoryTheory.Functor.comp
+                                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f
+                                                            q)
+                                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                      i =
+                                                    (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                              (fun a h =>
+                                                List.Mem.casesOn (motive := fun a_3 x =>
+                                                  (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                        ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                          ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                          ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                            [])) =
+                                                      a_3 →
+                                                    a ≍ x →
+                                                      (CategoryTheory.Functor.comp
+                                                              (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ
+                                                                f q)
+                                                              (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                          i =
+                                                        (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                                  a
+                                                  (fun as h =>
+                                                    List.cons.noConfusion h fun head_eq =>
+                                                      Eq.ndrec (motive := fun i =>
+                                                        ∀
+                                                          (a :
+                                                            List.Mem i
+                                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                  ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                    ⟨5, Nat.le_refl (5 + 1)⟩ [])))),
+                                                          (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                  ⟨5, Nat.le_refl (5 + 1)⟩ []) ≍
+                                                              as →
+                                                            a ≍ List.Mem.head as →
+                                                              (CategoryTheory.Functor.comp
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                        φ f q)
+                                                                      (CategoryTheory.forget₂ (ModuleCat R)
+                                                                        AddCommGrpCat)).obj
+                                                                  i =
+                                                                (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                      ⊤).obj
+                                                                  i)
+                                                        (fun a tail_eq =>
+                                                          Eq.ndrec (motive := fun as =>
+                                                            a ≍ List.Mem.head as →
+                                                              (CategoryTheory.Functor.comp
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                        φ f q)
+                                                                      (CategoryTheory.forget₂ (ModuleCat R)
+                                                                        AddCommGrpCat)).obj
+                                                                  ((fun i => i)
+                                                                    ⟨3,
+                                                                      Nat.le_of_lt
+                                                                        (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩) =
+                                                                (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                      ⊤).obj
+                                                                  ((fun i => i)
+                                                                    ⟨3,
+                                                                      Nat.le_of_lt
+                                                                        (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩))
+                                                            (fun h =>
+                                                              Eq.refl
+                                                                ((CategoryTheory.Functor.comp
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                        φ f q)
+                                                                      (CategoryTheory.forget₂ (ModuleCat R)
+                                                                        AddCommGrpCat)).obj
+                                                                  ((fun i => i)
+                                                                    ⟨3,
+                                                                      Nat.le_of_lt
+                                                                        (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩)))
+                                                            (eq_of_heq tail_eq))
+                                                        (eq_of_heq head_eq) a)
+                                                  (fun b {as} a_3 h =>
+                                                    List.cons.noConfusion h fun head_eq =>
+                                                      Eq.ndrec (motive := fun b =>
+                                                        (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                              ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                ⟨5, Nat.le_refl (5 + 1)⟩ []) ≍
+                                                            as →
+                                                          a ≍ List.Mem.tail b a_3 →
+                                                            (CategoryTheory.Functor.comp
+                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                      φ f q)
+                                                                    (CategoryTheory.forget₂ (ModuleCat R)
+                                                                      AddCommGrpCat)).obj
+                                                                i =
+                                                              (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                    ⊤).obj
+                                                                i)
+                                                        (fun tail_eq =>
+                                                          Eq.ndrec (motive := fun {as} =>
+                                                            ∀ (a_4 : List.Mem i as),
+                                                              a ≍
+                                                                  List.Mem.tail
+                                                                    ((fun i => i)
+                                                                      ⟨3,
+                                                                        Nat.le_of_lt
+                                                                          (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩)
+                                                                    a_4 →
+                                                                (CategoryTheory.Functor.comp
+                                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                          φ f q)
+                                                                        (CategoryTheory.forget₂ (ModuleCat R)
+                                                                          AddCommGrpCat)).obj
+                                                                    i =
+                                                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                        ⊤).obj
+                                                                    i)
+                                                            (fun a_4 h =>
+                                                              List.Mem.casesOn (motive := fun a x =>
+                                                                (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                      ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                        ⟨5, Nat.le_refl (5 + 1)⟩ []) =
+                                                                    a →
+                                                                  a_4 ≍ x →
+                                                                    (CategoryTheory.Functor.comp
+                                                                            (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                              φ f q)
+                                                                            (CategoryTheory.forget₂ (ModuleCat R)
+                                                                              AddCommGrpCat)).obj
+                                                                        i =
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                            f q ⊤).obj
+                                                                        i)
+                                                                a_4
+                                                                (fun as h =>
+                                                                  List.cons.noConfusion h fun head_eq =>
+                                                                    Eq.ndrec (motive := fun i =>
+                                                                      ∀
+                                                                        (a :
+                                                                          List.Mem i
+                                                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                              ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                ⟨5, Nat.le_refl (5 + 1)⟩ []))),
+                                                                        (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                              ⟨5, Nat.le_refl (5 + 1)⟩ [] ≍
+                                                                            as →
+                                                                          a ≍ List.Mem.head as →
+                                                                            (CategoryTheory.Functor.comp
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                      φ f q)
+                                                                                    (CategoryTheory.forget₂
+                                                                                      (ModuleCat R) AddCommGrpCat)).obj
+                                                                                i =
+                                                                              (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                    f q ⊤).obj
+                                                                                i)
+                                                                      (fun a tail_eq =>
+                                                                        Eq.ndrec (motive := fun as =>
+                                                                          a ≍ List.Mem.head as →
+                                                                            (CategoryTheory.Functor.comp
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                      φ f q)
+                                                                                    (CategoryTheory.forget₂
+                                                                                      (ModuleCat R) AddCommGrpCat)).obj
+                                                                                ((fun i => i)
+                                                                                  ⟨4,
+                                                                                    Nat.le_of_lt
+                                                                                      (Nat.le_refl (5 + 1))⟩) =
+                                                                              (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                    f q ⊤).obj
+                                                                                ((fun i => i)
+                                                                                  ⟨4,
+                                                                                    Nat.le_of_lt
+                                                                                      (Nat.le_refl (5 + 1))⟩))
+                                                                          (fun h =>
+                                                                            Eq.refl
+                                                                              ((CategoryTheory.Functor.comp
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                      φ f q)
+                                                                                    (CategoryTheory.forget₂
+                                                                                      (ModuleCat R) AddCommGrpCat)).obj
+                                                                                ((fun i => i)
+                                                                                  ⟨4,
+                                                                                    Nat.le_of_lt
+                                                                                      (Nat.le_refl (5 + 1))⟩)))
+                                                                          (eq_of_heq tail_eq))
+                                                                      (eq_of_heq head_eq) a_4)
+                                                                (fun b {as} a h =>
+                                                                  List.cons.noConfusion h fun head_eq =>
+                                                                    Eq.ndrec (motive := fun b =>
+                                                                      (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                            ⟨5, Nat.le_refl (5 + 1)⟩ [] ≍
+                                                                          as →
+                                                                        a_4 ≍ List.Mem.tail b a →
+                                                                          (CategoryTheory.Functor.comp
+                                                                                  (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                    φ f q)
+                                                                                  (CategoryTheory.forget₂ (ModuleCat R)
+                                                                                    AddCommGrpCat)).obj
+                                                                              i =
+                                                                            (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                  f q ⊤).obj
+                                                                              i)
+                                                                      (fun tail_eq =>
+                                                                        Eq.ndrec (motive := fun {as} =>
+                                                                          ∀ (a : List.Mem i as),
+                                                                            a_4 ≍
+                                                                                List.Mem.tail
+                                                                                  ((fun i => i)
+                                                                                    ⟨4,
+                                                                                      Nat.le_of_lt
+                                                                                        (Nat.le_refl (5 + 1))⟩)
+                                                                                  a →
+                                                                              (CategoryTheory.Functor.comp
+                                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                        φ f q)
+                                                                                      (CategoryTheory.forget₂
+                                                                                        (ModuleCat R)
+                                                                                        AddCommGrpCat)).obj
+                                                                                  i =
+                                                                                (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                      f q ⊤).obj
+                                                                                  i)
+                                                                          (fun a h =>
+                                                                            List.Mem.casesOn (motive := fun a_5 x =>
+                                                                              (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                    ⟨5, Nat.le_refl (5 + 1)⟩ [] =
+                                                                                  a_5 →
+                                                                                a ≍ x →
+                                                                                  (CategoryTheory.Functor.comp
+                                                                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                            φ f q)
+                                                                                          (CategoryTheory.forget₂
+                                                                                            (ModuleCat R)
+                                                                                            AddCommGrpCat)).obj
+                                                                                      i =
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                          f q ⊤).obj
+                                                                                      i)
+                                                                              a
+                                                                              (fun as h =>
+                                                                                List.cons.noConfusion h fun head_eq =>
+                                                                                  Eq.ndrec (motive := fun i =>
+                                                                                    ∀ (a : List.Mem i ⋯), ⋯ → ⋯)
+                                                                                    (fun a tail_eq =>
+                                                                                      Eq.ndrec (motive := fun as => ⋯)
+                                                                                        (fun h => ⋯)
+                                                                                        (eq_of_heq tail_eq))
+                                                                                    (eq_of_heq head_eq) a)
+                                                                              (fun b {as} a_5 h =>
+                                                                                List.cons.noConfusion h fun head_eq =>
+                                                                                  Eq.ndrec (motive := fun b =>
+                                                                                    [] ≍ as → ⋯ → ⋯)
+                                                                                    (fun tail_eq =>
+                                                                                      Eq.ndrec (motive := fun {as} => ⋯)
+                                                                                        (fun a_6 h => ⋯)
+                                                                                        (eq_of_heq tail_eq) a_5)
+                                                                                    (eq_of_heq head_eq))
+                                                                              (Eq.refl
+                                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                  ⟨5, Nat.le_refl (5 + 1)⟩ []))
+                                                                              (HEq.refl a))
+                                                                          (eq_of_heq tail_eq) a)
+                                                                      (eq_of_heq head_eq))
+                                                                (Eq.refl
+                                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                    ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                      ⟨5, Nat.le_refl (5 + 1)⟩ [])))
+                                                                (HEq.refl a_4))
+                                                            (eq_of_heq tail_eq) a_3)
+                                                        (eq_of_heq head_eq))
+                                                  (Eq.refl
+                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                      ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                        ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                          []))))
+                                                  (HEq.refl a))
+                                              (eq_of_heq tail_eq) a)
+                                          (eq_of_heq head_eq))
+                                    (Eq.refl
+                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                        ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                          ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                          ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                            ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))))
+                                    (HEq.refl a_2))
+                                (eq_of_heq tail_eq) a_1)
+                            (eq_of_heq head_eq))
+                      (Eq.refl
+                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                          ⟨1, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                          ((fun x1 x2 => (fun i => i) x1 :: x2)
+                            ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                            ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                              ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ []))))))
+                      (HEq.refl a))
+                  (eq_of_heq tail_eq) a)
+              (eq_of_heq head_eq))
+        (Eq.refl (List.finRange (5 + 1))) (HEq.refl (Fintype.complete i)))
+    fun i hi =>
+    if x : 2 ≤ i then
+      if x : 3 ≤ i then
+        if x : 4 ≤ i then
+          Eq.ndrec (motive := fun x =>
+            ∀ (hi : ⋯),
+              CategoryTheory.ComposableArrows.map'
+                  (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                    (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat))
+                  x (x + 1) (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi =
+                CategoryTheory.CategoryStruct.comp
+                  (CategoryTheory.eqToHom
+                    (List.Mem.casesOn (motive := fun a x_1 =>
+                      List.finRange (5 + 1) = a →
+                        Fintype.complete
+                              ⟨x,
+                                CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                  (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ ≍
+                            x_1 →
+                          (CategoryTheory.Functor.comp (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                  (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                              ⟨x,
+                                CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                  (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ =
+                            (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                              ⟨x,
+                                CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                  (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                      (Fintype.complete
+                        ⟨x,
+                          CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                            (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                      (fun as h =>
+                        List.cons.noConfusion h fun head_eq =>
+                          Eq.ndrec (motive := fun i =>
+                            ∀ (this : i ∈ Fintype.elems),
+                              (fun x1 x2 => (fun i => i) x1 :: x2)
+                                    ⟨1, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                      ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                        ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                          ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))) ≍
+                                  as →
+                                this ≍ List.Mem.head as →
+                                  (CategoryTheory.Functor.comp
+                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                      i =
+                                    (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                            (fun this tail_eq =>
+                              Eq.ndrec (motive := fun as =>
+                                this ≍ List.Mem.head as →
+                                  (CategoryTheory.Functor.comp
+                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                      ((fun i => i)
+                                        ⟨0,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt
+                                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩) =
+                                    (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                      ((fun i => i)
+                                        ⟨0,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt
+                                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩))
+                                (fun h =>
+                                  Eq.refl
+                                    ((CategoryTheory.Functor.comp
+                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                      ((fun i => i)
+                                        ⟨0,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt
+                                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩)))
+                                (eq_of_heq tail_eq))
+                            (eq_of_heq head_eq)
+                            (Fintype.complete
+                              ⟨x,
+                                CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                  (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩))
+                      (fun b {as} a h =>
+                        List.cons.noConfusion h fun head_eq =>
+                          Eq.ndrec (motive := fun b =>
+                            (fun x1 x2 => (fun i => i) x1 :: x2)
+                                  ⟨1, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                    ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                      ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                      ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))) ≍
+                                as →
+                              Fintype.complete
+                                    ⟨x,
+                                      CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                        (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ ≍
+                                  List.Mem.tail b a →
+                                (CategoryTheory.Functor.comp
+                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                    ⟨x,
+                                      CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                        (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ =
+                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                    ⟨x,
+                                      CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                        (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                            (fun tail_eq =>
+                              Eq.ndrec (motive := fun {as} =>
+                                ∀
+                                  (a :
+                                    List.Mem
+                                      ⟨x,
+                                        CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                          (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩
+                                      as),
+                                  Fintype.complete
+                                        ⟨x,
+                                          CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                            (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ ≍
+                                      List.Mem.tail
+                                        ((fun i => i)
+                                          ⟨0,
+                                            Nat.le_of_lt
+                                              (Nat.le_of_lt
+                                                (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))))⟩)
+                                        a →
+                                    (CategoryTheory.Functor.comp
+                                            (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                            (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                        ⟨x,
+                                          CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                            (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ =
+                                      (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                        ⟨x,
+                                          CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                            (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                                (fun a h =>
+                                  List.Mem.casesOn (motive := fun a_1 x_1 =>
+                                    (fun x1 x2 => (fun i => i) x1 :: x2)
+                                          ⟨1,
+                                            Nat.le_of_lt
+                                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                                          ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                            ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                              ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))) =
+                                        a_1 →
+                                      a ≍ x_1 →
+                                        (CategoryTheory.Functor.comp
+                                                (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                            ⟨x,
+                                              CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ =
+                                          (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                            ⟨x,
+                                              CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                                    a
+                                    (fun as h =>
+                                      List.cons.noConfusion h fun head_eq =>
+                                        Eq.ndrec (motive := fun i =>
+                                          ∀
+                                            (a :
+                                              List.Mem i
+                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                  ⟨1,
+                                                    Nat.le_of_lt
+                                                      (Nat.le_of_lt
+                                                        (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                    ⟨2,
+                                                      Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                      ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                        ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                        ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                          [])))))),
+                                            (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                  ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                    ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                      ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                      ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                        []))) ≍
+                                                as →
+                                              a ≍ List.Mem.head as →
+                                                (CategoryTheory.Functor.comp
+                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                    i =
+                                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                          (fun a tail_eq =>
+                                            Eq.ndrec (motive := fun as =>
+                                              a ≍ List.Mem.head as →
+                                                (CategoryTheory.Functor.comp
+                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                    ((fun i => i)
+                                                      ⟨1,
+                                                        Nat.le_of_lt
+                                                          (Nat.le_of_lt
+                                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩) =
+                                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                                    ((fun i => i)
+                                                      ⟨1,
+                                                        Nat.le_of_lt
+                                                          (Nat.le_of_lt
+                                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩))
+                                              (fun h =>
+                                                Eq.refl
+                                                  ((CategoryTheory.Functor.comp
+                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                        (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                    ((fun i => i)
+                                                      ⟨1,
+                                                        Nat.le_of_lt
+                                                          (Nat.le_of_lt
+                                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩)))
+                                              (eq_of_heq tail_eq))
+                                          (eq_of_heq head_eq) a)
+                                    (fun b {as} a_1 h =>
+                                      List.cons.noConfusion h fun head_eq =>
+                                        Eq.ndrec (motive := fun b =>
+                                          (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                  ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                    ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                    ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                      []))) ≍
+                                              as →
+                                            a ≍ List.Mem.tail b a_1 →
+                                              (CategoryTheory.Functor.comp
+                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                                      (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                  ⟨x,
+                                                    CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                      (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ =
+                                                (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                                  ⟨x,
+                                                    CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                      (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                                          (fun tail_eq =>
+                                            Eq.ndrec (motive := fun {as} =>
+                                              ∀
+                                                (a_2 :
+                                                  List.Mem
+                                                    ⟨x,
+                                                      CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                        (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩
+                                                    as),
+                                                a ≍
+                                                    List.Mem.tail
+                                                      ((fun i => i)
+                                                        ⟨1,
+                                                          Nat.le_of_lt
+                                                            (Nat.le_of_lt
+                                                              (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩)
+                                                      a_2 →
+                                                  (CategoryTheory.Functor.comp
+                                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f
+                                                            q)
+                                                          (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                      ⟨x,
+                                                        CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                          (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ =
+                                                    (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                                      ⟨x,
+                                                        CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                          (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                                              (fun a_2 h =>
+                                                List.Mem.casesOn (motive := fun a x_1 =>
+                                                  (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                        ⟨2,
+                                                          Nat.le_of_lt
+                                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                          ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                          ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                            ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                              ⟨5, Nat.le_refl (5 + 1)⟩ []))) =
+                                                      a →
+                                                    a_2 ≍ x_1 →
+                                                      (CategoryTheory.Functor.comp
+                                                              (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ
+                                                                f q)
+                                                              (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                                          ⟨x,
+                                                            CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                              (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩ =
+                                                        (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                                          ⟨x,
+                                                            CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                                                              (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩)
+                                                  a_2
+                                                  (fun as h =>
+                                                    List.cons.noConfusion h fun head_eq =>
+                                                      Eq.ndrec (motive := fun i =>
+                                                        ∀
+                                                          (a :
+                                                            List.Mem i
+                                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                ⟨2,
+                                                                  Nat.le_of_lt
+                                                                    (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                  ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                    ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                      ⟨5, Nat.le_refl (5 + 1)⟩ []))))),
+                                                          (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                  ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                    ⟨5, Nat.le_refl (5 + 1)⟩ [])) ≍
+                                                              as →
+                                                            a ≍ List.Mem.head as →
+                                                              (CategoryTheory.Functor.comp
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                        φ f q)
+                                                                      (CategoryTheory.forget₂ (ModuleCat R)
+                                                                        AddCommGrpCat)).obj
+                                                                  i =
+                                                                (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                      ⊤).obj
+                                                                  i)
+                                                        (fun a tail_eq =>
+                                                          Eq.ndrec (motive := fun as =>
+                                                            a ≍ List.Mem.head as →
+                                                              (CategoryTheory.Functor.comp
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                        φ f q)
+                                                                      (CategoryTheory.forget₂ (ModuleCat R)
+                                                                        AddCommGrpCat)).obj
+                                                                  ((fun i => i)
+                                                                    ⟨2,
+                                                                      Nat.le_of_lt
+                                                                        (Nat.le_of_lt
+                                                                          (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩) =
+                                                                (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                      ⊤).obj
+                                                                  ((fun i => i)
+                                                                    ⟨2,
+                                                                      Nat.le_of_lt
+                                                                        (Nat.le_of_lt
+                                                                          (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩))
+                                                            (fun h =>
+                                                              Eq.refl
+                                                                ((CategoryTheory.Functor.comp
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                        φ f q)
+                                                                      (CategoryTheory.forget₂ (ModuleCat R)
+                                                                        AddCommGrpCat)).obj
+                                                                  ((fun i => i)
+                                                                    ⟨2,
+                                                                      Nat.le_of_lt
+                                                                        (Nat.le_of_lt
+                                                                          (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩)))
+                                                            (eq_of_heq tail_eq))
+                                                        (eq_of_heq head_eq) a_2)
+                                                  (fun b {as} a h =>
+                                                    List.cons.noConfusion h fun head_eq =>
+                                                      Eq.ndrec (motive := fun b =>
+                                                        (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                              ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                  ⟨5, Nat.le_refl (5 + 1)⟩ [])) ≍
+                                                            as →
+                                                          a_2 ≍ List.Mem.tail b a →
+                                                            (CategoryTheory.Functor.comp
+                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                      φ f q)
+                                                                    (CategoryTheory.forget₂ (ModuleCat R)
+                                                                      AddCommGrpCat)).obj
+                                                                ⟨x,
+                                                                  CategoryTheory.ComposableArrows.map'._proof_6 x
+                                                                    (x + 1)
+                                                                    (CategoryTheory.ComposableArrows.homMk._proof_2 x)
+                                                                    hi⟩ =
+                                                              (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                    ⊤).obj
+                                                                ⟨x,
+                                                                  CategoryTheory.ComposableArrows.map'._proof_6 x
+                                                                    (x + 1)
+                                                                    (CategoryTheory.ComposableArrows.homMk._proof_2 x)
+                                                                    hi⟩)
+                                                        (fun tail_eq =>
+                                                          Eq.ndrec (motive := fun {as} =>
+                                                            ∀
+                                                              (a :
+                                                                List.Mem
+                                                                  ⟨x,
+                                                                    CategoryTheory.ComposableArrows.map'._proof_6 x
+                                                                      (x + 1)
+                                                                      (CategoryTheory.ComposableArrows.homMk._proof_2 x)
+                                                                      hi⟩
+                                                                  as),
+                                                              a_2 ≍
+                                                                  List.Mem.tail
+                                                                    ((fun i => i)
+                                                                      ⟨2,
+                                                                        Nat.le_of_lt
+                                                                          (Nat.le_of_lt
+                                                                            (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩)
+                                                                    a →
+                                                                (CategoryTheory.Functor.comp
+                                                                        (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                          φ f q)
+                                                                        (CategoryTheory.forget₂ (ModuleCat R)
+                                                                          AddCommGrpCat)).obj
+                                                                    ⟨x,
+                                                                      CategoryTheory.ComposableArrows.map'._proof_6 x
+                                                                        (x + 1)
+                                                                        (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                          x)
+                                                                        hi⟩ =
+                                                                  (ArithCoh.TwistGeneration.kernelCohomologySequence f q
+                                                                        ⊤).obj
+                                                                    ⟨x,
+                                                                      CategoryTheory.ComposableArrows.map'._proof_6 x
+                                                                        (x + 1)
+                                                                        (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                          x)
+                                                                        hi⟩)
+                                                            (fun a h =>
+                                                              List.Mem.casesOn (motive := fun a_3 x_1 =>
+                                                                (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                      ⟨3,
+                                                                        Nat.le_of_lt
+                                                                          (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                        ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                          ⟨5, Nat.le_refl (5 + 1)⟩ [])) =
+                                                                    a_3 →
+                                                                  a ≍ x_1 →
+                                                                    (CategoryTheory.Functor.comp
+                                                                            (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                              φ f q)
+                                                                            (CategoryTheory.forget₂ (ModuleCat R)
+                                                                              AddCommGrpCat)).obj
+                                                                        ⟨x,
+                                                                          CategoryTheory.ComposableArrows.map'._proof_6
+                                                                            x (x + 1)
+                                                                            (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                              x)
+                                                                            hi⟩ =
+                                                                      (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                            f q ⊤).obj
+                                                                        ⟨x,
+                                                                          CategoryTheory.ComposableArrows.map'._proof_6
+                                                                            x (x + 1)
+                                                                            (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                              x)
+                                                                            hi⟩)
+                                                                a
+                                                                (fun as h =>
+                                                                  List.cons.noConfusion h fun head_eq =>
+                                                                    Eq.ndrec (motive := fun i =>
+                                                                      ∀
+                                                                        (a :
+                                                                          List.Mem i
+                                                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                              ⟨3,
+                                                                                Nat.le_of_lt
+                                                                                  (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                  ⟨5, Nat.le_refl (5 + 1)⟩ [])))),
+                                                                        (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                              ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                              ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                ⟨5, Nat.le_refl (5 + 1)⟩ []) ≍
+                                                                            as →
+                                                                          a ≍ List.Mem.head as →
+                                                                            (CategoryTheory.Functor.comp
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                      φ f q)
+                                                                                    (CategoryTheory.forget₂
+                                                                                      (ModuleCat R) AddCommGrpCat)).obj
+                                                                                i =
+                                                                              (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                    f q ⊤).obj
+                                                                                i)
+                                                                      (fun a tail_eq =>
+                                                                        Eq.ndrec (motive := fun as =>
+                                                                          a ≍ List.Mem.head as →
+                                                                            (CategoryTheory.Functor.comp
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                      φ f q)
+                                                                                    (CategoryTheory.forget₂
+                                                                                      (ModuleCat R) AddCommGrpCat)).obj
+                                                                                ((fun i => i)
+                                                                                  ⟨3,
+                                                                                    Nat.le_of_lt
+                                                                                      (Nat.le_of_lt
+                                                                                        (Nat.le_refl (5 + 1)))⟩) =
+                                                                              (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                    f q ⊤).obj
+                                                                                ((fun i => i)
+                                                                                  ⟨3,
+                                                                                    Nat.le_of_lt
+                                                                                      (Nat.le_of_lt
+                                                                                        (Nat.le_refl (5 + 1)))⟩))
+                                                                          (fun h =>
+                                                                            Eq.refl
+                                                                              ((CategoryTheory.Functor.comp
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                      φ f q)
+                                                                                    (CategoryTheory.forget₂
+                                                                                      (ModuleCat R) AddCommGrpCat)).obj
+                                                                                ((fun i => i)
+                                                                                  ⟨3,
+                                                                                    Nat.le_of_lt
+                                                                                      (Nat.le_of_lt
+                                                                                        (Nat.le_refl (5 + 1)))⟩)))
+                                                                          (eq_of_heq tail_eq))
+                                                                      (eq_of_heq head_eq) a)
+                                                                (fun b {as} a_3 h =>
+                                                                  List.cons.noConfusion h fun head_eq =>
+                                                                    Eq.ndrec (motive := fun b =>
+                                                                      (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                            ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                              ⟨5, Nat.le_refl (5 + 1)⟩ []) ≍
+                                                                          as →
+                                                                        a ≍ List.Mem.tail b a_3 →
+                                                                          (CategoryTheory.Functor.comp
+                                                                                  (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                    φ f q)
+                                                                                  (CategoryTheory.forget₂ (ModuleCat R)
+                                                                                    AddCommGrpCat)).obj
+                                                                              ⟨x,
+                                                                                CategoryTheory.ComposableArrows.map'._proof_6
+                                                                                  x (x + 1)
+                                                                                  (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                                    x)
+                                                                                  hi⟩ =
+                                                                            (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                  f q ⊤).obj
+                                                                              ⟨x,
+                                                                                CategoryTheory.ComposableArrows.map'._proof_6
+                                                                                  x (x + 1)
+                                                                                  (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                                    x)
+                                                                                  hi⟩)
+                                                                      (fun tail_eq =>
+                                                                        Eq.ndrec (motive := fun {as} =>
+                                                                          ∀
+                                                                            (a_4 :
+                                                                              List.Mem
+                                                                                ⟨x,
+                                                                                  CategoryTheory.ComposableArrows.map'._proof_6
+                                                                                    x (x + 1)
+                                                                                    (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                                      x)
+                                                                                    hi⟩
+                                                                                as),
+                                                                            a ≍
+                                                                                List.Mem.tail
+                                                                                  ((fun i => i)
+                                                                                    ⟨3,
+                                                                                      Nat.le_of_lt
+                                                                                        (Nat.le_of_lt
+                                                                                          (Nat.le_refl (5 + 1)))⟩)
+                                                                                  a_4 →
+                                                                              (CategoryTheory.Functor.comp
+                                                                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                        φ f q)
+                                                                                      (CategoryTheory.forget₂
+                                                                                        (ModuleCat R)
+                                                                                        AddCommGrpCat)).obj
+                                                                                  ⟨x,
+                                                                                    CategoryTheory.ComposableArrows.map'._proof_6
+                                                                                      x (x + 1)
+                                                                                      (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                                        x)
+                                                                                      hi⟩ =
+                                                                                (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                      f q ⊤).obj
+                                                                                  ⟨x,
+                                                                                    CategoryTheory.ComposableArrows.map'._proof_6
+                                                                                      x (x + 1)
+                                                                                      (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                                        x)
+                                                                                      hi⟩)
+                                                                          (fun a_4 h =>
+                                                                            List.Mem.casesOn (motive := fun a x_1 =>
+                                                                              (fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                    ⟨4,
+                                                                                      Nat.le_of_lt
+                                                                                        (Nat.le_refl (5 + 1))⟩
+                                                                                    ((fun x1 x2 =>
+                                                                                        (fun i => i) x1 :: x2)
+                                                                                      ⟨5, Nat.le_refl (5 + 1)⟩ []) =
+                                                                                  a →
+                                                                                a_4 ≍ x_1 →
+                                                                                  (CategoryTheory.Functor.comp
+                                                                                          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence
+                                                                                            φ f q)
+                                                                                          ⋯).obj
+                                                                                      ⟨x,
+                                                                                        CategoryTheory.ComposableArrows.map'._proof_6
+                                                                                          x (x + 1)
+                                                                                          (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                                            x)
+                                                                                          hi⟩ =
+                                                                                    (ArithCoh.TwistGeneration.kernelCohomologySequence
+                                                                                          f q ⋯).obj
+                                                                                      ⟨x,
+                                                                                        CategoryTheory.ComposableArrows.map'._proof_6
+                                                                                          x (x + 1)
+                                                                                          (CategoryTheory.ComposableArrows.homMk._proof_2
+                                                                                            x)
+                                                                                          hi⟩)
+                                                                              a_4
+                                                                              (fun as h =>
+                                                                                List.cons.noConfusion h fun head_eq =>
+                                                                                  Eq.ndrec (motive := fun i =>
+                                                                                    ∀ (a : ⋯), ⋯)
+                                                                                    (fun a tail_eq =>
+                                                                                      Eq.ndrec (motive := ⋯) ⋯ ⋯)
+                                                                                    (eq_of_heq head_eq) a_4)
+                                                                              (fun b {as} a h =>
+                                                                                List.cons.noConfusion h fun head_eq =>
+                                                                                  Eq.ndrec (motive := fun b => ⋯ → ⋯)
+                                                                                    (fun tail_eq =>
+                                                                                      Eq.ndrec (motive := ⋯) ⋯ ⋯ a)
+                                                                                    (eq_of_heq head_eq))
+                                                                              (Eq.refl
+                                                                                ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                  ⟨4,
+                                                                                    Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                                    ⟨5, Nat.le_refl (5 + 1)⟩ [])))
+                                                                              (HEq.refl a_4))
+                                                                          (eq_of_heq tail_eq) a_3)
+                                                                      (eq_of_heq head_eq))
+                                                                (Eq.refl
+                                                                  ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                    ⟨3,
+                                                                      Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                      ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                                        ⟨5, Nat.le_refl (5 + 1)⟩ []))))
+                                                                (HEq.refl a))
+                                                            (eq_of_heq tail_eq) a)
+                                                        (eq_of_heq head_eq))
+                                                  (Eq.refl
+                                                    ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                      ⟨2,
+                                                        Nat.le_of_lt
+                                                          (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                        ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                                          ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                                          ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩
+                                                            [])))))
+                                                  (HEq.refl a_2))
+                                              (eq_of_heq tail_eq) a_1)
+                                          (eq_of_heq head_eq))
+                                    (Eq.refl
+                                      ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                        ⟨1,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                          ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                          ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                            ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                              ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                              ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ []))))))
+                                    (HEq.refl a))
+                                (eq_of_heq tail_eq) a)
+                            (eq_of_heq head_eq))
+                      (Eq.refl (List.finRange (5 + 1)))
+                      (HEq.refl
+                        (Fintype.complete
+                          ⟨x,
+                            CategoryTheory.ComposableArrows.map'._proof_6 x (x + 1)
+                              (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi⟩))))
+                  (CategoryTheory.CategoryStruct.comp
+                    ((ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).map' x (x + 1)
+                      (CategoryTheory.ComposableArrows.homMk._proof_2 x) hi)
+                    (CategoryTheory.eqToHom
+                      (Eq.symm
+                        (List.Mem.casesOn (motive := fun a x_1 =>
+                          List.finRange (5 + 1) = a →
+                            Fintype.complete ⟨x + 1, CategoryTheory.ComposableArrows.map'._proof_8 (x + 1) hi⟩ ≍ x_1 →
+                              (CategoryTheory.Functor.comp
+                                      (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                      (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                  ⟨x + 1, CategoryTheory.ComposableArrows.map'._proof_8 (x + 1) hi⟩ =
+                                (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj
+                                  ⟨x + 1, CategoryTheory.ComposableArrows.map'._proof_8 (x + 1) hi⟩)
+                          (Fintype.complete ⟨x + 1, CategoryTheory.ComposableArrows.map'._proof_8 (x + 1) hi⟩)
+                          (fun as h =>
+                            List.cons.noConfusion h fun head_eq =>
+                              Eq.ndrec (motive := fun i =>
+                                ∀ (this : i ∈ Fintype.elems),
+                                  (fun x1 x2 => (fun i => i) x1 :: x2)
+                                        ⟨1,
+                                          Nat.le_of_lt
+                                            (Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))))⟩
+                                        ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                          ⟨2, Nat.le_of_lt (Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1))))⟩
+                                          ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                            ⟨3, Nat.le_of_lt (Nat.le_of_lt (Nat.le_refl (5 + 1)))⟩
+                                            ((fun x1 x2 => (fun i => i) x1 :: x2)
+                                              ⟨4, Nat.le_of_lt (Nat.le_refl (5 + 1))⟩
+                                              ((fun x1 x2 => (fun i => i) x1 :: x2) ⟨5, Nat.le_refl (5 + 1)⟩ [])))) ≍
+                                      as →
+                                    this ≍ List.Mem.head as →
+                                      (CategoryTheory.Functor.comp
+                                              (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                              (CategoryTheory.forget₂ (ModuleCat R) AddCommGrpCat)).obj
+                                          i =
+                                        (ArithCoh.TwistGeneration.kernelCohomologySequence f q ⊤).obj i)
+                                (fun this tail_eq =>
+                                  Eq.ndrec (motive := fun as =>
+                                    ⋯ →
+                                      (CategoryTheory.Functor.comp
+                                              (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+                                              (CategoryTheory.forget₂ (ModuleCat R) ⋯)).obj
+                                          ⋯ =
+                                        ⋯)
+                                    ⋯ ⋯)
+                                ⋯ ⋯)
+                          ⋯ ⋯ ⋯)))))
+            ⋯ ⋯ ⋯
+        else ⋯
+      else ⋯
+    else ⋯
+'ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact.{u} : ∀ {X : AlgebraicGeometry.Scheme}
+  {R : Type u} [inst : CommRing R] (φ : R →+* ↑(X.presheaf.obj (Opposite.op ⊤))) {E F : X.Modules} (f : E ⟶ F)
+  [inst_1 : CategoryTheory.Epi f] (q : ℕ), (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q).Exact :=
+fun {X} {R} [CommRing R] φ {E F} f [CategoryTheory.Epi f] q =>
+  ArithCoh.TwistGeneration.moduleSequence_exact_of_forget✝
+    (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence φ f q)
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => CategoryTheory.ComposableArrows.Exact _a)
+          (ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_forget φ f q)))
+      (ArithCoh.TwistGeneration.kernelCohomologySequence_exact f q ⊤))
+'ArithCoh.TwistGeneration.kernelCohomologyLinearSequence_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

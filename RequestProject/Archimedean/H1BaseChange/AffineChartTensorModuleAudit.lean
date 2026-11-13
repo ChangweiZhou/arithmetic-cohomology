@@ -1,0 +1,46 @@
+import RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleNaturality
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+open ArithCoh.Archimedean.H1BaseChange
+
+#print axioms affineOpenSectionsIso
+#print axioms affineOpenPullback_square
+#print axioms affineOpenPullbackRestrictionIso
+#print axioms affineOpenPullbackSectionsIso
+#print axioms affineOpenSectionsIso_hom
+#print axioms affineOpenSectionsIso_inv_unitTop
+#print axioms affineOpenPullbackRestrictionIso_unit
+#print axioms affineOpenPullbackSectionsIso_one_tmul
+#print axioms affineChart_isAffineOpen
+#print axioms affineChartSectionBaseAlgebra
+#print axioms affineChartSection_scalarTower
+#print axioms affineChartSection_isPushout
+#print axioms affineChartTensorModuleEquiv
+#print axioms baseLinearSectionRestriction
+#print axioms baseLinearSectionRestriction_apply
+#print axioms affineChartTensorModuleEquiv_one_tmul
+#print axioms affineChartTensorModuleEquiv_tmul
+#print axioms affineChartTensorModuleEquiv_restrict
+
+#print axioms AffineOpenPullbackStages.squarePullback_unit_normalized
+#print axioms AffineOpenPullbackStages.composite_hom_app_apply
+#print axioms affineOpenPullbackStages_unit
+#print axioms affineOpenPullbackSectionsIso_unit_morphism
+#print axioms affineOpenPullbackSectionsUnit_value
+#print axioms affinePullbackSectionsIso_map_unit
+#print axioms ringHomBasePushoutComparison
+#print axioms ringHomBasePushoutComparison_unit
+#print axioms ringHomBasePushoutComparison_unit_of_eq
+#print axioms affineChartTensorModuleEquiv_eq_ringHomBase
+
+#check @affineOpenPullbackSectionsIso
+#check @affineOpenPullbackSectionsIso_one_tmul
+#check @affineChartTensorModuleEquiv
+#check @affineChartTensorModuleEquiv_tmul
+#check @affineChartTensorModuleEquiv_restrict
+
+#check @affineChartTensorModuleEquiv_one_tmul
+#check @affineOpenPullbackSectionsIso_unit_morphism

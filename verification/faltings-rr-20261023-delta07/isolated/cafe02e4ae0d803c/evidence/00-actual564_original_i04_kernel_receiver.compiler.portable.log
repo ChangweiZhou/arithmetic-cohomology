@@ -1,0 +1,9 @@
+ABSTRACT I04 GERM KERNEL READBACK RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.originalIdealSheaf_germ_kernelReadback : ∀ {Y : Scheme}
+  {I J : Y.IdealSheafData} (y : ↥Y) (U : ↑Y.affineOpens) (hy : y ∈ ↑U) {A : Ideal ↑(Y.presheaf.stalk y)},
+  I = J →
+    A = Ideal.map (CommRingCat.Hom.hom (Y.presheaf.germ (↑U) y hy)) (I.ideal U) →
+      Ideal.map (CommRingCat.Hom.hom (Y.presheaf.germ (↑U) y hy)) (J.ideal U) = A
+'ArithCoh.Faltings.RiemannRochConstruction.originalIdealSheaf_germ_kernelReadback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

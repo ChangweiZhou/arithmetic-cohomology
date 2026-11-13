@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.ProjectiveTwists.PNTwistP1Comparison",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/ProjectiveTwists/PNTwistP1Comparison.lean",
+  "source_sha256": "e2a7a2199c0da7e245a388bb4ba5a927b65f4766877a1c8864fa0af79e067560",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ProjectiveTwists.PNTwist",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwist.olean",
+      "sha256": "1fd95c22e51ac950742cfe665a9effa3716e05ce9c994b2d3666191dcf85c1e9"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateP1Comparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/CoordinateP1Comparison.olean",
+      "sha256": "9d734be57889fe90ff74acef9ff70990740412e5aeee42cbe74d7481c7e48ce9"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean",
+    "RequestProject/ProjectiveTwists/PNTwistP1Comparison.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:55:08.348152+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.69,
+  "finished_utc": "2026-10-22T16:55:13.038047+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean.private",
+      "sha256": "b77b90dd80dae45b6dde2d319ab066f3797a16f4f883187b57651262dbc4a010",
+      "bytes": 12856
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean.server",
+      "sha256": "5d35cdc545737fac7c5c940fda73d0dd0fa0f94e598736228b0a1c6f8de70adb",
+      "bytes": 5024
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ProjectiveTwists/PNTwistP1Comparison.olean",
+      "sha256": "aace5331d1630579704112e296c6e30cd061982c7f42c02a69b3c495e6e07675",
+      "bytes": 127408
+    }
+  ]
+}

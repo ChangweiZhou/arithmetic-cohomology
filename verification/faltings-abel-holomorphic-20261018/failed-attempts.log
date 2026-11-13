@@ -1,0 +1,96 @@
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodChartTransitions source 0627f2b2b793f9f01d91f559a9fb850cc3fab89d3d02b067fcd6872b269ed16c ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodChartTransitions.lean:36:2: error: Tactic `apply` failed: could not unify the conclusion of `QuotientAddGroup.eq_iff_sub_mem.mp`
+  ?m.62 - ?m.63 ∈ ?m.60
+with the goal
+  ↑(abelPeriodChartTransition C σ hSmooth p q r) z - z ∈ abelNormedIntegralPeriods C σ hSmooth p
+
+Note: The full type of `QuotientAddGroup.eq_iff_sub_mem.mp` is
+  ↑?m.62 = ↑?m.63 → ?m.62 - ?m.63 ∈ ?m.60
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+p : ComplexRationalPoint C σ
+q r : AbelPeriodTorus C σ hSmooth p
+z : AbelNormedPeriodSpace C σ hSmooth
+hz : z ∈ (abelPeriodChartTransition C σ hSmooth p q r).source
+⊢ ↑(abelPeriodChartTransition C σ hSmooth p q r) z - z ∈ abelNormedIntegralPeriods C σ hSmooth p
+RequestProject/Archimedean/ThetaFamily/AbelPeriodChartTransitions.lean:61:5: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodChartTransitions source 53ed436c65e385bad1298497a9b89dd74360b9fb52f2086bc180d53ce2d399b3 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodChartTransitions.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (abelPeriodProjection C σ hSmooth p)
+    (↑(abelPeriodChart C σ hSmooth p r) (↑(abelPeriodChart C σ hSmooth p q).symm.symm.symm z))
+in the target expression
+  (abelPeriodProjection C σ hSmooth p)
+      (↑(abelPeriodChart C σ hSmooth p r) (↑(abelPeriodChart C σ hSmooth p q).symm z)) =
+    (abelPeriodProjection C σ hSmooth p) z
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)
+inst✝ : ConnectedSpace (ComplexRationalPoint C σ)
+p : ComplexRationalPoint C σ
+q r : AbelPeriodTorus C σ hSmooth p
+z : AbelNormedPeriodSpace C σ hSmooth
+hz : z ∈ (abelPeriodChartTransition C σ hSmooth p q r).source
+⊢ (abelPeriodProjection C σ hSmooth p)
+      (↑(abelPeriodChart C σ hSmooth p r) (↑(abelPeriodChart C σ hSmooth p q).symm z)) =
+    (abelPeriodProjection C σ hSmooth p) z
+RequestProject/Archimedean/ThetaFamily/AbelPeriodChartTransitions.lean:63:5: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelPeriodChartTransitions source cf80e6a7e7e269b89167138d1235fc5fb897c9e6b9173d6c2d14c2231633d6d2 ===
+RequestProject/Archimedean/ThetaFamily/AbelPeriodChartTransitions.lean:64:5: error: unexpected token 'λ'; expected '(', '_' or identifier
+
+=== RequestProject.Archimedean.ThetaFamily.AbelLocalNormedAnalytic source 5e2a03cd6c7a10ddd3b0b8ffffcc9bf4dba47fefde6824142397485cee56f4a6 ===
+RequestProject/Archimedean/ThetaFamily/AbelLocalNormedAnalytic.lean:31:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (z ∈ ball D.center D.radius)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/AbelLocalNormedAnalytic.lean:42:30: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelLocalNormedAnalytic source ddb0f5a15fb45bbb6438326f254b745344d713cd26e801f57ca5256c087b355c ===
+RequestProject/Archimedean/ThetaFamily/AbelLocalNormedAnalytic.lean:39:47: error: unexpected token 'ω'; expected '_' or identifier
+RequestProject/Archimedean/ThetaFamily/AbelLocalNormedAnalytic.lean:57:19: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphic source 86257f47d46d253d1190fcfc5427c802af8a82126d01b9fcaa4a767bd473815b ===
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:33:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace ℂ (ComplexRationalPoint C σ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:34:67: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphic source d006ae7ed19289d8b3c69151def7973844592f55c9b12a856924b58036ac5fe2 ===
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:42:78: error: Invalid field notation: Identifier or numeral expected
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:43:34: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphic source 03af41846f672947f0c00e52786883b98bdf57c37ec045770af05eb6d34fa079 ===
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:77:7: error(lean.unknownIdentifier): Unknown identifier `chart_mem_maximalAtlas`
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:80:4: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphic source 355996a0a10d6eb50bfd59ea00f597abaa2b3d78e58a6785cf22bf0f404c304e ===
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:80:4: error: Type mismatch: After simplification, term
+  H
+ has type
+  ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) ω (↑(chartAt E (abelPeriodMap C σ hSmooth p q)).symm) (↑c (abelPeriodMap C σ hSmooth p q))
+but is expected to have type
+  ContMDiffAt 𝓘(ℂ, E) 𝓘(ℂ, E) ω (⇑(abelPeriodProjection C σ hSmooth p)) b
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:89:6: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.AbelMapHolomorphic source 6c13707db0f4e831b6c25de39dfb50aa3785d320ef0492a1e0019690a2d84551 ===
+RequestProject/Archimedean/ThetaFamily/AbelMapHolomorphic.lean:92:6: error: Application type mismatch: The argument
+  IsManifold.chart_mem_maximalAtlas D.chart.center
+has type
+  chartAt ℂ D.chart.center ∈ IsManifold.maximalAtlas 𝓘(ℂ, ℂ) ω (ComplexRationalPoint C σ)
+but is expected to have type
+  complexFibreLineFrameChart C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf) D.chart ∈
+    IsManifold.maximalAtlas 𝓘(ℂ, ℂ) ω (ComplexRationalPoint C σ)
+in the application
+  contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas D.chart.center)

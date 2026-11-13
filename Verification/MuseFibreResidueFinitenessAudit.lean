@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.FibreResidueCohomologyFiniteCore
+
+#print axioms ArithCoh.Faltings.Calculus.residueScalar_compat
+#print axioms ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite
+#print axioms ArithCoh.Faltings.Calculus.verticalFibre_cohomology_finite_over_residueField

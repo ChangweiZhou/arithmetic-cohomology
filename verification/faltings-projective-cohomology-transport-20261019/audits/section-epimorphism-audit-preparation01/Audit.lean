@@ -1,0 +1,28 @@
+import RequestProject.TwistGeneration.CommonTwistMapsCore
+import RequestProject.TwistGeneration.SectionEpimorphismsCore
+import RequestProject.TwistGeneration.AffineOpenEpimorphismsCore
+import RequestProject.TwistGeneration.FiniteTwistSumSectionsCore
+
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @ArithCoh.TwistGeneration.exists_common_twist_maps
+#print axioms ArithCoh.TwistGeneration.exists_common_twist_maps
+#check @ArithCoh.TwistGeneration.affine_epi_of_surjective_sections
+#print axioms ArithCoh.TwistGeneration.affine_epi_of_surjective_sections
+#check @ArithCoh.TwistGeneration.epi_of_over_cover
+#print axioms ArithCoh.TwistGeneration.epi_of_over_cover
+#check @ArithCoh.TwistGeneration.epi_of_restrict_cover
+#print axioms ArithCoh.TwistGeneration.epi_of_restrict_cover
+#check @ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso
+#print axioms ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso
+#check @ArithCoh.TwistGeneration.epi_restrict_of_affine_sections
+#print axioms ArithCoh.TwistGeneration.epi_restrict_of_affine_sections
+#check @ArithCoh.TwistGeneration.epi_of_affine_cover_sections
+#print axioms ArithCoh.TwistGeneration.epi_of_affine_cover_sections
+#check @ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span
+#print axioms ArithCoh.TwistGeneration.twistSumDesc_app_surjective_of_span

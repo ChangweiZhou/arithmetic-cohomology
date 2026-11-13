@@ -1,0 +1,120 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 382,
+  "module": "FaltingsPrimeHorizontalSplit",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "bdb0b6ddb4ec2e273f7012675fe4c353a6f368f4f811457854cdec8e2a08afa8",
+  "original_receipt_bytes": 3954,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current382/FaltingsPrimeHorizontalSplit.lean",
+    "sha256": "c01e7377d70672ab221005bc91ea195af3e1ce7f9d4757a944cd7c8bb3300d69",
+    "bytes": 8664
+  },
+  "compiled_source_sha256": "c01e7377d70672ab221005bc91ea195af3e1ce7f9d4757a944cd7c8bb3300d69",
+  "compiled_source_bytes": 8664,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:55:00.431077+00:00",
+  "finished_utc": "2026-10-24T10:55:07.057203+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.626,
+  "peak_child_rss_kib": 3751172,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "Mathlib.Analysis.Complex.Polynomial.Basic",
+      "artifact_sha256": "97b01ef5a468bd2381c967185981ff99d4d66be6ecb08f16f3bc1f36b4eb5b7b"
+    },
+    {
+      "module": "Mathlib.RingTheory.Unramified.Field",
+      "artifact_sha256": "198e2600bfb119e6f258516ccecfd2cdc1e3f3e9029c531b77a2be6401c2d98e"
+    },
+    {
+      "module": "Mathlib.RingTheory.TensorProduct.Finite",
+      "artifact_sha256": "ebb94afb774c859d9561b75ee1e2080845bc8e9cfd4ecd341c46ac2cabec2dc2"
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.Pi",
+      "artifact_sha256": "c9c8fb612ec0e8ccbf6d62d5b84bbd692d2ef6b56116f980bc5dda6fc671020a"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Limits",
+      "artifact_sha256": "9dd8092c1428751b6d557ef79ab3fccafdf84b0a2470a96776078728ba8e6e7e"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Pullbacks",
+      "artifact_sha256": "42be5b57023de0390c904fd52ba6e82f860fec310e9aed79c338460d3599e7c8"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsPrimeHorizontalSplit",
+      "artifact_kind": "olean",
+      "sha256": "08b552bfd1e49f3b09132bcd8256861ae09e28f1aba2a7f4f99f4f91e7719f9e",
+      "bytes": 385016,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      384,
+      382
+    ],
+    [
+      390,
+      385,
+      383,
+      382
+    ],
+    [
+      430,
+      428,
+      385,
+      383,
+      382
+    ],
+    [
+      488,
+      486,
+      429,
+      428,
+      385,
+      383,
+      382
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "f960aa4ed7035c23a3c25fd6bf5de0c6faf044571ef1521ad39ba78904d7bad8",
+    "full_original_log_bytes": 178,
+    "full_original_log_lines": 3,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 3,
+        "exact_text": "FaltingsPrimeHorizontalSplit.lean:109:2: warning: Try `simp at he` instead of `simpa using he`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [],
+  "named_axiom_target_count": 0,
+  "all_recorded_axioms_standard": true
+}

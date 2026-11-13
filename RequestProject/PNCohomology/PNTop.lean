@@ -1,6 +1,13 @@
 module
 
 public import RequestProject.PNCohomology.PNStructure
+public import RequestProject.PNCohomology.CechDerivedNaturalityCore
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+public import Lean.Elab.Tactic.Omega
+public import Lean.Elab.Tactic.NormCast
 
 /-!
 # Iteration 3 (XI): the top cohomology `H^N(ℙᴺ_R, O(n))`, middle and high vanishing

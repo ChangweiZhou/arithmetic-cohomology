@@ -1,0 +1,15 @@
+# Checked Faltings RR results at the user-pause cutoff
+
+This additive packet follows commit 0ca558547d7b03d10f5dceb03cf0c4f9ecb8e183 and freezes accepted terminal results before 2026-10-23T13:43:03+00:00. The latest accepted production result is actual588_vertical_power_zero_literal. The interrupted actual592 run is excluded. Proof work remains paused, including after publication.
+
+There are 193 primary checked source snapshots and 6 separate audit sources. Repeated module basenames are distinct content-addressed source paths in separate original-SHA256 subdirectories, not overwrites. Original and cleaned identities are deduplicated against all earlier published manifests including delta06. Every completed acceptance record is reconciled, not just the selected-source index.
+
+The original full surface quotient to its original named meeting stalk (542), both-sign single-step Haar chi (531, audit533), two original I04 literal ideal/germ readbacks (568/569), successor/zero pointwise determinant evaluations (557/558), and original zero-power Haar chi (588) are completed at their exact displayed scope. Natural/integer-power induction, full I04 quotient117, full vertical120, horizontal quadratic increment and final RR are NOT accepted. The failed optional named I04 conjunction is not evidence of a missing geometric law. Complete quadratic infinity was already accepted in the prior publication.
+
+Exact originals compiled individually with Lean4.28.0 in their recorded import views. This is not a new integrated-library build. The 20 accepted diagnostic-only True/type-inspection programs are excluded from source publication; their exclusion inventory is retained. Import-only compatibility facades are explicitly labeled, not counted as new mathematical theorems.
+
+Only obsolete whole-file compilation-status phrases were deleted from 78 sources. Mathematical-scope comments remain. Changed published bytes were NOT compiled. Exact compiled-original SHA256, published SHA256, a reversible comment-only diff and identical non-comment Lean token evidence distinguish the two. Compiler log line numbers refer to originals. Exact original sources and raw evidence remain locally preserved.
+
+Each uploaded source is paired with CHECK, actual terminal receipt/log, named-audit JSON and any comment-only diff in one atomic tree call. Separate audit source hashes certify the audits themselves; exact imported artifact hashes identify their primary-source relation. Only actually printed named declarations are audited. Missing named audits are stated explicitly. Historical PREPARED_NOT_RUN or other job-plan fields are inputs, not terminal outcomes. Three successful rechecks of already-published sources are additional provenance only, not new source or theorem counts.
+
+The 67 unchanged upstream Mathlib files remain inventory-only, as before; all are exact installed upstream bytes. The historical BaseChange source remains unrecovered and withheld. No failed/source-only candidate, secret or compiled artifact is included. No compiler or Git operation was performed in preparing this packet.

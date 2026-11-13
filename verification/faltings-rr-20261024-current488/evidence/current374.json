@@ -1,0 +1,124 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 374,
+  "module": "RequestProject.Faltings.OriginalSupportedQuotientDeterminantCoordinates",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "68f342c0f4010e7a707ca28a1c130ca5419d8e5ae6a48309fe5288f39ea2a558",
+  "original_receipt_bytes": 3338,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current374/RequestProject/Faltings/OriginalSupportedQuotientDeterminantCoordinates.lean",
+    "sha256": "dc959b2422f2d6f5dd1d48a0cfa003c3d3a8e6cf86525fc145b625453ef9e0bc",
+    "bytes": 5753
+  },
+  "compiled_source_sha256": "dc959b2422f2d6f5dd1d48a0cfa003c3d3a8e6cf86525fc145b625453ef9e0bc",
+  "compiled_source_bytes": 5753,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:50:00.180782+00:00",
+  "finished_utc": "2026-10-24T10:50:18.919858+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 18.739,
+  "peak_child_rss_kib": 4332240,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionMiddleMixedImage",
+      "artifact_sha256": "9d86ae076c06850a0cbc7f89158df778cda84680274ca01c4b81f0592c7466d0"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantAlgebraCore",
+      "artifact_sha256": "6d4c494b787002e2309ee15b875fd57044419b1eaa271a072065281bb525714c"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Faltings.OriginalSupportedQuotientDeterminantCoordinates",
+      "artifact_kind": "olean",
+      "sha256": "ce885c0916b4f7a87ad9484c47debddee739277c639a9d2206136f15e2811126",
+      "bytes": 271976,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      379,
+      374
+    ],
+    [
+      393,
+      378,
+      377,
+      376,
+      374
+    ],
+    [
+      397,
+      378,
+      377,
+      376,
+      374
+    ],
+    [
+      405,
+      378,
+      377,
+      376,
+      374
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "2e848d892c3060405567145dbf8fd7f0ecb530d5a46e6b7fb2cbf6f9fcb36321",
+    "full_original_log_bytes": 295,
+    "full_original_log_lines": 6,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 6,
+        "exact_text": "'ArithCoh.Faltings.RiemannRochConstruction.originalSupportedCanonicalDetData_lattice' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.originalSupportedBasisChangeScalar_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedCanonicalDetData_lattice",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 1,
+      "end_line_1based": 3
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedBasisChangeScalar_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 4,
+      "end_line_1based": 6
+    }
+  ],
+  "named_axiom_target_count": 2,
+  "all_recorded_axioms_standard": true
+}

@@ -1,0 +1,1664 @@
+FaltingsRRActualTerminalFold.lean:84:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRActualTerminalFold.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordDivisor_cons`:
+  [AlgebraicGeometry.IsIntegral C.X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AlgebraicGeometry.IsIntegral C.X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FaltingsRRActualTerminalFold.lean:93:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRActualTerminalFold.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordDivisor_support`:
+  [AlgebraicGeometry.IsIntegral C.X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AlgebraicGeometry.IsIntegral C.X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+def ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordDivisor : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C.toProjectiveFlatRelativeCurve →₀ ℤ) →
+          List (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C.toProjectiveFlatRelativeCurve) →
+            ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisor✝ C.toProjectiveFlatRelativeCurve :=
+fun {K} [Field K] [NumberField K] C d ps =>
+  includeFinite (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C.toProjectiveFlatRelativeCurve)
+    (InfinitePlace K) (List.map (fun p => Finsupp.single p (d p)) ps).sum
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordDivisor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordChi : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : LCIProjectiveFlatRelativeCurve K) →
+        [AlgebraicGeometry.IsIntegral C.X] →
+          (∀ (y : ↥C.X),
+              ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+                ((w : InfinitePlace K) →
+                    ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+                      (SheafOfModules.unit C.X.ringCatSheaf)) →
+                  ((w : InfinitePlace K) →
+                      ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+                        (SheafOfModules.unit C.X.ringCatSheaf)) →
+                    (∀ (w : InfinitePlace K),
+                        PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding)) →
+                      (ν0 :
+                          (w : InfinitePlace K) →
+                            pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+                                (complexLine C.toProjectiveFlatRelativeCurve w.embedding
+                                  (SheafOfModules.unit C.X.ringCatSheaf)) →
+                              ℝ) →
+                        (∀ (w : InfinitePlace K) (c : ℂ)
+                            (x :
+                              pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+                                (complexLine C.toProjectiveFlatRelativeCurve w.embedding
+                                  (SheafOfModules.unit C.X.ringCatSheaf))),
+                            ν0 w (c • x) = ‖c‖ * ν0 w x) →
+                          (∀ (w : InfinitePlace K)
+                              (x :
+                                pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+                                  (complexLine C.toProjectiveFlatRelativeCurve w.embedding
+                                    (SheafOfModules.unit C.X.ringCatSheaf))),
+                              x ≠ 0 → 0 < ν0 w x) →
+                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C.toProjectiveFlatRelativeCurve →₀
+                                ℤ) →
+                              List
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹
+                                    C.toProjectiveFlatRelativeCurve) →
+                                ℝ :=
+fun {K} [Field K] [NumberField K] C [AlgebraicGeometry.IsIntegral C.X] hregular hdim hSmooth P A hConnected ν0 hν0Hom
+    hν0Pos d ps =>
+  ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C.toProjectiveFlatRelativeCurve
+    (ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList✝ C.toProjectiveFlatRelativeCurve hregular hdim d
+      ps)
+    ⋯ fun w =>
+    ↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSignedNormList✝ C.toProjectiveFlatRelativeCurve
+        w.embedding hSmooth (P w) (A w) ⋯ hregular hdim (ν0 w) ⋯ ⋯ d ps)
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedWordChi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_quadratic_defect_infinite : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    (w : InfinitePlace K) →
+      ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    (w : InfinitePlace K) →
+      ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve w.embedding hSmooth
+        (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected :
+    ∀ (w : InfinitePlace K), PreconnectedSpace (ComplexRationalPoint C.toProjectiveFlatRelativeCurve w.embedding))
+  (ν0 :
+    (w : InfinitePlace K) →
+      pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+          (complexLine C.toProjectiveFlatRelativeCurve w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) →
+        ℝ)
+  (hν0Hom :
+    ∀ (w : InfinitePlace K) (c : ℂ)
+      (x :
+        pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+          (complexLine C.toProjectiveFlatRelativeCurve w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      ν0 w (c • x) = ‖c‖ * ν0 w x)
+  (hν0Pos :
+    ∀ (w : InfinitePlace K)
+      (x :
+        pointLambda C.toProjectiveFlatRelativeCurve w.embedding
+          (complexLine C.toProjectiveFlatRelativeCurve w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      x ≠ 0 → 0 < ν0 w x)
+  (σ : K →+* ℂ),
+  GeometricallyIrreducible (genericFibreMap C.toProjectiveFlatRelativeCurve) →
+    ∀ (omega_rel : ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisor✝ C.toProjectiveFlatRelativeCurve)
+      (eOmega :
+        ArithCoh.Faltings.RiemannRochConstruction.actualRRDivisorSheaf✝ C.toProjectiveFlatRelativeCurve hregular hdim
+            omega_rel ≅
+          omegaAdj C)
+      (d : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C.toProjectiveFlatRelativeCurve →₀ ℤ)
+      (r : InfinitePlace K → ℝ),
+      RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected
+            ν0 hν0Hom hν0Pos (d, r) -
+          rrQuadratic
+            (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+              hConnected)
+            omega_rel
+            (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+              hConnected ν0 hν0Hom hν0Pos 0)
+            (d, r) =
+        RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+            hConnected ν0 hν0Hom hν0Pos (d, 0) -
+          rrQuadratic
+            (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+              hConnected)
+            omega_rel
+            (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+              hConnected ν0 hν0Hom hν0Pos 0)
+            (d, 0) :=
+fun {K} [⋯] [⋯] C [⋯] hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos σ hGI omega_rel eOmega d r =>
+  let D₀ := (d, 0);
+  let F := fun v =>
+    infiniteFibre (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C.toProjectiveFlatRelativeCurve)
+      (InfinitePlace K) v (r v);
+  have hstep := fun D v =>
+    have hχ :=
+      RiemannRochConstruction.actualRRGreenHaarChi_infinite_quadratic_increment C hregular hdim hSmooth P A hConnected
+        ν0 hν0Hom hν0Pos σ hGI omega_rel eOmega D v (r v);
+    have hq :=
+      rrQuadratic_vertical_step
+        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+          hConnected)
+        omega_rel
+        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+          hConnected ν0 hν0Hom hν0Pos 0)
+        D (F v);
+    id
+      (fun hχ =>
+        Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt
+          (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+              hConnected ν0 hν0Hom hν0Pos (D + F v) -
+            rrQuadratic
+              (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+                hConnected)
+              omega_rel
+              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+                hConnected ν0 hν0Hom hν0Pos 0)
+              (D + F v))
+          (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+              hConnected ν0 hν0Hom hν0Pos D -
+            rrQuadratic
+              (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+                hConnected)
+              omega_rel
+              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A
+                hConnected ν0 hν0Hom hν0Pos 0)
+              D)
+          (Not.intro fun a =>
+            Mathlib.Tactic.Linarith.lt_irrefl
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.Ring.of_eq
+                    (Mathlib.Tactic.Ring.add_congr
+                      (Mathlib.Tactic.Ring.add_congr
+                        (Mathlib.Tactic.Ring.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.sub_congr
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v)))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (rrQuadratic
+                                  (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected)
+                                  omega_rel
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                  (D + F v)))
+                              (Mathlib.Tactic.Ring.sub_pf
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (rrQuadratic
+                                      (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected)
+                                      omega_rel
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                      (D + F v))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                        hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0)))))
+                            (Mathlib.Tactic.Ring.sub_congr
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (rrQuadratic
+                                  (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected)
+                                  omega_rel
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                  D))
+                              (Mathlib.Tactic.Ring.sub_pf
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (rrQuadratic
+                                      (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected)
+                                      omega_rel
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                      D)
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                        hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            D ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0)))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (rrQuadratic
+                                      (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected)
+                                      omega_rel
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                      D)
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                          (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                            (Eq.refl (Int.ofNat 1)))))))
+                                  Mathlib.Tactic.Ring.neg_zero))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              D ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 1 +
+                                        0)))))))
+                          (Mathlib.Tactic.Ring.add_mul
+                            (Mathlib.Tactic.Ring.mul_add
+                              (Mathlib.Tactic.Ring.mul_pf_right
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v))
+                                (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                              (Mathlib.Tactic.Ring.mul_add
+                                (Mathlib.Tactic.Ring.mul_pf_right
+                                  (rrQuadratic
+                                    (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected)
+                                    omega_rel
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                    (D + F v))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Eq.refl (Int.negOfNat 2)))))
+                                (Mathlib.Tactic.Ring.mul_add
+                                  (Mathlib.Tactic.Ring.mul_pf_right
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Eq.refl (Int.negOfNat 2)))))
+                                  (Mathlib.Tactic.Ring.mul_add
+                                    (Mathlib.Tactic.Ring.mul_pf_right
+                                      (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D)
+                                      (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                    (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                    (Mathlib.Tactic.Ring.add_pf_add_zero
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              D ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0)))
+                                  (Mathlib.Tactic.Ring.add_pf_add_lt
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 2).rawCast)
+                                    (Mathlib.Tactic.Ring.add_pf_zero_add
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              D ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0))))
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 2).rawCast)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 2).rawCast +
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              D ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0)))))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 2)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (rrQuadratic
+                                          (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected)
+                                          omega_rel
+                                          (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                          (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 2).rawCast +
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 2).rawCast +
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              D ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0))))))
+                            (Mathlib.Tactic.Ring.zero_mul
+                              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1 +
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast +
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            D ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0)))))
+                            (Mathlib.Tactic.Ring.add_pf_add_zero
+                              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 2 +
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 2).rawCast +
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 2).rawCast +
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            D ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 2 +
+                                      0)))))))
+                        (Mathlib.Tactic.Ring.neg_congr
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.mul_congr
+                              (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v)))
+                              (Mathlib.Tactic.Ring.add_mul
+                                (Mathlib.Tactic.Ring.mul_add
+                                  (Mathlib.Tactic.Ring.mul_pf_right
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v))
+                                    (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                  (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                  (Mathlib.Tactic.Ring.add_pf_add_zero
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 2 +
+                                      0)))
+                                (Mathlib.Tactic.Ring.zero_mul
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0))
+                                (Mathlib.Tactic.Ring.add_pf_add_zero
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 2 +
+                                    0))))
+                            (Mathlib.Tactic.Ring.add_congr
+                              (Mathlib.Tactic.Ring.mul_congr
+                                (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                (Mathlib.Tactic.Ring.atom_pf
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D))
+                                (Mathlib.Tactic.Ring.add_mul
+                                  (Mathlib.Tactic.Ring.mul_add
+                                    (Mathlib.Tactic.Ring.mul_pf_right
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                      (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                    (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                    (Mathlib.Tactic.Ring.add_pf_add_zero
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                              hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0)))
+                                  (Mathlib.Tactic.Ring.zero_mul
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0))
+                                  (Mathlib.Tactic.Ring.add_pf_add_zero
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 2 +
+                                      0))))
+                              (Mathlib.Tactic.Ring.mul_congr
+                                (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                                (Mathlib.Tactic.Ring.atom_pf
+                                  ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected).pair
+                                    (infiniteFibre
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹
+                                        C.toProjectiveFlatRelativeCurve)
+                                      (InfinitePlace K) v (r v))
+                                    (2 • D +
+                                        infiniteFibre
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²
+                                            C.toProjectiveFlatRelativeCurve)
+                                          (InfinitePlace K) v (r v) -
+                                      omega_rel)))
+                                (Mathlib.Tactic.Ring.add_mul
+                                  (Mathlib.Tactic.Ring.mul_add
+                                    (Mathlib.Tactic.Ring.mul_pf_right
+                                      ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected).pair
+                                        (infiniteFibre
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³
+                                            C.toProjectiveFlatRelativeCurve)
+                                          (InfinitePlace K) v (r v))
+                                        (2 • D +
+                                            infiniteFibre
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝⁴
+                                                C.toProjectiveFlatRelativeCurve)
+                                              (InfinitePlace K) v (r v) -
+                                          omega_rel))
+                                      (Nat.rawCast 1) (Mathlib.Tactic.Ring.one_mul (Nat.rawCast 1)))
+                                    (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 1))
+                                    (Mathlib.Tactic.Ring.add_pf_add_zero
+                                      ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                                  hregular hdim hSmooth P A hConnected).pair
+                                              (infiniteFibre
+                                                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝⁵
+                                                  C.toProjectiveFlatRelativeCurve)
+                                                (InfinitePlace K) v (r v))
+                                              (2 • D +
+                                                  infiniteFibre
+                                                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝⁶
+                                                      C.toProjectiveFlatRelativeCurve)
+                                                    (InfinitePlace K) v (r v) -
+                                                omega_rel) ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 1 +
+                                        0)))
+                                  (Mathlib.Tactic.Ring.zero_mul
+                                    ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                                hregular hdim hSmooth P A hConnected).pair
+                                            (infiniteFibre
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝⁷
+                                                C.toProjectiveFlatRelativeCurve)
+                                              (InfinitePlace K) v (r v))
+                                            (2 • D +
+                                                infiniteFibre
+                                                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝⁸
+                                                    C.toProjectiveFlatRelativeCurve)
+                                                  (InfinitePlace K) v (r v) -
+                                              omega_rel) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0))
+                                  (Mathlib.Tactic.Ring.add_pf_add_zero
+                                    ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                                hregular hdim hSmooth P A hConnected).pair
+                                            (infiniteFibre
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝⁹
+                                                C.toProjectiveFlatRelativeCurve)
+                                              (InfinitePlace K) v (r v))
+                                            (2 • D +
+                                                infiniteFibre
+                                                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹⁰
+                                                    C.toProjectiveFlatRelativeCurve)
+                                                  (InfinitePlace K) v (r v) -
+                                              omega_rel) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0))))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 2)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                              hregular hdim hSmooth P A hConnected).pair
+                                          (infiniteFibre
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹¹
+                                              C.toProjectiveFlatRelativeCurve)
+                                            (InfinitePlace K) v (r v))
+                                          (2 • D +
+                                              infiniteFibre
+                                                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹²
+                                                  C.toProjectiveFlatRelativeCurve)
+                                                (InfinitePlace K) v (r v) -
+                                            omega_rel) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                        (Eq.refl (Int.negOfNat 2))))))
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected).pair
+                                      (infiniteFibre
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹³
+                                          C.toProjectiveFlatRelativeCurve)
+                                        (InfinitePlace K) v (r v))
+                                      (2 • D +
+                                          infiniteFibre
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹⁴
+                                              C.toProjectiveFlatRelativeCurve)
+                                            (InfinitePlace K) v (r v) -
+                                        omega_rel))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 2)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 2).rawCast +
+                                    ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                                hregular hdim hSmooth P A hConnected).pair
+                                            (infiniteFibre
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹⁵
+                                                C.toProjectiveFlatRelativeCurve)
+                                              (InfinitePlace K) v (r v))
+                                            (2 • D +
+                                                infiniteFibre
+                                                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹⁶
+                                                    C.toProjectiveFlatRelativeCurve)
+                                                  (InfinitePlace K) v (r v) -
+                                              omega_rel) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0))))))
+                          (Mathlib.Tactic.Ring.neg_add
+                            (Mathlib.Tactic.Ring.neg_mul
+                              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v))
+                              (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.neg_one_mul
+                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                    (Eq.refl (Int.negOfNat 2))))))
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2))
+                                        (Eq.refl (Int.ofNat 2)))))))
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected).pair
+                                    (infiniteFibre
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹⁷
+                                        C.toProjectiveFlatRelativeCurve)
+                                      (InfinitePlace K) v (r v))
+                                    (2 • D +
+                                        infiniteFibre
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹⁸
+                                            C.toProjectiveFlatRelativeCurve)
+                                          (InfinitePlace K) v (r v) -
+                                      omega_rel))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Eq.refl (Int.ofNat 1)))))))
+                                Mathlib.Tactic.Ring.neg_zero))))
+                        (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                            (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim
+                              hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v))
+                            (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.add_pf_add_lt
+                            (rrQuadratic
+                                  (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected)
+                                  omega_rel
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                  (D + F v) ^
+                                Nat.rawCast 1 *
+                              (Int.negOfNat 2).rawCast)
+                            (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                              (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                    (Eq.refl (Int.ofNat 0)))))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (rrQuadratic
+                                      (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected)
+                                      omega_rel
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                      D ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 2)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                              hregular hdim hSmooth P A hConnected).pair
+                                          (infiniteFibre
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹⁹
+                                              C.toProjectiveFlatRelativeCurve)
+                                            (InfinitePlace K) v (r v))
+                                          (2 • D +
+                                              infiniteFibre
+                                                (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²⁰
+                                                  C.toProjectiveFlatRelativeCurve)
+                                                (InfinitePlace K) v (r v) -
+                                            omega_rel) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0)))))))
+                      (Mathlib.Tactic.Ring.sub_congr
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.mul_congr
+                            (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (rrQuadratic
+                                (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected)
+                                omega_rel
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                (D + F v)))
+                            (Mathlib.Tactic.Ring.add_mul
+                              (Mathlib.Tactic.Ring.mul_add
+                                (Mathlib.Tactic.Ring.mul_pf_right
+                                  (rrQuadratic
+                                    (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected)
+                                    omega_rel
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                    (D + F v))
+                                  (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                (Mathlib.Tactic.Ring.add_pf_add_zero
+                                  (rrQuadratic
+                                          (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected)
+                                          omega_rel
+                                          (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                          (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 2 +
+                                    0)))
+                              (Mathlib.Tactic.Ring.zero_mul
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1 +
+                                  0))
+                              (Mathlib.Tactic.Ring.add_pf_add_zero
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 2 +
+                                  0))))
+                          (Mathlib.Tactic.Ring.mul_congr
+                            (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (rrQuadratic
+                                (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected)
+                                omega_rel
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                D))
+                            (Mathlib.Tactic.Ring.add_mul
+                              (Mathlib.Tactic.Ring.mul_add
+                                (Mathlib.Tactic.Ring.mul_pf_right
+                                  (rrQuadratic
+                                    (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected)
+                                    omega_rel
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                    D)
+                                  (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                (Mathlib.Tactic.Ring.add_pf_add_zero
+                                  (rrQuadratic
+                                          (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected)
+                                          omega_rel
+                                          (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                          D ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 2 +
+                                    0)))
+                              (Mathlib.Tactic.Ring.zero_mul
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1 +
+                                  0))
+                              (Mathlib.Tactic.Ring.add_pf_add_zero
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 2 +
+                                  0))))
+                          (Mathlib.Tactic.Ring.sub_pf
+                            (Mathlib.Tactic.Ring.neg_add
+                              (Mathlib.Tactic.Ring.neg_mul
+                                (rrQuadratic
+                                  (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected)
+                                  omega_rel
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                  D)
+                                (Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.neg_one_mul
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                      (Eq.refl (Int.negOfNat 2))))))
+                              Mathlib.Tactic.Ring.neg_zero)
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (rrQuadratic
+                                    (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected)
+                                    omega_rel
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                    (D + F v) ^
+                                  Nat.rawCast 1 *
+                                Nat.rawCast 2)
+                              (Mathlib.Tactic.Ring.add_pf_zero_add
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 2).rawCast +
+                                  0)))))
+                        (Mathlib.Tactic.Ring.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Tactic.Ring.atom_pf
+                            ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim
+                                  hSmooth P A hConnected).pair
+                              (F v) (2 • D + F v - omega_rel)))
+                          (Mathlib.Tactic.Ring.add_mul
+                            (Mathlib.Tactic.Ring.mul_add
+                              (Mathlib.Tactic.Ring.mul_pf_right
+                                ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected).pair
+                                  (infiniteFibre
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²¹
+                                      C.toProjectiveFlatRelativeCurve)
+                                    (InfinitePlace K) v (r v))
+                                  (2 • D +
+                                      infiniteFibre
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²²
+                                          C.toProjectiveFlatRelativeCurve)
+                                        (InfinitePlace K) v (r v) -
+                                    omega_rel))
+                                (Nat.rawCast 1) (Mathlib.Tactic.Ring.one_mul (Nat.rawCast 1)))
+                              (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 1))
+                              (Mathlib.Tactic.Ring.add_pf_add_zero
+                                ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                            hdim hSmooth P A hConnected).pair
+                                        (infiniteFibre
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²³
+                                            C.toProjectiveFlatRelativeCurve)
+                                          (InfinitePlace K) v (r v))
+                                        (2 • D +
+                                            infiniteFibre
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²⁴
+                                                C.toProjectiveFlatRelativeCurve)
+                                              (InfinitePlace K) v (r v) -
+                                          omega_rel) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1 +
+                                  0)))
+                            (Mathlib.Tactic.Ring.zero_mul
+                              ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected).pair
+                                      (infiniteFibre
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²⁵
+                                          C.toProjectiveFlatRelativeCurve)
+                                        (InfinitePlace K) v (r v))
+                                      (2 • D +
+                                          infiniteFibre
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²⁶
+                                              C.toProjectiveFlatRelativeCurve)
+                                            (InfinitePlace K) v (r v) -
+                                        omega_rel) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1 +
+                                0))
+                            (Mathlib.Tactic.Ring.add_pf_add_zero
+                              ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected).pair
+                                      (infiniteFibre
+                                        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²⁷
+                                          C.toProjectiveFlatRelativeCurve)
+                                        (InfinitePlace K) v (r v))
+                                      (2 • D +
+                                          infiniteFibre
+                                            (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²⁸
+                                              C.toProjectiveFlatRelativeCurve)
+                                            (InfinitePlace K) v (r v) -
+                                        omega_rel) ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1 +
+                                0))))
+                        (Mathlib.Tactic.Ring.sub_pf
+                          (Mathlib.Tactic.Ring.neg_add
+                            (Mathlib.Tactic.Ring.neg_mul
+                              ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected).pair
+                                (infiniteFibre
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝²⁹
+                                    C.toProjectiveFlatRelativeCurve)
+                                  (InfinitePlace K) v (r v))
+                                (2 • D +
+                                    infiniteFibre
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³⁰
+                                        C.toProjectiveFlatRelativeCurve)
+                                      (InfinitePlace K) v (r v) -
+                                  omega_rel))
+                              (Nat.rawCast 1)
+                              (Mathlib.Tactic.Ring.neg_one_mul
+                                (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                  (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Eq.refl (Int.negOfNat 1))))))
+                            Mathlib.Tactic.Ring.neg_zero)
+                          (Mathlib.Tactic.Ring.add_pf_add_lt
+                            (rrQuadratic
+                                  (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected)
+                                  omega_rel
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                  (D + F v) ^
+                                Nat.rawCast 1 *
+                              Nat.rawCast 2)
+                            (Mathlib.Tactic.Ring.add_pf_add_lt
+                              (rrQuadratic
+                                    (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected)
+                                    omega_rel
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                    D ^
+                                  Nat.rawCast 1 *
+                                (Int.negOfNat 2).rawCast)
+                              (Mathlib.Tactic.Ring.add_pf_zero_add
+                                ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                            hdim hSmooth P A hConnected).pair
+                                        (infiniteFibre
+                                          (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³¹
+                                            C.toProjectiveFlatRelativeCurve)
+                                          (InfinitePlace K) v (r v))
+                                        (2 • D +
+                                            infiniteFibre
+                                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³²
+                                                C.toProjectiveFlatRelativeCurve)
+                                              (InfinitePlace K) v (r v) -
+                                          omega_rel) ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast +
+                                  0))))))
+                      (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                        (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                          (rrQuadratic
+                            (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular hdim
+                              hSmooth P A hConnected)
+                            omega_rel
+                            (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular hdim
+                              hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                            (D + F v))
+                          (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2))
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                              (Eq.refl (Int.ofNat 0)))))
+                        (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                          (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                            (rrQuadratic
+                              (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                hdim hSmooth P A hConnected)
+                              omega_rel
+                              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                              D)
+                            (Nat.rawCast 1)
+                            (Mathlib.Meta.NormNum.IsInt.to_isNat
+                              (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 2)) (Eq.refl (Int.ofNat 0)))))
+                          (Mathlib.Tactic.Ring.add_pf_add_overlap_zero
+                            (Mathlib.Tactic.Ring.add_overlap_pf_zero
+                              ((RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected).pair
+                                (infiniteFibre
+                                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³³
+                                    C.toProjectiveFlatRelativeCurve)
+                                  (InfinitePlace K) v (r v))
+                                (2 • D +
+                                    infiniteFibre
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝³⁴
+                                        C.toProjectiveFlatRelativeCurve)
+                                      (InfinitePlace K) v (r v) -
+                                  omega_rel))
+                              (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                  (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                            (Mathlib.Tactic.Ring.add_pf_zero_add 0)))))
+                    (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+                (Mathlib.Tactic.Linarith.lt_of_lt_of_eq
+                  (Mathlib.Tactic.Linarith.lt_of_lt_of_eq
+                    (Mathlib.Tactic.Linarith.mul_neg (Mathlib.Tactic.Linarith.sub_neg_of_lt a)
+                      (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false)))
+                    (neg_eq_zero.mpr
+                      (Eq.mp
+                        (congrArg (fun _a => _a = 0)
+                          (CancelDenoms.sub_subst rfl
+                            (CancelDenoms.add_subst rfl
+                              (CancelDenoms.div_subst rfl
+                                (Mathlib.Meta.NormNum.isNat_eq_true
+                                  (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                    (Mathlib.Meta.NormNum.isNNRat_div
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                            (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                              (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                                            (Eq.refl (Nat.mul 2 1)) (Eq.refl 2))))))
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                                (Mathlib.Meta.NormNum.isNat_eq_true
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl 2))
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))))))
+                        (Mathlib.Tactic.Linarith.mul_eq (sub_eq_zero_of_eq hχ)
+                          (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))))))
+                  (Eq.mp
+                    (congrArg (fun _a => _a = 0)
+                      (CancelDenoms.sub_subst (CancelDenoms.sub_subst rfl rfl)
+                        (CancelDenoms.div_subst rfl
+                          (Mathlib.Meta.NormNum.isNat_eq_true
+                            (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                    (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                                      (Eq.refl (Nat.mul 2 1)) (Eq.refl 2))))))
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Meta.NormNum.isNat_eq_true
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl 2))
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))))
+                    (Mathlib.Tactic.Linarith.mul_eq (sub_eq_zero_of_eq hq)
+                      (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false)))))))
+          (Not.intro fun a =>
+            Mathlib.Tactic.Linarith.lt_irrefl
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.Ring.of_eq
+                    (Mathlib.Tactic.Ring.add_congr
+                      (Mathlib.Tactic.Ring.add_congr
+                        (Mathlib.Tactic.Ring.mul_congr
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                          (Mathlib.Tactic.Ring.sub_congr
+                            (Mathlib.Tactic.Ring.sub_congr
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (rrQuadratic
+                                  (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected)
+                                  omega_rel
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                  D))
+                              (Mathlib.Tactic.Ring.sub_pf
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (rrQuadratic
+                                      (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected)
+                                      omega_rel
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                      D)
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                        hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            D ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0)))))
+                            (Mathlib.Tactic.Ring.sub_congr
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v)))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (rrQuadratic
+                                  (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected)
+                                  omega_rel
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                  (D + F v)))
+                              (Mathlib.Tactic.Ring.sub_pf
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (rrQuadratic
+                                      (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected)
+                                      omega_rel
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                      (D + F v))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                        (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                          (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                          (Eq.refl (Int.negOfNat 1))))))
+                                  Mathlib.Tactic.Ring.neg_zero)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                        hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      0)))))
+                            (Mathlib.Tactic.Ring.sub_pf
+                              (Mathlib.Tactic.Ring.neg_add
+                                (Mathlib.Tactic.Ring.neg_mul
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v))
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Tactic.Ring.neg_one_mul
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                        (Eq.refl (Int.negOfNat 1))))))
+                                (Mathlib.Tactic.Ring.neg_add
+                                  (Mathlib.Tactic.Ring.neg_mul
+                                    (rrQuadratic
+                                      (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected)
+                                      omega_rel
+                                      (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                        hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                      (D + F v))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Tactic.Ring.neg_one_mul
+                                      (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                          (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                            (Eq.refl (Int.ofNat 1)))))))
+                                  Mathlib.Tactic.Ring.neg_zero))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1)
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 1).rawCast +
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              (D + F v) ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 1 +
+                                        0)))))))
+                          (Mathlib.Tactic.Ring.add_mul
+                            (Mathlib.Tactic.Ring.mul_add
+                              (Mathlib.Tactic.Ring.mul_pf_right
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                              (Mathlib.Tactic.Ring.mul_add
+                                (Mathlib.Tactic.Ring.mul_pf_right
+                                  (rrQuadratic
+                                    (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected)
+                                    omega_rel
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                    D)
+                                  (Nat.rawCast 1)
+                                  (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                    (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                      (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                      (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                      (Eq.refl (Int.negOfNat 2)))))
+                                (Mathlib.Tactic.Ring.mul_add
+                                  (Mathlib.Tactic.Ring.mul_pf_right
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v))
+                                    (Nat.rawCast 1)
+                                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                      (Mathlib.Meta.NormNum.isInt_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                                        (Eq.refl (Int.negOfNat 2)))))
+                                  (Mathlib.Tactic.Ring.mul_add
+                                    (Mathlib.Tactic.Ring.mul_pf_right
+                                      (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        (D + F v))
+                                      (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                    (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                    (Mathlib.Tactic.Ring.add_pf_add_zero
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              (D + F v) ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0)))
+                                  (Mathlib.Tactic.Ring.add_pf_add_lt
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 2).rawCast)
+                                    (Mathlib.Tactic.Ring.add_pf_zero_add
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              (D + F v) ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0))))
+                                (Mathlib.Tactic.Ring.add_pf_add_lt
+                                  (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 2).rawCast)
+                                  (Mathlib.Tactic.Ring.add_pf_zero_add
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 2).rawCast +
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              (D + F v) ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0)))))
+                              (Mathlib.Tactic.Ring.add_pf_add_lt
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 2)
+                                (Mathlib.Tactic.Ring.add_pf_zero_add
+                                  (rrQuadratic
+                                          (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected)
+                                          omega_rel
+                                          (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                          D ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 2).rawCast +
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        (Int.negOfNat 2).rawCast +
+                                      (rrQuadratic
+                                              (RiemannRochConstruction.actualRRIntersection
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                              omega_rel
+                                              (RiemannRochConstruction.actualRRGreenHaarChi
+                                                C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                                hν0Hom hν0Pos 0)
+                                              (D + F v) ^
+                                            Nat.rawCast 1 *
+                                          Nat.rawCast 2 +
+                                        0))))))
+                            (Mathlib.Tactic.Ring.zero_mul
+                              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 1 +
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 1).rawCast +
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 1).rawCast +
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 1 +
+                                      0)))))
+                            (Mathlib.Tactic.Ring.add_pf_add_zero
+                              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                      hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                    Nat.rawCast 1 *
+                                  Nat.rawCast 2 +
+                                (rrQuadratic
+                                        (RiemannRochConstruction.actualRRIntersection C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected)
+                                        omega_rel
+                                        (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                          hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos 0)
+                                        D ^
+                                      Nat.rawCast 1 *
+                                    (Int.negOfNat 2).rawCast +
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      (Int.negOfNat 2).rawCast +
+                                    (rrQuadratic
+                                            (RiemannRochConstruction.actualRRIntersection
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected)
+                                            omega_rel
+                                            (RiemannRochConstruction.actualRRGreenHaarChi
+                                              C.toProjectiveFlatRelativeCurve hregular hdim hSmooth P A hConnected ν0
+                                              hν0Hom hν0Pos 0)
+                                            (D + F v) ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 2 +
+                                      0)))))))
+                        (Mathlib.Tactic.Ring.sub_congr
+                          (Mathlib.Tactic.Ring.mul_congr
+                            (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                            (Mathlib.Tactic.Ring.atom_pf
+                              (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v)))
+                            (Mathlib.Tactic.Ring.add_mul
+                              (Mathlib.Tactic.Ring.mul_add
+                                (Mathlib.Tactic.Ring.mul_pf_right
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                    hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v))
+                                  (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                (Mathlib.Tactic.Ring.add_pf_add_zero
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 2 +
+                                    0)))
+                              (Mathlib.Tactic.Ring.zero_mul
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                        hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 1 +
+                                  0))
+                              (Mathlib.Tactic.Ring.add_pf_add_zero
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                        hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos (D + F v) ^
+                                      Nat.rawCast 1 *
+                                    Nat.rawCast 2 +
+                                  0))))
+                          (Mathlib.Tactic.Ring.add_congr
+                            (Mathlib.Tactic.Ring.mul_congr
+                              (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                              (Mathlib.Tactic.Ring.atom_pf
+                                (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                  hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D))
+                              (Mathlib.Tactic.Ring.add_mul
+                                (Mathlib.Tactic.Ring.mul_add
+                                  (Mathlib.Tactic.Ring.mul_pf_right
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                      hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D)
+                                    (Nat.rawCast 1) (Mathlib.Tactic.Ring.mul_one (Nat.rawCast 2)))
+                                  (Mathlib.Tactic.Ring.mul_zero (Nat.rawCast 2))
+                                  (Mathlib.Tactic.Ring.add_pf_add_zero
+                                    (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve
+                                            hregular hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                          Nat.rawCast 1 *
+                                        Nat.rawCast 2 +
+                                      0)))
+                                (Mathlib.Tactic.Ring.zero_mul
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                        Nat.rawCast 1 *
+                                      Nat.rawCast 1 +
+                                    0))
+                                (Mathlib.Tactic.Ring.add_pf_add_zero
+                                  (RiemannRochConstruction.actualRRGreenHaarChi C.toProjectiveFlatRelativeCurve hregular
+                                          hdim hSmooth P A hConnected ν0 hν0Hom hν0Pos D ^
+                                        Nat.rawCast ⋯ *
+                                      ⋯ +
+                                    ⋯))))
+                            ⋯ ⋯)
+                          ⋯)
+                        ⋯)
+                      ⋯ ⋯)
+                    ⋯))
+                ⋯)))
+      ⋯;
+  ⋯
+'ArithCoh.Faltings.RiemannRochConstruction.actualRRGreenHaarChi_quadratic_defect_infinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

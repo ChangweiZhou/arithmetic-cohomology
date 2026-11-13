@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.ThetaFamily.OrderedRigidifiedFamily
+set_option pp.universes true
+set_option pp.proofs true
+set_option pp.maxSteps 1000000
+open ArithCoh.Archimedean.ThetaFamily
+#print axioms lineTensorPullbackIso
+#print axioms sectionPullbackBaseIso
+#print axioms familyBaseLine_locallyRankOne
+#print axioms rigidifiedFamily_locallyRankOne
+#print axioms rigidifiedFamily_trivialization
+#print axioms orderedBasePointSection_projection
+#print axioms orderedLineFamily_locallyRankOne
+#print axioms orderedRigidifiedFamily_locallyRankOne
+#print axioms orderedRigidifiedFamily_trivialization
+#check @rigidifiedFamily_trivialization
+#check @orderedLineFamily_locallyRankOne
+#check @orderedRigidifiedFamily_trivialization
+#print rigidifiedFamily
+#print rigidifiedFamily_trivialization
+#print orderedLineFamily
+#print orderedRigidifiedFamily

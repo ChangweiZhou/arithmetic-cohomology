@@ -1,0 +1,2399 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "runtime_bindings": [
+    {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/environment.sh",
+      "sha256": "17fd39fc5006241d466375dc630679f93f39fef2d7d073cff9f20f1671f94e1a",
+      "bytes": 493
+    },
+    {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+      "sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+      "bytes": 9024
+    },
+    {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/lean-toolchain",
+      "sha256": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "bytes": 25
+    }
+  ],
+  "official_snapshot_binding": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/manifests/OFFICIAL_ARTIFACTS_BEFORE_ABEL_CONTDIFF.json",
+    "sha256": "b70ae1c1eff74fe1f4b3aa16f03feba679e0451d174f72cb48dfa703fd7a8ed4",
+    "bytes": 3425286
+  },
+  "official_snapshot_full_facet_count": 16733,
+  "direct_external_imports": [
+    "Lean.Elab.Tactic.NormCast",
+    "Lean.Elab.Tactic.Omega",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    "Mathlib.Algebra.Category.Grp.Abelian",
+    "Mathlib.Algebra.Category.Grp.EpiMono",
+    "Mathlib.Algebra.Category.Grp.FilteredColimits",
+    "Mathlib.Algebra.Category.Grp.ZModuleEquivalence",
+    "Mathlib.Algebra.Category.Grp.Zero",
+    "Mathlib.Algebra.Category.ModuleCat.AB",
+    "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+    "Mathlib.Algebra.Category.ModuleCat.Localization",
+    "Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackContinuous",
+    "Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent",
+    "Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives",
+    "Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences",
+    "Mathlib.Algebra.Homology.DerivedCategory.Ext.Map",
+    "Mathlib.Algebra.Homology.DerivedCategory.TStructure",
+    "Mathlib.Algebra.Homology.ExactSequence",
+    "Mathlib.Algebra.Homology.HomologicalComplex",
+    "Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory",
+    "Mathlib.Algebra.Homology.ShortComplex.ExactFunctor",
+    "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+    "Mathlib.Algebra.Homology.ShortComplex.ShortExact",
+    "Mathlib.Algebra.Module.FinitePresentation",
+    "Mathlib.Algebra.Module.LocalizedModule.Away",
+    "Mathlib.Algebra.Polynomial.Laurent",
+    "Mathlib.Algebra.Regular.SMul",
+    "Mathlib.Algebra.Ring.ULift",
+    "Mathlib.AlgebraicGeometry.Fiber",
+    "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+    "Mathlib.AlgebraicGeometry.Modules.Tilde",
+    "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+    "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+    "Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated",
+    "Mathlib.AlgebraicGeometry.Morphisms.Separated",
+    "Mathlib.AlgebraicGeometry.Noetherian",
+    "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic",
+    "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper",
+    "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme",
+    "Mathlib.AlgebraicGeometry.Restrict",
+    "Mathlib.CategoryTheory.Abelian.Exact",
+    "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf",
+    "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt",
+    "Mathlib.CategoryTheory.Adjunction.Additive",
+    "Mathlib.CategoryTheory.Adjunction.Whiskering",
+    "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels",
+    "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products",
+    "Mathlib.CategoryTheory.Localization.Adjunction",
+    "Mathlib.CategoryTheory.Preadditive.Biproducts",
+    "Mathlib.CategoryTheory.Preadditive.Injective.Preserves",
+    "Mathlib.CategoryTheory.Sites.Abelian",
+    "Mathlib.CategoryTheory.Sites.EpiMono",
+    "Mathlib.CategoryTheory.Sites.Over",
+    "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic",
+    "Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris",
+    "Mathlib.Data.Finset.Card",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Finsupp.Multiset",
+    "Mathlib.Data.Fintype.Order",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Data.Fintype.Vector",
+    "Mathlib.GroupTheory.QuotientGroup.Basic",
+    "Mathlib.LinearAlgebra.Finsupp.Defs",
+    "Mathlib.LinearAlgebra.Pi",
+    "Mathlib.LinearAlgebra.Prod",
+    "Mathlib.LinearAlgebra.Quotient.Defs",
+    "Mathlib.NumberTheory.NumberField.Basic",
+    "Mathlib.RingTheory.Finiteness.Subalgebra",
+    "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization",
+    "Mathlib.RingTheory.Ideal.Basic",
+    "Mathlib.RingTheory.Ideal.Operations",
+    "Mathlib.RingTheory.Localization.Finiteness",
+    "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+    "Mathlib.RingTheory.Noetherian.Basic",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Choose",
+    "Mathlib.Tactic.Convert",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Linarith.Frontend",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Positivity.Basic",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.Ring.Basic",
+    "Mathlib.Tactic.SplitIfs",
+    "Mathlib.Tactic.Zify",
+    "Mathlib.Topology.KrullDimension",
+    "Mathlib.Topology.Sets.OpenCover",
+    "Mathlib.Topology.Sheaves.CommRingCat",
+    "Mathlib.Topology.Sheaves.Functors",
+    "Mathlib.Topology.Sheaves.LocallySurjective",
+    "Mathlib.Topology.Sheaves.MayerVietoris",
+    "Mathlib.Topology.Sheaves.Over",
+    "Mathlib.Topology.Sheaves.Sheaf",
+    "Mathlib.Topology.Sheaves.SheafCondition.Sites",
+    "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing"
+  ],
+  "direct_official_facets": {
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.olean",
+      "sha256": "6f9581e466e8a19b16bd3621f871633d9bbfdf958a6ff3cd321ed25531470e25",
+      "bytes": 46184,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.olean.private",
+      "sha256": "921767f225b8f9ebd21f4a2245390853185d9b1fa09242a4f34c042176dafbd7",
+      "bytes": 30288,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.olean.server",
+      "sha256": "c01621cdc447ab65e9ba8d7b367618d2886e0270cc774963a69cac874240b1d3",
+      "bytes": 3656,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Pi.ir",
+      "sha256": "be606d522d0585704835786be1a039021d61f6a058a68ce79b2804d4dae3ec68",
+      "bytes": 1416,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean",
+      "sha256": "16119a1216ba5e6e22078ee5dbac2c9eed5515137269af6cc0bb3404b426742b",
+      "bytes": 87856,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.private",
+      "sha256": "692602dc74d77bbd4b3530178bccc251afd57fcad694d7e02acdfbc3e999b48c",
+      "bytes": 123392,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.server",
+      "sha256": "bbf6569cade1aacd440f4df19bfc8eb8e6ce6cd0d93d2a3ae74aec5bd98c2a5c",
+      "bytes": 10528,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.ir",
+      "sha256": "fdac710010942158373ae3f577045103034b537c1870889b05df02759a7d698f",
+      "bytes": 1376,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.ir",
+      "bytes": 2696,
+      "sha256": "2f3eb09893c3c5d1b960b5b8bcb46307169a1eaf9b4e73f147102aaf61b45a55",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean",
+      "bytes": 68152,
+      "sha256": "fbe7b29d0a2b7a205e2fc64f126d0de6f0addaf15b8985a120f694479eb6a9f0",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean.private",
+      "bytes": 14936,
+      "sha256": "69608fa0304afe0f25548b3b4d8c60b5d991d5d268e5a231a095da021d013349",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean.server",
+      "bytes": 3632,
+      "sha256": "b2f4a3aaf5f341017ea37b3a73b28cbd6c0bb52a01dd2d5ea5f29ffc90920e81",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Abelian.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.ir",
+      "bytes": 119408,
+      "sha256": "7329a1b690c8c5a4c93a9c5e5c94551a665a5b44e96a22d7996d3bcfb70cf43f",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean",
+      "bytes": 390960,
+      "sha256": "fa669965b573193ef634745db92958faca5264c895df2abfa4aaea8f0f11d96d",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean.private",
+      "bytes": 758080,
+      "sha256": "82f1f9937451f20e179f56d01eb75e822c2c0f8d87d583647033d9b7ba548bc8",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean.server",
+      "bytes": 18312,
+      "sha256": "28d908e87f3b396738629f185a1b72bffc264383d9f2a2d564f644ca4cdd4f2c",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/EpiMono.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.olean",
+      "sha256": "7186c2a3c496d018d6ff525b821d992ac21afaa92e34df311c9bd2938a7ae010",
+      "bytes": 312872
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.olean.private",
+      "sha256": "2e26148147a97ed3f90f0fd9a789e7405f7552df3918a531c7b5b4beb5b0c72e",
+      "bytes": 210760
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.olean.server",
+      "sha256": "8f14d9daf173639e91711bd7c0df4d0cadc41023c76662efb909e11b295a508b",
+      "bytes": 16112
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/FilteredColimits.ir",
+      "sha256": "f4cc19aa0ea23be190100b6b6afd7dfee2775fa1632804bc500b37a903796f13",
+      "bytes": 12152
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.olean",
+      "sha256": "3ce0e9e5115a756051a3373e36dd090daad7133d03866321ab26000f94311d7a",
+      "bytes": 49232
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.olean.private",
+      "sha256": "3be707eba219ae18a451262aadc26fc83944babe4976a6aed413d81a858dfbe8",
+      "bytes": 131560
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.olean.server",
+      "sha256": "2fee1d399003e44525f8f2aa693b39440e095ab7267063ab67a565a6bcef33f4",
+      "bytes": 3760
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/ZModuleEquivalence.ir",
+      "sha256": "5e8c0c0e0ec4ca1186f183f2f236d2fc6b925b29a56d37cf47be3082239feb57",
+      "bytes": 1104
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.olean",
+      "sha256": "4101b899cc0afbe823785e881a1d03edaa25fc810dfb88add51191a2d9d7e81b",
+      "bytes": 48176
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.olean.server",
+      "sha256": "140b06f433510deab42fa0546d4046df52784bf937ad7e5e7403903ba722482d",
+      "bytes": 5712
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.olean.private",
+      "sha256": "450098f33f5dae33e676618bcb58ea8338d710fac7fb3ee2bdedaeca936f810e",
+      "bytes": 82488
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/Grp/Zero.ir",
+      "sha256": "cc1c4b4d912250812e383fda56c9ac4838ccd0ba1940e14b6e3cdc371119f81d",
+      "bytes": 1432
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.olean",
+      "sha256": "f402f424e655483cbd1c4220010a389893ed61c872010a30bf10da59b7cfe5f1",
+      "bytes": 52136
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.olean.private",
+      "sha256": "0924cd090e31d138debca0a536bd5ec253a9d508530a91439d9b64437ee5a107",
+      "bytes": 87072
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.olean.server",
+      "sha256": "29adc993b17ebfe5152e9db5c7edcf4c4f35d9778c4e892d1beb71d49464b73c",
+      "bytes": 4016
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/AB.ir",
+      "sha256": "27bd6bc423fefa5b926dddf2db623743cf2253a1543733007efcfa496299d020",
+      "bytes": 1808
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.olean",
+      "sha256": "2d4ac7f7c80eb3c1bc65f2fccada98292bcf938e21d43e8fa295b2ebc625ca31",
+      "bytes": 1385936
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.olean.private",
+      "sha256": "1be820170292113882f0f9007d3134487649399bb5846032b39c7863c548fc2a",
+      "bytes": 2025056
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.olean.server",
+      "sha256": "0533acf71cf8516082a2930c19dfae3c586489255a2bd49724ec31d1d1c18d60",
+      "bytes": 36240
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/ChangeOfRings.ir",
+      "sha256": "29054f8673ac4b6bfd66288af2ab9d324eef5ab769757a59edd879af966e1719",
+      "bytes": 36552
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.olean",
+      "sha256": "b40d00bd8bac93d77b89982b1c1ff6460715321a9168306f2491fc5f0052430f",
+      "bytes": 141432
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.olean.private",
+      "sha256": "fadb48a18d25b69fcdd885263f3ac2a84ae0cca1746d632e052d5cf452248e6f",
+      "bytes": 129048
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.olean.server",
+      "sha256": "933a2dd5fff7b19ee61e6b9c152b36b0a55ebaa4b649727cde7a4fbab762a960",
+      "bytes": 6656
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Localization.ir",
+      "sha256": "91971484d158b1e9fc77875486cb77fda6cdc43c392b8b067bf131bef64f65c0",
+      "bytes": 1808
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.olean",
+      "sha256": "b0a4c8f035a54566dc137e6b9af836e1396350cce51c94620ce23dc15271ec4e",
+      "bytes": 65328
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.olean.private",
+      "sha256": "49aa82a96af88b54ff650e7443993ed8e2b6ffdf6b0525b09378c417e80a01fd",
+      "bytes": 55024
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.olean.server",
+      "sha256": "19f90ac028143582b97126177a7667b4f1575c21f050a643b9762fbf0680a015",
+      "bytes": 4464
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Presheaf/EpiMono.ir",
+      "sha256": "884ca3332cd2f5630956017899ac5aaf988e25564b8d885f70069cf91019378a",
+      "bytes": 1296
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.olean",
+      "sha256": "1c9551f64f42c087e45332409a7938b4ee43b3a2831f8c13232a4a2039fc3ec2",
+      "bytes": 300352
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.olean.private",
+      "sha256": "5a1c4913460790174abd7e09e192660fb3acf68bc9c10d91df4c679f6c348102",
+      "bytes": 83736
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.olean.server",
+      "sha256": "da8b77a1ac7edb8811e225605a19fe6a00a608d50395377c256b72f514c41c9f",
+      "bytes": 8512
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/PullbackContinuous.ir",
+      "sha256": "ccc9f9d3065ed6e6d1761f28ee385e74f38f3cb8f351e883131e5498bda8369f",
+      "bytes": 1496
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean",
+      "bytes": 1263848,
+      "sha256": "945719f7080da4909813a93e55d55b5833ec896d6f0554d5502af1b98879c184",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean.private",
+      "bytes": 564672,
+      "sha256": "38cfed9dc7bad7c47e5ab9b364be72481e5818238f462a74cc71fbfb0dc8d710",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean.server",
+      "bytes": 18864,
+      "sha256": "3e954738799631a55c87cce29e3ca8a56bebd97303d5ec87be1bed18049bd18f",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.ir",
+      "bytes": 14184,
+      "sha256": "175be4913585b2a958412d402ed4a485cfb74683c323532a7f742a4807790448",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Category/ModuleCat/Sheaf/Quasicoherent.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.olean",
+      "sha256": "334bb43a2346a5aad58623c6edb5c1a53a882e9cf62efca15383066d47b96c95",
+      "bytes": 68672
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.olean.private",
+      "sha256": "1c63e5b5f74d543fd156c7a501387ea3f944ba15fdc934a15ef5525c712114b1",
+      "bytes": 270648
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.olean.server",
+      "sha256": "79e23cfc0d121cf5f0138a855f99ec829bb68e3e9a3ae3b4fc0cff9202dbabae",
+      "bytes": 5088
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.ir",
+      "sha256": "a7dcb48e78c7dcba558adbb64ed958bf2b7e79b426c6771b62138debb415c040",
+      "bytes": 1184
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.olean",
+      "sha256": "7175d87f435f3b7c17f5ef6081bd55594423847ba159416f6e115e04c740d81f",
+      "bytes": 184096,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.olean.private",
+      "sha256": "a7fb98606b2c5e98b53f57a6dc171713f595d1a32531f795208fb20b5484d9d8",
+      "bytes": 517320,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.olean.server",
+      "sha256": "f7d5b0503fc86248517748aa0c226b52f615512052fc7715ada27c55c3495544",
+      "bytes": 10104,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.ir",
+      "sha256": "1b9b1e89f28641ea5c7c611dd539bffc52af9345ba67258ea46011c12c70d5e2",
+      "bytes": 1448,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.olean",
+      "sha256": "cf2f8aa9a1c4931d3683f10d730d4de7dff29bbb0c5a2344385d0775589be10e",
+      "bytes": 208232,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.olean.private",
+      "sha256": "bbaee418e4f6c3e5c7d4cb740c95b5523d4deac34eaac4deb2fe3d38b6d3c2e7",
+      "bytes": 250600,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.olean.server",
+      "sha256": "8232e8191064d31ca24fbb8800dc9c9f4a4386cbb2af1e90523bfe70b56a1c5f",
+      "bytes": 6080,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.ir",
+      "sha256": "58b8c8c1aa97e75a8afc49bec678f4fb4cb60ba738942b44cd732cd4f0054ce9",
+      "bytes": 1288,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.olean",
+      "sha256": "6d56cd9ca00d10df80624e916bae24154ae5bd7d199b3228b5e44e422489366f",
+      "bytes": 138696
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.olean.private",
+      "sha256": "1d5d3fef5245273b382d5ea39814ecee584a030206c298cf3296590aca293773",
+      "bytes": 261936
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.olean.server",
+      "sha256": "d1f73b6352661a8314436aba1367b40e173b620c0f082ae75c1661091c4edae7",
+      "bytes": 7008
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/DerivedCategory/TStructure.ir",
+      "sha256": "6be7cb7d281ce3c687753467e76ee49e94c30b9c9a9941cdea88ad336d7a29a1",
+      "bytes": 3128
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.olean",
+      "sha256": "66f9ecdc1744ebcd03c9f77e6134e6bea2d8f8f63abc93d6ca6218094d676461",
+      "bytes": 312048,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.olean.private",
+      "sha256": "861a380a8ab2da423ff26c49f75a34b8a9084535098d96e67adc4bd4de281ae7",
+      "bytes": 408176,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.olean.server",
+      "sha256": "5454db2815af564c965f817c6849831e1b6e67b2c3dab38ef7ca644dc2720a80",
+      "bytes": 17160,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ExactSequence.ir",
+      "sha256": "e8cfaffc01741f374b902917ff74c5f20ba59efd541af6791a7fad3307ead9a2",
+      "bytes": 34816,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.olean",
+      "sha256": "637676f6c758a99dcfcff7761dd9517a21d4f9e11696dfe45debe04fbfbbc6cc",
+      "bytes": 1220280
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.olean.private",
+      "sha256": "1704c5343681b7190d910f3088215daf653c8c610db13f327367cdc5863ddaad",
+      "bytes": 729760
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.olean.server",
+      "sha256": "8fcf63e832b3512ece0f3c9372f3dbe8d3cb6eae4cccb0457aff1838abb75753",
+      "bytes": 50512
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/HomologicalComplex.ir",
+      "sha256": "957759f14888f040b8c288c54e6a3849c7713b868902be853914722baf97f271",
+      "bytes": 65288
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.olean",
+      "sha256": "1ed9ac1e98b1c7b47a8dd3341efab8fd799b930b1c6fbab5687609078814f227",
+      "bytes": 161584,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.olean.private",
+      "sha256": "7656e071cd28793660fe397708c15dc2f718baa709b2a121f3c131f62a62e8b8",
+      "bytes": 192848,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.olean.server",
+      "sha256": "06f0f87f5c1cbb41be2b108d484e1a411e82b3adad8ac7d7f4056dbafddb234d",
+      "bytes": 6168,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.ir",
+      "sha256": "4ed82937632a9d54b9a56b83ae0bb959c5d48264f003d5fe81dd3e7bca7157be",
+      "bytes": 1672,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.olean",
+      "sha256": "4d0b4c820311db2764f773e4f750f2f426230b791e5e1aef283aa414267fa972",
+      "bytes": 70176
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.olean.private",
+      "sha256": "b4687a048674b49e79c17af2d586bcfd020cb885dd0336aefd5820adc0c43357",
+      "bytes": 251248
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.olean.server",
+      "sha256": "33163658bf5983ca8e89e45a8ed391fd8e61f8ae65b76400d0bffd0adba00bb8",
+      "bytes": 8656
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.ir",
+      "sha256": "298b15d7eaaaa5560c5b666f8cfb4eb9590420dd349361246338d42dbcb2553a",
+      "bytes": 1744
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean",
+      "sha256": "3fb6131e76cbd2d3ebabddcb713375738b88eb82541134c5300025147d7b5aa7",
+      "bytes": 371208
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean.private",
+      "sha256": "26be018f86333ac18e24ac9c4920bc346fd2579970a409848c9a1d35903d818b",
+      "bytes": 267344
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean.server",
+      "sha256": "806d0c0b385ac53efe0114c95c2240473c388f54e8c3b7a5a611573a7eedac98",
+      "bytes": 15120
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.ir",
+      "sha256": "eedbf317044566f227ea10dcf796ff8a1ec17e0d4d14ce5ee2e0de0fa2f6cfac",
+      "bytes": 16208
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.olean",
+      "sha256": "b680befc6f7f7e1e57da4a3d6c84d6ad4bcc6f692789c65787d3cb0330288f96",
+      "bytes": 111736
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.olean.private",
+      "sha256": "62f98e87c2403ff0deda7fadb17fcda6af266965494352786897d34f36559745",
+      "bytes": 113856
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.olean.server",
+      "sha256": "d29732c44960389b0097738a35ce41d6bfc02d0b7425243f4c8bace7f17c9662",
+      "bytes": 8944
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Homology/ShortComplex/ShortExact.ir",
+      "sha256": "8a101fd30fcb12ff5c54813b7e22e467232dd39e47f281efa57fb8827009402e",
+      "bytes": 1448
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean",
+      "sha256": "95d273e78c89e6d0a5cfda9cf1b3def2676de2845f3714b89b857d4159b0e90b",
+      "bytes": 477792
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean.private",
+      "sha256": "03f53c6a1757a626c6f8f72ae47a952ddc300285f607358eef2d990a45de7c5d",
+      "bytes": 2809800
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.olean.server",
+      "sha256": "e844d6de1389e3e287e0008ea99736014e777a92cd5d85d9420fe037a22bc2a4",
+      "bytes": 16032
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/FinitePresentation.ir",
+      "sha256": "4256ef4c69c1daaf6726df7e5952c922c2b4c182cb8c3d6e120696f07c11ba53",
+      "bytes": 2112
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.olean",
+      "sha256": "5b6928c34a6506a41dfc86f4259357799679e5515080ad19ff948de9443479aa",
+      "bytes": 45136
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.olean.private",
+      "sha256": "75541279c135b21af6da5ffaa8d0caf107076c57b449982c64fe9d3d9694fe23",
+      "bytes": 2512
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.olean.server",
+      "sha256": "f5c0c88bad6981540ff17479725a06c44e48a6ad3a6dabde7926c4476fcfdc31",
+      "bytes": 3400
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LocalizedModule/Away.ir",
+      "sha256": "32ebbb9cc3005867c34a9da5678f1b425bd9ea7f84d182995d7dc7b7ffa13410",
+      "bytes": 1096
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.olean",
+      "sha256": "347710d783fa8d7cc1cedbba9f36bafb8f62a55686afddff7b2e040a8dc47631",
+      "bytes": 353808
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.olean.private",
+      "sha256": "504c264b00ea8911f2de9f0301f447a424bebd3f881c7568edb58912d15499c3",
+      "bytes": 780120
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.olean.server",
+      "sha256": "39f3f9691f644f86712738f068841d9bff6f5a3d48dea1214c837437be4eca21",
+      "bytes": 33192
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Laurent.ir",
+      "sha256": "0f3d5bfa0f18885754f034f3cfbf9e465ece6c3f90ae594d5953ad8f8193f1d7",
+      "bytes": 25440
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.olean",
+      "sha256": "3fa8e491b9fb987e7df13851c56e2570439a5cc601f6b534ef4a053db9c4e8e8",
+      "bytes": 112032
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.olean.private",
+      "sha256": "4f185fea155fb991d3b2d7a3eb4ecdd8d6881f9576cb1cad86a3df3040783f71",
+      "bytes": 142368
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.olean.server",
+      "sha256": "77bec0b08bb7e6602bf2961c67785e0352451127233fb6b76b7cc70c9daa86b2",
+      "bytes": 14544
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Regular/SMul.ir",
+      "sha256": "fb02da4f5dce01556e84cb6b6e74aae66e2e90b99b6df42507f2e16fadb1d518",
+      "bytes": 1584
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.olean",
+      "sha256": "c79c599deee0c3e934fdf4b78e6ea1e4f3816411dace78903c8973cdacd57ea2",
+      "bytes": 198200
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.olean.private",
+      "sha256": "3a7c60ec168d3a9d370c97ec27fdd8729d6999d2e2f3d0467b14e359e32a9004",
+      "bytes": 62176
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.olean.server",
+      "sha256": "8146bb77ade79905980594b51cdb79e73c4b37e39bebb56ef23c069f2b66e8b8",
+      "bytes": 8912
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Ring/ULift.ir",
+      "sha256": "58314b0678f6e30b575367b5d9a55391218ab5b73a67b834aa4ff3c549ec6bd1",
+      "bytes": 30224
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.olean",
+      "sha256": "d3ed9f7d99aee22a7530fd15e0ca5479e42019ed4492e0f51d77cafd74d14a30",
+      "bytes": 119608
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.olean.private",
+      "sha256": "c1757b9c43fd2e6640db438371dd43ef88682b958873c3f4fea33399e5b5de6e",
+      "bytes": 62400
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.olean.server",
+      "sha256": "d6940fca79a9e51e635c82cb2556ffd6431696bbad301a748e118d38b203a355",
+      "bytes": 9808
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Fiber.ir",
+      "sha256": "d10e59b52a53a9ce4f59d66da6a0ed7aa7b42307a8e43ee59566c105433dcd07",
+      "bytes": 1608
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.olean",
+      "sha256": "7786349ce11d67badab6b236a242d416f95a0847c0438251f323d44bcef1135b",
+      "bytes": 704992
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.olean.private",
+      "sha256": "544ec2e0d16eaac309ac3fcf689cbb07778dfe989046b5d7f9ba20e0dd267fc5",
+      "bytes": 1041160
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.olean.server",
+      "sha256": "e0218965194aeaebcf68195ed873e185ee3c2bb23f1b3aa337200a3a11f41fd8",
+      "bytes": 29488
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Sheaf.ir",
+      "sha256": "318456f0e8f7fc044b52bfe1eab451faececf3583efe4bca3fde5114c89e9a9f",
+      "bytes": 97000
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.olean",
+      "sha256": "05fad19f1efb1a2aab5450139e8ae0b7731d31f4cf3c79ba59384628493aedff",
+      "bytes": 606400
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.olean.private",
+      "sha256": "50ad7dc385484605182c57013bf9d432d141fddc7964621669c41656076d0132",
+      "bytes": 943960
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.olean.server",
+      "sha256": "5c96187511f7a2f00293bedeeea079cf9a5939f9f5de7176e1f82967cfa195d8",
+      "bytes": 17504
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Modules/Tilde.ir",
+      "sha256": "071a0fd4d0aea3a5ad6e7859a0555bd5a5feb488cd99613b68076923c3126154",
+      "bytes": 12936
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean",
+      "sha256": "0a7076851f300a4d0cc9b3288c38b295cb42fa85924b89c95faeb55346c86077",
+      "bytes": 286136
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean.private",
+      "sha256": "d06039d70889a08e2772cbf920769a802d0f04fe6008e32499f5e856dc6942c3",
+      "bytes": 757928
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean.server",
+      "sha256": "6d68216e115d3edca7e9bf2d2c5d6db4039438a97a4c2d6a4803d5d70d573a9e",
+      "bytes": 18488
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.ir",
+      "sha256": "755e9caf400a6c6cadedb1d7b072b09e441a6f179ab16c1d5729a8a58ab0bf49",
+      "bytes": 1736
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean",
+      "sha256": "0cfdb47eb7b17ac3a5a9ffd34f9d22c0917b00c5feaa503df8e28fbc7e364c19",
+      "bytes": 271672
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean.private",
+      "sha256": "02778653882834464cd6fef0dad9ba91998107b067867ed1e100ed6e4e141d63",
+      "bytes": 3811512
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.olean.server",
+      "sha256": "ddb0c3a88adaf07a6c02c45e87d8c0321c20c19eec098a10e2ef483107512880",
+      "bytes": 13488
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Flat.ir",
+      "sha256": "82a618a311aa44fbadd227a9fa4b3a071d08c89b60232c50ab2c79ce51f2b0d0",
+      "bytes": 8584
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.olean",
+      "sha256": "c3ae0b37247ed2a639a02b4bd48cbfb885ec28c88beaa48fa7424df7efda728b",
+      "bytes": 246272
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.olean.private",
+      "sha256": "4faf5ee34b4f0c57e07fdbb765fc1246635aebcb77305bf7a67abcf7539befdd",
+      "bytes": 1074104
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.olean.server",
+      "sha256": "d1b0c2ccca9641f210cdab2b7a75f2b88648d832665979cd21bc785b2b7523d0",
+      "bytes": 15256
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.ir",
+      "sha256": "8a4f45590354c3e6eab210154567ec679bde3ff64d78b1920d4585877e3608f7",
+      "bytes": 9592
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.olean",
+      "sha256": "c75f4c14fde829772796c41b9a0f7e881f746c1e05359a917dceb8c8c94687bf",
+      "bytes": 168080
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.olean.private",
+      "sha256": "7c79c951ddd32fef02393918166080ee1d22e2f7e0345d53549a57a079a7df60",
+      "bytes": 555768
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.olean.server",
+      "sha256": "1d943663b215e9fb52fabd8bc7e976bdae7446f4ecbf8fbac4e843db5450259f",
+      "bytes": 15480
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Morphisms/Separated.ir",
+      "sha256": "6f7090cc4ab10764b817904123a5e9891a9887b06540b3cf2847e934b2f99b87",
+      "bytes": 9640
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean",
+      "sha256": "656625db2f9608250ec5d7e896aeb10df779aef09f2bf7f16c3b341d5bf370b0",
+      "bytes": 128928,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean.private",
+      "sha256": "fc23aeaba638a42aaaf57e18b307039f1473341c8f9d90f5f8cace2630c32a5b",
+      "bytes": 340760,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.olean.server",
+      "sha256": "8256b962d3718fb8b8ab4e89134eb949fb450b84f74b0f349450c0044ce59733",
+      "bytes": 13472,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Noetherian.ir",
+      "sha256": "059456c1442a542a39e527e1170c9860820a5a6447424371ffca83a2bb9cd3b9",
+      "bytes": 9392,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.olean",
+      "sha256": "688c371edaae32405bb6329d33688d3b828388ba3898ea7595ec49ee8ad917e3",
+      "bytes": 520528
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.olean.private",
+      "sha256": "9fb93dcbdd3a54b7ff9e5b1aa16dc45a1bce06e61f1bce1ff1cc3246a2454ca2",
+      "bytes": 1490352
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.olean.server",
+      "sha256": "84984a3a9f0438a9b2969e6260c8d4ad505690c5b7e556e467f6287519e8e38d",
+      "bytes": 20000
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.ir",
+      "sha256": "8f3f6e3f939a7ea7f89af9f665e6b33039446331fcd4509396a5e2dcaded11c0",
+      "bytes": 6168
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.olean",
+      "sha256": "afffecf4fbd2a2b5cb0693ab190263d6bdef9c9566c6302a5dcc9a87df8162d2",
+      "bytes": 171632
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.olean.private",
+      "sha256": "b7b1eec84854edc0af429e006057a70bf88a61cc3d3121e8d6894b557166d8c1",
+      "bytes": 3572856
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.olean.server",
+      "sha256": "dc0e573cdf221ea720492433f04365f6a335cc1d0ac589384102f68c4d05dff6",
+      "bytes": 5888
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.ir",
+      "sha256": "b1dfb7e5f91186f91ac1efdc39dc9b3ae8f12bf21ca7043a887a9baf83782a13",
+      "bytes": 1568
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.olean",
+      "sha256": "f68c24cef3a49e923fa96e9c630ac0c7265ec2181274a3802ee9892f7990527f",
+      "bytes": 684584
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.olean.private",
+      "sha256": "c752483792e19f34e867137a15322e15f0548969a2cdf8f649935862bf8276a7",
+      "bytes": 2258080
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.olean.server",
+      "sha256": "490504f5e83cf3389f6f6af59662c9f6efeadd8e57ec24952fe0a46f0c053c40",
+      "bytes": 27304
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.ir",
+      "sha256": "d0fbe8c03d84a88cd3e6e7409c24dc8a36dd8787a027f4ceabb131fa2e1d18d3",
+      "bytes": 168952
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean",
+      "bytes": 717168,
+      "sha256": "5318c8c6fc8aedd89f6896bf895ce043b7791f1153381d28c0303fb189068f77",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean.private",
+      "bytes": 1217024,
+      "sha256": "31829931cd93aa3fed4dc65856d02eb5f404007825fe492fe5c3a762e54594c5",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean.server",
+      "bytes": 44016,
+      "sha256": "35cd078fa98cc36f942d3ee9029a297238e96ff47edfa879a6839827dc5549e2",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.ir",
+      "bytes": 41088,
+      "sha256": "566896853afac571a3d08579beb811a42fd94847bd2b97e66329f0cad45cda94",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/AlgebraicGeometry/Restrict.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.olean",
+      "sha256": "f0c18e1dc99a1a27036409a6f4e4dbc60c7f22a227c9cc7d247b0290581d8403",
+      "bytes": 220328
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.olean.private",
+      "sha256": "da19e6185c9cbfd180f59013c33c54c696363c61bbef5b7575527e190920fd20",
+      "bytes": 397568
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.olean.server",
+      "sha256": "49799c918e6f1d5f3d8682e4943b9ef53cb09db1a4015362c88f9448e629486f",
+      "bytes": 10360
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/Exact.ir",
+      "sha256": "d6a5b5446090dc70275547d87a822659945790a84a6a25f7d6a20f1a16a870d8",
+      "bytes": 2232
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.olean",
+      "sha256": "7e8012c5e6223401de5d1435eecc703f07b79f2afd5c506fd032e1dbfe7a58b7",
+      "bytes": 67688
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.olean.private",
+      "sha256": "a4ef862e719d4ac22ef4bae1bdaa31f31608746af94c21b6bb7c37ce97e4bcd0",
+      "bytes": 34712
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.olean.server",
+      "sha256": "86df4cdbec357922c26a67e1d8a8a64b0a24ec6259688329cc65142bc7861ab1",
+      "bytes": 4248
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckAxioms/Sheaf.ir",
+      "sha256": "25305dc366e8f8ffbf3b812e93fe2c1d5ed83fffd6b3fece05aeb12fcb2b8bb5",
+      "bytes": 1744
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.olean",
+      "sha256": "81d02d9bdda6a933a6d357f01fe4007d8fe5d2bb8edbe6d7b66191195dbeccac",
+      "bytes": 42120
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.olean.private",
+      "sha256": "e49e082bf575b842fed2b30f69072dad0cf6dd08d6e89302a3424c70e956ef3d",
+      "bytes": 1224
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.olean.server",
+      "sha256": "e9bee8cda76b32df2d1c2fbde90bd88edc4975d5a2649d37c248c9271872e830",
+      "bytes": 3520
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Abelian/GrothendieckCategory/HasExt.ir",
+      "sha256": "c85e0768f457df285b8c78da3a82a3b16312fed2e7c774d4c5af552f795c5d67",
+      "bytes": 1496
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.olean",
+      "sha256": "abd980e50477a1dbc06f2e2c7c2b1977f9f650915f8b0532c8706ad38808dabf",
+      "bytes": 246024,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.olean.private",
+      "sha256": "1fd5da5d0510acc8a856383aa4650c99a2e4d036198f98fd732f9d5f7c5e93a1",
+      "bytes": 136736,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.olean.server",
+      "sha256": "94e6036312adf0d91ca24e9f484e8c548727a84cddd8db3282bc2f81769a2538",
+      "bytes": 7592,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Additive.ir",
+      "sha256": "49027bac6f9b8de9b0e4b4df9b34b31709225bb0f31f24d85755f9dcb5d50690",
+      "bytes": 11792,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.olean",
+      "sha256": "fa7dea64a353643d320a0fa9e9c7f2de506be9ea0ab2d50bbb5055cc104305a1",
+      "bytes": 249136
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.olean.private",
+      "sha256": "0f81654be12d68ab4f7299d0238c08b126479818d084b6f9f69028e4f7459daa",
+      "bytes": 235680
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.olean.server",
+      "sha256": "77a69e8ca88d5ac561c072f99c83585442e979edf5344b67d98668dcee6e9fa5",
+      "bytes": 4216
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Adjunction/Whiskering.ir",
+      "sha256": "6c63b1119dfa69d44ff0da49553158456692827a58dc16d7d8ddfcc403108935",
+      "bytes": 23360
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean",
+      "sha256": "922200fcc10002e9e6956b0947e250d3a1c73edab122e025929e474f3be7a91f",
+      "bytes": 340912
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.private",
+      "sha256": "b12d2cfae31838f8f3e5ff6b3b33134dce120b68b56887cfa187444f55c12ef4",
+      "bytes": 229696
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean.server",
+      "sha256": "a0359530d088854def06cb44304efcc2f7614b05e59df592b946a8d20713fb9b",
+      "bytes": 15264
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.ir",
+      "sha256": "c1558177c060e7d9f3015213ffc7ee9952ad416124790ed1958fce2e478d73e8",
+      "bytes": 22920
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.olean",
+      "sha256": "5276961e6c6843cc8b5c292125e5223fe9c7b564f4f29ef9680a89b5c5782aee",
+      "bytes": 164144
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.olean.private",
+      "sha256": "6e7dd902cfed79f4ca8e9bcfb48d544cc469e7033d1f14870e0660eb07f255c5",
+      "bytes": 66224
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.olean.server",
+      "sha256": "7ff77fd4753c0ccd9e54a9575d28b28f76a8de058142c8e22a7de640653d01d1",
+      "bytes": 9896
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.ir",
+      "sha256": "2550964ef13d1a8a89f8b5a1f79e31ce345f3087dda1077ddc48829af7f8d65c",
+      "bytes": 14192
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.olean",
+      "sha256": "149c25a583e30ba665b830d6ea9339bfdadb8c42689e41b3ee783a0ae2f5ff0c",
+      "bytes": 147192,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.olean.private",
+      "sha256": "dc0e225e24477f2895ae7c890b5e551d2453dba05495a442993d46213434c3da",
+      "bytes": 222264,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.olean.server",
+      "sha256": "1e0044a8ed035f6622368e2e444296e681532f1aeab3a9c011f21007d304085b",
+      "bytes": 6080,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Localization/Adjunction.ir",
+      "sha256": "357561de72dd4f9e78f2fd704941b8d92a91e8b819746125709bd25ce352d454",
+      "bytes": 1456,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.olean",
+      "sha256": "15b8cbf5a5ad9b19c7edcee56def8a1c16b4e29045f7026a8d72cd444a3030fe",
+      "bytes": 759728
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.olean.private",
+      "sha256": "c1efe0a119da7913398617766a82f87122d4f4063be2d1a672946c36b99ee34f",
+      "bytes": 1773136
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.olean.server",
+      "sha256": "eb2ab6158c671c02c95545615eb763b7f4c729b982ef2b918edb98dac0c3c48d",
+      "bytes": 39320
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Biproducts.ir",
+      "sha256": "fa5c0725e3c99f98fb060040b765fce993308854a9b0dd29c7c8818a3bcb956b",
+      "bytes": 30008
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.ir",
+      "bytes": 1112,
+      "sha256": "0fa4716e74dde4c37ac17e2b429d31ffe01f5f9e39ae47482e5f3fc02447ffcc",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean",
+      "bytes": 59920,
+      "sha256": "c1770eb06ab840c3334e5b1a2270b1fe9c5a330c525fde841582bb7f1dd545f7",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean.private",
+      "bytes": 43520,
+      "sha256": "71d11f7b0aa38b039a94b7778222123f6d2b0f00c3f4d21804170c5ce947c282",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean.server",
+      "bytes": 5104,
+      "sha256": "79118f0eeb6f3508171479aeef05947610bfbc7bbcaad02df6ddc6c90f38902f",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Preadditive/Injective/Preserves.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.olean",
+      "sha256": "c7827a9e39db9c32402d7d2de2972c4046d61886d018dcd77ff83ec62478bd83",
+      "bytes": 70376
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.olean.private",
+      "sha256": "b63b15b1a548339b0d8a4c82698bdfc48c961b87ac2548342f2b9e2c76d96f67",
+      "bytes": 12096
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.olean.server",
+      "sha256": "fd10a1abd45daadc6047a2a8eea6cd2adf744e5784510ac0cca10151e5281c50",
+      "bytes": 3192
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Abelian.ir",
+      "sha256": "ba893834a088d83e64bfc561e0f9f17e845bdd8eabab2a544971265b088f0f31",
+      "bytes": 3384
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.olean",
+      "sha256": "fa15c8f886f604d514c0e781bc916e76f7efc2203640977b6e597a48352504e8",
+      "bytes": 117584
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.olean.private",
+      "sha256": "f1a181c87880b92d5c9ccbb1e5bfc445834d67b7bc40f56bb0817dbd762ea6ee",
+      "bytes": 103968
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.olean.server",
+      "sha256": "f4327324e9853173e9bdfd2dfcfa368a2753047abd80a2b6496e13fbbfefe70a",
+      "bytes": 5632
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/EpiMono.ir",
+      "sha256": "f63e1b9062beccfcacfe419077f3888616877fd9cb7de73f57e352ba0713c849",
+      "bytes": 1240
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean",
+      "bytes": 324072,
+      "sha256": "1ddb8ffae95dd72269ed0f754ae1052e10d792c3db523e979d8208255c091a24",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean.private",
+      "bytes": 773936,
+      "sha256": "bb54fa6ca0612d88dae0790ca2a202ce51bf1154027ba4f6dd2f577d0256c10e",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean.server",
+      "bytes": 14520,
+      "sha256": "5af004ad677cae4b124770548bb643688bbf864101b432c98c6658225e6a4a92",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.ir",
+      "bytes": 16440,
+      "sha256": "1ae46c53407b4dfbc7484b95e381b036799e53e79a84c3c6af73b4c91ba36929",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/Over.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.olean",
+      "sha256": "3cc0cc9bdacc5cd94d1586b41a4ad244b5afdfb594aba69b0118f705aaef33fd",
+      "bytes": 64536
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.olean.private",
+      "sha256": "42e08173e50dd9ec29a3e188592c0a0f28f8736b3e2849c30fcf12d9613570b7",
+      "bytes": 3152
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.olean.server",
+      "sha256": "cad29a7141eb16b5d64fc0eb827a46bd4f2851efc5a9df1f7c5845c71821f8ce",
+      "bytes": 5304
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.ir",
+      "sha256": "8e25110097886f14278701429c1b9db5d5f5c846c1459c656e9a5eb0bb840d47",
+      "bytes": 1872
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.olean",
+      "sha256": "3d40fc9032ec2158dcc2d2b13874776d2bfecdaa5dd77410218c3514800e48e2",
+      "bytes": 215880
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.olean.private",
+      "sha256": "160d4fbefae70d747005f68d44d2122f6910a197b3a8fb0b41ea32cf69b6b8a3",
+      "bytes": 303584
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.olean.server",
+      "sha256": "1d7b6baab0313ad3d01b0d90d12fccab7442ba89a6fa7c262b077545c0205db9",
+      "bytes": 7200
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.ir",
+      "sha256": "7531ee4709a0031f65f3e618af631dbff4a0df0deac549b6154ea520a7d21759",
+      "bytes": 1904
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean",
+      "sha256": "5f80be6bc126b68e9a929ea0d9af4ef3b5ad7fe9d91c0de61fd75dd03ee0022f",
+      "bytes": 291528,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean.private",
+      "sha256": "e772f7972b9154d52451cf5b10b4d6b9cb15a49df82c51a2993b30b74a4a032f",
+      "bytes": 2720520,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.olean.server",
+      "sha256": "11559cfdfbd69c9e550c003dc4d49a2b8ba08ea7ac3ddfb2ec9d3032370ab6d6",
+      "bytes": 47152,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Card.ir",
+      "sha256": "7463a1d392fb48b5ba7682e0cb1d50fbc9214413d238afc8531e9d5a4b5e02ce",
+      "bytes": 23408,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.olean",
+      "sha256": "f7c188efe700d1e902752cfd384c31d9daca42b3c89dc6e5c8de06e57ba3f706",
+      "bytes": 195888,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.olean.private",
+      "sha256": "0cae29017d0899cc2d5e9eaf4a8d15ece9d80071b40579c046e5dbd3cf2e969e",
+      "bytes": 615208,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.olean.server",
+      "sha256": "b814b167d70568ae8bb353b960b5d5436cc0e8c24d7c2fc26cec04144991c00c",
+      "bytes": 15992,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finset/Powerset.ir",
+      "sha256": "343f8d4bac04460aaeade6c3c37be10daea1061a84afcaf237c833744956a89e",
+      "bytes": 14088,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.olean",
+      "sha256": "ab040fb85db6989f7598ad36bec002a8580ab47e4e32caa81edc5abe48572a6b",
+      "bytes": 171336,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.olean.private",
+      "sha256": "0e1059c9b20c81fdddb2209cb91b71f9d7daa8693a65edcf0f8798bbd24b68e3",
+      "bytes": 253136,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.olean.server",
+      "sha256": "c71bd9f4b9cb9ae3b7be80c4eef5cc1547eb247e6c5df6206e650c7992bbbce4",
+      "bytes": 14544,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Finsupp/Multiset.ir",
+      "sha256": "9633262adaf9026f468c398da1f1bf30e0bfe1f21fe7240fdcd209f7c9d2f457",
+      "bytes": 14608,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.olean",
+      "sha256": "9b885d543be771cf8fff91aa052a73a37c1b471be38ecb8b3d9a11843aa9e3c4",
+      "bytes": 153808
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.olean.private",
+      "sha256": "5a480959e9c178d5d2bcdcdd0e7ab2a46523b86279f03836874452f78812c2ab",
+      "bytes": 76976
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.olean.server",
+      "sha256": "5244df062f921535201dc6c1e2a86d9537d86aa651c6b9fe0dbde67de8c8ee8e",
+      "bytes": 10776
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Order.ir",
+      "sha256": "47be3aff83c2ea314e7171324aae7f56f3f647ae30f234a12c521fdd14dd36d3",
+      "bytes": 7984
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.olean",
+      "sha256": "e955e8afc64d7d269f42b0b03bbf9376be3bdaf849f8eee302fd25f3bbbedafd",
+      "bytes": 75128,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.olean.private",
+      "sha256": "d1ea3a18b5b0a1e293dbfa1cd0a4325dfd347350d5ae523dcfaaee838bc4c021",
+      "bytes": 67472,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.olean.server",
+      "sha256": "933b1e0ee65bf5a7cfdd2da6a5fdaca2b70827c0f457253a6e0a2b83b58524f2",
+      "bytes": 6200,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Prod.ir",
+      "sha256": "d95751daf097482c9b5c0fe3546b0c80f46d1eec7cd4b1f6239ff368b79b1c1c",
+      "bytes": 2320,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.olean",
+      "sha256": "00664ed8445ebbf5d3316ea114c817efc1ad823ccde0a9f604c93321c1b3ca15",
+      "bytes": 55488,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.olean.private",
+      "sha256": "28a772f782026d6c43f0b31eaa2490346afb1bb2c2476b9a5c518d84f9d02a92",
+      "bytes": 7872,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.olean.server",
+      "sha256": "6553b9135f68a90691d35c5e45b633c15ca311497f5507123d626c2a3547df3a",
+      "bytes": 3104,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Data/Fintype/Vector.ir",
+      "sha256": "4b8a69adb55e43b9dc3d8bff6e39953a4776111074395de855f8e282c99d87fa",
+      "bytes": 7184,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.olean",
+      "sha256": "4ce537a36c156f927238f0b75a9112f6cda8b4f59b5ad823f98523fc4d9daab4",
+      "bytes": 855064
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.olean.private",
+      "sha256": "3e3bbc765cd3130c2b46fe07b74082bbfb7d88ebfdf92d3cf91a15d2b077ea62",
+      "bytes": 764704
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.olean.server",
+      "sha256": "59f0398f5e58bd289cad5bec7919d8995ac2f415ae0fd2118c3d8960a94cbf6c",
+      "bytes": 31216
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/QuotientGroup/Basic.ir",
+      "sha256": "081d04ab00a8d695a551eee597c6c29cddb3f0d8874d0761baf5f0f05d7f661a",
+      "bytes": 52152
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.olean",
+      "sha256": "742a4adfbf17d6812ee0f7e8cfea6fa547c97ec3d0ca2a07a4635f84aaa06059",
+      "bytes": 665016
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.olean.private",
+      "sha256": "7c08909650e01a1a158ef4c0eca6479c46fedd1cdece3802402a63c227932bc4",
+      "bytes": 357616
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.olean.server",
+      "sha256": "bb9945fc3f7b0d40b786e4eadf571c9b1ec193f35cdc60ddd714b35289b79df1",
+      "bytes": 18648
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Finsupp/Defs.ir",
+      "sha256": "2486a37ab26877bae46a8bb933387bf9fe6e3951717ca69d941fa970abcd28a3",
+      "bytes": 9760
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean",
+      "bytes": 1179576,
+      "sha256": "febbebacbb7ef25d42b753b5e47502c268b1ce94b0dc4202234009108202077a"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean.private",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean.private",
+      "bytes": 1010608,
+      "sha256": "58121c7164bbe3567810e9cdcf0e30fbf477969a0f994e924beeb8299b550bfa"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean.server",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.olean.server",
+      "bytes": 33000,
+      "sha256": "7e07204736d643f880afbf2eb39bed0616d035b25f854dffd003b4da781832fe"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.ir",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Pi.ir",
+      "bytes": 44072,
+      "sha256": "4cb960d0dbf94fc0a08f515c2c6a5456e8aa5fe6ba5ac9f430b1857a9c8956d0"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean",
+      "sha256": "275a677a7ff79e7a3f2bb643a9963831506a5ca72e9c2b53fe93574c7d768fd9",
+      "bytes": 1428352
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.private",
+      "sha256": "caa81a29e33cf6bfbd065bc9182249f6767017097e29ac97c6e4e3330baec8f8",
+      "bytes": 1436304
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.server",
+      "sha256": "58c95da6e40f7ec9da1b28c192dd019bd4b898fac60ff24386139aef01f14a9d",
+      "bytes": 44168
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.ir",
+      "sha256": "f5e0e75ac0b63c1bdb26a2051e0ba99066eebaedaa4a63212aa05cc356bd9d4e",
+      "bytes": 50400
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.olean",
+      "sha256": "2f5304000ca9b902c772937be81441cb34a9ab802654699bf18b2c1d4e3b7ee4",
+      "bytes": 335888
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.olean.private",
+      "sha256": "d8ec9bbffd9bdc55dbb4a7ed823bcc193bd90170f13a2c1a1ed3053360829837",
+      "bytes": 138944
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.olean.server",
+      "sha256": "0bc8a8f5e5557f4496a4e24d95200be9cbfed75ec592eb1dc90b2076003648d9",
+      "bytes": 14936
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Quotient/Defs.ir",
+      "sha256": "4302232d76de3c0215fd5040b3645d9d5c87ca823a7d171ddb21421dc9db4af0",
+      "bytes": 18648
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.olean",
+      "sha256": "3a824d333a4182e312b07b27c7a49d53f0240d93bddc5a63e71c09f06bd0ea7b",
+      "bytes": 508440
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.olean.private",
+      "sha256": "2303c960591f6d11e993598339abc5fb889d63c17cbca6adbfff7223e5d86f0a",
+      "bytes": 350040
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.olean.server",
+      "sha256": "ae6e273f671b83def147775467c140b394e3b28d76b9374d5074522cb0775d55",
+      "bytes": 27648
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/NumberTheory/NumberField/Basic.ir",
+      "sha256": "5dd90cbec85acb54509b7ecf5235d4e8b3c1179d13fcb8ea7094774cff192f10",
+      "bytes": 36904
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.olean",
+      "sha256": "fa68fc6a5a5df86c503cadf350461d29df321177b998c435282a6006b8d2e6b2",
+      "bytes": 62888
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.olean.private",
+      "sha256": "8eb15d694091fabdf27f468f89cb39f8d275b8a922a544052e10366e94c4e447",
+      "bytes": 87904
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.olean.server",
+      "sha256": "47488d111ad184c3212d5276d38a1b2113ab1087745926e330cc65c52d54b2c2",
+      "bytes": 3896
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Finiteness/Subalgebra.ir",
+      "sha256": "9b1724bf6d167b9c4872aa86dbe9623f5b13089b5858a24f11190d6e002323c7",
+      "bytes": 1432
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.olean",
+      "sha256": "b14811cbc0ebe3b66ef865ded67a89983b127f26b644283b25113a1fa33d764d",
+      "bytes": 1087240
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.olean.private",
+      "sha256": "a0ac40b94f060820e2f70e718d45c714aa21e38d96f211248dcc0d8d214ce2bb",
+      "bytes": 2529464
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.olean.server",
+      "sha256": "b6a86be61504be1b5b7a5855e0094a5980b18e1f63d77a83c5ee3e8dd40bbb3a",
+      "bytes": 38248
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/GradedAlgebra/HomogeneousLocalization.ir",
+      "sha256": "e2885cd26c481330bc851d930eeeab694659bddafee5471d4d20c6368ef6f232",
+      "bytes": 99984
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.olean",
+      "sha256": "0f66773a1d581abd6fb979c72e90f4ab17e0e22c04f82288335a6bcc47d8405f",
+      "bytes": 164656,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.olean.private",
+      "sha256": "facd62e900ea053a413b320b6fb6a8fc8c4f91dd1543325f2efbaed5dfb57ad0",
+      "bytes": 483880,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.olean.server",
+      "sha256": "4381c1be4912a7cea73e1878a863ef081b2eba658b75114f35649e2bc6e04b9a",
+      "bytes": 10256,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Basic.ir",
+      "sha256": "3238bc1fc4d663e2937af57a7614aa91d6963ae242263f7e4a982be6e76e25f1",
+      "bytes": 7672,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean",
+      "bytes": 715152,
+      "sha256": "77ec51ed55777fea4bf3a888dc59f38b73f1bb4fb90283303f25e0aaba3ad3eb"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean.private",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean.private",
+      "bytes": 2350160,
+      "sha256": "5bd874c0e00875d6012b9c8126dd06f3e728ec12e332f59e939e30c9b43a453d"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean.server",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.olean.server",
+      "bytes": 53512,
+      "sha256": "a3261d34eaebd63f732e3a013384e099f8824ad3ce38c8076a6cf9b2aaedc8a9"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.ir",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Ideal/Operations.ir",
+      "bytes": 17584,
+      "sha256": "ff573a3fa1d05c532001a58a1c6c38436776e4418cd9e4f1b0451018c1dba0d9"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.olean",
+      "sha256": "738d3661307ff7bfc4deffa9a83436b40eb71ef403057d54a518b647538d05a4",
+      "bytes": 96504,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.olean.private",
+      "sha256": "932aa46c7072ce6a44eeda1d2daf079446d49ea1cc740d1812eb0fdb0d44752a",
+      "bytes": 256224,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.olean.server",
+      "sha256": "0a5858fffe26f00991d4e429d804824b4de3aeab362fcebbece62f2fe07c21e0",
+      "bytes": 6672,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Localization/Finiteness.ir",
+      "sha256": "6252f559111f686f4f5388eef63483679880b5e5bc5a570058bb9fecb9175155",
+      "bytes": 1496,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean",
+      "sha256": "3d21c9cd75e26140505504302e58ff48fa02ea91af4a61185e3bd5dfde334120",
+      "bytes": 271088
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean.private",
+      "sha256": "fc88d238bc9dd19a506ffd22575824dc941ee29db1dd9ca97b429718c0c68e66",
+      "bytes": 1056360
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.olean.server",
+      "sha256": "5e24ce71fd73dc13e393fbef7335ecd1c9b5aa0e385ea767706bbd67d8338362",
+      "bytes": 22680
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/MvPolynomial/Homogeneous.ir",
+      "sha256": "5408a43711ddb6ab9b640892c73e6203f710f65d42c1c26134d83b54f362012b",
+      "bytes": 3288
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.olean",
+      "sha256": "618cb652496b4ece7e7f55207e18d7588ac61a15f829d77cfbaa49d17b569a46",
+      "bytes": 204696
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.olean.private",
+      "sha256": "6d04a0b89c085d21cde4ed4b140b1364630b6fd57db8cff8b212404ebd3e7e6a",
+      "bytes": 472272
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.olean.server",
+      "sha256": "267bd9a13822fceec6a498779ad7a40d10f5ca803dff96c98b6d3aea0ad4f30b",
+      "bytes": 16504
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/RingTheory/Noetherian/Basic.ir",
+      "sha256": "c93fa3f5af91fafadae693875c1137a0dd46e71e19d52ff067b2d0dfeb74ccfa",
+      "bytes": 2240
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean",
+      "bytes": 805456,
+      "sha256": "0b336b71356f528ec19cb36e9167a73df8e5a1f214891d45a79316bfb1b721d7"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.private",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.private",
+      "bytes": 1736816,
+      "sha256": "755b91cb5ad30a27e63b7df00d433eeab085f1da07d8661c29d267a59a1c69cd"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.server",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.olean.server",
+      "bytes": 29896,
+      "sha256": "84eb57fd370349ee3284b23cf08e022a02cf1753b6331e15feea4e52516d330e"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.ir",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Abel.ir",
+      "bytes": 570832,
+      "sha256": "a590918fd335208595de2a3463774f3cd1950ec6cc78fd313ca63a40c62ff0df"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.olean",
+      "sha256": "b93ba875726a3fd68ac2fe854100fa2bb7b3217d49599cb0fc7f64652e5dabb9",
+      "bytes": 443600,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.olean.private",
+      "sha256": "f550da54f88a2b0f28754d59f117be60c6efb9c668444778436f3278ee4b5c72",
+      "bytes": 892928,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.olean.server",
+      "sha256": "bc64fd284aad2c2fc6d13fbd3bba08b4e7cf8b53e39ecfcc729c73e597c7219b",
+      "bytes": 11472,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Choose.ir",
+      "sha256": "0caca271585281f6aa4d83e272ae036154d63aacb76412bceb8525bb96a2be92",
+      "bytes": 359432,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.olean",
+      "sha256": "afe60a003a40c94ec911d0822d3bccd21f1d8c34f810108d4b7da28fde227cfc",
+      "bytes": 258816,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.olean.private",
+      "sha256": "fb92823cd525989561e9e582f24cd29ee80233bd8335cd55b0feefe90237530b",
+      "bytes": 536920,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.olean.server",
+      "sha256": "b906e6bf2792e6151c4a45f0b0dd2ef0b3e54eb0d19dd6ee3a1595d290316446",
+      "bytes": 13016,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Convert.ir",
+      "sha256": "25c9f83e43c5528f35b5f0622ec1092d96ccb79119d474d1dba9f7ad99458684",
+      "bytes": 211048,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean",
+      "sha256": "4ebaf8f447b079a72f4dad99b153664f8e00047f822e1b3aa86a5b2b2094704a",
+      "bytes": 169680
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.private",
+      "sha256": "7ee65d883aa3e1baca3c446724c9c18834f734571d8e8ffe0fd2f4cdb32379d1",
+      "bytes": 304112
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.olean.server",
+      "sha256": "147db2fc62d26c49bee0987945865d23b25787a3e188ab217d4043691404e1a8",
+      "bytes": 6392
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/FinCases.ir",
+      "sha256": "c1a9d531d73244df928a637186d2386b185583332ea8b85d419c8a86976495d5",
+      "bytes": 106352
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.olean",
+      "sha256": "19e88aa44a1d9c91ec0fbd3efe6e1573ef3bb61599e0d162ed1fb923392acf44",
+      "bytes": 676264,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.olean.private",
+      "sha256": "e34e8b5eba7f905a52dfb970ab7ec636b1d4c5563904cd4f8b10b761b929aa55",
+      "bytes": 1309416,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.olean.server",
+      "sha256": "fc71a8459dc2ecd1aa88bfce7f3cff5349a41d2fae3fe1c9e4b65f67f7af08b4",
+      "bytes": 18888,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/IntervalCases.ir",
+      "sha256": "d2ec7462512e76ece3beacd1635b34ab2b1920605bc50d4dab86a9a1a5dab084",
+      "bytes": 542224,
+      "finite_exact_qualification": {
+        "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/sequence-naturality-qualification02/SEQUENCE_NATURALITY_EXACT45_QUALIFICATION01.json",
+        "sha256": "f04675a43748f5732fe4c0cf20065438a02befc20978af9087af42fadb2977fa",
+        "bytes": 561954
+      },
+      "accepted_origins": [
+        "inherited_snapshot"
+      ]
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean",
+      "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6",
+      "bytes": 37240,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean.private",
+      "sha256": "c6a04e29713536b7959d99d9166ab304bca265fb56e0f5d1b50d09354d37a0d8",
+      "bytes": 2384,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.olean.server",
+      "sha256": "f58690ff3db690aabbee25a33b546bf2dd67891dbadd9dac5c1110d2d2c285a7",
+      "bytes": 2416,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith.ir",
+      "sha256": "f451791e4ef5186905cdfc01ad1fc82961f55cde2334ddc126533ebe4c9f7401",
+      "bytes": 1240,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.olean",
+      "sha256": "6bbbd826f6c987ba6fdcb2051786a6b1ee486e09ec0c0cbd3c4dc7d38a3b8867",
+      "bytes": 695544,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.olean.private",
+      "sha256": "433543f0c7d70a46fda836916ec7b82911d2b81082d83661c725c81e7111876e",
+      "bytes": 1371400,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.olean.server",
+      "sha256": "5cdad0ca82a5036d49471063d48c67869e25d0ed5dc72413ab979660fc77ac58",
+      "bytes": 26344,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Linarith/Frontend.ir",
+      "sha256": "d3132959bade46b15fea1842b3fda95c352759d61b6bd48c5cff2a873afda837",
+      "bytes": 590264,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.olean",
+      "sha256": "d13571fbcfb2d624522039ad3f3333ebff31e588080524fbc24b5f8fb845dfd2",
+      "bytes": 36944
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.olean.private",
+      "sha256": "8ab34adea8434d0dea9bff1b39e997aee6b1f78dc926ef4181d70f622083160a",
+      "bytes": 96
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.olean.server",
+      "sha256": "6591d14ebc01d80023e9c21391b1780ad2b5b9d54d87036ce5f6abc2fe6d135a",
+      "bytes": 96
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity.ir",
+      "sha256": "2ecdff4d3a85ae438bd761576c93129b2b7a3d3b036ccfaad93ff5db57b3d191",
+      "bytes": 1128
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.olean",
+      "sha256": "dae06660a8b269a15c738eb0e12af0e824ee021dfaa1404eae674e9e9ed85143",
+      "bytes": 1820512,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.olean.private",
+      "sha256": "f0c368bd8aba472bf94c91000974214a282b1cd25a8c907420be45d526e4977d",
+      "bytes": 2558848,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.olean.server",
+      "sha256": "008b07947e22bfe2bbd6035a73d765bf8577fefd92c646d96a8e7970c81d6bd8",
+      "bytes": 20072,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Positivity/Basic.ir",
+      "sha256": "5be2b74541a8a17b0884a8ed1670410c25e69eb9d9fdf7502550d8299da804a9",
+      "bytes": 1733336,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece",
+      "bytes": 35856
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.private",
+      "sha256": "c91d2d7bcf8e4a8e3b9955cb374e2a44e5b423d09e960581033dcbaffa68fd71",
+      "bytes": 96
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.server",
+      "sha256": "e43674ccc300f7efa33b718acada75411786f83e9860473caf28f5cac86b3b14",
+      "bytes": 96
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.ir",
+      "sha256": "bc2edfb6f01a6327968bc6204fb279d939e31e3c64c97c0a08b407bc8e65ce45",
+      "bytes": 1224
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.olean",
+      "sha256": "13186ca8469083b570adfb12be0b4773507d6286ad3ca22328afef2337defcca",
+      "bytes": 223760,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.olean.private",
+      "sha256": "9daa403fe1540dc005efb0338fd6f0622199f8805b0e8caacded84755e62e17d",
+      "bytes": 377896,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.olean.server",
+      "sha256": "dd3bcb2f3c5b947d9948bf246cc8b2598004b1406fc6ee90c2843fe8e719985d",
+      "bytes": 8112,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring/Basic.ir",
+      "sha256": "cc274e0ee466f7647b4d4b16f646be7a4cc6a310299bd329d7b6555f14f467b4",
+      "bytes": 150544,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.olean",
+      "sha256": "b1acbe0c0237f305dcaf84f5dff230702008b6fc211d2c4b9acf1fcebf28cb79",
+      "bytes": 240224,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.olean.private",
+      "sha256": "60eacbb920a6012fd880bdf2a3fd7f8452b52737551508468c088a036c1c4d63",
+      "bytes": 559632,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.olean.server",
+      "sha256": "7b200d81c4d70d05e15a6aac8de3c63db8d78171e1d40e3e510e4c5b8f630bb2",
+      "bytes": 7288,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/SplitIfs.ir",
+      "sha256": "df599ce6dc0805ecf5a6787e80a1a142d68938c063a6ec871840bab5eea20360",
+      "bytes": 215400,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.olean",
+      "sha256": "95d59c2581ff07572a166ad689a00c8429382b6c767940cbd64e56ffe6250afe",
+      "bytes": 133224,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.olean.private",
+      "sha256": "8ada850c6a08f5384da3c4d7926c6bf6d1ae11a1ceba07972e680dadc2104685",
+      "bytes": 205832,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.olean.server",
+      "sha256": "d0dd023f98b459e90ed2835ffad97d0430bd62e0baec229d8908e6f8447938ba",
+      "bytes": 6952,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Zify.ir",
+      "sha256": "5acedc69bb500f1bfc7affd616834c597925f242f340eea9befd23d9dd2cbb01",
+      "bytes": 65424,
+      "is_symlink": false,
+      "symlink_target": null
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.olean",
+      "sha256": "c3a2cc2d1eb53c3bfe83bb1f8c64b570ed0bd8a23d1990b1fe56005ae965d40a",
+      "bytes": 50688
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.olean.private",
+      "sha256": "9ab00467aa37e2e39970dce4f66e965d49f84b3315eb1842c707994db53bc9eb",
+      "bytes": 21928
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.olean.server",
+      "sha256": "ca62d734e54556e847f6d0eaf1291ba45ab2f9a94ae6b0a551f2cf495e9dc3eb",
+      "bytes": 5432
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/KrullDimension.ir",
+      "sha256": "ae0bb1a6fa8b7c75be3d21b027dbda319814436528dd234f4e5b8f65cd9cf5f4",
+      "bytes": 1504
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.olean",
+      "sha256": "2ba4648d18449299eefd35f4afbeecf3801956f3369186d0a115f52aa955cb17",
+      "bytes": 82496
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.olean.private",
+      "sha256": "1025bae0af8e6c6e17f54b7a045db797b9f924448a83a5f0178b23ff378e65a2",
+      "bytes": 130504
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.olean.server",
+      "sha256": "9bf0853c60a401cd83bbdad9613e33594fb357d65d167d052202bef707e6bfbf",
+      "bytes": 6832
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sets/OpenCover.ir",
+      "sha256": "e620d39388694d77bf12c26c72a98c80e47622db2b160fc4d990062592846e85",
+      "bytes": 1024
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean",
+      "bytes": 454408,
+      "sha256": "d11ff5a5b49b3587725eaedf14aee20e384eb81550f683d904ba05d75758611e",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean.private",
+      "bytes": 414448,
+      "sha256": "d4185e57e029cca65b3ea78b1ea88b351994ff72eba46cf56f18117f3a223b7d",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean.server",
+      "bytes": 15544,
+      "sha256": "cff406a6c568539b98af3dd3b65bb47eb8674312b9d1242a6fa294e2ddf0a55d",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.ir",
+      "bytes": 50104,
+      "sha256": "aa24981ee7d090abdd90345454860633b3bdfc4722a9b4f2f2856356fec5bc4f",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/CommRingCat.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.ir",
+      "bytes": 6512,
+      "sha256": "553aaa11a2940d2acf0309f5680bb45ebbdc01b76ffd27b917d358fc8acb31f5",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean",
+      "bytes": 114688,
+      "sha256": "94724a5b8d1df7d3fc1adfcb5ec5be9138cf7e7d325063ba4a6ea2a40315dd4c",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean.private",
+      "bytes": 28248,
+      "sha256": "85408062e242f8715b4624d427f7840329cfd0be49681c943a328f05c2d21235",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean.server",
+      "bytes": 6464,
+      "sha256": "4bdde1478819269361c56fb70b2d9c0c8359318d7a67ab1dff9ed2e5920246ac",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Functors.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.olean",
+      "sha256": "afaf0b02db02286c8b75fe175381bd7fafab273cc052704b5691b2f75baaa8fb",
+      "bytes": 64480
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.olean.private",
+      "sha256": "6982d88d4f9618392bf21985c0a8e6e86d372fbd7f1e9c9ad76695880eba8182",
+      "bytes": 173072
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.olean.server",
+      "sha256": "62628bcf1c5bc4b5fc18068ce8ff86fffdd22f2ed8bea66aa89f5fe9e6766de2",
+      "bytes": 4248
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/LocallySurjective.ir",
+      "sha256": "271fec4ec3db627c06203b586f9f3a66a344e1ebf2a55a806de9ed2319d54c07",
+      "bytes": 1672
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.olean",
+      "sha256": "ea22ff4c758799ca29aa88949244cdba7d7ad1f2b8e7061e12ed777dde0b24ee",
+      "bytes": 91240
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.olean.private",
+      "sha256": "bdd25dd9a5852f5dcfe25e1869d20ebd291b2f9f12a2ba911e4c542a57a82963",
+      "bytes": 45240
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.olean.server",
+      "sha256": "e41311575335f5306bbfd93a4a4d048abd95984e5e4d5b60ec079f83e20065bb",
+      "bytes": 3976
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/MayerVietoris.ir",
+      "sha256": "74ea9fbdb521e910e4506128aded6a785fe40f35c9eb4a81f39dc4386714e601",
+      "bytes": 1144
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean",
+      "bytes": 211368,
+      "sha256": "363c535df34df4a6bf52bf3956259ee088fd34a89d0129b36d21606a92095cff",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean.private",
+      "bytes": 74848,
+      "sha256": "91d474f8eb5fb77ba34f138dc8f64644ade400af7e71fdb400158c4d39ebd5f5",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean.server",
+      "bytes": 3728,
+      "sha256": "86e0926fd7d18c5fa8505cb3ba94ec1fe83210768dfa5267de6da4231f75cbe9",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.ir",
+      "bytes": 12608,
+      "sha256": "deccf6f370ee9a36e23aeab6ab3f8a3b87e2083f0e06be12701e5067ac568c23",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Over.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.olean",
+      "sha256": "dbf2eb6f9c4c3dd9a963fddc3fa0d8fb5dfc1a9c202e557ec713573ef645e2e9",
+      "bytes": 99840
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.olean.private",
+      "sha256": "58ed5e4eb9fa705c239de77002e2267b9c31b3c4ce17ef58f68f7dff06777b91",
+      "bytes": 89752
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.olean.server",
+      "sha256": "37ec0806c1e8e9391147307c193e2c6f9461587954e63269e60bf657f9016f28",
+      "bytes": 9496
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/Sheaf.ir",
+      "sha256": "3f10bc53122d70f9b2377e39ca4614eac08c61a8624dd88b94f9bb5a66ca91b3",
+      "bytes": 6912
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean",
+      "bytes": 141728,
+      "sha256": "93aea2ea7fb752827219faddfbd44aa88c584c8a9566835b1cff7bd1fc28734a",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean.private",
+      "bytes": 250352,
+      "sha256": "be1828487d5c322a5c3112f6e82fe46e1f6750931a4aa36ac60924c8e3c0e38b",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean.server",
+      "bytes": 11536,
+      "sha256": "17a43261427ff71dfc039c0e96872ece17ed6bb648704f01844fbf5b17c93fe1",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.ir",
+      "bytes": 3232,
+      "sha256": "c8380668ed6d8f70fcbc3c780ac2b7b9514577503a4a9adc4407439f9a4e92fa",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/Sites.ir"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean",
+      "bytes": 139832,
+      "sha256": "f5c0e1e8b838689e6b2df9fb5b38ce3194e051896015a18606a9ee6f7ea95d23",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean.private": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean.private",
+      "bytes": 384984,
+      "sha256": "7ea12ca99639600e8d96cea3dd3aab6f20c12c909ad631e7537bc63d4ad4ffdd",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean.private"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean.server": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean.server",
+      "bytes": 9872,
+      "sha256": "27a81878c9a2d669e0b36edc6149e2e9eb0f5990c73dd9dbfffd90492ce2449a",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.olean.server"
+    },
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.ir": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.ir",
+      "bytes": 1224,
+      "sha256": "184758485da3a944ecca5b54048b16128160c0384149141758403dfe535e2c9e",
+      "resolved_path": "/workspace/shared/faltings-fresh-20261017T2346/runtime/mathlib/.lake/build/lib/lean/Mathlib/Topology/Sheaves/SheafCondition/UniqueGluing.ir"
+    }
+  },
+  "mathlib_git_revision": "Not independently recoverable from this retained runtime checkout; exact imported compiled facets and inherited official snapshot are hash-pinned. No unverified revision is invented.",
+  "replay_status": "NOT_RUN_IN_ISOLATED_PUBLICATION_CAPSULE"
+}

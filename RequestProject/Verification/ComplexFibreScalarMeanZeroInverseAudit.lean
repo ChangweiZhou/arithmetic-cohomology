@@ -1,0 +1,21 @@
+import RequestProject.Archimedean.ComplexFibreScalarMeanZeroInverse
+
+/-! Direct trust audit of actual scalar integration and the normalized genuine inverse. -/
+
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaL2_integrable
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaL2Constants_inner
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaIntegral
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaIntegral_apply
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaMeanZero
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaMeanZero_mem
+#print axioms ArithCoh.Archimedean.complexFibreScalarAreaMeanZero_isClosed
+#print axioms ArithCoh.Archimedean.complexFibreScalarConstants_orthogonal_iff_integral_zero
+#print axioms ArithCoh.Archimedean.complexFibreScalarPositiveKernel_orthogonal_eq_meanZero
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroComplementEquiv
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroInverse
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroInverse_mem_positiveGraph
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroInverse_mem_positiveDomain
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroInverse_positive_apply
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroInverse_integral_zero
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroInverse_unique
+#print axioms ArithCoh.Archimedean.complexFibreScalarMeanZeroInverse_existsUnique

@@ -1,0 +1,77 @@
+{
+  "module": "RequestProject.Lattice.CompactDuality",
+  "source": "<temporary-check>/faltings-compactduality-importonly01-uncompiled-20261022/source/RequestProject/Lattice/CompactDuality.lean",
+  "source_root": "<temporary-check>/faltings-compactduality-importonly01-uncompiled-20261022/source",
+  "source_sha256": "3363ade122d30e598df4203777e00489f3a6a039b7d4188c265633f2ee935255",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/CompactDuality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Lattice.Defs",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/Defs.olean",
+      "sha256": "987443ca8bbc89e8b073178e1931b9494c0359008798e8fe8ccfaad0495b234a"
+    },
+    {
+      "module": "Mathlib.Topology.Covering.AddCircle",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Topology/Covering/AddCircle.olean",
+      "sha256": "265b68e8e9fd5d1b48353b441e6ec33c733aed9c81e97d2e1a53676bc25b3282"
+    },
+    {
+      "module": "Mathlib.Topology.Homotopy.Lifting",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Topology/Homotopy/Lifting.olean",
+      "sha256": "cfae1695a465c355640e4a8d49091f52d309135977d625a11300dc33382f4773"
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.Contractible",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/Convex/Contractible.olean",
+      "sha256": "204f85dfd2fdf0c538a9e45c655bd03fc97d7367a263d944417a63030562b53e"
+    },
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Dual",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/InnerProductSpace/Dual.olean",
+      "sha256": "b877142fb2dfe4ba2c210d1228bf46697990d0046e7b584b38b9f63e9a418cac"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Accepted CompactDuality declaration bodies unchanged; precise imports restore original whole-Mathlib dependencies required by original DRR scalar-extension graph.",
+  "predecessor_source_sha256": "27c01a47b585c36a4a3e9884b909f4f45774c826af40e9da056434df064c590e",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/CompactDuality.olean",
+    "RequestProject/Lattice/CompactDuality.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:25:04.412402+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 4.058,
+  "finished_utc": "2026-10-22T14:25:08.471047+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/CompactDuality.olean.private",
+      "sha256": "2f736b52e943cf042c3892a6f4b14457bf4f878d75621886338c78119da780fc",
+      "bytes": 213808
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/CompactDuality.olean.server",
+      "sha256": "8cb4efd4a8f8815b19400985f9111b3a51403bcf1c780ae9f63ba62c966272d9",
+      "bytes": 6392
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/CompactDuality.olean",
+      "sha256": "f2b6b9652174428c7535c4a8166e28814b7801c6fc6dcbea4192fbfe1770b899",
+      "bytes": 182272
+    }
+  ]
+}

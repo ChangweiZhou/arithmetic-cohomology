@@ -1,8 +1,6 @@
 module
 
 public import RequestProject.Round4E.ProjectiveCurve
-public import RequestProject.RelativeCanonical.RegularImmersionConormalChartsCore
-public import RequestProject.RelativeCanonical.LCIAtlasCore
 public import RequestProject.RelativeCanonical.ConormalFinite
 public import RequestProject.RelativeCanonical.ConormalSheaf
 public import RequestProject.RelativeCanonical.ListConormalBasis
@@ -11,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Modules.Tilde
 public import Mathlib.RingTheory.Ideal.Cotangent
 public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+public import RequestProject.RelativeCanonical.LCIAtlasCore
+public import RequestProject.RelativeCanonical.RegularImmersionConormalChartsCore
 
 /-!
 # Honest regular-immersion charts for an arithmetic surface
@@ -28,8 +28,6 @@ namespace ArithCoh.RelativeCanonical
 
 universe u
 
-/-! The unchanged original atlas and curve records are re-exported from `LCIAtlasCore`. -/
-
 namespace RegularImmersionAtlas
 variable {X Y : Scheme.{u}} {i : X ⟶ Y} {c : ℕ}
   (A : RegularImmersionAtlas i c)
@@ -40,6 +38,8 @@ theorem conormal_finite (j : A.ι) :
   apply conormal_finite_of_fg
   rw [ideal, ← A.generates j]
   exact Submodule.fg_span (List.finite_toSet (A.equations j))
+
+variable [IsClosedImmersion i]
 
 end RegularImmersionAtlas
 

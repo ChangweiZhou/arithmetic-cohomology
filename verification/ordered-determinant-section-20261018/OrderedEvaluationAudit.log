@@ -1,0 +1,100 @@
+'ArithCoh.Archimedean.OrderedFamily.orderedH0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.originalGlobalEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluationOnTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluation_eq_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.OrderedFamily.orderedEvaluation_counit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.OrderedFamily.orderedEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (E : (ArithCoh.Archimedean.complexFibre C σ).Modules) →
+              ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ r E ⟶
+                ArithCoh.Archimedean.OrderedFamily.orderedQuotient C σ r E
+@ArithCoh.Archimedean.OrderedFamily.orderedEvaluation_eq_restriction : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+  (E : (ArithCoh.Archimedean.complexFibre C σ).Modules),
+  ArithCoh.Archimedean.OrderedFamily.orderedEvaluation C σ r E =
+    CategoryTheory.CategoryStruct.comp
+      (((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+              (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)).homEquiv
+          (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ r E)
+          (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E))
+        (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationOnTotal C σ r E))
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)).map
+        (CategoryTheory.Limits.cokernel.π
+          (ArithCoh.Archimedean.OrderedFamily.iteratedInclusion
+            (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)
+            (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E)
+            (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ r))))
+@ArithCoh.Archimedean.OrderedFamily.orderedEvaluation_counit : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (r : ℕ)
+  (E : (ArithCoh.Archimedean.complexFibre C σ).Modules),
+  CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)).map
+        (ArithCoh.Archimedean.OrderedFamily.orderedEvaluation C σ r E))
+      ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+              (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)).counit.app
+        (CategoryTheory.Limits.cokernel
+          (ArithCoh.Archimedean.OrderedFamily.iteratedInclusion
+            (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)
+            (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E)
+            (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ r)))) =
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationOnTotal C σ r E)
+      (CategoryTheory.Limits.cokernel.π
+        (ArithCoh.Archimedean.OrderedFamily.iteratedInclusion
+          (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)
+          (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E)
+          (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ r)))
+@[reducible] def ArithCoh.Archimedean.OrderedFamily.orderedH0 : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) → (ArithCoh.Archimedean.complexFibre C σ).Modules → ModuleCat ℂ :=
+fun {K} [Field K] [NumberField K] C σ E =>
+  AlgebraicGeometry.moduleSpecΓFunctor.obj
+    ((AlgebraicGeometry.Scheme.Modules.pushforward (ArithCoh.Archimedean.complexFibreMap C σ)).obj E)
+def ArithCoh.Archimedean.OrderedFamily.originalGlobalEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (E : (ArithCoh.Archimedean.complexFibre C σ).Modules) →
+            (AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreMap C σ)).obj
+                (AlgebraicGeometry.tilde (ArithCoh.Archimedean.OrderedFamily.orderedH0 C σ E)) ⟶
+              E :=
+fun {K} [Field K] [NumberField K] C σ E =>
+  CategoryTheory.CategoryStruct.comp
+    ((AlgebraicGeometry.Scheme.Modules.pullback (ArithCoh.Archimedean.complexFibreMap C σ)).map
+      ((AlgebraicGeometry.Scheme.Modules.pushforward (ArithCoh.Archimedean.complexFibreMap C σ)).obj E).fromTildeΓ)
+    ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+            (ArithCoh.Archimedean.complexFibreMap C σ)).counit.app
+      E)
+def ArithCoh.Archimedean.OrderedFamily.orderedEvaluation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℕ) →
+            (E : (ArithCoh.Archimedean.complexFibre C σ).Modules) →
+              ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ r E ⟶
+                ArithCoh.Archimedean.OrderedFamily.orderedQuotient C σ r E :=
+fun {K} [Field K] [NumberField K] C σ r E =>
+  ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction
+          (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)).homEquiv
+      (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationSource C σ r E)
+      (CategoryTheory.Limits.cokernel
+        (ArithCoh.Archimedean.OrderedFamily.iteratedInclusion
+          (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)
+          (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E)
+          (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ r))))
+    (CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.OrderedFamily.orderedEvaluationOnTotal C σ r E)
+      (CategoryTheory.Limits.cokernel.π
+        (ArithCoh.Archimedean.OrderedFamily.iteratedInclusion
+          (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ r)
+          (ArithCoh.Archimedean.OrderedFamily.orderedCoefficient C σ r E)
+          (ArithCoh.Archimedean.OrderedFamily.orderedSections C σ r))))

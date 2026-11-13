@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalFibreKernelLineEulerCore
+
+#print axioms ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_ideal_locallyRankOne
+#print axioms ArithCoh.DRR.Divisor.locallyRankOne_twistDown
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibre_horizontalInsertion_euler_eq_weightedIntersection
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalFibre_horizontalInsertion_line_euler_eq_weightedIntersection

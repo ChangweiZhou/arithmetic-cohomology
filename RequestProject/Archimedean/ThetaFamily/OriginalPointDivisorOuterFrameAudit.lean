@@ -1,0 +1,47 @@
+import RequestProject.Archimedean.ThetaFamily.OriginalTensorLocalFrames
+import RequestProject.Archimedean.ThetaFamily.OriginalPointDivisorOuterSection
+import RequestProject.Archimedean.ThetaFamily.OriginalPointDivisorOuterFrame
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+#check @ArithCoh.Archimedean.ThetaFamily.originalTensorFrame_isFrameOn
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalTensorFrame_isFrameOn
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorLine
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorLine
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorLine
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen_mem_iff
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterOpen_mem_iff
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed_inclusion
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed_inclusion
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed_isFrame
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterMovingDual
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterMovingDual
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterMovingDual
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterMovingDual_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterMovingDual_isFrame
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterMovingDual_eval
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterMovingDual_eval
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection
+#print ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed_restrict
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterFixed_restrict
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection_restrict
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection_restrict
+#check @ArithCoh.Archimedean.ThetaFamily.originalInvertibleIdealDual_locallyRankOne
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalInvertibleIdealDual_locallyRankOne
+#check @ArithCoh.Archimedean.ThetaFamily.originalComplexPointIdeal_isInvertible
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalComplexPointIdeal_isInvertible
+#check @ArithCoh.Archimedean.ThetaFamily.originalComplexPointIdeal_locallyRankOne
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalComplexPointIdeal_locallyRankOne
+#check @ArithCoh.Archimedean.ThetaFamily.originalComplexPointIdealDual_locallyRankOne
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalComplexPointIdealDual_locallyRankOne
+#check @ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection_isFrame
+#print axioms ArithCoh.Archimedean.ThetaFamily.originalPointDivisorOuterSection_isFrame

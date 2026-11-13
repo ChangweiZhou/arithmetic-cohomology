@@ -1,0 +1,111 @@
+{
+  "order": 83,
+  "phase": "ORIGINAL_PENDING_S3B214_CONTINUATION",
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.AtlasLineExtBaseChange",
+  "action": "compile_unchanged_pending_original",
+  "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/AtlasLineExtBaseChange.lean",
+  "source_sha256": "c177b30d3042576598c4541de45841b841daf687983df43adf048a332393ba03",
+  "source_root": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c4a03ba820aa26dbca2cb69b1821a5a8e52197743b9848386257e018e7f1830",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AtlasLineExtBaseChange.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.AffineLineBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AffineLineBaseChange.olean",
+      "sha256": "8560f299c8e9ccd9b289d91d97f5a01a7dfa7a48e2047fe5d79befc120cff851",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 45,
+      "required_successor_source_sha256": "f724bc4cface6ecdb94a0b66f67b81163b04d73faa259f85e3712ff421d9f8f2",
+      "predecessor_artifact_sha256": "46c872b66a267a068a4bece5a909d4f3a70a3f2f8fd96754cfee51116c16d9e6",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.FramedEquationExtBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/FramedEquationExtBaseChange.olean",
+      "sha256": "8285f9441028e99ef16c390aad719bb519828aebbf70dd1a939f6966734f0946",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 77,
+      "required_successor_source_sha256": "4be89fa9735135a5e7eaccd988f78b5c62ad882637374acb71716105e6b87cbd",
+      "predecessor_artifact_sha256": "8285f9441028e99ef16c390aad719bb519828aebbf70dd1a939f6966734f0946",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BFramedExtCoordinates",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BFramedExtCoordinates.olean",
+      "sha256": "d690ab6f8edf8aacba4df24f5c4a8658595b5a95c4f8b61776d73abd8ab501f1",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 79,
+      "required_successor_source_sha256": "58dc4d177e5ba8f435073141749e9d336c8182fdf7e359d210acda7817eff75a",
+      "predecessor_artifact_sha256": null,
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.S3BAffineExtRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BAffineExtRestriction.olean",
+      "sha256": "40a2bd96fcb8d6e2ea5cf9fec00130f99d6324ca6dd166a2b46ca783c44aa30f",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 82,
+      "required_successor_source_sha256": "9e154fde33507e96794af19fb045ffbb414ab32f99b17d325f58667b75443535",
+      "predecessor_artifact_sha256": null,
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.SerreLambda.AffineLineBaseChange",
+    "RequestProject.SerreLambda.FramedEquationExtBaseChange",
+    "RequestProject.SerreLambda.S3BFramedExtCoordinates",
+    "RequestProject.PNSerreDuality.S3BAffineExtRestriction"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One batched exact owner-compatibility cut for required original S3B173 through214. Shared handwritten declarations reuse their byte-identical accepted Core owners; all unique original declarations and unchanged original consumers retained.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/AtlasLineExtBaseChange.lean",
+    "sha256": "c177b30d3042576598c4541de45841b841daf687983df43adf048a332393ba03",
+    "bytes": 6358
+  },
+  "original_receipt": null,
+  "compiled_type_representation_delta": false,
+  "execution_gate": "Preserve all78 existing families first. Bind null dependency hashes only from successful earlier jobs with exact required source hashes. Stop on failure or hash mismatch; do not compile through stale dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/jobs/083_AtlasLineExtBaseChange/JOB.json",
+  "job_sha256": "b1f28846a41e477253d7a6b863e62914f6659c114d7c15879a267410a9a3ad00",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AtlasLineExtBaseChange.olean",
+    "RequestProject/SerreLambda/AtlasLineExtBaseChange.lean"
+  ],
+  "started_utc": "2026-10-23T00:51:14.585536+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.136,
+  "finished_utc": "2026-10-23T00:51:20.721509+00:00",
+  "log_sha256": "31979a77ebdd4c99cb75fba126f19a7c6080803dc5d02cdbaa139fea8cb8faa3",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AtlasLineExtBaseChange.olean.private",
+      "sha256": "c3e5ba94d56aa4d79de49fc6646f3b5f17187284675dd7f2673ef3ac2482114a",
+      "bytes": 108448
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AtlasLineExtBaseChange.olean.server",
+      "sha256": "27d4cfc4c5f5e449b6c46c8d3c4c94e726b7561fc3b47c44d78a62b7d2a8134a",
+      "bytes": 4896
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/AtlasLineExtBaseChange.olean",
+      "sha256": "4db75f72564c043fc57d944654b309a32681f492eaf767049507fa80d5aae522",
+      "bytes": 384304
+    }
+  ]
+}

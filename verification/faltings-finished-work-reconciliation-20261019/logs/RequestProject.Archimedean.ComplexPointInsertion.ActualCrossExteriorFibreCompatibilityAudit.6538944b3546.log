@@ -1,0 +1,30 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.degreeOneTransport_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.rankOneTransport_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.crossExterior_fibre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossExteriorFibreCompatibility.crossExterior_fibre : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [inst_2 :
+    CategoryTheory.HasExt
+      (CategoryTheory.Sheaf (Opens.grothendieckTopology ↥(ArithCoh.Archimedean.complexFibre C σ)) AddCommGrpCat)]
+  (p q : ArithCoh.Archimedean.ComplexRationalPoint C σ) (hne : p ≠ q)
+  (N : (ArithCoh.Archimedean.complexFibre C σ).Modules) (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (hMq :
+    ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N))
+  (u :
+    ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior
+        (ArithCoh.Archimedean.ComplexPointInsertion.pointH C σ
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.Q1 C σ p q N) 0))),
+  (ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ p N hN)
+      ((ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport
+          (ArithCoh.Archimedean.ComplexPointInsertion.ActualQuotientExteriorSwap.crossH0 C σ p q hne N))
+        u) =
+    (ArithCoh.Archimedean.ComplexPointInsertion.ActualCrossFibreCompatibility.fibreCrossMap C σ p q N)
+      ((ArithCoh.Archimedean.ComplexPointInsertion.pointQuotientDetFibreEquiv C σ p
+          (ArithCoh.Archimedean.ComplexPointInsertion.PointPair.middle C σ q N) hMq)
+        u)

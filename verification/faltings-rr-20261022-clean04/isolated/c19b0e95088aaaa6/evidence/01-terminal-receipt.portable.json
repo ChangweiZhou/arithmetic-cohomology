@@ -1,0 +1,56 @@
+{
+  "module": "RequestProject.DRR.InsertionMaps.Tensor",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/InsertionMaps/Tensor.lean",
+  "source_sha256": "c19b0e95088aaaa64b0d2d148f3c8dcd351058455c0a532e3ed9bbaff2ecfa4b",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/Tensor.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralTwoTermDeterminantTransport.olean",
+      "sha256": "cf75d6dbcb4ed3787c9b2b2da9e280fbd662e8b3016cc8929878a03215f65400"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged previously accepted dependent rebuilt against byte-identical common algebra declaration owner; old artifact set preserved.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/Tensor.olean",
+    "RequestProject/DRR/InsertionMaps/Tensor.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:45:57.046568+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 16.977,
+  "finished_utc": "2026-10-22T15:46:14.023623+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/Tensor.olean.private",
+      "sha256": "3145117e244ccbb341716045a3a8b28d943a2543d38169c1ea8b752ceb2e3976",
+      "bytes": 264352
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/Tensor.olean.server",
+      "sha256": "5b26caee0c98024aa7de60631a62342b694dbe869bb3a9842d0bc0619ebcbb65",
+      "bytes": 7032
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/Tensor.olean",
+      "sha256": "82696e243fb3c73f1016e75c8d5bc52cd4c0820edd4868c2a395fd13328675ff",
+      "bytes": 357328
+    }
+  ]
+}

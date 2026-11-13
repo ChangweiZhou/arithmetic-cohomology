@@ -1,0 +1,3 @@
+import RequestProject.Faltings.Calculus.ClosedImmersionStalkKernel
+#print axioms ArithCoh.Faltings.Calculus.surjective_localized_kernel
+#print axioms ArithCoh.Faltings.Calculus.closedImmersion_stalkMap_kernel_of_isAffine

@@ -1,0 +1,54 @@
+{
+  "module": "RequestProject.DRR.Chart",
+  "source": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/source/RequestProject/DRR/Chart.lean",
+  "source_sha256": "fdddbd25061d090281bbb6111a2dcbe52c8e71aa15c66235eedc6f52e202117b",
+  "manifest_sha256": "3ca3c3b4db325ee0c2dc18ba329ef39496e6c0383d15247d39cda9e70f9282a3",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "177",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/build/RequestProject/DRR/Chart.olean",
+    "RequestProject/DRR/Chart.lean"
+  ],
+  "exit_code": 0,
+  "accepted": true,
+  "acceptance_scope": "whole frozen source elaboration only; no new axioms audit",
+  "elapsed_seconds": 2.73,
+  "memory_available_before_bytes": 8092442624,
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/build/RequestProject/DRR/Chart.olean",
+      "bytes": 59752,
+      "sha256": "ce2165827fa334bb49c79f4cdf522cb6b10fa9cc9eb9bbe1257cce486195c01e"
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/build/RequestProject/DRR/Chart.olean.private",
+      "bytes": 297440,
+      "sha256": "654396c7a428564274773f077b030c07e9e7024ae7c94837c5170c092ab5e3ad"
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/build/RequestProject/DRR/Chart.olean.server",
+      "bytes": 2680,
+      "sha256": "3e26ceb317de2c18368af7628dd3a184d161fa5a6a79a17aaa67a67e4b2ea1bb"
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/build/RequestProject/DRR/Chart.ir",
+      "bytes": 1408,
+      "sha256": "bf47383b0c30d39445f077e4cd13cb14e652a58f03954d77365be372feba5e97"
+    }
+  ],
+  "log": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/logs/dual01/0_RequestProject_DRR_Chart.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "temporary_bytes_before": 4726784,
+  "temporary_bytes_after": 5095424,
+  "stopped_for_cap": false,
+  "finished_utc": "2026-10-22T02:12:55.862998+00:00"
+}

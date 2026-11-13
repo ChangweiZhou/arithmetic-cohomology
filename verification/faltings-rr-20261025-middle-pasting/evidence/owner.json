@@ -1,0 +1,76 @@
+{
+  "module": "FaltingsRROriginalMiddlePointPasting",
+  "status": "COMPILED_CURRENT_DEPENDENCY",
+  "exit_code": 0,
+  "source_sha256": "31f2cde6fb52e273cff749b99c2a4bc334380e0214a1bc3f6e01e56bb75311e9",
+  "elapsed_seconds": 106.045,
+  "started_utc": "2026-10-25T21:02:02.757719+00:00",
+  "finished_utc": "2026-10-25T21:03:48.803173+00:00",
+  "log_sha256": "333e251526a400d406897f330f9ba3d801d643ac7a24e1c270811b1f91f0d703",
+  "max_memory_mib": 6500,
+  "max_heartbeats": 8000000,
+  "max_rec_depth": 4096,
+  "runner_sha256": "35f967b44529f3d5652c7bb8d9d5145570a6feedd95ef6c9d9a7aa04dcce84c7",
+  "raw_receipt_sha256": "53e681a4867dae8a8b3bd8b5e51bc157c307f664520f17edbebefc7a5e9f06bd",
+  "full_log_bytes": 3611,
+  "toolchain": "Lean4.28.0",
+  "ordinary_cli_output": true,
+  "retained_writer": false,
+  "publication_recompiled": false,
+  "source_published_sha256": "0936f9adc092ac6ba118806ac74391f11bd75ac22a1e3c4680cceb31686fcc72",
+  "lean_options": [
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=8000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096",
+    "--profile",
+    "-o <module output>"
+  ],
+  "imports": [
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    },
+    {
+      "module": "FaltingsRRActualCompatiblePointMaps",
+      "sha256": "55f663b94672498c204edc629db07d0468bff91341056b808ce4a9d9d40df1e0"
+    },
+    {
+      "module": "FaltingsRRActualArithmeticPointHelpers06",
+      "sha256": "9c4a5b9c24e70457b680be1af2a3df99b283677f263d2d99cf3fe2e91d4194dd"
+    },
+    {
+      "module": "FaltingsRROriginalRetainedTransportCore",
+      "sha256": "7f60265e71dff0d1afbb3a2fdcba2d404abf15ae5303c38fe7a68f4b74d108ce"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.ExteriorTransportNormalization",
+      "sha256": "591ae7de0ea11d884c2b31744fd22cfbe759be9b81019232a428b3da110687c9"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRROriginalMiddlePointPasting",
+      "sha256": "02550de08f7ac72cf91f8a0aff218657cddf7475fd151235890cd46209dacfc7",
+      "bytes": 1100808
+    }
+  ],
+  "exact_log_extracts": [],
+  "warning_contexts": [
+    {
+      "start_line": 9,
+      "lines": [
+        "FaltingsRROriginalMiddlePointPasting.lean:51:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRROriginalMiddlePointPasting.0.ArithCoh.Faltings.RiemannRochConstruction.actualMiddleIntegralCoordinate_apply`:",
+        "  [Module.Projective R P0]",
+        "  [Module.Projective R P1]",
+        "consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:",
+        "  omit [Module.Projective R P0] [Module.Projective R P1] in theorem ...",
+        "",
+        "Note: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+      ]
+    }
+  ]
+}

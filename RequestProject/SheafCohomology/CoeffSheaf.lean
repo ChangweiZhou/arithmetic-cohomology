@@ -1,10 +1,14 @@
 module
 
-public import RequestProject.SheafCohomology.SheafActionCohomologyCore
-public import RequestProject.SheafCohomology.SheafActionSectionsCore
-
 public import RequestProject.SheafCohomology.MayerVietorisNaturality
 public import RequestProject.SheafCohomology.CechCriterion
+public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Mathlib.Algebra.Module.Projective
+public import Mathlib.RingTheory.Finiteness.Cardinality
+public import RequestProject.ProjectiveFiniteness.TwistCohomologyFiniteCore
+public import RequestProject.SheafCohomology.SheafActionCohomologyCore
+public import RequestProject.SheafCohomology.SheafActionSectionsCore
 
 /-!
 # Coefficient sheaves `Hom_R(N, A)` and their cohomology
@@ -46,7 +50,12 @@ open CategoryTheory Opposite TopologicalSpace Limits
 
 variable {X : TopCat.{u}}
 
+namespace SheafRAction
 
+variable {R : Type v} [CommRing R] {A : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}}
+  (ρ : SheafRAction R A)
+
+end SheafRAction
 
 /-! ### The coefficient sheaf `Hom_R(N, A)` -/
 
@@ -231,14 +240,6 @@ lemma sum_evalHom_coordHom {k : ℕ} (n : Fin k → N) (l : Fin k → N →ₗ[R
 /-! ### Cohomology of `Hom_R(N, A)` -/
 
 variable [HasExt.{u} (Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u})]
-
-lemma H'map_sum {F G : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} {ι : Type*}
-    (s : Finset ι) (f : ι → (F ⟶ G)) (q : ℕ) (W : Opens X) (x : F.H' q W) :
-    H'map (∑ i ∈ s, f i) q W x = ∑ i ∈ s, H'map (f i) q W x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [H'map_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, H'map_add, ih]
 
 /-- `R`-linear maps `N → H^q(W, A)`, where `r` acts on `H^q(W, A)` by functoriality. -/
 def homRH (q : ℕ) (W : Opens X) : AddSubgroup (N →+ A.H' q W) where

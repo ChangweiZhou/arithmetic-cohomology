@@ -1,0 +1,34 @@
+import RequestProject.Archimedean.ComplexProjectiveAmbientComparisonChartMaps
+
+/-! Complete inferred types and axiom dependencies for the actual ambient overlap
+laws, actual cover, chart-map section normalization and actual overlap preimage.
+The separately accepted seven-declaration Charts audit is not repeated. -/
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+
+#check @ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection
+#check @ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_self
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_self
+#check @ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_basicOpen
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_basicOpen
+#check @ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_basicOpen_res
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_basicOpen_res
+#check @ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_comp_of_le
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection_comp_of_le
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChart_covers
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChart_covers
+#check @ArithCoh.Archimedean.complexProjectiveAmbientComparisonCover
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientComparisonCover
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_hom_ι
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_hom_ι
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_appTop
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_appTop
+#check @ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_preimage
+#print axioms ArithCoh.Archimedean.complexProjectiveAmbientChartComparison_preimage
+
+#print ArithCoh.Archimedean.complexProjectiveAmbientCoordinateSection
+#print ArithCoh.Archimedean.complexProjectiveAmbientComparisonCover

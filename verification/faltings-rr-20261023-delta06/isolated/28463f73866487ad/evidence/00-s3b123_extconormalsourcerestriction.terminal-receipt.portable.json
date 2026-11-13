@@ -1,0 +1,69 @@
+{
+  "module": "RequestProject.SerreLambda.ExtConormalSourceRestriction",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/ExtConormalSourceRestriction.lean",
+  "source_sha256": "28463f73866487ad0797120a7a821a432590dc0ae9494d18d1dc2492043db799",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.ExtConormalTensorRestriction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalTensorRestriction.olean",
+      "sha256": "b79d4b8a8ccadd9461cf09532384b91e1f47bc5961f30df9873ce7a71cac4bf4"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineSourceConormal",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineSourceConormal.olean",
+      "sha256": "11327833e170167b87088d4f8dd6852458ae4652c4a403e3ab11d35f24789be7"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.olean",
+      "sha256": "0a7076851f300a4d0cc9b3288c38b295cb42fa85924b89c95faeb55346c86077"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+    "RequestProject/SerreLambda/ExtConormalSourceRestriction.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:30:37.127467+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.668,
+  "finished_utc": "2026-10-22T23:30:40.795622+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean.private",
+      "sha256": "0aa8d56bcac463b1f3f5f4d1b425655adfaf1e350be31648950ccea839a171f2",
+      "bytes": 342376
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean.server",
+      "sha256": "78a2cad599b618e26904cffa74075774c42658f1338b5c6d6b9a55c3c276834c",
+      "bytes": 4928
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/ExtConormalSourceRestriction.olean",
+      "sha256": "2071356d0799da83e59035fc1ac78e4a6cef38839ea3c7567716f48350a3d3fb",
+      "bytes": 163320
+    }
+  ]
+}

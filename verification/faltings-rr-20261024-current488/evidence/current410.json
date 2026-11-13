@@ -1,0 +1,2482 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 410,
+  "module": "FaltingsRRCurrentInsertionScalarPublicAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "174e8aa78894f764fc0952152424af30bbbace91978410de807b03758d7084f7",
+  "original_receipt_bytes": 8220,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current410/FaltingsRRCurrentInsertionScalarPublicAudit.lean",
+    "sha256": "2254e56b25f79b35b5c70b5a7142cedd6e856826bc31c42787c2bde58c4cf7e2",
+    "bytes": 13862
+  },
+  "compiled_source_sha256": "2254e56b25f79b35b5c70b5a7142cedd6e856826bc31c42787c2bde58c4cf7e2",
+  "compiled_source_bytes": 13862,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T11:39:01.299875+00:00",
+  "finished_utc": "2026-10-24T11:39:56.899485+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 55.599,
+  "peak_child_rss_kib": 3996552,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExactRow",
+      "artifact_sha256": "ce923008c5d3caeb37471f7a5c516f7358863fe5e6e388618f7cb922ee488277"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionModelQuasiIso",
+      "artifact_sha256": "7217de007ea1be73f1d8ce7a037c7e3e5fed685fd5894408bee993b179e20cc4"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.Tensor",
+      "artifact_sha256": "d3ee412147bcec7e2920327e52bfaf415ca107aab523ccbcb04a896a6eb85b24"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.BaseChange",
+      "artifact_sha256": "1c855a0b1910cd8d0a34fe56d58a1812a955b2538cd31f2ee7e2fb15e07a200e"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionDeterminant",
+      "artifact_sha256": "1e7b5fc57dc62eb848f8e66f7c85a8c5ce74e1bb1663596f8361a468b8f32dcc"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionKernelComparison",
+      "artifact_sha256": "2ed335ef1282d72b3e4faf6f957a93fd50a083c3dd985c6d3f3c8f84713bed7a"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.TermIsomorphism",
+      "artifact_sha256": "8020294448aa6cdfbf4f10fbba2c0c858895fce79f02f3cec467b174fae1a0db"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionLiftComparison",
+      "artifact_sha256": "457416a191fcfeed62cd2ff9daced4cdf7272f4448b9fd476265c77c12a030f2"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionSequence",
+      "artifact_sha256": "95200c3537b30f6da00bedb722fb892495ca58fed48d0ae8cc21a211ad6a3318"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.TwoTerm",
+      "artifact_sha256": "6761a762df1f6bf470ec5ff9494eaabb8d03de587b021ce1e0ddeab21eb58f79"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralModelDeterminant",
+      "artifact_sha256": "1879177b5fea3932f6c17638a6bb311fa29534bf1a7ffd79b364112850e8a42d"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleScalarExtension",
+      "artifact_sha256": "06e9826bbb8dfe19a04e710c04e4fce82d52265d276463376d72cdceb71e093c"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleScalarFrames",
+      "artifact_sha256": "227e4e365ccff6ec58e0f66d673b55c372f6cb7579395943d588fb4f302ee361"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionKernelCoordinates",
+      "artifact_sha256": "649a6dbf8be78db96ef9336f234a00e98d45f84ac5ff64c0fe1449a1799bd5fc"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleQuotientCoordinate",
+      "artifact_sha256": "c3629a209a057acdbc050127e7ef47da568788ab31e21576e183f66db51c9f47"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionKernelCone",
+      "artifact_sha256": "15849c2aa5ab9573e1e03b1323c1c26c7c4610a0354febe06a6897ec1ca2b033"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionModel",
+      "artifact_sha256": "3887069b066a31942e37d3a9035ea16f4aa2aea7e9a3ed0e6a1e99c80d1f88eb"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentInsertionScalarPublicAudit",
+      "artifact_kind": "olean",
+      "sha256": "f10501519818610e004fbd9a199ec714c368cc364104c107d4132f1aaf45751e",
+      "bytes": 42168,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "d3a162fd5e984e1e8f1b7d9eba4bbd0bb51e4d961c971b2729767ca5d9adc8a5",
+    "full_original_log_bytes": 9839698,
+    "full_original_log_lines": 114098,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 601,
+        "end_line_1based": 601,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.square_i_apply: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 731,
+        "end_line_1based": 731,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.square_q_apply: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 798,
+        "end_line_1based": 798,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.quotientCycle: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 916,
+        "end_line_1based": 916,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension_boundary: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1398,
+        "end_line_1based": 1398,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H0_injective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 1880,
+        "end_line_1based": 1880,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H0_surjective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2403,
+        "end_line_1based": 2403,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H1_injective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2927,
+        "end_line_1based": 2927,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H1_surjective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3024,
+        "end_line_1based": 3024,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_isQuasiIso: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3127,
+        "end_line_1based": 3127,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.middleModel: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 3224,
+        "end_line_1based": 3224,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.latticeCongr: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5003,
+        "end_line_1based": 5003,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.lambdaLineCongr: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6664,
+        "end_line_1based": 6664,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.lambdaLineCongr_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8246,
+        "end_line_1based": 8246,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.tensorLambda_latticeEquality: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 10025,
+        "end_line_1based": 10025,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.tensorLambdaCoordinates: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 11711,
+        "end_line_1based": 11711,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.tensorLambdaCoordinates_tmul: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13490,
+        "end_line_1based": 13490,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.tensorLambda: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 15160,
+        "end_line_1based": 15160,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.tensorLambda_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 16960,
+        "end_line_1based": 16960,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.gradedTensorLambda: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18631,
+        "end_line_1based": 18631,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.gradedTensorLambda_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 18801,
+        "end_line_1based": 18801,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.gradedSign_assoc: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 20688,
+        "end_line_1based": 20688,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.leftTensorAssoc: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 22575,
+        "end_line_1based": 22575,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.rightTensorAssoc: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 24284,
+        "end_line_1based": 24284,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.leftTensorAssoc_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 25993,
+        "end_line_1based": 25993,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.rightTensorAssoc_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 27638,
+        "end_line_1based": 27638,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.gradedTensorLambda_assoc: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 31889,
+        "end_line_1based": 31889,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.extensionInsertion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 34643,
+        "end_line_1based": 34643,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.insertionSourceCoordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 36277,
+        "end_line_1based": 36277,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.insertionSourceCoordinate_tmul: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 37871,
+        "end_line_1based": 37871,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.extensionInsertion_square: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 39505,
+        "end_line_1based": 39505,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.concentrated_inverse_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 42108,
+        "end_line_1based": 42108,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.compatibleInsertion: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 43527,
+        "end_line_1based": 43527,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.compatibleInsertion_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 46906,
+        "end_line_1based": 46906,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.insertionToModel: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 48305,
+        "end_line_1based": 48305,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.insertionToModel_eq_of_comparison: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 49704,
+        "end_line_1based": 49704,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.insertionToModel_targetChange: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 50366,
+        "end_line_1based": 50366,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction_exists: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 50575,
+        "end_line_1based": 50575,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 50917,
+        "end_line_1based": 50917,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction_d: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 51335,
+        "end_line_1based": 51335,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction_ambient: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 51617,
+        "end_line_1based": 51617,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 52032,
+        "end_line_1based": 52032,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 52395,
+        "end_line_1based": 52395,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_injection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 52702,
+        "end_line_1based": 52704,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_projection: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 53062,
+        "end_line_1based": 53062,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.augmentationHomotopy: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 53234,
+        "end_line_1based": 53236,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_isQuasiIso: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 53430,
+        "end_line_1based": 53430,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.modelComparison: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 53560,
+        "end_line_1based": 53562,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.modelComparison_isQuasiIso: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 53827,
+        "end_line_1based": 53829,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.modelAugmentationHomotopy: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 53962,
+        "end_line_1based": 53962,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoHom: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 54086,
+        "end_line_1based": 54086,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoHom_isQuasiIso: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 54222,
+        "end_line_1based": 54222,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoConeSection: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 54531,
+        "end_line_1based": 54531,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoCone_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 54874,
+        "end_line_1based": 54874,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoCone_factor: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 54910,
+        "end_line_1based": 54910,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.determinantScalar_same_basis: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 55090,
+        "end_line_1based": 55090,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.baseChange_upperShear_det: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 56635,
+        "end_line_1based": 56635,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoCone_generic_identityOne: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 56829,
+        "end_line_1based": 56829,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoConeScalar_identityOne: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 58395,
+        "end_line_1based": 58395,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.termIsoDetTransport_identityOne: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 58461,
+        "end_line_1based": 58461,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 58547,
+        "end_line_1based": 58547,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.chosenLift: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 58679,
+        "end_line_1based": 58679,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.differential: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 58913,
+        "end_line_1based": 58913,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.differential_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 59039,
+        "end_line_1based": 59039,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.toMiddle: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 59436,
+        "end_line_1based": 59436,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction_exists: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 59557,
+        "end_line_1based": 59557,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 59801,
+        "end_line_1based": 59801,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction_d: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 60045,
+        "end_line_1based": 60045,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction_ambient: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 60235,
+        "end_line_1based": 60235,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 60361,
+        "end_line_1based": 60361,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_isQuasiIso: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 60523,
+        "end_line_1based": 60525,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_augmentation: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 60786,
+        "end_line_1based": 60786,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_projection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 61053,
+        "end_line_1based": 61053,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_injection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 61208,
+        "end_line_1based": 61208,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.finiteSequence: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 61307,
+        "end_line_1based": 61307,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.toMiddle_isQuasiIso: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 61415,
+        "end_line_1based": 61415,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.middleModel: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 61499,
+        "end_line_1based": 61499,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.middleModel_chosen: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 61688,
+        "end_line_1based": 61688,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.connecting_eq_ambientExtension: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62203,
+        "end_line_1based": 62203,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension_connecting: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62247,
+        "end_line_1based": 62247,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.quotientDifferential: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 62329,
+        "end_line_1based": 62329,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteRow0: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62363,
+        "end_line_1based": 62363,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteRow1: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62531,
+        "end_line_1based": 62531,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteSequence: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62680,
+        "end_line_1based": 62680,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteInjection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62833,
+        "end_line_1based": 62833,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteProjection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62898,
+        "end_line_1based": 62898,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientInjection: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 62963,
+        "end_line_1based": 62963,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientProjection: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 63001,
+        "end_line_1based": 63001,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.quotientToAmbient: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 63126,
+        "end_line_1based": 63126,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.augmentation_injection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 63302,
+        "end_line_1based": 63302,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.augmentation_projection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 63819,
+        "end_line_1based": 63819,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteSequence_connecting: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 64556,
+        "end_line_1based": 64556,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.connecting_square: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 64626,
+        "end_line_1based": 64626,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm: [propext, Quot.sound]\n"
+      },
+      {
+        "start_line_1based": 64729,
+        "end_line_1based": 64729,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.extensionMap: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 64847,
+        "end_line_1based": 64847,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitDifferential: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 65021,
+        "end_line_1based": 65021,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitDifferential_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 65138,
+        "end_line_1based": 65138,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitToMiddle: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 65215,
+        "end_line_1based": 65215,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitToMiddle_isQuasiIso: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 65338,
+        "end_line_1based": 65338,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.insertionScalar: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 65426,
+        "end_line_1based": 65426,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.insertionScalar_ne_zero: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 66448,
+        "end_line_1based": 66448,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.insertionScalar_lattices: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 70349,
+        "end_line_1based": 70349,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.twoTermInsertionMap: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 71974,
+        "end_line_1based": 71974,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_coordinate: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 73533,
+        "end_line_1based": 73533,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_section_independent: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 77434,
+        "end_line_1based": 77434,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.canonicalInsertionMap: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 78796,
+        "end_line_1based": 78796,
+        "exact_text": "ArithCoh.SerreLambda.modelDeterminantComparison_unique: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 80160,
+        "end_line_1based": 80160,
+        "exact_text": "ArithCoh.SerreLambda.modelDeterminantComparison_refl: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 81523,
+        "end_line_1based": 81523,
+        "exact_text": "ArithCoh.SerreLambda.modelDeterminantComparison_trans: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 83630,
+        "end_line_1based": 83632,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleLeftExterior: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 85217,
+        "end_line_1based": 85219,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleLeftExterior_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 87386,
+        "end_line_1based": 87388,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleMiddleExterior: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 89820,
+        "end_line_1based": 89822,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInputExterior: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 91241,
+        "end_line_1based": 91243,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_coordinate: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 92204,
+        "end_line_1based": 92206,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_frame: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 93327,
+        "end_line_1based": 93329,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_exterior: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 94265,
+        "end_line_1based": 94267,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleDifferential_product: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 95033,
+        "end_line_1based": 95035,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 95146,
+        "end_line_1based": 95148,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.determinantScalar_complexBaseChange: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 95805,
+        "end_line_1based": 95807,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.productBasis_complexBaseChange: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 96327,
+        "end_line_1based": 96329,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 97782,
+        "end_line_1based": 97784,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 99271,
+        "end_line_1based": 99273,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct_frame: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 99357,
+        "end_line_1based": 99357,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.productSection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 99521,
+        "end_line_1based": 99521,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.productSplit: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 100378,
+        "end_line_1based": 100378,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.genericProductSplit: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 100414,
+        "end_line_1based": 100414,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.emptySection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 100467,
+        "end_line_1based": 100467,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.emptyRowScalar_one: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 101441,
+        "end_line_1based": 101443,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.coneCoordinate_square: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 101935,
+        "end_line_1based": 101935,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.cone_scalar_rows: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 103815,
+        "end_line_1based": 103817,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientExterior: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 105412,
+        "end_line_1based": 105414,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientExterior_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 106556,
+        "end_line_1based": 106558,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientPointExterior: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 108132,
+        "end_line_1based": 108134,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientPointExterior_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 108456,
+        "end_line_1based": 108456,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.coneSection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 108837,
+        "end_line_1based": 108837,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.coneOutputShear: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 109496,
+        "end_line_1based": 109496,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.cone_factor: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 109661,
+        "end_line_1based": 109661,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.mixedRankEquality: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 110656,
+        "end_line_1based": 110656,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.cone_mixed_scalar: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 110755,
+        "end_line_1based": 110755,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.cycleLift: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 110890,
+        "end_line_1based": 110890,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.cycleLift_quotient: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 111025,
+        "end_line_1based": 111025,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension_exists: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 111124,
+        "end_line_1based": 111124,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 111298,
+        "end_line_1based": 111298,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension_image: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 111408,
+        "end_line_1based": 111408,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 111889,
+        "end_line_1based": 111889,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension_class: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 112116,
+        "end_line_1based": 112116,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.correction_exists: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 112219,
+        "end_line_1based": 112219,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.correction: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 112457,
+        "end_line_1based": 112457,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.correction_d: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 112560,
+        "end_line_1based": 112560,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.adjustedLift: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 112696,
+        "end_line_1based": 112696,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.adjustedLift_quotient: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 112915,
+        "end_line_1based": 112915,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.adjustedLift_d: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 113059,
+        "end_line_1based": 113059,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.differential: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 113300,
+        "end_line_1based": 113300,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.differential_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 113439,
+        "end_line_1based": 113439,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 113709,
+        "end_line_1based": 113709,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_f0_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 113888,
+        "end_line_1based": 113888,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_f1_apply: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 114098,
+        "end_line_1based": 114098,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_quotient: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.square_i_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 601,
+      "end_line_1based": 601
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.square_q_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 731,
+      "end_line_1based": 731
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.quotientCycle",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 798,
+      "end_line_1based": 798
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension_boundary",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 916,
+      "end_line_1based": 916
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H0_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1398,
+      "end_line_1based": 1398
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H0_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1880,
+      "end_line_1based": 1880
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H1_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2403,
+      "end_line_1based": 2403
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_H1_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2927,
+      "end_line_1based": 2927
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3024,
+      "end_line_1based": 3024
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.middleModel",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3127,
+      "end_line_1based": 3127
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.latticeCongr",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 3224,
+      "end_line_1based": 3224
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.lambdaLineCongr",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5003,
+      "end_line_1based": 5003
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.lambdaLineCongr_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6664,
+      "end_line_1based": 6664
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.tensorLambda_latticeEquality",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8246,
+      "end_line_1based": 8246
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.tensorLambdaCoordinates",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 10025,
+      "end_line_1based": 10025
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.tensorLambdaCoordinates_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 11711,
+      "end_line_1based": 11711
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.tensorLambda",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13490,
+      "end_line_1based": 13490
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.tensorLambda_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 15160,
+      "end_line_1based": 15160
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.gradedTensorLambda",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 16960,
+      "end_line_1based": 16960
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.gradedTensorLambda_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18631,
+      "end_line_1based": 18631
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.gradedSign_assoc",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 18801,
+      "end_line_1based": 18801
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.leftTensorAssoc",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 20688,
+      "end_line_1based": 20688
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.rightTensorAssoc",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 22575,
+      "end_line_1based": 22575
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.leftTensorAssoc_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 24284,
+      "end_line_1based": 24284
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.rightTensorAssoc_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 25993,
+      "end_line_1based": 25993
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.gradedTensorLambda_assoc",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 27638,
+      "end_line_1based": 27638
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.extensionInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 31889,
+      "end_line_1based": 31889
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.insertionSourceCoordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 34643,
+      "end_line_1based": 34643
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.insertionSourceCoordinate_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 36277,
+      "end_line_1based": 36277
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.extensionInsertion_square",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 37871,
+      "end_line_1based": 37871
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.concentrated_inverse_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 39505,
+      "end_line_1based": 39505
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.compatibleInsertion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 42108,
+      "end_line_1based": 42108
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.compatibleInsertion_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 43527,
+      "end_line_1based": 43527
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.insertionToModel",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 46906,
+      "end_line_1based": 46906
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.insertionToModel_eq_of_comparison",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 48305,
+      "end_line_1based": 48305
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.insertionToModel_targetChange",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 49704,
+      "end_line_1based": 49704
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction_exists",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 50366,
+      "end_line_1based": 50366
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 50575,
+      "end_line_1based": 50575
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction_d",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 50917,
+      "end_line_1based": 50917
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.correction_ambient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 51335,
+      "end_line_1based": 51335
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 51617,
+      "end_line_1based": 51617
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 52032,
+      "end_line_1based": 52032
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_injection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 52395,
+      "end_line_1based": 52395
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_projection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 52702,
+      "end_line_1based": 52704
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.augmentationHomotopy",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 53062,
+      "end_line_1based": 53062
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.comparison_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 53234,
+      "end_line_1based": 53236
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.modelComparison",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 53430,
+      "end_line_1based": 53430
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.modelComparison_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 53560,
+      "end_line_1based": 53562
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.modelAugmentationHomotopy",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 53827,
+      "end_line_1based": 53829
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoHom",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 53962,
+      "end_line_1based": 53962
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoHom_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 54086,
+      "end_line_1based": 54086
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoConeSection",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 54222,
+      "end_line_1based": 54222
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoCone_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 54531,
+      "end_line_1based": 54531
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoCone_factor",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 54874,
+      "end_line_1based": 54874
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.determinantScalar_same_basis",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 54910,
+      "end_line_1based": 54910
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.baseChange_upperShear_det",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 55090,
+      "end_line_1based": 55090
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoCone_generic_identityOne",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 56635,
+      "end_line_1based": 56635
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoConeScalar_identityOne",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 56829,
+      "end_line_1based": 56829
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.termIsoDetTransport_identityOne",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 58395,
+      "end_line_1based": 58395
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 58461,
+      "end_line_1based": 58461
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.chosenLift",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 58547,
+      "end_line_1based": 58547
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.differential",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 58679,
+      "end_line_1based": 58679
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.differential_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 58913,
+      "end_line_1based": 58913
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.toMiddle",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 59039,
+      "end_line_1based": 59039
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction_exists",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 59436,
+      "end_line_1based": 59436
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 59557,
+      "end_line_1based": 59557
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction_d",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 59801,
+      "end_line_1based": 59801
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.correction_ambient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 60045,
+      "end_line_1based": 60045
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 60235,
+      "end_line_1based": 60235
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 60361,
+      "end_line_1based": 60361
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_augmentation",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 60523,
+      "end_line_1based": 60525
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_projection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 60786,
+      "end_line_1based": 60786
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.comparison_injection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 61053,
+      "end_line_1based": 61053
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.finiteSequence",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 61208,
+      "end_line_1based": 61208
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.toMiddle_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 61307,
+      "end_line_1based": 61307
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.middleModel",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 61415,
+      "end_line_1based": 61415
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.CompatibleLift.middleModel_chosen",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 61499,
+      "end_line_1based": 61499
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.connecting_eq_ambientExtension",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 61688,
+      "end_line_1based": 61688
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension_connecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62203,
+      "end_line_1based": 62203
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.quotientDifferential",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 62247,
+      "end_line_1based": 62247
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteRow0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62329,
+      "end_line_1based": 62329
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteRow1",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62363,
+      "end_line_1based": 62363
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteSequence",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62531,
+      "end_line_1based": 62531
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteInjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62680,
+      "end_line_1based": 62680
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteProjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62833,
+      "end_line_1based": 62833
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientInjection",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 62898,
+      "end_line_1based": 62898
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientProjection",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 62963,
+      "end_line_1based": 62963
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.quotientToAmbient",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 63001,
+      "end_line_1based": 63001
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.augmentation_injection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 63126,
+      "end_line_1based": 63126
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.augmentation_projection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 63302,
+      "end_line_1based": 63302
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteSequence_connecting",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 63819,
+      "end_line_1based": 63819
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.connecting_square",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 64556,
+      "end_line_1based": 64556
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "start_line_1based": 64626,
+      "end_line_1based": 64626
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.extensionMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 64729,
+      "end_line_1based": 64729
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitDifferential",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 64847,
+      "end_line_1based": 64847
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitDifferential_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 65021,
+      "end_line_1based": 65021
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitToMiddle",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 65138,
+      "end_line_1based": 65138
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExactTwoTerm.splitToMiddle_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 65215,
+      "end_line_1based": 65215
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.insertionScalar",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 65338,
+      "end_line_1based": 65338
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.insertionScalar_ne_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 65426,
+      "end_line_1based": 65426
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.insertionScalar_lattices",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 66448,
+      "end_line_1based": 66448
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.twoTermInsertionMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 70349,
+      "end_line_1based": 70349
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 71974,
+      "end_line_1based": 71974
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.twoTermInsertionMap_section_independent",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 73533,
+      "end_line_1based": 73533
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.canonicalInsertionMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 77434,
+      "end_line_1based": 77434
+    },
+    {
+      "name": "ArithCoh.SerreLambda.modelDeterminantComparison_unique",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 78796,
+      "end_line_1based": 78796
+    },
+    {
+      "name": "ArithCoh.SerreLambda.modelDeterminantComparison_refl",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 80160,
+      "end_line_1based": 80160
+    },
+    {
+      "name": "ArithCoh.SerreLambda.modelDeterminantComparison_trans",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 81523,
+      "end_line_1based": 81523
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleLeftExterior",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 83630,
+      "end_line_1based": 83632
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleLeftExterior_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 85217,
+      "end_line_1based": 85219
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleMiddleExterior",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 87386,
+      "end_line_1based": 87388
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInputExterior",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 89820,
+      "end_line_1based": 89822
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_coordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 91241,
+      "end_line_1based": 91243
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleProduct_frame",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 92204,
+      "end_line_1based": 92206
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_exterior",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 93327,
+      "end_line_1based": 93329
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleDifferential_product",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 94265,
+      "end_line_1based": 94267
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 95033,
+      "end_line_1based": 95035
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.determinantScalar_complexBaseChange",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 95146,
+      "end_line_1based": 95148
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.productBasis_complexBaseChange",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 95805,
+      "end_line_1based": 95807
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 96327,
+      "end_line_1based": 96329
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 97782,
+      "end_line_1based": 97784
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalComplexProduct_frame",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 99271,
+      "end_line_1based": 99273
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.productSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 99357,
+      "end_line_1based": 99357
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.productSplit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 99521,
+      "end_line_1based": 99521
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.genericProductSplit",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 100378,
+      "end_line_1based": 100378
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.emptySection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 100414,
+      "end_line_1based": 100414
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.emptyRowScalar_one",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 100467,
+      "end_line_1based": 100467
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.coneCoordinate_square",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 101441,
+      "end_line_1based": 101443
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.cone_scalar_rows",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 101935,
+      "end_line_1based": 101935
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientExterior",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 103815,
+      "end_line_1based": 103817
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientExterior_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 105412,
+      "end_line_1based": 105414
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientPointExterior",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 106556,
+      "end_line_1based": 106558
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleQuotientPointExterior_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 108132,
+      "end_line_1based": 108134
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.coneSection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 108456,
+      "end_line_1based": 108456
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.coneOutputShear",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 108837,
+      "end_line_1based": 108837
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.cone_factor",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 109496,
+      "end_line_1based": 109496
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.mixedRankEquality",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 109661,
+      "end_line_1based": 109661
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.KernelComparison.cone_mixed_scalar",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 110656,
+      "end_line_1based": 110656
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.cycleLift",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 110755,
+      "end_line_1based": 110755
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.cycleLift_quotient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 110890,
+      "end_line_1based": 110890
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension_exists",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 111025,
+      "end_line_1based": 111025
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 111124,
+      "end_line_1based": 111124
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.ambientExtension_image",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 111298,
+      "end_line_1based": 111298
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 111408,
+      "end_line_1based": 111408
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension_class",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 111889,
+      "end_line_1based": 111889
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.correction_exists",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 112116,
+      "end_line_1based": 112116
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.correction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 112219,
+      "end_line_1based": 112219
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.correction_d",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 112457,
+      "end_line_1based": 112457
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.adjustedLift",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 112560,
+      "end_line_1based": 112560
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.adjustedLift_quotient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 112696,
+      "end_line_1based": 112696
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.adjustedLift_d",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 112915,
+      "end_line_1based": 112915
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.differential",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 113059,
+      "end_line_1based": 113059
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.differential_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 113300,
+      "end_line_1based": 113300
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 113439,
+      "end_line_1based": 113439
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_f0_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 113709,
+      "end_line_1based": 113709
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_f1_apply",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 113888,
+      "end_line_1based": 113888
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ExtensionModel.toMiddle_quotient",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 114098,
+      "end_line_1based": 114098
+    }
+  ],
+  "named_axiom_target_count": 157,
+  "all_recorded_axioms_standard": true
+}

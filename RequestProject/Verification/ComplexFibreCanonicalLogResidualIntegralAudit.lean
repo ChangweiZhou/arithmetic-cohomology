@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.ComplexFibreCanonicalLogResidualIntegral
+
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_setIntegral
+#print axioms ArithCoh.Archimedean.complexFibreGlobalAreaMeasure_chart_setIntegral
+#print axioms ArithCoh.Archimedean.complexFibreSmoothScalar_supported_chart_integral
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarChartTest_integral
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalLogAreaResidual_integral

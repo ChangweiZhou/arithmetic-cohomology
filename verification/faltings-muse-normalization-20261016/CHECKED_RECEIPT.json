@@ -1,0 +1,252 @@
+{
+  "schema": "focused-checked-source-receipt/v1",
+  "status": "Three producer sources compiled; one eight-declaration audit executed successfully.",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "destination_branch": "codex/faltings-branch",
+  "destination_parent": "0c9c7a0f82fea34889f8cd1ebd12bc4975383302",
+  "destination_base_tree": "6435f79c5f5bb2ce88b088321e89d9614725baa7",
+  "muse_source_commit": "6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd",
+  "checked_interval_utc": [
+    "2026-10-16T16:21:42.994592+00:00",
+    "2026-10-16T16:22:04.437735+00:00"
+  ],
+  "scope": "Corrected conditional component normalization bridge only; curve RR and adjunction remain input hypotheses; arithmetic RR is not complete.",
+  "lean_version": "leanprover/lean4:v4.28.0",
+  "toolchain_sha256": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "compiler_guard_sha256": "33491c31257831c8d6b32d12c3cb12aab7e7b7f11d0273be00d4fc0e0a54458f"
+  },
+  "config_sha256": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "dependency_revisions": {
+    "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+    "plausible": "55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "importGraph": "85b59af46828c029a9168f2f9c35119bd0721e6e",
+    "proofwidgets": "be3b2e63b1bbf496c478cef98b86972a37c1417d",
+    "aesop": "f642a64c76df8ba9cb53dba3b919425a0c2aeaf1",
+    "Qq": "b8f98e9087e02c8553945a2c5abf07cec8e798c3",
+    "batteries": "495c008c3e3f4fb4256ff5582ddb3abf3198026f",
+    "Cli": "4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e"
+  },
+  "gate_evidence_sha256": {
+    "PROOF_GATE_TERMINAL.json": "7c84ee8722f087c1223da7977deea54bfcd5efa459f632513b57d4e3001ae31c",
+    "PROOF_BINDING_CANDIDATE.json": "f655de5008304a21238c899aaf5a49d342475e485f4b2915f59ecee54b35d851",
+    "PROOF_GATE_CONTROL.json": "4085121044243e0348e354d94b995d6ccfbf148b7d8411374ae18d7b0f1886eb",
+    "AUDIT_VALIDATION.json": "9ecc6bd19dab3ac3467788705395e19af64cf4f14769e85f4e4b3a09c0c32125",
+    "PROOF_POSTCHECK.json": "516bdb10625eb67985d9f6f82c009180c9f7a6c39e74be00109f94de1e0b1c99",
+    "official_import_artifact_manifest": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275"
+  },
+  "execution_limits": {
+    "seconds_per_call": 180,
+    "memory_mib": 6500,
+    "threads": 1
+  },
+  "stages": [
+    {
+      "source": "RequestProject/Faltings/Calculus/ArithmeticRiemannRoch_Defs.lean",
+      "source_sha256": "50862009c4691382498bceaf746324fd8898310acfdfc364679124a21aeb46e1",
+      "bytes": 4040,
+      "git_blob_sha": "b219241843a012f8ed23898e3ffcb9049f62be01",
+      "passed": true,
+      "started": "2026-10-16T16:21:43.174940+00:00",
+      "completed": "2026-10-16T16:21:47.315167+00:00",
+      "terminal_sha256": "0e4f2648f703fa4ba56123ffc04cc1513539d16cfed105b4ce35db710a9b7c71",
+      "setup_log_sha256": "c316ef89ff7c237af48d7cfab395083b31fb7815e0416f5a50745ee8b280e10f",
+      "compiler_log_sha256": "182f8838fa435a384c4e48c2237ddf8ab83b22900374c490d7836d5e16556492",
+      "stderr_bytes": 0,
+      "setup_exit_code": 0,
+      "compiler_exit_code": 0,
+      "actual_import_manifest_sha256": "b46a16f160dc906f66c6208baac6262c22d4c11ed72179652f0b1f740bf0f190",
+      "actual_import_facet_count": 2220,
+      "muse_source_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Calculus/ArithmeticRiemannRoch_Defs.lean",
+      "muse_source_sha256": "6b81b2034fa2629860cf6ec0a8761f5b7adf8f22b0f593ffbc61fd701da796da",
+      "muse_git_blob_sha": "4920db62a90eb7e420801e0c437da6ab4709c3c5",
+      "adaptation": "Imports only; original statement and proof bodies preserved byte-for-byte after removing import lines.",
+      "import_diff_sha256": "fd38358e5f11318031c0be3b5067df26925f733ec458b14867f4cbfd697168a5",
+      "accepted_receipt_sha256": "b0e40706ff3cbc5ac1777384bfe53758075c6e571751ee9cf8ab9c5fadbbbd55",
+      "actual_compiler_execution_sha256": "f0718f28cf2727c114f061ae12a0495da6747d91d5aa11198dcfcbf1e3b6106d",
+      "actual_compiler_setup_sha256": "2b926842ada233e497b30d908c9ac4bd3f91c99591690fa2d41a35cc18cd9d60",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Calculus.ArithmeticRiemannRoch_Defs:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/ArithmeticRiemannRoch_Lemma1.lean",
+      "source_sha256": "ae281b4befb48f50a3359eaea77b7574c6c651a7363f62a9a26dd0e90f882930",
+      "bytes": 2607,
+      "git_blob_sha": "f89b92924425ec965a653f4c35289ba12efe77f1",
+      "passed": true,
+      "started": "2026-10-16T16:21:48.448146+00:00",
+      "completed": "2026-10-16T16:21:52.701953+00:00",
+      "terminal_sha256": "cd191b6888ee80ba427e8f586ed892ae9c951a4381259a1a6ae6f321e25ff111",
+      "setup_log_sha256": "6ed814c23558a69c179dfc6aa67b57218a2dce9af66aeaa711401d3553141240",
+      "compiler_log_sha256": "4f1637beb94fd73673ccdc4beacc55203278e2e00cdf90fa8f6c9a27d1b4b598",
+      "stderr_bytes": 0,
+      "setup_exit_code": 0,
+      "compiler_exit_code": 0,
+      "actual_import_manifest_sha256": "6959ae6c558d6cc8b6251372e0a3e82d75bca94e83e16be9bf3bf1bc544c84db",
+      "actual_import_facet_count": 2466,
+      "muse_source_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Calculus/ArithmeticRiemannRoch_Lemma1.lean",
+      "muse_source_sha256": "47d279d4bcba42d0599eed8931c770d45495fe0a9fbc2ceda680a21600b2b3dc",
+      "muse_git_blob_sha": "b6625d77d5766f5fb3968efe1742883a4b295782",
+      "adaptation": "Imports only; original statement and proof bodies preserved byte-for-byte after removing import lines.",
+      "import_diff_sha256": "f6455980b9dd6fd18fbb93201289237d6d15ae82958a74ea5f030ece1194f24f",
+      "accepted_receipt_sha256": "e6ff2b2797002beb10fe0e8ee35e113ee60dab8fa3301848ee2e6bcd49a66959",
+      "actual_compiler_execution_sha256": "76e0d1c017a6b14c3ab108a1de8dba7cc8fe1218b9af3430a2c5473bfdd5770f",
+      "actual_compiler_setup_sha256": "6da7725e47dec98d87feee9bbf7b9fa649ff919955ee2bc0d3f1e9417934b13d",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Calculus.ArithmeticRiemannRoch_Lemma1:leanArts"
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/FibreComponentGeometry.lean",
+      "source_sha256": "35a8f8646769749dc0da68d2d3fbdfcb688fae7b644a553cf1ce9579590736a8",
+      "bytes": 4478,
+      "git_blob_sha": "749a3832bc6be21db99d73bbc4c872e6ad6cd856",
+      "passed": true,
+      "started": "2026-10-16T16:21:53.730189+00:00",
+      "completed": "2026-10-16T16:21:58.439290+00:00",
+      "terminal_sha256": "4ebb76de81cfd9afa0eb8c939ddbb87787a0da4066ee688b3a10a13be91485a7",
+      "setup_log_sha256": "8cab3e21e5f956c376ca3e4c1dfda57c793ef9c73626c81425145f5cb32f19ac",
+      "compiler_log_sha256": "039b8b1fb4168acc017ae100c6fb5b2fd44aedeeb4cc597db22d7241200638bb",
+      "stderr_bytes": 0,
+      "setup_exit_code": 0,
+      "compiler_exit_code": 0,
+      "actual_import_manifest_sha256": "8fd92cc782eb28f00e133dc192649e35febd2d21cde487de4a1712c935b3e057",
+      "actual_import_facet_count": 2520,
+      "muse_source_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/6d31183ff29c18a0b27389517b6f6ff9ad9a2cfd/RequestProject/Faltings/Calculus/FibreComponentGeometry.lean",
+      "muse_source_sha256": "195ba24f02420c1ec8ac49a901d8201a9720ebc69c58faf20d0119ce1fa59b8d",
+      "muse_git_blob_sha": "a29626eb8640cd1e95cc16a0e70b0cf8e70f333d",
+      "adaptation": "Imports only; original statement and proof bodies preserved byte-for-byte after removing import lines.",
+      "import_diff_sha256": "d20e33ded1c88f362210e8b945283b2c1a9cdd8894516ba36b9d46e65be41609",
+      "accepted_receipt_sha256": "71337f83dc78073fc8a1314eef824210f6d9f5c6ea17b25559e474f363ba6915",
+      "actual_compiler_execution_sha256": "48476ae2385d0a2913f61e7cc7cc342ffa74a02e74978db0a8d33e3aa1edc425",
+      "actual_compiler_setup_sha256": "0037d10d5247b8dd6543c9d64dec8979eda291a34131b146977b4998b0d5188c",
+      "command": [
+        "lake",
+        "--no-cache",
+        "-v",
+        "build",
+        "+RequestProject.Faltings.Calculus.FibreComponentGeometry:leanArts"
+      ]
+    },
+    {
+      "source": "Verification/MuseNormalizationAudit.lean",
+      "source_sha256": "2bbe6427c27c61843141b2aa1c49daac71d88188a283a38fd730ff9807d1cc9b",
+      "bytes": 559,
+      "git_blob_sha": "a5bee2f339e1fbdb8b4c10527d5df625a998ed1a",
+      "passed": true,
+      "started": "2026-10-16T16:21:58.990345+00:00",
+      "completed": "2026-10-16T16:22:03.848575+00:00",
+      "terminal_sha256": "9ed0eaa1640d718609ccb4a5b4904267e3718db740ba7626318c47ac79f4a924",
+      "setup_log_sha256": "fff70cd65078dfb8eaeae33df6fe6e9a985029b952f7cf51e0a271773c25a1b2",
+      "compiler_log_sha256": "93f7b602ad3a876643f6b5937b3e0d848e706c6c148a8ec479bf4e69dd931127",
+      "stderr_bytes": 0,
+      "setup_exit_code": 0,
+      "compiler_exit_code": 0,
+      "actual_import_manifest_sha256": "cb1fc75c57afae0cddc4f9bdeb322788d254ac43e474d22cbcdf9538186b92f5",
+      "actual_import_facet_count": 3376,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "--setup",
+        "<own-header setup.log>",
+        "Verification/MuseNormalizationAudit.lean"
+      ],
+      "historical_comment": "The unchanged audit source says SOURCE-ONLY AUDIT; not executed. That preparation-time label is superseded by this successful execution receipt and exact audit output."
+    }
+  ],
+  "audit": {
+    "source": "Verification/MuseNormalizationAudit.lean",
+    "output": "verification/faltings-muse-normalization-20261016/MuseNormalizationAudit.log",
+    "output_sha256": "93f7b602ad3a876643f6b5937b3e0d848e706c6c148a8ec479bf4e69dd931127",
+    "reports": [
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.ipair_zero_left",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.ipair_zero_right",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.ipair_sub_left",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.ipair_sub_right",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.ipair_neg_left",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.defect_zero",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.fibre_bridge",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.Calculus.FibreComponentData.ofInput",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "interpretation": [
+    "Exact source bytes and successful recorded executions supersede preparation-time source-only/uncompiled labels.",
+    "The gate binding retains historical inherited fields; the executed four-source order is the stages list in this receipt.",
+    "Full compiler/setup/import/accepted-artifact evidence is hash-bound and retained locally; this compact receipt does not reproduce it or constitute an independent rerun.",
+    "No compiled artifacts, aggregate facades, unfinished proof candidates, or later Muse transport/residue-scalar modules are included.",
+    "No whole-branch build or CI acceptance is claimed."
+  ]
+}

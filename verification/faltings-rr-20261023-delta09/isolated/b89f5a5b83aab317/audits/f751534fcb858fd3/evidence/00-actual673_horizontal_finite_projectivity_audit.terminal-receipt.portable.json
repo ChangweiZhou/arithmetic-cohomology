@@ -1,0 +1,74 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRHorizontalFiniteProjectivityCoreAudit",
+  "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean",
+  "source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+  "source_root": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalFiniteProjectivityCoreAudit.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.FiniteProjectivityCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/FiniteProjectivityCore.olean",
+      "sha256": "57bf6c7b009ce017eec2c128d1872c7130024b29edcc5365fe0b68d258f2b390",
+      "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/RequestProject/DRR/FiniteProjectivityCore.lean",
+      "source_sha256": "b89f5a5b83aab317378ffce2f8c670e33894470bfeebd5c5a7fe8aa2c97e2ef1",
+      "job": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/01-FiniteProjectivityCore.JOB.json",
+      "job_sha256": "476eed144cc5d1906ab6a4a047a1139ea94e18d83819fa13413966affc1c7230",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual672_horizontal_finite_projectivity_core/receipt.json",
+      "binding_receipt_sha256": "7b93c1d2e93286015e7d7ae0c992ca1847c722bc3aef80ef612f64c40cddf16f",
+      "binding_source_sha256": "b89f5a5b83aab317378ffce2f8c670e33894470bfeebd5c5a7fe8aa2c97e2ef1"
+    }
+  ],
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.FiniteProjectivityCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/FiniteProjectivityCore.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/source/RequestProject/DRR/FiniteProjectivityCore.lean",
+      "source_sha256": "b89f5a5b83aab317378ffce2f8c670e33894470bfeebd5c5a7fe8aa2c97e2ef1",
+      "job": "<temporary-check>/faltings-horizontal-geometric-projectivity-plain06-uncompiled-20261023/01-FiniteProjectivityCore.JOB.json",
+      "job_sha256": "476eed144cc5d1906ab6a4a047a1139ea94e18d83819fa13413966affc1c7230"
+    }
+  ],
+  "all_direct_imports_accepted": false,
+  "required_audits": [
+    "ArithCoh.DRR.projective_of_finite_torsionFree"
+  ],
+  "execution_gate": "AFTER_EXACT_PRIMARY_ACCEPTANCE_AND_HASH_REBIND",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.FiniteProjectivityCore"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalFiniteProjectivityCoreAudit.olean",
+    "FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean"
+  ],
+  "started_utc": "2026-10-23T18:34:00.419985+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 2851844,
+  "elapsed_seconds": 3.159,
+  "finished_utc": "2026-10-23T18:34:03.579572+00:00",
+  "log_sha256": "1017237d03310af8b13213eb2a55c6d7f1494dd717622f6fbf615fae1c1d47e7",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRHorizontalFiniteProjectivityCoreAudit.olean",
+      "sha256": "890681257b65d64d4ee62d894a831a2093c33c9cda726cf38cbe765da1028240",
+      "bytes": 38816
+    }
+  ]
+}

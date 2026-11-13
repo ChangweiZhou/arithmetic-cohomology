@@ -1,0 +1,283 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 330,
+  "module": "FaltingsRRHorizontalProjectiveCechExactGeometricAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "96bc99547c3c8f28a2ad559eee6e3eec886a56b83ae80068a029bbc832dfac80",
+  "original_receipt_bytes": 3009,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current330/FaltingsRRHorizontalProjectiveCechExactGeometricAudit.lean",
+    "sha256": "7f8c7afd786389af0c6ce31498ffdd7d9b518835892e09a8530860fa3901df6d",
+    "bytes": 1678
+  },
+  "compiled_source_sha256": "7f8c7afd786389af0c6ce31498ffdd7d9b518835892e09a8530860fa3901df6d",
+  "compiled_source_bytes": 1678,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:15:05.197916+00:00",
+  "finished_utc": "2026-10-24T10:15:22.452253+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 17.254,
+  "peak_child_rss_kib": 3870984,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ProjectiveCechExactGeometric",
+      "artifact_sha256": "cf33a9aa9171b39252aef78a4e1b8a3b996370c46d43e47d1ce1bbe7e8ede475"
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechFiniteModel",
+      "artifact_sha256": "5d2852f55aadf8b19f57d36a6157d8d2d1e472480d564eb093212e611fa30b2f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRHorizontalProjectiveCechExactGeometricAudit",
+      "artifact_kind": "olean",
+      "sha256": "ab41cb2e810c19a69c4c666f7d03ea0719157203ff8963d04a7d734560d20349",
+      "bytes": 40136,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "0aa6099c4ae8e6a3b93b9db5ba513354510c36a76c4ffab42231427248ea46f9",
+    "full_original_log_bytes": 7938,
+    "full_original_log_lines": 110,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 4,
+        "end_line_1based": 4,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.abelianSequence_shortExact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 8,
+        "end_line_1based": 8,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_injective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 17,
+        "end_line_1based": 17,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.sections_surjective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 22,
+        "end_line_1based": 22,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_surjective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 28,
+        "end_line_1based": 28,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_exact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 38,
+        "end_line_1based": 38,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochainRow: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 52,
+        "end_line_1based": 52,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 58,
+        "end_line_1based": 58,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential_comp: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 69,
+        "end_line_1based": 69,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.consecutiveRows: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 76,
+        "end_line_1based": 76,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.kernel_H2_boundary: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 87,
+        "end_line_1based": 87,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 98,
+        "end_line_1based": 98,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 104,
+        "end_line_1based": 104,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_i: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 110,
+        "end_line_1based": 110,
+        "exact_text": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_q: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.abelianSequence_shortExact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4,
+      "end_line_1based": 4
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_injective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8,
+      "end_line_1based": 8
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.sections_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 17,
+      "end_line_1based": 17
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_surjective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 22,
+      "end_line_1based": 22
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochain_exact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 28,
+      "end_line_1based": 28
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.cochainRow",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 38,
+      "end_line_1based": 38
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 52,
+      "end_line_1based": 52
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.differential_comp",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 58,
+      "end_line_1based": 58
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.consecutiveRows",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 69,
+      "end_line_1based": 69
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.kernel_H2_boundary",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 76,
+      "end_line_1based": 76
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartDifferential",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 87,
+      "end_line_1based": 87
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 98,
+      "end_line_1based": 98
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_i",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 104,
+      "end_line_1based": 104
+    },
+    {
+      "name": "ArithCoh.DRR.InsertionMaps.ProjectiveCech.smartExact_row0_q",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 110,
+      "end_line_1based": 110
+    }
+  ],
+  "named_axiom_target_count": 14,
+  "all_recorded_axioms_standard": true
+}

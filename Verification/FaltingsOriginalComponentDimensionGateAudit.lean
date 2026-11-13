@@ -1,0 +1,4 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentDimension
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_topologicalKrullDim_le_one
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_isLocallyNoetherian

@@ -1,0 +1,1026 @@
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (n : ℕ) →
+            Fin n →
+              (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left) →
+                Type
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.chooseData : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (n : ℕ) →
+            (i : Fin n) →
+              (b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left) →
+                ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.chooseData' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveSectionAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  Algebra ℂ ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveSectionAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  Algebra ℂ
+                    ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                        (Opposite.op d.parameterOpen))
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curve_mem : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  (CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i))
+      Inhabited.default ∈
+    d.curveOpen
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curve_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  ↑d.parameterOpen ⟶ ↑d.curveOpen
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction_ι : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction d)
+      d.curveOpen.ι =
+    CategoryTheory.CategoryStruct.comp d.parameterOpen.ι
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction_ι' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  (ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen) ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                      (Opposite.op d.parameterOpen)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap_scalar : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.affineSectionScalarMap (ArithCoh.Archimedean.complexFibreMap C σ) d.curveOpen)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap d) =
+    ArithCoh.Archimedean.affineSectionScalarMap (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom
+      d.parameterOpen
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)) →ₐ[ℂ]
+                    ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                        (Opposite.op d.parameterOpen))
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_fromSpec : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap d))
+      d.curveAffine.fromSpec =
+    CategoryTheory.CategoryStruct.comp d.parameterAffine.fromSpec
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_fromSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_eq_restriction : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  AlgebraicGeometry.Spec.map (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap d) =
+    CategoryTheory.CategoryStruct.comp d.parameterAffine.isoSpec.inv
+      (CategoryTheory.CategoryStruct.comp
+        (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction d) d.curveAffine.isoSpec.hom)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_eq_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      { carrier := ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)).commRing } ⟶
+                    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)).commRing } ⟶
+                    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure_fromSpec : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure d =
+    CategoryTheory.CategoryStruct.comp d.curveAffine.fromSpec (ArithCoh.Archimedean.complexFibreMap C σ)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure_fromSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure_fromSpec : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure d =
+    CategoryTheory.CategoryStruct.comp d.parameterAffine.fromSpec
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure_fromSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_over : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap d))
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure d) =
+    ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure d
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_over' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing } ⟶
+                    ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_isOpenImmersion : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+  {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  AlgebraicGeometry.IsOpenImmersion (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal d)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_isOpenImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing } ⟶
+                    AlgebraicGeometry.Spec
+                      { carrier := ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)).commRing }
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing } ⟶
+                    AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)).commRing }
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_first : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal d)
+      (CategoryTheory.Limits.pullback.fst (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom) =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection d) d.curveAffine.fromSpec
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_projection : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+  {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal d)
+      (ArithCoh.Archimedean.OrderedFamily.orderedProjection C σ n) =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection d) d.parameterAffine.fromSpec
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)).commRing } ⟶
+                    AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing }
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_first : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection d) =
+    AlgebraicGeometry.Spec.map (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap d)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_projection : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection d) =
+    CategoryTheory.CategoryStruct.id
+      (AlgebraicGeometry.Spec
+        {
+          carrier :=
+            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                (Opposite.op d.parameterOpen)),
+          commRing :=
+            ((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                (Opposite.op d.parameterOpen)).commRing })
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_eq_graphOver : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)
+      (AlgebraicGeometry.pullbackSpecIso ℂ
+          ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+          ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+              (Opposite.op d.parameterOpen))).inv =
+    AlgebraicGeometry.graphOver (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure d)
+      (AlgebraicGeometry.Spec.map (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap d))
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSpec_over d)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_eq_graphOver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_isClosedImmersion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  AlgebraicGeometry.IsClosedImmersion (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_isClosedImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_toOrderedGraph : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal d) =
+    CategoryTheory.CategoryStruct.comp d.parameterAffine.fromSpec
+      (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_toOrderedGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_orderedGraph_isPullback : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+  {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b),
+  CategoryTheory.IsPullback (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec d)
+    d.parameterAffine.fromSpec (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal d)
+    (AlgebraicGeometry.graphOver (ArithCoh.Archimedean.complexFibreMap C σ)
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i)
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint_over C σ n i))
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec_orderedGraph_isPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  CategoryTheory.CategoryStruct.comp b
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+                      CategoryTheory.CategoryStruct.id
+                        (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                    ArithCoh.Archimedean.AffineSchemePoint
+                      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom d.parameterOpen
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  CategoryTheory.CategoryStruct.comp b
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+                      CategoryTheory.CategoryStruct.id
+                        (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                    ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                          (Opposite.op d.parameterOpen)) →ₐ[ℂ]
+                      ℂ
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom_eq_appTop : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+  {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  CommRingCat.ofHom (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom d hb).toRingHom =
+    CategoryTheory.CategoryStruct.comp d.parameterOpen.topIso.inv
+      (CategoryTheory.CategoryStruct.comp
+        (AlgebraicGeometry.Scheme.Hom.appTop
+          ↑(ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen d hb))
+        (AlgebraicGeometry.Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).hom)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom_eq_appTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSpec_fromSpec : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom d hb).toRingHom))
+      d.parameterAffine.fromSpec =
+    b
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSpec_fromSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.pointEvaluationSpec_fromSpec : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+  {b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+  (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+  (hb :
+    CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+      CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.Spec.map
+        (CommRingCat.ofHom
+          (ArithCoh.Archimedean.ThetaFamily.GraphSlice.pointEvaluation
+              (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom d)
+              (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom d hb)).toRingHom))
+      d.curveAffine.fromSpec =
+    ↑(ArithCoh.Archimedean.ThetaFamily.orderedFibrePoint C σ n b hb i)
+'ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.pointEvaluationSpec_fromSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (n : ℕ) (i : Fin n)
+  (b :
+    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left) :
+  Type
+number of parameters: 8
+fields:
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data.curveOpen : (ArithCoh.Archimedean.complexFibre C
+        σ).Opens
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data.curveAffine : AlgebraicGeometry.IsAffineOpen
+      self.curveOpen
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data.parameterOpen : (ArithCoh.Archimedean.OrderedFamily.orderedParameters
+          C σ n).left.Opens
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data.parameterAffine : AlgebraicGeometry.IsAffineOpen
+      self.parameterOpen
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data.parameter_mem : b Inhabited.default ∈ self.parameterOpen
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data.mapsTo : self.parameterOpen ≤
+      (TopologicalSpace.Opens.map (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i).base).obj
+        self.curveOpen
+constructor:
+  ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data.mk {K : Type} [Field K] [NumberField K]
+    {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ} {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (curveOpen : (ArithCoh.Archimedean.complexFibre C σ).Opens) (curveAffine : AlgebraicGeometry.IsAffineOpen curveOpen)
+    (parameterOpen : (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.Opens)
+    (parameterAffine : AlgebraicGeometry.IsAffineOpen parameterOpen)
+    (parameter_mem : b Inhabited.default ∈ parameterOpen)
+    (mapsTo :
+      parameterOpen ≤
+        (TopologicalSpace.Opens.map (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i).base).obj
+          curveOpen) :
+    ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveSectionAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  Algebra ℂ ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)) :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  ArithCoh.Archimedean.affineSectionAlgebra (ArithCoh.Archimedean.complexFibreMap C σ) d.curveOpen
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgebra : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  Algebra ℂ
+                    ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                        (Opposite.op d.parameterOpen)) :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  ArithCoh.Archimedean.affineSectionAlgebra (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom
+    d.parameterOpen
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateRestriction : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  ↑d.parameterOpen ⟶ ↑d.curveOpen :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  AlgebraicGeometry.Scheme.Hom.resLE (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i) d.curveOpen
+    d.parameterOpen d.mapsTo
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  (ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen) ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                      (Opposite.op d.parameterOpen) :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  AlgebraicGeometry.Scheme.Hom.appLE (ArithCoh.Archimedean.OrderedFamily.orderedParameterPoint C σ n i) d.curveOpen
+    d.parameterOpen d.mapsTo
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)) →ₐ[ℂ]
+                    ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                        (Opposite.op d.parameterOpen)) :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  let __RingHom :=
+    CommRingCat.Hom.hom (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionMap d);
+  { toRingHom := __RingHom,
+    commutes' := ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom._proof_1 d }
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      { carrier := ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)).commRing } ⟶
+                    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  AlgebraicGeometry.Spec.map
+    (CommRingCat.ofHom (algebraMap ℂ ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))))
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)).commRing } ⟶
+                    AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  AlgebraicGeometry.Spec.map
+    (CommRingCat.ofHom
+      (algebraMap ℂ
+        ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+            (Opposite.op d.parameterOpen))))
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing } ⟶
+                    ArithCoh.Archimedean.OrderedFamily.orderedTotal C σ n :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  CategoryTheory.CategoryStruct.comp
+    (AlgebraicGeometry.pullbackSpecIso ℂ
+        ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+        ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+            (Opposite.op d.parameterOpen))).inv
+    (CategoryTheory.Limits.pullback.map (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.curveStructure d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterStructure d)
+      (ArithCoh.Archimedean.complexFibreMap C σ) (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom
+      d.curveAffine.fromSpec d.parameterAffine.fromSpec
+      (CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }))
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal._proof_4 d)
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorToOrderedTotal._proof_5 d))
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorCurveProjection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing } ⟶
+                    AlgebraicGeometry.Spec
+                      { carrier := ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen)).commRing } :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeft.toRingHom)
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.tensorParameterProjection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing } ⟶
+                    AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)).commRing } :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  AlgebraicGeometry.Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeRight.toRingHom)
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.graphSpec : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)),
+                        commRing :=
+                          ((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                              (Opposite.op d.parameterOpen)).commRing } ⟶
+                    AlgebraicGeometry.Spec
+                      {
+                        carrier :=
+                          TensorProduct ℂ
+                            ↑((ArithCoh.Archimedean.complexFibre C σ).presheaf.obj (Opposite.op d.curveOpen))
+                            ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                                (Opposite.op d.parameterOpen)),
+                        commRing := Algebra.TensorProduct.instCommRing } :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) =>
+  AlgebraicGeometry.Spec.map
+    (CommRingCat.ofHom
+      (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient
+          (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.coordinateSectionAlgHom d)).toRingHom)
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  CategoryTheory.CategoryStruct.comp b
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+                      CategoryTheory.CategoryStruct.id
+                        (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                    ArithCoh.Archimedean.AffineSchemePoint
+                      (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom d.parameterOpen :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+    (hb :
+      CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+        CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })) =>
+  ⟨AlgebraicGeometry.IsOpenImmersion.lift d.parameterOpen.ι b
+      (ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameter_range✝ d),
+    ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen._proof_2 d hb⟩
+def ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} →
+        {σ : K →+* ℂ} →
+          {n : ℕ} →
+            {i : Fin n} →
+              {b :
+                  AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                    (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left} →
+                (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b) →
+                  CategoryTheory.CategoryStruct.comp b
+                        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+                      CategoryTheory.CategoryStruct.id
+                        (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+                    ↑((ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left.presheaf.obj
+                          (Opposite.op d.parameterOpen)) →ₐ[ℂ]
+                      ℂ :=
+fun {K : Type} [Field K] [NumberField K] {C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K} {σ : K →+* ℂ} {n : ℕ}
+    {i : Fin n}
+    {b :
+      AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+        (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).left}
+    (d : ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.Data C σ n i b)
+    (hb :
+      CategoryTheory.CategoryStruct.comp b (ArithCoh.Archimedean.OrderedFamily.orderedParameters C σ n).hom =
+        CategoryTheory.CategoryStruct.id (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })) =>
+  let __RingHom :=
+    CommRingCat.Hom.hom
+      (ArithCoh.Archimedean.affinePointSectionHom d.parameterAffine
+        ↑(ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterPointOnOpen d hb));
+  { toRingHom := __RingHom,
+    commutes' := ArithCoh.Archimedean.ThetaFamily.OrderedGraphAffineChart.parameterSectionAlgHom._proof_1 d hb }
+def ArithCoh.Archimedean.affineSectionScalarMap : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → { carrier := ℂ, commRing := Complex.commRing } ⟶ X.presheaf.obj (Opposite.op U) :=
+fun {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+    (U : X.Opens) =>
+  CategoryTheory.CategoryStruct.comp
+    (AlgebraicGeometry.Scheme.ΓSpecIso { carrier := ℂ, commRing := Complex.commRing }).inv
+    (AlgebraicGeometry.Scheme.Hom.appLE f ⊤ U (ArithCoh.Archimedean.affineSectionScalarMap._proof_1 f U))
+def ArithCoh.Archimedean.affineSectionAlgebra : {X : AlgebraicGeometry.Scheme} →
+  (X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    (U : X.Opens) → Algebra ℂ ↑(X.presheaf.obj (Opposite.op U)) :=
+fun {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+    (U : X.Opens) =>
+  (CommRingCat.Hom.hom (ArithCoh.Archimedean.affineSectionScalarMap f U)).toAlgebra
+def ArithCoh.Archimedean.affinePointSectionHom : {X : AlgebraicGeometry.Scheme} →
+  {U : X.Opens} →
+    AlgebraicGeometry.IsAffineOpen U →
+      (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑U) →
+        (X.presheaf.obj (Opposite.op U) ⟶ { carrier := ℂ, commRing := Complex.commRing }) :=
+fun {X : AlgebraicGeometry.Scheme} {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U)
+    (p : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ ↑U) =>
+  AlgebraicGeometry.Spec.homEquiv (CategoryTheory.CategoryStruct.comp p hU.isoSpec.hom)
+def ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint : {X : AlgebraicGeometry.Scheme} →
+  (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing }) →
+    {U : X.Opens} →
+      AlgebraicGeometry.IsAffineOpen U →
+        ArithCoh.Archimedean.AffineSchemePoint f U → ArithCoh.Archimedean.AffineSectionComplexPoint f U :=
+fun {X : AlgebraicGeometry.Scheme} (f : X ⟶ AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })
+    {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) (p : ArithCoh.Archimedean.AffineSchemePoint f U) =>
+  {
+    toAlgHom :=
+      let __RingHom := CommRingCat.Hom.hom (ArithCoh.Archimedean.affinePointSectionHom hU ↑p);
+      { toRingHom := __RingHom,
+        commutes' := ArithCoh.Archimedean.AffineSchemePoint.toAffineComplexPoint._proof_1 f hU p } }
+def ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient.{u_1, u_2} : {A : Type u_1} →
+  {R : Type u_2} →
+    [inst : CommRing A] →
+      [inst_1 : CommRing R] →
+        [inst_2 : Algebra ℂ A] → [inst_3 : Algebra ℂ R] → (A →ₐ[ℂ] R) → TensorProduct ℂ A R →ₐ[ℂ] R :=
+fun {A : Type u_1} {R : Type u_2} [CommRing A] [CommRing R] [Algebra ℂ A] [Algebra ℂ R] (g : A →ₐ[ℂ] R) =>
+  Algebra.TensorProduct.lift g (AlgHom.id ℂ R) (ArithCoh.Archimedean.ThetaFamily.GraphSlice.graphQuotient._proof_2 g)

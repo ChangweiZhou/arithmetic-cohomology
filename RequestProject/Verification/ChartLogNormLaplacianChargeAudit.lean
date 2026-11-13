@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ChartLogNormLaplacianCharge
+
+#print axioms ArithCoh.Archimedean.chartTest_laplacian_eq_four_dpartial_dbar
+#print axioms ArithCoh.Archimedean.chartLogNorm_mul_laplacian_test_integrable
+#print axioms ArithCoh.Archimedean.chartLogNorm_laplacian_test_integral
+#print axioms ArithCoh.Archimedean.chartNegLogNorm_faltings_flat_unit_charge

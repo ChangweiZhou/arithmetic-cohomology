@@ -2,6 +2,7 @@ module
 
 public import RequestProject.SerreLambda.RegularSequenceExt
 public import RequestProject.SerreLambda.RegularSequenceHomExactness
+public import RequestProject.SerreLambda.ExtEquationLocalizationRows
 
 /-!
 # Vanishing of actual categorical Ext away from the codimension
@@ -24,11 +25,6 @@ open ArithCoh.RelativeCanonical
 universe u
 
 variable {B : Type u} [CommRing B] {n : ℕ}
-
-/-- The factorisation of each actual differential through its actual image. -/
-theorem equationResolutionProjection_inclusion (f : Fin n → B) (q : ℕ) :
-    equationResolutionProjection f (q + 1) ≫ equationResolutionInclusion f q =
-      ModuleCat.ofHom (equationDifferential f q) := rfl
 
 /-- Every differential is killed by the next quotient projection. -/
 theorem equationResolutionProjection_differential (f : Fin n → B) (q : ℕ) :

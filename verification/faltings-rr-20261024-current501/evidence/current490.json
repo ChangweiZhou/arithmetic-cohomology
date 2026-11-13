@@ -1,0 +1,121 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 490,
+  "module": "FaltingsRRActualCompatiblePointMaps",
+  "role": "checked_primary",
+  "original_receipt_sha256": "571d17803da3a8c5f6c6b9169c67c6dd4d9c3b3c9f414e4f4a2ea5151e5a0c0e",
+  "original_receipt_bytes": 4788,
+  "original_status": "COMPILED_CURRENT_DEPENDENCY",
+  "source": {
+    "path": "verification/faltings-rr-20261024-current501/source/current490/FaltingsRRActualCompatiblePointMaps.lean",
+    "sha256": "23dae51ba3a3db1efc564f17a47cecc85bb8fd45ac8f21540235f884bc91e30f",
+    "bytes": 8707
+  },
+  "compiled_source_sha256": "53f30d3f1ac9cadfd50a2193bedbadf24da941ae643fdc7419de33161074d356",
+  "compiled_source_bytes": 8666,
+  "source_scope": "Complete checked Lean source; only the reversible status-comment correction recorded separately differs.",
+  "noncomment_bytes_sha256": "32c90c2c338bc5d7a723be699875a2a045b4cd2c31b04fb430674ef7cd4e0616",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T13:40:15.158948+00:00",
+  "finished_utc": "2026-10-24T13:41:16.429315+00:00",
+  "elapsed_seconds": 61.27,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "compiled_affected_dag_sha256": "af2799365394519789f2621a415d2133f592ce9baddf8c6f6ecd69cc4a8c8229",
+  "additional_affected_modules_sha256": "f50ca9ca70d5f7225cf883deb6ea039dc3e7f7f62821041890657240a0306165",
+  "imports": [
+    {
+      "module": "FaltingsOriginalProjectionSquareContinuation",
+      "artifact_sha256": "ee321a7a4b8fbca545170ad2bee730c04f4645e1ab91844d3d6b29185c0a056b",
+      "artifact_bytes": 2176296,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRRActualCompatibleProductCohomology",
+      "artifact_sha256": "ced700d08b73e98c2d9acf57e31e8a4934d23277a58c62ef896c796298b3e5f0",
+      "artifact_bytes": 998256,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50",
+      "artifact_bytes": 879288,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRRActualCompatibleDoubleReadbacks",
+      "artifact_sha256": "9a910c729747a75d86d8a7545240a6c203c2cd1aa5813a7ad64f722f9b6949a1",
+      "artifact_bytes": 749080,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRRActualArithmeticQuotientPoint",
+      "artifact_sha256": "9942c4c47d1ab5b782deb8ae55613d6b27d486b26a4e23d0b16538d0c8571544",
+      "artifact_bytes": 979464,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRRActualFinitePointCohomology",
+      "artifact_sha256": "f58254ff2cd7e428fb94f7efb3b5f798ebdfa69d549b891893d896eda869d175",
+      "artifact_bytes": 443784,
+      "local_hash_verified": true
+    },
+    {
+      "module": "FaltingsRROriginalRetainedTransportCore",
+      "artifact_sha256": "7f60265e71dff0d1afbb3a2fdcba2d404abf15ae5303c38fe7a68f4b74d108ce",
+      "artifact_bytes": 822336,
+      "local_hash_verified": true
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRActualCompatiblePointMaps",
+      "artifact_kind": "olean",
+      "sha256": "55f663b94672498c204edc629db07d0468bff91341056b808ce4a9d9d40df1e0",
+      "bytes": 1286752,
+      "local_hash_verified": true,
+      "included": false
+    }
+  ],
+  "writer_workaround": false,
+  "audit_targets": [],
+  "audit_binding": {
+    "audit_run": 491,
+    "direct_import_module": "FaltingsRRActualCompatiblePointMaps",
+    "direct_import_artifact_sha256": "55f663b94672498c204edc629db07d0468bff91341056b808ce4a9d9d40df1e0"
+  },
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "ace2ff30f064dc32af14493c12d6c785313906426d13217eb39d73a04308f1df",
+    "full_original_log_bytes": 278,
+    "full_original_log_lines": 5,
+    "display_elision": "Audit sources deliberately bound pretty printing (pp.maxSteps 5000, pp.proofs false, pp.deepTerms false); actual #check commands and fatal axiom gates are complete. Extracts are not full type dumps.",
+    "extract_rule": "Only complete original lines are included, with original one-based line coordinates; no included line is edited. Complete original logs remain local.",
+    "terminal_success_basis": "Completed exit-zero original receipt, exact matching checked output artifact, and successful required importing fatal audit, not progress markers alone.",
+    "whole_log_scan": {
+      "PANIC": 0,
+      "\\berror\\b": 0,
+      "\\bsorry\\b": 0,
+      "sorryAx": 0,
+      "writeModule": 0,
+      "LibrarySuggestions": 0
+    },
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 5,
+        "exact_text": "HORIZONTAL_POINT_ROW before originalCompatiblePointH0Left\nHORIZONTAL_POINT_ROW before originalCompatiblePointH1Left\nHORIZONTAL_POINT_ROW before originalCompatiblePointH0Middle\nHORIZONTAL_POINT_ROW before originalCompatiblePointH1Middle\nPOINT_ROW FOUR MAPS DECLARATIONS RETURNED\n"
+      }
+    ]
+  }
+}

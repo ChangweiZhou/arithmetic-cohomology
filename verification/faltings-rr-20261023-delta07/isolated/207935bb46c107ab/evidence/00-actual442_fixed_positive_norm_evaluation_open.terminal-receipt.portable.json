@@ -1,0 +1,71 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_root": "<temporary-check>/faltings-vertical-fixed-positive-evaluation43-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-fixed-positive-evaluation43-uncompiled-20261023/environment.json",
+  "environment_sha256": "be05236d06e59dff65640c58c729f46627362d3eeaa17c942c5736ac3951f46d",
+  "source_only_not_kernel_acceptance": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_IMPORT_BINDING",
+  "failed_predecessor_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual438_fixed_positive_norm_native/receipt.json",
+  "failed_predecessor_receipt_sha256": "23a0830c2d0fef53fb902316161bcee4e0c285828cc09e9a9f24ceabefa63049",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8
+  },
+  "module": "FaltingsRRVerticalFixedPositiveNormEvaluation",
+  "source": "<temporary-check>/faltings-vertical-fixed-positive-evaluation43-uncompiled-20261023/source/FaltingsRRVerticalFixedPositiveNormEvaluation.lean",
+  "source_sha256": "207935bb46c107abebd290709773c5deeba8653ddcd340fffddc2e7300166fb2",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormEvaluation.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalFixedPositiveHeadCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveHeadCore.olean",
+      "sha256": "83a0df823b531ca6aaa7f166493ffd278da5d7b11808bdc1648fb618e7c05596",
+      "source": "<temporary-check>/faltings-vertical-fixed-positive-boundaries41-uncompiled-20261023/source/FaltingsRRVerticalFixedPositiveHeadCore.lean",
+      "source_sha256": "1072f320189b1cf3052ce13d430559317d6b858dc0997c3bee7c27fd9d3973e2",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual437_fixed_positive_core/receipt.json",
+      "receipt_sha256": "db15c09910b11e72126bf01955fdc4676228170da0bab18e7444725a4a6fa544",
+      "binding": "CURRENT_ACCEPTED_EXACT437_RECEIPT"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.fixedPositiveNormEvaluation_of_factorization"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.fixedPositiveNormEvaluation_of_factorization",
+  "reason": "Exact440 only: add existing ArithCoh.Curves namespace for HR, as defined in accepted SchemeActionCore79 and opened in437. Generic evaluation proof and all signatures unchanged.",
+  "predecessor_job": "<temporary-check>/faltings-vertical-fixed-positive-evaluation42-uncompiled-20261023/01-FaltingsRRVerticalFixedPositiveNormEvaluation.JOB.json",
+  "predecessor_job_sha256": "177eb4368032b033cd25731d72e3afcf37468671355459f710ffca7b73772ff8",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormEvaluation.olean",
+    "FaltingsRRVerticalFixedPositiveNormEvaluation.lean"
+  ],
+  "started_utc": "2026-10-23T08:26:32.077173+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3507912,
+  "elapsed_seconds": 40.949,
+  "finished_utc": "2026-10-23T08:27:13.026015+00:00",
+  "log_sha256": "42c0bcd4c2af3d5cfa1ca19c5a33f3ed6763a6de857bfd96f2310d929984d9d5",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedPositiveNormEvaluation.olean",
+      "sha256": "654e1af52191e778fe421d07bb514e017bde83d2a461bf987efca08d5dd65182",
+      "bytes": 159000
+    }
+  ]
+}

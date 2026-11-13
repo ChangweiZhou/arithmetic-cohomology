@@ -1,0 +1,98 @@
+{
+  "order": 105,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint",
+  "source": "<temporary-check>/faltings-vertical-stalk-witness-map76-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint.lean",
+  "source_sha256": "a3c9f367fe1121b7e551d20b5c963954cdecabbaa6fe8e6d7e56c419706d0743",
+  "source_root": "<temporary-check>/faltings-vertical-stalk-witness-map76-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-stalk-witness-map76-uncompiled-20261023/FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint.environment.json",
+  "environment_sha256": "b197608fc884ce9a773b08192f503d60d6d0e34021ebff9f20e49ee701903ea6",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint.olean",
+  "imports": [
+    {
+      "module": "FaltingsRROriginalPrimeMeetingStalkWitnessPoints",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkWitnessPoints.olean",
+      "sha256": "a22fe684dfeca6740e537103c77dbfe6b93cfe52cd94bccbbc159d07ae9eec4d",
+      "binding": "BIND_SUCCESSFUL_EXACT_SOURCE_RECEIPT_BEFORE_EXECUTION",
+      "source": "<temporary-check>/faltings-vertical-stalk-witness-map76-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkWitnessPoints.lean",
+      "source_sha256": "98a57278269d505e2b949b623b5dac683b4a9833109fc1d29dcf6efa46ac9b41",
+      "pending_job": "<temporary-check>/faltings-vertical-stalk-import-bindings77-metadata-only-20261023/FaltingsRROriginalPrimeMeetingStalkWitnessPoints.JOB.json",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual451_stalk_witness_points/receipt.json",
+      "binding_receipt_sha256": "fc13f4f4797f77b4b340dba96580e16de3e0bd978f6bb0b8a02a9cb559526a73",
+      "binding_source_sha256": "98a57278269d505e2b949b623b5dac683b4a9833109fc1d29dcf6efa46ac9b41"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRROriginalPrimeMeetingStalkWitnessPoints"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_ALL_DIRECT_HASHES_VERIFIED",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact445 only: same original schemes, same actual fst map value, same points/equalities/J and accepted435. Replace its source HasPullback proof witness using abstract literal map/stalk receiver. Cache actual arguments separately; concrete quotient unchanged.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalPrimeMeetingStalk.lean",
+    "sha256": "42c2fa5e7237a3f7b7aca825aaab26b437643a09b470268aa2f681ac261e5b2a",
+    "bytes": 4899
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "actualRRPrimeMeeting_secondIdeal_witnessInputPoint"
+  ],
+  "suborder": 4,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-stalk-named-composite68-uncompiled-20261023/source/FaltingsRROriginalPrimeMeetingStalkCompositeReadback.lean",
+  "supersedes_uncompiled_source_sha256": "24b084e2acf13b5ef44abca45ff967db6f9f42875a28bcce5af1138f131ffd63",
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual426_stalk_named_composite_explicit_schemes/receipt.json",
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "failure_receipt_sha256": "0f0358f3817256ee3a9cb16bab8ecee0a92306e2306789abc972408ffb1efcf6",
+  "fatal_axiom_gate": true,
+  "inferred_result_type_requires_review": true,
+  "diagnostic_evidence_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual445_stalk_inner_domain_spine/receipt.json",
+  "diagnostic_evidence_receipt_sha256": "e21519fc528fdb32e910d9a5b95f3d759fc6d1f148cd25024eab94cbd56c44cb",
+  "predecessor_job": "<temporary-check>/faltings-vertical-stalk-witness-map76-uncompiled-20261023/04-FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint.JOB.json",
+  "predecessor_job_sha256": "c3f4a425160a3a39825993f0028266a8f9c114f87914d20ae1730224d96bf3e0",
+  "metadata_only_successor": true,
+  "source_bytes_unchanged": true,
+  "direct_import_coverage_verified": [
+    "FaltingsRROriginalPrimeMeetingStalkWitnessPoints"
+  ],
+  "metadata_reason": "Every literal direct import is explicitly artifact-hash-bound, or SHA=null awaiting its exact successful source/receipt. No source edits or accepted proof reruns.",
+  "direct_source_imports_verified": [
+    "FaltingsRROriginalPrimeMeetingStalkWitnessPoints"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint.olean",
+    "FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint.lean"
+  ],
+  "started_utc": "2026-10-23T08:43:16.161407+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3641564,
+  "elapsed_seconds": 5.757,
+  "finished_utc": "2026-10-23T08:43:21.919040+00:00",
+  "log_sha256": "ca024b308e80b12064ee8ae49103e111def5ec6a78e31e5cfdfeb528ab7b15e8",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalPrimeMeetingStalkWitnessInputPoint.olean",
+      "sha256": "591ce71071f5e64ff3cb2e0ef204fe5844f339c7895a40b8a80af1ca2abd0be2",
+      "bytes": 370464
+    }
+  ]
+}

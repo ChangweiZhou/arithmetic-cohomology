@@ -1,0 +1,59 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "d4993d58d2a9e37d8a1ddbd8260796a0b88262c83f398a9d9d7806484442e48c",
+  "original_receipt_bytes": 3388,
+  "module": "FaltingsDirectSingleApply",
+  "original_source_sha256": "0789ee1ed4d02c67da65b4b12af7723c610417ca908ae847dca03573758bd389",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:19:14.943835+00:00",
+  "finished_utc": "2026-10-23T23:19:25.347929+00:00",
+  "elapsed_seconds": 10.404,
+  "full_original_log_sha256": "19daaf6a4dff34cff9cdce302ca97dc90a6fd459620985cf93794a3e51132c2c",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "FaltingsDirectOriginalChain",
+      "artifact_sha256": "5a9b11337947e32286282627f6a31f34722d56b2f220fa0f0bc34c239d3a8e05"
+    },
+    {
+      "module": "FaltingsDirectFinalValueSpine",
+      "artifact_sha256": "1e06d670f32b0ac4f4ca8c7b2d3a709f95939cb69de49896297c591ab45c7b91"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "artifact_sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.DerivedTransport",
+      "artifact_sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CohomologyIsoCore",
+      "artifact_sha256": "7de03b078fc14cfdc22a9b1ec1c2a80ddbd0f0f623535600e0c092f3264dc247"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsDirectSingleApply",
+      "artifact_format": ".olean",
+      "sha256": "7b8b9bc5a5d7e54ba8d9a9f632d811f9318ffe5f58b5a2b099e3ff7fc0a5bc8b",
+      "bytes": 507768
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

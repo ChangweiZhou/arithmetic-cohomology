@@ -1,0 +1,87 @@
+{
+  "order": 1,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.DRR.InsertionMaps.SmartTruncationExact",
+  "source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source/RequestProject/DRR/InsertionMaps/SmartTruncationExact.lean",
+  "source_sha256": "1654118113b8e5b4078ced85747e8ab10c2c1cb867325fa4e394ae175356abdd",
+  "source_root": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/SmartTruncationExact.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.TwoTerm",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/TwoTerm.olean",
+      "sha256": "892de4b6a408d28cb174dae22e7b6b77425bae450350f18e03d2d38182be96ee"
+    }
+  ],
+  "predecessor": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/InsertionMaps/SmartTruncationExact.lean",
+  "predecessor_sha256": "ea1680a7b29bf5ab5f9d73d9b65ad5f6f006d301374fbf4070440243fbd4d474",
+  "required_audits": [
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleInjection_injective",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow_exact",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleProjection_surjective",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.cycleRow",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.differential",
+    "ArithCoh.DRR.InsertionMaps.SmartTruncation.exactTwoTerm"
+  ],
+  "reason": "Known Lean4.28 leading-module diagnostic restriction: remove only previously added #eval/#print diagnostic lines, preserve every original module/import/definition/proof line. Run unchanged named axiom checks plus full type checks in separate plain importing audit. No import expansion or mathematical change.",
+  "all_direct_imports_accepted": true,
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-horizontal-arithmetic-row-packet02-uncompiled-20261023/source/RequestProject/DRR/InsertionMaps/SmartTruncationExact.lean",
+  "supersedes_uncompiled_source_sha256": "37c4b7b773ab8dac1fb019a16926364651830f87a4f375214c02da14c4b0acb9",
+  "supersedes_uncompiled_job": "<temporary-check>/faltings-horizontal-arithmetic-row-packet02-uncompiled-20261023/jobs/001-RequestProject_DRR_InsertionMaps_SmartTruncationExact.json",
+  "supersedes_uncompiled_job_sha256": "0bd1c2cf1aa771f94fa2948bf8cd165008eec510f678a7937d64156ea5398874",
+  "audit_source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/audit/001-RequestProject_DRR_InsertionMaps_SmartTruncationExactAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/audit/001-RequestProject_DRR_InsertionMaps_SmartTruncationExactAudit.lean",
+  "audit_source_sha256": "52f171a804552a326bbf0b0f6200ba7cc790bf8f2682f586e99beef6436d3f8e",
+  "audit_gate": "Accept only after original module check and plain importing named audit check both succeed. Standard axioms only.",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "preparation_job": "<temporary-check>/faltings-horizontal-arithmetic-row-module-audits03-uncompiled-20261023/jobs/001-RequestProject_DRR_InsertionMaps_SmartTruncationExact.json",
+  "preparation_job_sha256": "04d11ac0b64d82a0e8b08b234c97c19a60871c6259422608d0f51dd80890a3db",
+  "metadata_only_correction": "Add actual hash of existing exact environment; no source/import change. Initial preflight failed before compiler launch.",
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.InsertionMaps.TwoTerm"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/SmartTruncationExact.olean",
+    "RequestProject/DRR/InsertionMaps/SmartTruncationExact.lean"
+  ],
+  "started_utc": "2026-10-23T18:05:18.532404+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 1999456,
+  "elapsed_seconds": 5.449,
+  "finished_utc": "2026-10-23T18:05:23.981760+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/SmartTruncationExact.olean.private",
+      "sha256": "612d04fe6f961dd21bd807ba8f82fd6b54a6da35dcd5c267effe2f394230aabf",
+      "bytes": 266328
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/SmartTruncationExact.olean.server",
+      "sha256": "8786735bc060d4ac0fff7110d7ea44a15a8a21d2a12361b6e2a8365a1a87e4b8",
+      "bytes": 5936
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/InsertionMaps/SmartTruncationExact.olean",
+      "sha256": "7d23c22629958503383bca20b361e3c09598bb0ed81dfd36066b3863fd783e35",
+      "bytes": 316696
+    }
+  ]
+}

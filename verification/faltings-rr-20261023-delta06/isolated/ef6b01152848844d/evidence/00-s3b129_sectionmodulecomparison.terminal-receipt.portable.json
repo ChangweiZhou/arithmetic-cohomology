@@ -1,0 +1,59 @@
+{
+  "module": "RequestProject.ClosedImmersion.SectionModuleComparison",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/ClosedImmersion/SectionModuleComparison.lean",
+  "source_sha256": "ef6b01152848844d742a545002174a5b9c17da8a5acb26722527a7ccdbf5bc94",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.ChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartModules.olean",
+      "sha256": "9f88ff6a7bea29de20721e48a055b30d28026699530260f0aabb73397d081063"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+    "RequestProject/ClosedImmersion/SectionModuleComparison.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T23:45:21.195895+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 7.118,
+  "finished_utc": "2026-10-22T23:45:28.314372+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean.private",
+      "sha256": "b20511f20433b682c754257b0f7a7c3b58ab35043541ef2cd9bad83539750b96",
+      "bytes": 217240
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean.server",
+      "sha256": "fd4ada4776433a66a0d8db111d62aca2afedf26efea67a57dbd8656bd631481a",
+      "bytes": 5032
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/SectionModuleComparison.olean",
+      "sha256": "bc3ed190f7f147c469107297f3b58ed962d12e087fba0e42c3ef64fd0066141a",
+      "bytes": 268448
+    }
+  ]
+}

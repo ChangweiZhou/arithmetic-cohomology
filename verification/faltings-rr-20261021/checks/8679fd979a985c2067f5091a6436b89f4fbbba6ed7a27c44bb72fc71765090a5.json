@@ -1,0 +1,44 @@
+{
+  "module": "FaltingsRROriginalQuotientCoefficientSectionsBoundaryCheck",
+  "source_sha256": "8679fd979a985c2067f5091a6436b89f4fbbba6ed7a27c44bb72fc71765090a5",
+  "publication_path": "verification/faltings-rr-20261021/isolated/8679fd979a98/FaltingsRROriginalQuotientCoefficientSectionsBoundaryCheck.lean",
+  "source_bytes": 3635,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "9544ef224d8d61b89348b0c8563c6773236b6a101d8edae2581888674169b7c2",
+    "original_log_sha256": "a3698f5e5a212ef58c56e0ce8520e20a756739d4ab11562aaf8032251d0f7fb6",
+    "portable_log": "verification/faltings-rr-20261021/logs/a3698f5e5a212ef58c56e0ce8520e20a756739d4ab11562aaf8032251d0f7fb6.log",
+    "portable_log_sha256": "a3698f5e5a212ef58c56e0ce8520e20a756739d4ab11562aaf8032251d0f7fb6",
+    "compiler_source_argument": "FaltingsRROriginalQuotientCoefficientSectionsBoundaryCheck.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRROriginalQuotientCoefficientSectionsBoundaryCheck.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticSupportCoefficientSections",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 26
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "complete isolated source unit, checked against accepted import owners",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRiemannRochBaseChange",
+  "imports": [
+    "FaltingsRROriginalQuotientDefinitions",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SupportedQuotientH1",
+    "RequestProject.ClosedImmersion.PushforwardSectionsCore",
+    "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+  ],
+  "joint_final_RR_checked": false
+}

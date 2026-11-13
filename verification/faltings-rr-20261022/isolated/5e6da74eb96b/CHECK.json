@@ -1,0 +1,148 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsOriginalRectangleConnectingApplication",
+  "source_path": "verification/faltings-rr-20261022/isolated/5e6da74eb96b/FaltingsOriginalRectangleConnectingApplication.lean",
+  "source_sha256": "5e6da74eb96bdbb827bf340446008accef6228983f84bcebe347fc819178c406",
+  "source_bytes": 7007,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/5e6da74eb96b/evidence/00-receipt.json",
+      "original_receipt_sha256": "fdfb2e8c9f0fc717b820184f3c566292266384e16958c05e9479dd8cf4ffd2d4",
+      "exit_code": 0,
+      "receipt_source_sha256": "5e6da74eb96bdbb827bf340446008accef6228983f84bcebe347fc819178c406",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/5e6da74eb96b/evidence/00-compiler.log",
+      "original_log_sha256": "56560fa6fc53b3b85a6e09767fbf2e74414b0b37c499c887606be28cf69fd282",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/5e6da74eb96b/FaltingsOriginalRectangleConnectingApplication.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsOriginalRectangleConnectingApplication",
+    "source_sha256": "5e6da74eb96bdbb827bf340446008accef6228983f84bcebe347fc819178c406",
+    "source_bytes": 7007,
+    "role": "completed_source",
+    "whole_source_accepted": true,
+    "source_hash_reverified": true,
+    "already_in_final338_manifest": false,
+    "receipt_sha256": "fdfb2e8c9f0fc717b820184f3c566292266384e16958c05e9479dd8cf4ffd2d4",
+    "exit_code": 0,
+    "log_sha256": "56560fa6fc53b3b85a6e09767fbf2e74414b0b37c499c887606be28cf69fd282",
+    "named_axiom_audits": [
+      {
+        "declaration": "_private.FaltingsOriginalRectangleConnectingApplication.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalRectangleConnectingClass",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "audit_scope": "named_declarations_printed_in_whole_source_log",
+    "direct_imports": [
+      "FaltingsRROriginalQuotientDefinitions",
+      "FaltingsRiemannRochBaseChange",
+      "RequestProject.ClosedImmersion.DerivedTransport",
+      "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+      "RequestProject.TwistGeneration.KernelSequences"
+    ],
+    "recorded_import_owners": [
+      {
+        "module": "FaltingsRROriginalQuotientDefinitions",
+        "resolved": "<temporary-check>/faltings-seed-constants-20261021/build/FaltingsRROriginalQuotientDefinitions.olean",
+        "files": [
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/FaltingsRROriginalQuotientDefinitions.olean",
+            "sha256": "4b1e2b57a83e42ae75e7346a831ebf553b8311a8ecb9c46c35b6a1abf7d6cdfc"
+          }
+        ]
+      },
+      {
+        "module": "FaltingsRiemannRochBaseChange",
+        "resolved": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+        "files": [
+          {
+            "path": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+            "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.DerivedTransport",
+        "resolved": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+        "files": [
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean",
+            "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb"
+          },
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean.private",
+            "sha256": "6d9c886c8f5770307c56ebd82420beda3e281c36f70ab8afebc3026164c27faf"
+          },
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/ClosedImmersion/DerivedTransport.olean.server",
+            "sha256": "2b7577c9a8d5ce3d449828a5706eaec0877cb3b758f8ed7c59795fbaf4dbe7cf"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+        "resolved": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/DRR/Divisor/SheafLinearH0ExactCore.olean",
+        "files": [
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/DRR/Divisor/SheafLinearH0ExactCore.olean",
+            "sha256": "67f8a2675aea8fd4127b59cfff0708c44c6f1ea28f83ea01190b5519e98ebc5c"
+          },
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/DRR/Divisor/SheafLinearH0ExactCore.olean.private",
+            "sha256": "2b82d7b5fd18077283a7d90026231f266df959629bb28225f23953b4427338b8"
+          },
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/DRR/Divisor/SheafLinearH0ExactCore.olean.server",
+            "sha256": "0c3abd49ee2615a8664df089deb212293e5343ecaf311e97a8c01e36ac188889"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.TwistGeneration.KernelSequences",
+        "resolved": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/TwistGeneration/KernelSequences.olean",
+        "files": [
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/TwistGeneration/KernelSequences.olean",
+            "sha256": "ea5d499022db928606d9191410845ec068682feaaf0f39d6437bb08fca0a576e"
+          },
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/TwistGeneration/KernelSequences.olean.private",
+            "sha256": "6d96e2445366ced5850a1a42ad4f0081209e9f167a03aaeb29064295d52b4fc8"
+          },
+          {
+            "path": "<temporary-check>/faltings-seed-constants-20261021/build/RequestProject/TwistGeneration/KernelSequences.olean.server",
+            "sha256": "75c39d932d58727ceefd8a6ca0a5931304cf1ed1bdba2cf2373b4274edcfa0da"
+          }
+        ]
+      }
+    ],
+    "joint_final_RR_acceptance": false,
+    "publish_compiled_artifacts": false,
+    "seconds": 8.022,
+    "scope": "Unchanged existing arithmeticOriginalRectangleConnectingClass receiving-row ExtRes application only. No arithmetic augmented-row equation or whole delta acceptance.",
+    "manifest": "<temporary-check>/faltings-original-rectangle-connecting-application01-20261021/manifest.json",
+    "manifest_sha256": "60b3333964e81cc35fac07902491531d33b86db5f3d89364280f887b246bfe80",
+    "environment": "<temporary-check>/faltings-original-rectangle-connecting-application01-20261021/environment.json",
+    "environment_sha256": "73912d33990ee25b2d63dd40f13c47e27356bd9168daf88436314a6d4135e20a"
+  },
+  "source_inventory_sha256": "534dcea53e4bf01b04ee7ca27b0bafada08d05fa7d924c14f5369522856cb29b",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

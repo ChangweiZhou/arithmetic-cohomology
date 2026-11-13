@@ -1,0 +1,19 @@
+BEGIN originalSchemePullbackWitnessMapStalk_readback
+originalSchemePullbackWitnessMapStalk_readback SYNCHRONOUS DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.originalSchemePullbackWitnessMapStalk_readback : ∀ {X P Q : Scheme}
+  (ip : P ⟶ X) (iq : Q ⟶ X) (h₀ h₁ : HasPullback ip iq) (f : pullback ip iq ⟶ P) (z : ↥(pullback ip iq)) (zq : ↥Q)
+  (e₀ : iq zq = ip (f z))
+  (e₁ :
+    iq zq =
+      ip
+        ((have this := f;
+          this)
+          z))
+  (J : Ideal ↑(X.presheaf.stalk (ip (f z)))),
+  J = e₀ ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq)) →
+    (have this := J;
+      this) =
+      e₁ ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq))
+'ArithCoh.Faltings.RiemannRochConstruction.originalSchemePullbackWitnessMapStalk_readback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

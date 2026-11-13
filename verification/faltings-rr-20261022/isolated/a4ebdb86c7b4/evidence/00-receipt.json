@@ -1,0 +1,31 @@
+{
+  "phase": "endpoint",
+  "source": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/source-native-endpoint02/FaltingsActualNativeDivisorEuler.lean",
+  "source_sha256": "a4ebdb86c7b48443dd865b69f1a20c34e53269daea4702a26173e51176df1346",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "<temporary-check>/faltings-rr-native-signed-euler01-20261021/build/FaltingsActualNativeDivisorEuler.olean",
+    "FaltingsActualNativeDivisorEuler.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 11.3,
+  "log": "<temporary-check>/faltings-rr-native-signed-euler01-20261021/logs/endpoint02/endpoint.log",
+  "log_sha256": "392bd6450f6a2b55c76fa39eba5bf204e2e76bdaec2cc28be8b9ee4c5a39868d",
+  "artifact": "<temporary-check>/faltings-rr-native-signed-euler01-20261021/build/FaltingsActualNativeDivisorEuler.olean",
+  "artifact_sha256": "86a31ef27a6a0036d27b923eb5f9e324de138d62bd3291d8eb524ce4b49e4d3f",
+  "job": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_SIGNED_EULER_FROZEN_JOB06.json",
+  "job_sha256": "2575104642216852f23549524fe26a77bf65caac18940b2c2e87a335695e8d4a",
+  "no_dependency_rebuild": true,
+  "named_audit_accepted": false,
+  "finished_utc": "2026-10-21T23:50:31.880580+00:00"
+}

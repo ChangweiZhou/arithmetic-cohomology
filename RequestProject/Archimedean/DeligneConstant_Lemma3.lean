@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Archimedean.DeligneConstant_Lemma1
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Deligne constant — Lemma 3: `a(0)` evaluation and Quillen–Faltings

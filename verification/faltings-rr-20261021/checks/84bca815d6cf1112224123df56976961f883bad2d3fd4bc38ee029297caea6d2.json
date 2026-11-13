@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsDirectActualCoercionNode",
+  "source_sha256": "84bca815d6cf1112224123df56976961f883bad2d3fd4bc38ee029297caea6d2",
+  "publication_path": "verification/faltings-rr-20261021/isolated/84bca815d6cf/FaltingsDirectActualCoercionNode.lean",
+  "source_bytes": 2646,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "f03ff85ed1edd753fb33b6489434cbfe913b059603d329b7131b8b5abe451947",
+    "original_log_sha256": "89301d309c99d05fc9ca49c059baaf3aec6c279debbffe8a1d46d7e569e61fb2",
+    "portable_log": "verification/faltings-rr-20261021/logs/89301d309c99d05fc9ca49c059baaf3aec6c279debbffe8a1d46d7e569e61fb2.log",
+    "portable_log_sha256": "89301d309c99d05fc9ca49c059baaf3aec6c279debbffe8a1d46d7e569e61fb2",
+    "compiler_source_argument": "FaltingsDirectActualCoercionNode.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsDirectActualCoercionNode.0.ArithCoh.Faltings.RiemannRochConstruction.originalDirectActualUnit_coercion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsDirectActualCoercionNode.0.ArithCoh.Faltings.RiemannRochConstruction.originalDirectActualUnit_toFun",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Only official EquivLike aliases or exact actual HR coercion-node/toFun adapter. NOT original naturality endpoint",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRiemannRochBaseChange",
+  "imports": [
+    "FaltingsDirectEquivLikeAlias",
+    "FaltingsRiemannRochBaseChange",
+    "RequestProject.PNCohomology.CohomologyIsoCore"
+  ],
+  "joint_final_RR_checked": false
+}

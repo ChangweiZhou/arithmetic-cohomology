@@ -1,0 +1,517 @@
+{
+  "schema": "faltings.original_vertical_fibre_kernel_line_euler_checked.v1",
+  "parent": "38780d1700dc4b68faa0efc0c3e40c1779e2ffc2",
+  "base_tree": "f026621ea4b95d291133c4a50f9e6cf5cab614b4",
+  "scope": "Line property of the literal full-fibre Euler restriction kernel, paired with the existing complete nonreduced weighted Euler identity. Both H1 terms retained; no tensor identification, positive-twist cancellation, global gluing or individual-component identification.",
+  "assumptions": [
+    "K a number field",
+    "C a projective flat relative curve",
+    "E a relative finite-flat effective Cartier divisor",
+    "v a height-one arithmetic prime",
+    "L locally rank-one on the full scheme-theoretic vertical fibre"
+  ],
+  "new_assumptions": [],
+  "proof_route": [
+    "Apply the accepted local-frame theorem to L and the checked actual meeting ideal.",
+    "Obtain LocallyRankOne for the literal twistDown adjunction kernel.",
+    "Pair that line property with the unchanged full-fibre weighted Euler theorem."
+  ],
+  "remaining": [
+    "Compatible sheaf isomorphism I_W tensor L to the actual adjunction kernel on the same W and X_v.",
+    "Positive-twist cancellation and global ideal-pullback gluing.",
+    "Separate individual-component insertion carrier/zero-scheme/cycle comparison and global arithmetic RR."
+  ],
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.lean",
+    "sha256": "1029fb00b8f3c3c97dcdbe7dbc1758b3f4c6eaf4e78e020cd62209ea84ded7fd",
+    "bytes": 3225
+  },
+  "audit_source": {
+    "path": "Verification/OriginalVerticalFibreKernelLineEulerAudit.lean",
+    "sha256": "9bd42b438524c4697f40938bdb3c2671e59e95f984ddc3c932db6b612e94b243",
+    "bytes": 469
+  },
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.OriginalVerticalFibreKernelLineEulerCore.json",
+    "sha256": "5d0c09c2b3e2c99c18c333e578b73f9ca1edef594961473a9404875668b7e8f0",
+    "bytes": 4729
+  },
+  "producer_artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.olean.private": "5f72d9dfac4e418d56f63a9ef50ce7d2423ea25dc1d3327f28660c6bd7ba62e5",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.olean.server": "32f57f816a2a438ccd349cc2f497d1d4d83f259ce2063e4406040dacb7619526",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.trace": "beff1732b0d722407f254a69cc9773728dd50f0ebc0d682f1f368fda96459a32",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.olean.hash": "9cc9f7ff8bad871273c248c36e75387d915fa6b6d68196841c6678d688f46128",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.olean": "0be5dd05b755ce3750b3f000214cd32537b92b67014f7d12273aba9a5b9f234f",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.olean.private.hash": "2853017995b4da8c5ab409fb54c6d0c4b636717a54dd82486862465d6affd43b",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.ilean": "fb16faf335a4decba7b1a1121a514ae3e5230fd8972fddd3122f6d127799cfa2",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.olean.server.hash": "c5e5cb5bd091545a12cf4d25c4ffa47b862d9114d27f6dd3e8e8df11c879047d",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.ir.hash": "dae9433d2394daa63ddff73d73a21ea4f85db425c39c67ddebd4dc3879047b98",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.ir": "5ec9c250d733cb20de1b1fcd26cb4b52da09746e9a465c8bbdf2d6ffb6a54df1",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.ilean.hash": "e81757c3fa522016dfac6f0c1b97de17eb288a687946ba9e7aba1dde9ee2ba94",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.c.hash": "a02fbc9d6f1088b3497b3b6a8003e1c0ebf639d9d9beb17010aac2eb97868232",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.setup.json": "141cf895a3483a59fd5c809e07cd5abbfbc87a8f51c5e855eb9513abbbb673d6",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.c": "4b369d5f4bb8543e6a837b28d60fefa644f8ee68ca69858e38d752323622bbc4"
+  },
+  "all_14_producer_artifact_hashes_rechecked": true,
+  "donor_sources_and_provenance": [
+    {
+      "source": {
+        "path": "RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.lean",
+        "sha256": "f86970ba8e410d8e80ce7b86e636a87577531722eb0eb553af56137915a69863",
+        "bytes": 5200
+      },
+      "original_D_source": {
+        "path": "/workspace/shared/drr-focused-work-20261013T1921/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.lean",
+        "sha256": "f86970ba8e410d8e80ce7b86e636a87577531722eb0eb553af56137915a69863",
+        "bytes": 5200
+      },
+      "F_accepted_receipt": {
+        "path": "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelRestrictionCore.json",
+        "sha256": "1b91143ed8aa54f81650458252155ff6e3caa281fb445a71731d9e02c2427898",
+        "bytes": 4420
+      },
+      "D_accepted_receipt": {
+        "path": "/workspace/shared/drr-focused-work-20261013T1921/verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelRestrictionCore.json",
+        "sha256": "1b91143ed8aa54f81650458252155ff6e3caa281fb445a71731d9e02c2427898",
+        "bytes": 4420
+      },
+      "compiler_evidence": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.DRR.Divisor.InsertionKernelRestrictionCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 14.521355867000239,
+        "terminal": "2026-10-14T04:57:44.855043+00:00",
+        "log": "/workspace/shared/drr-focused-work-20261013T1921/verification/insertion-frame-prefix0451-2/compiler.log",
+        "log_sha256": "13ceb7ce7fb80faa77c737485abc53e28689f4f6ddb8d4ae7b5ef8d283bf99ee",
+        "stderr": "/workspace/shared/drr-focused-work-20261013T1921/verification/insertion-frame-prefix0451-2/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "artifacts": {
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.ilean": "229f5a742b71649b23670dcbdf9e3d7ab0a62cc65995551fc3f88552c78716bd",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.olean.hash": "32e28169d1313588d6a21a17fc77459ce2a30fd8a2e0acea56995fe0b6e48542",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.olean.private.hash": "0e68442c729538b91a7dfb5b8b663392949edc5c8dcf8d3ecfc859fe6ca02dd8",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.olean.private": "2848f1d66685297af4cf5d9f03be8775cef86756a2a3400f39fc92da3dbfc08b",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.olean.server.hash": "f5c1c0b13cc13ce8d9c8ef25aef4744f2520ad669cc8d0b74cccbfd306091889",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.ir.hash": "816c8f3a9757db75b5cabd9da98bbe9bc6625182426ce6f39894e5f934d97373",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.ilean.hash": "fc8f327a58007c3254d200167aeb9c6eb0aa38714766ed24e9f3e0894d37bd26",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.olean": "8d8d0955e698b1d9426f45ab3039ad9b0330a9804515ad6c529f7ff10b960665",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.ir": "d53c9bf266028b0503ad9a6f38244efb8f02a1de76b46512c8fe38dac2da8955",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.trace": "1be3695aa7e77b32e89e7337372998c4a2f86255bb352ebaa04f3566acc31e24",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.olean.server": "968ba11339a4cdc74a6fc5b1c490cf52f61d86cfa4b5ada41dc9a7bd31a69cc8",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.c": "85cc5a7efc156f340b152503bf2de82578b498e7db2bb2bcd5e42a40b672be17",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.setup.json": "9ccbd931f6b382472f924536120104f62eb4d38b5fbe6f21592f4dd62e8656b0",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.c.hash": "75fff959afc19f29c1d17633b4de66a40d697d680667715ac057d3c3ead824d5"
+      },
+      "all_14_artifact_hashes_rechecked": true,
+      "source_and_receipt_bytes_equal_original_D": true,
+      "absent_from_parent": true
+    },
+    {
+      "source": {
+        "path": "RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.lean",
+        "sha256": "d219eeb7ae7806080ceff03353ee82863f16472fc648f8db27fe4e39fc42a877",
+        "bytes": 1982
+      },
+      "original_D_source": {
+        "path": "/workspace/shared/drr-focused-work-20261013T1921/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.lean",
+        "sha256": "d219eeb7ae7806080ceff03353ee82863f16472fc648f8db27fe4e39fc42a877",
+        "bytes": 1982
+      },
+      "F_accepted_receipt": {
+        "path": "verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore.json",
+        "sha256": "cbd82d9f5267d886d2e1e38143d5006302b02838443df2da08823db7fcd7ad20",
+        "bytes": 4407
+      },
+      "D_accepted_receipt": {
+        "path": "/workspace/shared/drr-focused-work-20261013T1921/verification/accepted-families/RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore.json",
+        "sha256": "cbd82d9f5267d886d2e1e38143d5006302b02838443df2da08823db7fcd7ad20",
+        "bytes": 4407
+      },
+      "compiler_evidence": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 5.192663139998331,
+        "terminal": "2026-10-14T05:06:40.901627+00:00",
+        "log": "/workspace/shared/drr-focused-work-20261013T1921/verification/insertion-frames0458-1/compiler.log",
+        "log_sha256": "a44316c776fdf4f716cc7b95c4151c966170420bcdd57f9de151299e4138cfbf",
+        "stderr": "/workspace/shared/drr-focused-work-20261013T1921/verification/insertion-frames0458-1/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "artifacts": {
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.olean.private": "4393acbd7be4e9cf321f1d61bf2d3cc261e5dff6958f22ae052072b5b745fdc4",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.ir": "209fdb28caec2ea770e5ecf1ccc0edb93525ab4d006b59576099160733752c3a",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.olean.server": "8801cb86d808437ec60910348c44d35cde6ec932970b9426fbbf08fa9e97ea8a",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.olean.server.hash": "03b24afe026f87d0fcdb7fdd8f731959e5a5194ba45e8da1558cd4bcf0f96040",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.ilean": "5a8f74552fc410ddc24dffc59fa922043493256b7734000b9d5844241897aaed",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.olean.hash": "22e3de179d449a0a63b71eccca0eb356089fd3e10128881af79fc413c5127c4d",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.trace": "261ee51b16909d49b7c180c91df86963e46f89386832b2ed27e70f66d1951776",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.ilean.hash": "25242560e420bad117b4f64f9a8881f7b67bc4b901193ff299110ea5a7efba5f",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.olean.private.hash": "0959ba9e94b18e30b34965e44f99119cd719f948d84be007592def44e0221eea",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.ir.hash": "5b53d48d8f324968566a10396030b3ef33917599cc6b72f6f641695a0a5a9c4b",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.olean": "584fee1d0632ec7472a11aeacfb850685325b786a08107129b8ede504a0088b3",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.c": "8d88d31aa8531ef44ef701c59ba72d59856954940618e3324a8abe3634366450",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.setup.json": "bf67086b9facd7509a2e0bf671a540775160a3a5b5d44b3621ade96bad3fb7fe",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.c.hash": "47f259f4ea272ed206b2e090dc66f1ddeab2b918ec1cffaa684bb9166e038d15"
+      },
+      "all_14_artifact_hashes_rechecked": true,
+      "source_and_receipt_bytes_equal_original_D": true,
+      "absent_from_parent": true
+    },
+    {
+      "source": {
+        "path": "RequestProject/DRR/Divisor/TwistLocalFramesCore.lean",
+        "sha256": "b81ce94a9f239ab741ee4781b77005af0ed48ba77b3fc8bd8763b33509255172",
+        "bytes": 866
+      },
+      "original_D_source": {
+        "path": "/workspace/shared/drr-focused-work-20261013T1921/RequestProject/DRR/Divisor/TwistLocalFramesCore.lean",
+        "sha256": "b81ce94a9f239ab741ee4781b77005af0ed48ba77b3fc8bd8763b33509255172",
+        "bytes": 866
+      },
+      "F_accepted_receipt": {
+        "path": "verification/accepted-families/RequestProject.DRR.Divisor.TwistLocalFramesCore.json",
+        "sha256": "5808b2bebb9dd1426dada25f1ac634c0b2b8323ccedc54008ef3f759befea167",
+        "bytes": 4247
+      },
+      "D_accepted_receipt": {
+        "path": "/workspace/shared/drr-focused-work-20261013T1921/verification/accepted-families/RequestProject.DRR.Divisor.TwistLocalFramesCore.json",
+        "sha256": "5808b2bebb9dd1426dada25f1ac634c0b2b8323ccedc54008ef3f759befea167",
+        "bytes": 4247
+      },
+      "compiler_evidence": {
+        "command": [
+          "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+          "--no-cache",
+          "-v",
+          "build",
+          "+RequestProject.DRR.Divisor.TwistLocalFramesCore:leanArts"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.669425138999941,
+        "terminal": "2026-10-14T05:06:48.212375+00:00",
+        "log": "/workspace/shared/drr-focused-work-20261013T1921/verification/insertion-frames0458-2/compiler.log",
+        "log_sha256": "2755175cc18af6b732cdd269b84e91897dcf326cc67b51ab562b70a1d49b0e6a",
+        "stderr": "/workspace/shared/drr-focused-work-20261013T1921/verification/insertion-frames0458-2/compiler.stderr",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "artifacts": {
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean": "c30de7975cc40cd2a512d766793788cecdc76eb8be997bc0a4256f62e88ae1a2",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.hash": "70e50f30d7a8a9a2386f188a44902f1362d81bbb4725bb351bd087d38259f864",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.ilean.hash": "82bc858302f634b7403da27e791964731191a4beefa6a8bb6e2861567b25e23f",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.ir.hash": "0756b01a182ca18d62b8a39ae7ad2b022da5c4564819bdd6aee68634082f6cec",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.ir": "12aa75a0563c46577bd61760c914e760c2b8cb7a349d21c4ada4e47539d35d52",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.ilean": "0704092b01c1f86b686fc828311b92f6714a600975414006404dcdcb465b664f",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.server.hash": "dbd4f2fdf8c59c6b3067b63c24dc32102d5255bdba20c02ead33e3ce58ee2dec",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.private": "fc3d830cbc9b6c70d176095de62847cdee3ca745468a22bdcea61e2def34c81a",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.trace": "d8058373dbf92c468bdd830b5840d62727706890aec5d242598b459da48b9e5d",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.private.hash": "32c81eafeac0e5ca633cc5714bf8cc69dc53c524e01c66442772ed4f9abc06bc",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/lib/lean/RequestProject/DRR/Divisor/TwistLocalFramesCore.olean.server": "50d142f727292a2a12dcc412b21f1a53e56e2e59c2d323a977c8330dec589d04",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/TwistLocalFramesCore.setup.json": "7c0df87a2e71908d1ead237b95ba0fb97f3fe4ac92d5ba040f9ce5982b417cb1",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/TwistLocalFramesCore.c": "124f4868b3894cdcaba9cc9ebfa56d1a0f1a85f644f723a3a2b60b814aa66542",
+        "/workspace/shared/drr-focused-work-20261013T1921/.lake/build/ir/RequestProject/DRR/Divisor/TwistLocalFramesCore.c.hash": "7c0f4592f454af7712e2ce63d14973f67179339150964f361f3c12d975b9e009"
+      },
+      "all_14_artifact_hashes_rechecked": true,
+      "source_and_receipt_bytes_equal_original_D": true,
+      "absent_from_parent": true
+    }
+  ],
+  "all_42_donor_artifact_hashes_rechecked": true,
+  "fourth_owner_remote_identical_unchanged": "RequestProject/DRR/Divisor/TwistUnitIdealCore.lean",
+  "producer_setup_sha256": "f74f291a2f440549935db225a89fc2b13f3d8205c19e1a8aa04d5d940e4f9022",
+  "producer_actual_imports_sha256": "659996477a41013bac60079cbd9669a78f8a899a69e1e4ea89b24cb9d93f3845",
+  "accepted_executions": [
+    {
+      "attempt": "faltings-native-meeting-kernel-line-euler2015-1",
+      "source": "RequestProject/Faltings/Calculus/OriginalVerticalFibreKernelLineEulerCore.lean",
+      "completed": "2026-10-16T20:20:35.687534+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "compiler_stderr_empty": true,
+      "setup_stderr_empty": false,
+      "setup_warning_locations": [
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:",
+        "RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`",
+        "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean:68:45: unused variable `hV`",
+        "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean:42:41: unused variable `hWV`",
+        "RequestProject/Faltings/Calculus/ClosedImmersionStalkKernel.lean:74:4: try 'simp' instead of 'simpa'"
+      ],
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-1/compiler.log",
+          "sha256": "3a26a436eba62c674919b8ae742a28ee1c54a1d6c75af3b47152dfa243dae1dd",
+          "bytes": 622817
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-1/setup.stderr",
+          "sha256": "dc11f0e4f1b5abe5a18a826fdd40cb58ca991989d2c9b4ac57a6a1adfd87e0e9",
+          "bytes": 2769
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-1/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "659996477a41013bac60079cbd9669a78f8a899a69e1e4ea89b24cb9d93f3845",
+          "bytes": 2459475
+        },
+        "ACTUAL_COMPILER_EXECUTION.json": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-1/ACTUAL_COMPILER_EXECUTION.json",
+          "sha256": "cdf34b04857b2d18ff8b33075b36d57c6d60f09b10917f6ff42bbf5d2b807842",
+          "bytes": 1091
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-1/TERMINAL.json",
+          "sha256": "aeadb4717d2b21f84c6c75ac2d7ba7c770dcb77a28c7a7c444b9cee18b4c529a",
+          "bytes": 2118
+        },
+        "setup.log": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-1/setup.log",
+          "sha256": "f74f291a2f440549935db225a89fc2b13f3d8205c19e1a8aa04d5d940e4f9022",
+          "bytes": 1737683
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-1/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "attempt": "faltings-native-meeting-kernel-line-euler2015-audit",
+      "source": "Verification/OriginalVerticalFibreKernelLineEulerAudit.lean",
+      "completed": "2026-10-16T20:20:55.365775+00:00",
+      "passed": true,
+      "setup_and_compiler_exit_codes": [
+        0,
+        0
+      ],
+      "compiler_stderr_empty": true,
+      "setup_stderr_empty": false,
+      "setup_warning_locations": [
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:40:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/DerivedAdjunction.lean:44:4: try 'simp' instead of 'simpa'",
+        "RequestProject/ClosedImmersion/RestrictionPushforward.lean:29:52: This simp argument is unused:",
+        "RequestProject/ClosedImmersion/CoherenceDescent.lean:40:0: automatically included section variable(s) unused in theorem `SheafOfModules.IsFinitePresentation.of_coversTop`:",
+        "RequestProject/ProjectiveTwists/CoordinateRatios.lean:53:35: unused variable `hk`",
+        "RequestProject/TwistGeneration/FiniteDenominatorGluingCore.lean:68:45: unused variable `hV`",
+        "RequestProject/TwistGeneration/ProjectiveDenominatorsCore.lean:42:41: unused variable `hWV`",
+        "RequestProject/Faltings/Calculus/ClosedImmersionStalkKernel.lean:74:4: try 'simp' instead of 'simpa'"
+      ],
+      "evidence": {
+        "compiler.log": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-audit/compiler.log",
+          "sha256": "811b282257aea65e41a53731376e8a6f1485e2a44a1fd5f11f9df095dd3d1ce8",
+          "bytes": 581
+        },
+        "setup.stderr": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-audit/setup.stderr",
+          "sha256": "3a64ef8a256914b62644d1c92de54600cf619d39848d73048896ed4c979719e5",
+          "bytes": 2769
+        },
+        "ACTUAL_IMPORT_ARTIFACTS.json": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-audit/ACTUAL_IMPORT_ARTIFACTS.json",
+          "sha256": "ea964a6ad9605bf3282471dd788d7d69045f85da9cbc22f8d198f258f4bc641b",
+          "bytes": 3320163
+        },
+        "TERMINAL.json": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-audit/TERMINAL.json",
+          "sha256": "d434fe68ca56832abc45ce32ae808794f12f96e18e1e332598fddcee21451bc9",
+          "bytes": 2288
+        },
+        "setup.log": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-audit/setup.log",
+          "sha256": "10582c4aea8e4ed28c2f5abfe6743efc1788d922f8df856bb2dea7b3216773f3",
+          "bytes": 2294943
+        },
+        "compiler.stderr": {
+          "path": "verification/faltings-native-meeting-kernel-line-euler2015-audit/compiler.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "audit_validation": {
+    "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/AUDIT_VALIDATION.json",
+    "sha256": "03fa7d36d11e929f5e0c4294e582747bb1296aa6a7cbb9baca9454ad3a9b4cdc",
+    "bytes": 979
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalHorizontalVerticalMeeting_ideal_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.DRR.Divisor.locallyRankOne_twistDown",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalFibre_horizontalInsertion_euler_eq_weightedIntersection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalFibre_horizontalInsertion_line_euler_eq_weightedIntersection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "gate_terminal": {
+    "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/PROOF_GATE_TERMINAL.json",
+    "sha256": "3101551d07715703986dfe8713e958dec4884bffd580bdda6f76257e073f1c7e",
+    "bytes": 4846
+  },
+  "postcheck": {
+    "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/PROOF_POSTCHECK.json",
+    "sha256": "1419c41398e99160d77ee4d8a68c3dda81a419ec95866f05f324f3e920aada22",
+    "bytes": 257
+  },
+  "handoff": {
+    "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/ACCEPTED_HANDOFF.json",
+    "sha256": "a9e817e072b7ee649393ba3141dba8166f7cff1022d3bef39452157d0a53d065",
+    "bytes": 52898
+  },
+  "binding": {
+    "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "1ee07b39ef9c823ce2a8c6a90ebf9dc5ee9e0f72d034f99a079b023e0c830168",
+    "bytes": 66271
+  },
+  "source_closure_binding": {
+    "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/SOURCE_CLOSURE.json",
+    "sha256": "9882456752c4bf98f74719e8777ee86dd1a84e383478adaa32321c8f94e97a0b",
+    "bytes": 75084
+  },
+  "source_closure_comparison": {
+    "bound_sources": 217,
+    "retained_remote_identical": 212,
+    "active_project_closure": 203,
+    "active_retained_remote_identical": 198,
+    "new_checked_producer_and_audit": 2,
+    "missing_accepted_donors_added": 3,
+    "accepted_dependency_receipts_rehashed": 201,
+    "dependency_receipt_manifest_sha256": "0d98640ca10f1ddd799561a9fadf9e756d7033c07d12e8908de23184ec01fe40",
+    "dependency_receipt_manifest_location": "retained_receipts in the pinned binding, restricted to the active source closure excluding new producer/audit",
+    "comparison": {
+      "path": "preparation/publish-native-meeting-kernel-line-euler-20261016T2022/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "1d88ad4110b7093d560773ad2c59858d373178cefd01d04d79301d5800b5fd45",
+      "bytes": 155364
+    }
+  },
+  "proof_failure_chain": [],
+  "new_source_unchanged_and_passed": true,
+  "preparation_history": {
+    "summary": "Original256KiB preparation ceiling exceeded by40960 bytes, stopped and preserved; parent approved512KiB successor. Gate16MiB origin and usage never reset.",
+    "successor": {
+      "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/PREPARATION_CAP_SUCCESSOR.json",
+      "sha256": "5d7ce8048db2ab43fc520ef3228306e7958c59aad17e9397052265f7d25b18f6",
+      "bytes": 1459
+    },
+    "preserved_original_control": {
+      "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/PROOF_GATE_CONTROL_PREP256.json",
+      "sha256": "109c14d44261e0ec8d8dac72792514a7f89e2689cbe4572b5b1f872d6c412729",
+      "bytes": 6241
+    },
+    "preserved_original_validation": {
+      "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/PREPARATION_VALIDATION_PREP256.json",
+      "sha256": "24bec591a65f1ba28dcbb02db6d79714123b9c6be6e06b0f4097903aa24dd767",
+      "bytes": 1548
+    },
+    "ownership_reconciliation": {
+      "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/OWNERSHIP_RECONCILIATION.json",
+      "sha256": "331913b2ea248a2bdff720229d7a100aa6a961bb9a83c944efd31901760ce42a",
+      "bytes": 32161
+    },
+    "original_cap_bytes": 262144,
+    "original_allocated_bytes": 303104,
+    "overrun_bytes": 40960,
+    "approved_successor_cap_bytes": 524288,
+    "same_gate_origin": 631271424,
+    "same_gate_cap_bytes": 16777216,
+    "no_usage_reset": true
+  },
+  "obsolete_header_clarification": "Gate-admission-pending and no-gate-launch labels describe earlier preparation stages. The final producer, audit and postcheck execution records establish the later checked status.",
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "allocation_provenance": {
+    "ledger": {
+      "path": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T2003.json",
+      "sha256": "6430aac823209b8cedc74c487120ae2387cab39366dae4cf1c05db29b675ae45",
+      "bytes": 3631
+    },
+    "F_cap_bytes": 671088640,
+    "reserve_floor_bytes": 268435456,
+    "gate_cap_bytes": 16777216,
+    "allocation_origin": 631271424,
+    "terminal_capacity": {
+      "captured": "2026-10-16T20:20:56.838780+00:00",
+      "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261016T2003.json",
+      "ledger_sha256": "6430aac823209b8cedc74c487120ae2387cab39366dae4cf1c05db29b675ae45",
+      "F_actual_used": 644120576,
+      "F_remaining": 26968064,
+      "other_frozen_remaining": 552513536,
+      "free_bytes": 6030675968,
+      "required_free_bytes": 847917056,
+      "projected_reserve": 5451194368,
+      "reserve_floor": 268435456,
+      "allowed": true,
+      "charged_paths": 6091,
+      "gate_phase": "receipt-persisted",
+      "gate_allocation_delta": 12849152
+    },
+    "capacity_successor": {
+      "path": "preparation/review-native-meeting-kernel-line-euler-20261016T2015/capacity_successor.py",
+      "sha256": "e559cf9a4dec4ab8b298a67e0081d91905d2c4667fff1ba4dbc008a55e1eb16c",
+      "bytes": 11842
+    },
+    "conservative_D_ownership_charge": 12984320,
+    "ownership_credit_reclaimed": false
+  },
+  "checks": {
+    "producer_compiler_exit": 0,
+    "audit_compiler_exit": 0,
+    "compiler_stderr_empty": true,
+    "setup_stderr_empty": false,
+    "setup_warning": "Eight replayed dependency warnings, with exact locations and evidence hashes in the accepted execution records.",
+    "audit_report_count": 4,
+    "sorryAx": false,
+    "no_held_tensor_owner_in_active_closure": true
+  },
+  "qualification": "Line property of the literal full-fibre Euler kernel plus the same weighted Euler identity; both H1 terms retained. No tensor identification, positive-twist cancellation, global gluing, whole-branch build or CI acceptance is supplied.",
+  "excluded": "Compiled artifacts, secrets, unfinished candidates, unrelated source changes, aggregate facades and compatibility files."
+}

@@ -1,0 +1,84 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 316,
+  "module": "FaltingsRRHorizontalFiniteProjectivityCoreAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "f8a1696755c965516d0d98c26c70811a902458314078e6ea111ce01ad01897ce",
+  "original_receipt_bytes": 2540,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current316/FaltingsRRHorizontalFiniteProjectivityCoreAudit.lean",
+    "sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+    "bytes": 703
+  },
+  "compiled_source_sha256": "f751534fcb858fd3cde6cc03889f76c51efd56651dd7c2a2927db8674f928ad5",
+  "compiled_source_bytes": 703,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:00:30.066333+00:00",
+  "finished_utc": "2026-10-24T10:00:33.172133+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.106,
+  "peak_child_rss_kib": 2929100,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.FiniteProjectivityCore",
+      "artifact_sha256": "57bf6c7b009ce017eec2c128d1872c7130024b29edcc5365fe0b68d258f2b390"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRHorizontalFiniteProjectivityCoreAudit",
+      "artifact_kind": "olean",
+      "sha256": "890681257b65d64d4ee62d894a831a2093c33c9cda726cf38cbe765da1028240",
+      "bytes": 38816,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "1017237d03310af8b13213eb2a55c6d7f1494dd717622f6fbf615fae1c1d47e7",
+    "full_original_log_bytes": 353,
+    "full_original_log_lines": 4,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 4,
+        "end_line_1based": 4,
+        "exact_text": "ArithCoh.DRR.projective_of_finite_torsionFree: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.DRR.projective_of_finite_torsionFree",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4,
+      "end_line_1based": 4
+    }
+  ],
+  "named_axiom_target_count": 1,
+  "all_recorded_axioms_standard": true
+}

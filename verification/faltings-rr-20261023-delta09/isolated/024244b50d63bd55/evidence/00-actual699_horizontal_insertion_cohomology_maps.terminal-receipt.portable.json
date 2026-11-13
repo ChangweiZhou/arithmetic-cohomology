@@ -1,0 +1,66 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+  "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionCohomologyMaps.lean",
+  "source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+  "source_root": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionCohomologyMaps.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionGeometricCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionGeometricCore.olean",
+      "sha256": "65e452f6fbcbc0432d9a358f403ee93a8f1aa9d8e72545c3f481b096e9986c98",
+      "source": "<temporary-check>/faltings-horizontal-geometric-insertion-plain05-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionGeometricCore.lean",
+      "source_sha256": "3b7c21834302c7fc80eaa3a27361a0c120b7170459f7b9b5a68a1c6ef84a0bca",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual670_horizontal_insertion_geometric_plain/receipt.json",
+      "receipt_sha256": "770d4a953ff0b370ef36ab4eeff52c5295cf71dca7aa1f68bd9ae652120a0a6e"
+    }
+  ],
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.acyclicInsertionInjection",
+    "ArithCoh.DRR.Divisor.insertionRestrictionOnX",
+    "ArithCoh.DRR.Divisor.acyclicInsertionRestriction"
+  ],
+  "audit_source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+  "audit_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+  "source_local_resource_overrides": [],
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.InsertionGeometricCore"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionCohomologyMaps.olean",
+    "RequestProject/DRR/Divisor/InsertionCohomologyMaps.lean"
+  ],
+  "started_utc": "2026-10-23T19:11:11.020904+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3348632,
+  "elapsed_seconds": 5.171,
+  "finished_utc": "2026-10-23T19:11:16.191954+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionCohomologyMaps.olean",
+      "sha256": "122c8fbc18362c8d599bd32b3bc8c798fe9818b45e047bc5488d20bd5131d045",
+      "bytes": 120024
+    }
+  ]
+}

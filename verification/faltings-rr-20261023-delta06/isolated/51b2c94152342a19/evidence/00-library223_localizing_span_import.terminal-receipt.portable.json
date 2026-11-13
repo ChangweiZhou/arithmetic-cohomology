@@ -1,0 +1,78 @@
+{
+  "module": "RequestProject.PNCohomology.LocalizingExact",
+  "source": "<temporary-check>/faltings-localizingexact-span-import02-20261022/source/RequestProject/PNCohomology/LocalizingExact.lean",
+  "source_sha256": "51b2c94152342a19c901cb85e292e3d9f53a83736504c53ab061dd26f51917ad",
+  "source_root": "<temporary-check>/faltings-localizingexact-span-import02-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LocalizingExact.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.CechSystem",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/CechSystem.olean",
+      "sha256": "3b62cdf5bc866ba088cd04ae824bf4ef85f2c3e9435cebcb96e03dae004a9075"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Basic.olean",
+      "sha256": "0f66773a1d581abd6fb979c72e90f4ab17e0e22c04f82288335a6bcc47d8405f"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Prod",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Fintype/Prod.olean",
+      "sha256": "e955e8afc64d7d269f42b0b03bbf9376be3bdaf849f8eee302fd25f3bbbedafd"
+    },
+    {
+      "module": "Mathlib.Data.Fintype.Powerset",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Fintype/Powerset.olean",
+      "sha256": "9295bf22ad948240d3d36ef39231f426cfc58a5b1fbdd6f2967c5873477a53cb"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Operations",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Operations.olean",
+      "sha256": "77ec51ed55777fea4bf3a888dc59f38b73f1bb4fb90283303f25e0aaba3ad3eb"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LocalizingExact.olean",
+    "RequestProject/PNCohomology/LocalizingExact.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:26:52.115842+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.19,
+  "finished_utc": "2026-10-22T18:26:54.306302+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LocalizingExact.olean.private",
+      "sha256": "d3ad43abd58dd961315697d1dc9ad631ccc4ef97d05fe2ed84607e9aef5374d7",
+      "bytes": 301464
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LocalizingExact.olean.server",
+      "sha256": "217fdee2f569ff5d406498a0c3299840893edfd455c7e78989c9cb8879d3897d",
+      "bytes": 3944
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LocalizingExact.olean",
+      "sha256": "27fcbf6a37fbf3958214ff9df606d3ff7eea558479130ef40aac9fa6a7b35cc1",
+      "bytes": 66368
+    }
+  ]
+}

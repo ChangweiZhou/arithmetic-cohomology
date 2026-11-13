@@ -1,0 +1,72 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalFixedHeadIncrementAudit",
+  "source": "<temporary-check>/faltings-vertical-fixed-head-readback-audit38-uncompiled-20261023/source/FaltingsRRVerticalFixedHeadIncrementAudit.lean",
+  "source_sha256": "afd6067b658122e603ffb23ae9698d49df4aa731c1948ee5b67f5b52b1ebccaf",
+  "source_root": "<temporary-check>/faltings-vertical-fixed-head-readback-audit38-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-fixed-head-readback-audit38-uncompiled-20261023/environment.json",
+  "environment_sha256": "f4c8092ea65d42dda63c8a7b3d88109fa28205130f8539e7a392955c12d63410",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedHeadIncrementAudit.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalFixedHeadIncrement",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedHeadIncrement.olean",
+      "sha256": "b3b636616419f4fc543a9f23056a6027aaeaa47c43fd9cb51e1ed06c4c6e1eee",
+      "binding": "BIND_FROM_SUCCESSFUL_86_RECEIPT_BEFORE_EXECUTION",
+      "source": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/source/FaltingsRRVerticalFixedHeadIncrement.lean",
+      "source_sha256": "20ac09b9a16de99bd0e47aafdf346937848a5c0f8ebea34a92b06f1cce33b990",
+      "pending_job": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/02-FaltingsRRVerticalFixedHeadIncrement.JOB.json",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual424_fixed_head_determinant_proof_readback/receipt.json",
+      "binding_receipt_sha256": "73f7d532817a1402e7bdbbd8af526a57a2b0240f1e8361fa2f243632b4e4b820",
+      "binding_source_sha256": "20ac09b9a16de99bd0e47aafdf346937848a5c0f8ebea34a92b06f1cce33b990"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalFixedHeadIncrement"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "PRIMARY_SOURCE_ACCEPTED_THEN_CENTRAL_SOLE_COMPILER_ONLY",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalHeadNorm_readback",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointMap_eq",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadHaarPointLambda_inverse_unit",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNativeHeadNorm_eq_transported",
+    "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNativeHeadHaarChi_increment"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNativeHeadHaarChi_increment",
+  "source_only_not_kernel_acceptance": true,
+  "reason": "Include the exact finite norm-list vertical-head readback in existing full-type/fatal transitive audit, alongside the four unchanged map/inverse/native norm/chi gates. No production proof edit. Bind successful424 first.",
+  "predecessor_job": "<temporary-check>/faltings-vertical-head-determinant-proof37-uncompiled-20261023/03-FaltingsRRVerticalFixedHeadIncrementAudit.JOB.json",
+  "predecessor_job_sha256": "feca980d9e23ceb25567a0dd9feb515c16009fe5314bef9b7ceb704d7220935d",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedHeadIncrementAudit.olean",
+    "FaltingsRRVerticalFixedHeadIncrementAudit.lean"
+  ],
+  "started_utc": "2026-10-23T07:52:46.852140+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3675440,
+  "elapsed_seconds": 65.226,
+  "finished_utc": "2026-10-23T07:53:52.078424+00:00",
+  "log_sha256": "cd32bfe0e41f1379516af9bced5eae088896d80d8019fd3580e9e83064b9faa4",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalFixedHeadIncrementAudit.olean",
+      "sha256": "af7cc30bced0ab8d8fde6b0be1c1f01d355bf9594cc499002bf71c934ceac33f",
+      "bytes": 40064
+    }
+  ]
+}

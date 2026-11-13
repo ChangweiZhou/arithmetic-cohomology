@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.PNCohomology.ExtResolution",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source/RequestProject/PNCohomology/ExtResolution.lean",
+  "source_sha256": "6eb424dff6ce4b7543e0c4f67d71b9e55864a1f95784038d234410b602e135e8",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/ExtResolution.olean",
+  "imports": [
+    {
+      "module": "Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.olean",
+      "sha256": "334bb43a2346a5aad58623c6edb5c1a53a882e9cf62efca15383066d47b96c95"
+    },
+    {
+      "module": "Lean.Elab.Tactic.Omega",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/Omega.olean",
+      "sha256": "43395343a4285781fdc7e838ed07ca3f02d2d96da43c320d5d7acf05951b7a28"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.TwoTermCochainExtraction -> RequestProject.SerreLambda.TwoTermCochainMaps -> RequestProject.SerreLambda.FullCechTruncation -> RequestProject.SerreLambda.FullCechCohomology -> RequestProject.PNSerreDuality.CechCohomology -> RequestProject.PNCohomology.CechResolution -> RequestProject.PNCohomology.ExtResolution",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings04-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "35e26192b5046d8589d05ece04d370743cf39d1278d5201606b9dbbf0b1d518b",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/ExtResolution.olean",
+    "RequestProject/PNCohomology/ExtResolution.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:32:08.994175+00:00",
+  "environment_sha256": "ef4c885b2fff82b3bfc3a17a05a3b0624a36677745daa0431f77d39f13ecf954",
+  "exit_code": 0,
+  "elapsed_seconds": 3.917,
+  "finished_utc": "2026-10-22T11:32:12.911619+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/ExtResolution.olean.private",
+      "sha256": "be6f85b981c2f46c31c75465e66982320d0c4aab625f7b9d62b1a7a5da9e133d",
+      "bytes": 350352
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/ExtResolution.olean.server",
+      "sha256": "aa7461569d2736d4c278f67d70ed994454e930391d4e0c33184f528f1b75cfb8",
+      "bytes": 12704
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/ExtResolution.olean",
+      "sha256": "bf21094089b5d5b5eb2922b94d8a1ba1cb50765f58f1133be4732bd8483cdd14",
+      "bytes": 276576
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 318,
+  "module": "FaltingsRRCurrentCommonCechSourceMapAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "1aaf419f78215a3e0e2535f3ace761114058eafdaf9a8ad5ad03712cf1cb23e3",
+  "original_receipt_bytes": 2573,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current318/FaltingsRRCurrentCommonCechSourceMapAudit.lean",
+    "sha256": "310d44ffa55658c31d7acf99eb4886ffe75734707f8cb38854807749a07fc20c",
+    "bytes": 1252
+  },
+  "compiled_source_sha256": "310d44ffa55658c31d7acf99eb4886ffe75734707f8cb38854807749a07fc20c",
+  "compiled_source_bytes": 1252,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:03:02.183455+00:00",
+  "finished_utc": "2026-10-24T10:03:11.366599+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 9.183,
+  "peak_child_rss_kib": 3840696,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.CommonCechSourceMap",
+      "artifact_sha256": "5a069b4794445bb65ca6acc791c8e88337e4996b08610e7ee3177fc1ff064fe7"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentCommonCechSourceMapAudit",
+      "artifact_kind": "olean",
+      "sha256": "2fdc4c0d070f8d11bf8c09e7b968043e4e277b396df5a3e258282eb090b0f5e8",
+      "bytes": 40040,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "40c717ae67aa6405c7383d00f2558f8b7f0329ae6e0623de3023971ba6c9da26",
+    "full_original_log_bytes": 546231,
+    "full_original_log_lines": 6837,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 10,
+        "exact_text": "CECH_SOURCE_MAP AUDIT TYPE BEGIN ArithCoh.SerreLambda.commonCechTruncationMap\nCECH_SOURCE_MAP AUDIT TYPE RETURNED ArithCoh.SerreLambda.commonCechTruncationMap\nCECH_SOURCE_MAP AUDIT TYPE BEGIN ArithCoh.SerreLambda.commonCechTruncationMap_id\nCECH_SOURCE_MAP AUDIT TYPE RETURNED ArithCoh.SerreLambda.commonCechTruncationMap_id\nCECH_SOURCE_MAP AUDIT TYPE BEGIN ArithCoh.SerreLambda.commonCechTruncationMap_comp\nCECH_SOURCE_MAP AUDIT TYPE RETURNED ArithCoh.SerreLambda.commonCechTruncationMap_comp\nCECH_SOURCE_MAP AUDIT TYPE BEGIN ArithCoh.SerreLambda.commonCechTruncationIso\nCECH_SOURCE_MAP AUDIT TYPE RETURNED ArithCoh.SerreLambda.commonCechTruncationIso\nCECH_SOURCE_MAP AUDIT TYPE BEGIN ArithCoh.SerreLambda.commonCechTruncationMap_isQuasiIso\nCECH_SOURCE_MAP AUDIT TYPE RETURNED ArithCoh.SerreLambda.commonCechTruncationMap_isQuasiIso\n"
+      },
+      {
+        "start_line_1based": 1389,
+        "end_line_1based": 1389,
+        "exact_text": "ArithCoh.SerreLambda.commonCechTruncationMap: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 2748,
+        "end_line_1based": 2748,
+        "exact_text": "ArithCoh.SerreLambda.commonCechTruncationMap_id: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 4108,
+        "end_line_1based": 4108,
+        "exact_text": "ArithCoh.SerreLambda.commonCechTruncationMap_comp: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 5487,
+        "end_line_1based": 5487,
+        "exact_text": "ArithCoh.SerreLambda.commonCechTruncationIso: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 6837,
+        "end_line_1based": 6837,
+        "exact_text": "ArithCoh.SerreLambda.commonCechTruncationMap_isQuasiIso: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.SerreLambda.commonCechTruncationMap",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 1389,
+      "end_line_1based": 1389
+    },
+    {
+      "name": "ArithCoh.SerreLambda.commonCechTruncationMap_id",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 2748,
+      "end_line_1based": 2748
+    },
+    {
+      "name": "ArithCoh.SerreLambda.commonCechTruncationMap_comp",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 4108,
+      "end_line_1based": 4108
+    },
+    {
+      "name": "ArithCoh.SerreLambda.commonCechTruncationIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 5487,
+      "end_line_1based": 5487
+    },
+    {
+      "name": "ArithCoh.SerreLambda.commonCechTruncationMap_isQuasiIso",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 6837,
+      "end_line_1based": 6837
+    }
+  ],
+  "named_axiom_target_count": 5,
+  "all_recorded_axioms_standard": true
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "faltings-exact-compiled-original-and-comment-successor-v2",
+  "module": "FaltingsRRHorizontalRetainedTransportCoreAudit",
+  "source_role": "audit",
+  "primary_source_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+  "primary_source_sha256": "f1725f5ab34a823a9737bc331cb870e2a0c70e32e3b4c6d968cfbdcf32c90eee",
+  "compiled_original_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+  "source_bytes": 1390,
+  "compiled_original_source_bytes": 1416,
+  "source_bytes_unchanged": false,
+  "published_source_was_itself_compiled": false,
+  "published_source_compilation_status": "COMMENT_ONLY_SUCCESSOR_NOT_RECOMPILED",
+  "acceptance_scope": "separate_named_audit_of_exact_imported_primary_artifact",
+  "work_kind": "separate_named_axiom_audit",
+  "compiled_original_baseline_source_exactly_identical": false,
+  "scope_reason": "",
+  "source_token_scan": "No active sorry, admit, sorryAx or custom axiom declaration outside comments/literals. Every included accepted log is free of sorryAx, compiler errors and error-recovery markers.",
+  "validation_scope": "Complete exact original file compiled individually with Lean 4.28.0 in its recorded import graph. This packet is a set of versioned checked snapshots, not a single jointly rebuilt library or final RR theorem.",
+  "checks": [
+    {
+      "evidence_role": "terminal_whole_file_execution",
+      "receipt_role": "audit",
+      "receipt_id": "actual720_horizontal_retained_transport_audit",
+      "receipt_status": "ACCEPTED_SOURCE",
+      "exit_code": 0,
+      "started_utc": "2026-10-23T19:50:52.972067+00:00",
+      "finished_utc": "2026-10-23T19:51:21.750931+00:00",
+      "elapsed_seconds": 28.779,
+      "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+      "verified_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+      "verified_source_path_relation": "Published path is a comment-only successor. Reversing the adjacent diff reconstructs the verified compiled-original hash; changed published bytes were not compiled.",
+      "published_source_sha256": "f1725f5ab34a823a9737bc331cb870e2a0c70e32e3b4c6d968cfbdcf32c90eee",
+      "compiled_original_matches_receipt": true,
+      "published_bytes_match_receipt": false,
+      "receipt_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/evidence/00-actual720_horizontal_retained_transport_audit.terminal-receipt.portable.json",
+      "raw_receipt_sha256": "a24045d860c6b2964e66c5bee748451ca28b8c8525b0e343a68dff5e38320abb",
+      "portable_receipt_sha256": "75f0a9f14cc63a223cf915719c9641e2e2f526f0f9a94baccaf0522d5e5395d5",
+      "compiler_log_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/evidence/00-actual720_horizontal_retained_transport_audit.compiler.portable.log",
+      "raw_compiler_log_sha256": "4a3bb0c2e2352d5e04d369703c75d7cc021dc2a973d1db1d0611ae1809a8cbc6",
+      "portable_compiler_log_sha256": "4a3bb0c2e2352d5e04d369703c75d7cc021dc2a973d1db1d0611ae1809a8cbc6",
+      "portability_transform": "Only internal path prefixes are replaced by descriptive source/workspace identifiers in public evidence. Raw evidence is retained locally with the original hashes.",
+      "recorded_outputs_not_uploaded": [
+        {
+          "sha256": "e34c16a12e02123750cc7c3207771e72208ce45ace0224ebdbdaf34ae87f6ad0",
+          "bytes": 40560
+        }
+      ],
+      "recorded_import_bindings": [
+        {
+          "module": "FaltingsRROriginalRetainedTransportCore",
+          "artifact_sha256": "520291efc04bab06dd0549dbff5b955206286be55fb160fca1c80c2b678bbc43",
+          "source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c",
+          "receipt_id": "actual719_horizontal_retained_transport_api",
+          "binding": "EXACT_PENDING_MEASURED_REPAIR_NOT_ACCEPTED"
+        }
+      ],
+      "named_axiom_results": [
+        {
+          "declaration": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedTopTransport_trans",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedTopTransport_trans: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedCohomologyTransport_trans",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedCohomologyTransport_trans: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        },
+        {
+          "declaration": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelPointLambdaEquiv",
+          "axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "exact_output": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelPointLambdaEquiv: [propext,\n Quot.sound,\n Classical.choice]",
+          "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+        }
+      ],
+      "receipt_plan_rule": "Any PREPARED_NOT_RUN, pending dependency, source-only or execution-gate fields copied from job plans inside this actual terminal receipt are historical input metadata. Only this receipt terminal status, exit code, exact source/log hashes and completed output records establish acceptance.",
+      "recorded_output_artifact_bytes_hash_verified_locally": true,
+      "transitive_source_provenance_exceptions": [
+        {
+          "receipt_id": "actual720_horizontal_retained_transport_audit",
+          "exception": {
+            "module": "FaltingsRiemannRochBaseChange",
+            "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+            "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+            "source": null,
+            "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+            "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+            "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+            "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+            "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+          },
+          "raw_exception_sha256": "412b51aec9554f2986ad1a4d6ada4c1ba4e7c4bb8b77fd3b5ca5372044184364",
+          "preservation_rule": "Exact exception text and hashes retained; only internal path prefixes receive the documented portability transform."
+        }
+      ]
+    }
+  ],
+  "named_audit_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/NAMED_AXIOM_AUDIT.json",
+  "named_audit_sha256": "505e61d8619ee169e4506f540d02db3528b045216e212b25a9432a7857368e80",
+  "named_audit_scope": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c",
+    "primary_module": "FaltingsRROriginalRetainedTransportCore",
+    "imported_primary_artifact_sha256": "520291efc04bab06dd0549dbff5b955206286be55fb160fca1c80c2b678bbc43"
+  },
+  "separate_named_audit_sources": [],
+  "comment_only_cleanup": {
+    "source_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+    "compiled_original_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+    "published_source_sha256": "f1725f5ab34a823a9737bc331cb870e2a0c70e32e3b4c6d968cfbdcf32c90eee",
+    "comment_status_cleanup_applied": true,
+    "published_source_was_itself_compiled": false,
+    "compiled_original_preserved_locally": true,
+    "exact_original_reconstructible_by_reversing_diff": true,
+    "comment_only_diff_path": "verification/faltings-rr-20261023-delta09/isolated/88ddebc93a17ced9/audits/7b7ee903913228c5/COMMENT_ONLY_STATUS_REMOVAL.diff",
+    "comment_only_diff_sha256": "e171ba21b9bb9b83d71c4ea3028addfbac89d6e78ba2af9b4a8713d17c92c74b",
+    "obsolete_status_passages_removed": 1,
+    "proof_tokens_changed": false,
+    "mathematical_scope_comments_preserved": true,
+    "lexical_lean_token_equivalence": {
+      "verified": true,
+      "noncomment_segments_byte_identical": true,
+      "literal_tokens_byte_identical": true,
+      "compiled_original_code_stream_sha256": "202efa6a6e088b74036e860c2cd7184d1ab3ae1d8ab0af8a64bdbaefabda16be",
+      "published_code_stream_sha256": "202efa6a6e088b74036e860c2cd7184d1ab3ae1d8ab0af8a64bdbaefabda16be",
+      "method": "Reused Lean-aware nested block/line comment scanner with strings, raw strings, character literals and quoted identifiers protected. Full non-comment segments and comment-replaced code byte stream are identical. Lexical evidence only, not a compiler run."
+    },
+    "comment_changes": [
+      {
+        "original_line": 3,
+        "before_comment_sha256": "e3cb7851839db9ba42f9f1a286c154cfce1a39fcde5d62390c9fe8c718fbaeb4",
+        "after_comment_sha256": "0b9b5e7ac425dd64111cc2477015d599615c56795a316cce1f6d8d1bb6d0e59a",
+        "before_comment": "/-! SOURCE ONLY / UNCOMPILED. Mandatory full-type and fatal transitive\nstandard-only audit. Printing axioms alone is not acceptance. -/",
+        "after_comment": "/-! Mandatory full-type and fatal transitive\nstandard-only audit. Printing axioms alone is not acceptance. -/"
+      }
+    ]
+  },
+  "no_new_compiler_run_performed": true,
+  "not_claimed": [
+    "whole final RR theorem",
+    "complete horizontal geometric increment",
+    "complete vertical geometric increment",
+    "one joint build of all historical snapshots",
+    "every checked dependency is new mathematics"
+  ],
+  "recorded_artifact_bytes_hash_verified_locally": true,
+  "output_artifact_hash_verification": {
+    "receipt_id": "actual720_horizontal_retained_transport_audit",
+    "source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+    "outputs": [
+      {
+        "sha256": "e34c16a12e02123750cc7c3207771e72208ce45ace0224ebdbdaf34ae87f6ad0",
+        "bytes": 40560,
+        "artifact_bytes_hash_verified": true,
+        "uploaded": false
+      }
+    ],
+    "selected_artifact_sha256": "e34c16a12e02123750cc7c3207771e72208ce45ace0224ebdbdaf34ae87f6ad0"
+  },
+  "transitive_source_provenance_exceptions": [
+    {
+      "receipt_id": "actual720_horizontal_retained_transport_audit",
+      "exception": {
+        "module": "FaltingsRiemannRochBaseChange",
+        "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+        "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+        "source": null,
+        "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+        "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+        "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+        "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+        "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+      },
+      "raw_exception_sha256": "412b51aec9554f2986ad1a4d6ada4c1ba4e7c4bb8b77fd3b5ca5372044184364",
+      "preservation_rule": "Exact exception text and hashes retained; only internal path prefixes receive the documented portability transform."
+    }
+  ],
+  "required_separate_audit_complete": true
+}

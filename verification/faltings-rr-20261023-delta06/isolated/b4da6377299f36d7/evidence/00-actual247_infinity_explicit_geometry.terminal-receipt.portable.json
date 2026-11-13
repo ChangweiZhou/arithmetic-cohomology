@@ -1,0 +1,96 @@
+{
+  "module": "FaltingsRRActualWholeInfinity",
+  "source": "<temporary-check>/faltings-whole-infinity-explicit-geometric-carriers04-20261023/source/FaltingsRRActualWholeInfinity.lean",
+  "source_sha256": "b4da6377299f36d7f401ab53c332429a30118802d73fc8f06d125f67c140d7c0",
+  "source_root": "<temporary-check>/faltings-whole-infinity-explicit-geometric-carriers04-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualWholeInfinity.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCanonicalDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCanonicalDegree.olean",
+      "sha256": "e08ff4fcafb56f72f2796579d2657bc3d1e8b56129b2be5c55c215c4d851b17f"
+    },
+    {
+      "module": "FaltingsRRActualNumericalInfinity",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualNumericalInfinity.olean",
+      "sha256": "a9e372c340a632ad9ddb1d6b2ede362be951efcd8cdde083729b0cbbe1a72f25"
+    },
+    {
+      "module": "FaltingsRRActualIntersection",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualIntersection.olean",
+      "sha256": "ca51201b34c7b4226a9ce2fb19c0b8781a54f28a5f5a0918c73b6384485f5767"
+    },
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreTwoTermComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreTwoTermComparison.olean",
+      "sha256": "4405666f4463a1f4347add806f80d9b018db2cb1f27533628578096034a38b7a",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library458_s3b214_owner_118/receipt.json",
+      "binding_receipt_sha256": "201f2189494c03cd89f13e01601984ec9b7741fa4f32d877802c869ef1e3d34e"
+    },
+    {
+      "module": "RequestProject.SerreLambda.IntegralDualDeterminant",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDualDeterminant.olean",
+      "sha256": "c01d0f40c8595367a2ccfdb628447611d3de9d9b27b4c871159e5fbea1eb779c"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.ArakelovFiniteKernelInfinityGluing",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ArakelovFiniteKernelInfinityGluing.olean",
+      "sha256": "ef2f624ad104f861a37e7fec280aee20db15046a6237a4adb1906b69b1e85207"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Localization",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dimension/Localization.olean",
+      "sha256": "fb4915fb99e774321b3972143fc3e9f75c4e6dfd598b9feb69da366b9bd64e51"
+    },
+    {
+      "module": "Mathlib.Tactic.Linarith",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Linarith.olean",
+      "sha256": "a2a3d8d40cd9cf77f8f5fc2a61879c91569862d267ac7916fd837517c93bebb6"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Replace failed local notation expansion C0 by explicit original projection in all geometric binder types and uses; same mathematical inputs and proof body. Require clean theorem type and transitive audit.",
+  "status": "ACCEPTED_SOURCE",
+  "union_owner_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library460_whole_infinity_les_owner/receipt.json",
+  "union_owner_receipt_sha256": "6955681db87b2f5602130a20cb20a3dfa5151c44754affa66f0fd08a6a5ff7ae",
+  "scope": "Exact original quadratic infinity increment, same accepted norm/Haar/intersection family. No extra degree, trace, recurrence, or norm-compatibility premise.",
+  "predecessor_source": "<temporary-check>/faltings-whole-infinity-explicit-rank-ring01-20261023/source/FaltingsRRActualWholeInfinity.lean",
+  "predecessor_source_sha256": "22575cccabf9ba97dc4af000ae2813d7f42a1a14ead96d8209dce655d577d42c",
+  "failed_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual238_infinity_rank_hb2m/receipt.json",
+  "canonical_degree_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual240_canonical_degree_split/receipt.json",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=2000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualWholeInfinity.olean",
+    "FaltingsRRActualWholeInfinity.lean"
+  ],
+  "started_utc": "2026-10-23T01:25:39.311225+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 45.095,
+  "finished_utc": "2026-10-23T01:26:24.406818+00:00",
+  "log_sha256": "b557e79e82a42353deee2df1bb624d955cf0d0a794227bab15561bbfec8b75db",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualWholeInfinity.olean",
+      "sha256": "8533de1862526a8dbbc4bfe282e51b485de022cf6998e9148d2f4f303dd45a49",
+      "bytes": 501832
+    }
+  ]
+}

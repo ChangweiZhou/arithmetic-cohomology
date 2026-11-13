@@ -1,0 +1,6 @@
+import RequestProject.RelativeCanonical.GeometricComplexPointDualEvaluation
+
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointDualComparisonOfFrame_apply
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointDualComparisonOfFrame_generators
+#print axioms ArithCoh.RelativeCanonical.originalFrame_exists_scalar
+#print axioms ArithCoh.RelativeCanonical.geometricComplexPointDualComparisonOfFrame_sections

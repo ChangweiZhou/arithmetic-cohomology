@@ -1,0 +1,159 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsRRActualInsertionRectangleCech",
+  "source_path": "verification/faltings-rr-20261022/isolated/3a25175cacca/FaltingsRRActualInsertionRectangleCech.lean",
+  "source_sha256": "3a25175cacca65905a276a6d7d2237bdbe58338bfd0a73c93ae80646d23986df",
+  "source_bytes": 16131,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/3a25175cacca/evidence/00-receipt.json",
+      "original_receipt_sha256": "91e674a9cc7a2235e3cd42d9b5806936ffcff8a10276635c91a56e70d8b0c654",
+      "exit_code": 0,
+      "receipt_source_sha256": "3a25175cacca65905a276a6d7d2237bdbe58338bfd0a73c93ae80646d23986df",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/3a25175cacca/evidence/00-compiler.log",
+      "original_log_sha256": "2e6b4c5c0c0b9cb22f9e1071d305ff34c8a47bc3f659c270bbfeb23622c261cf",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/3a25175cacca/FaltingsRRActualInsertionRectangleCech.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsRRActualInsertionRectangleCech",
+    "source_sha256": "3a25175cacca65905a276a6d7d2237bdbe58338bfd0a73c93ae80646d23986df",
+    "source_bytes": 16131,
+    "role": "completed_source",
+    "whole_source_accepted": true,
+    "source_hash_reverified": true,
+    "already_in_final338_manifest": false,
+    "receipt_sha256": "91e674a9cc7a2235e3cd42d9b5806936ffcff8a10276635c91a56e70d8b0c654",
+    "exit_code": 0,
+    "log_sha256": "2e6b4c5c0c0b9cb22f9e1071d305ff34c8a47bc3f659c270bbfeb23622c261cf",
+    "named_axiom_audits": [
+      {
+        "declaration": "_private.FaltingsRRActualInsertionRectangleCech.0.ArithCoh.Faltings.RiemannRochConstruction.actualRectangleCechH0_inclusion",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsRRActualInsertionRectangleCech.0.ArithCoh.Faltings.RiemannRochConstruction.actualRectangleCechH1_inclusion",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "audit_scope": "named_declarations_printed_in_whole_source_log",
+    "direct_imports": [
+      "FaltingsOriginalTensorCechNaturality",
+      "FaltingsOriginalImageGenericRows",
+      "FaltingsOriginalCompleteRectangleH1Readback"
+    ],
+    "recorded_import_owners": [],
+    "joint_final_RR_acceptance": false,
+    "publish_compiled_artifacts": false,
+    "started_utc": "2026-10-21T17:16:35Z",
+    "ended_utc": "2026-10-21T17:18:36.605244+00:00",
+    "job": "<temporary-check>/faltings-actual-degree-cut-20261021/insertion-rectangle-cech-job01.json",
+    "job_sha256": "5612ee627df3a80d4ede110903b27aae74bbc79ffdd866c894f2e4fb1a507605",
+    "recorded_job": {
+      "phase": "consumer",
+      "source": "<temporary-check>/faltings-actual-degree-cut-20261021/source-insertion-rectangle-cech01/FaltingsRRActualInsertionRectangleCech.lean",
+      "source_sha256": "3a25175cacca65905a276a6d7d2237bdbe58338bfd0a73c93ae80646d23986df",
+      "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source-insertion-rectangle-cech01",
+      "environment": {
+        "PATH": "<checked-workspace>/runtime/lean-4.28.0-linux/bin:/usr/bin:/bin",
+        "LEAN_PATH": "<temporary-check>/faltings-original-coefficient-square-20261021/build:<temporary-check>/faltings-direct-coercion-20261021:<temporary-check>/faltings-actual-degree-cut-20261021/build:<temporary-check>/faltings-vertical-row-cut-20261021/build:<temporary-check>/faltings-vertical-row-cut-20261021/views/v00:<temporary-check>/faltings-vertical-row-cut-20261021/views/v01:<temporary-check>/faltings-vertical-row-cut-20261021/views/v02:<temporary-check>/faltings-vertical-row-cut-20261021/views/v03:<temporary-check>/faltings-vertical-row-cut-20261021/views/v04:<temporary-check>/faltings-vertical-row-cut-20261021/views/v05:<temporary-check>/faltings-vertical-row-cut-20261021/views/v06:<temporary-check>/faltings-vertical-row-cut-20261021/views/v07:<temporary-check>/faltings-vertical-row-cut-20261021/views/v08:<temporary-check>/faltings-vertical-row-cut-20261021/views/v09:<temporary-check>/faltings-vertical-row-cut-20261021/views/v10:<temporary-check>/faltings-vertical-row-cut-20261021/views/v11:<temporary-check>/faltings-vertical-row-cut-20261021/views/v12:<temporary-check>/faltings-vertical-row-cut-20261021/views/v13:<temporary-check>/faltings-vertical-row-cut-20261021/views/v14:<temporary-check>/faltings-vertical-row-cut-20261021/views/v15:<temporary-check>/faltings-vertical-row-cut-20261021/views/v16:<temporary-check>/faltings-vertical-row-cut-20261021/views/v17:<temporary-check>/faltings-vertical-row-cut-20261021/views/v18:<temporary-check>/faltings-vertical-row-cut-20261021/views/v19:<temporary-check>/faltings-vertical-row-cut-20261021/views/v20:<temporary-check>/faltings-vertical-row-cut-20261021/views/v21:<temporary-check>/faltings-vertical-row-cut-20261021/views/v22:<temporary-check>/faltings-vertical-row-cut-20261021/views/v23:<temporary-check>/faltings-vertical-row-cut-20261021/views/v24:<temporary-check>/faltings-vertical-row-cut-20261021/views/v25:<temporary-check>/faltings-vertical-row-cut-20261021/views/v26:<temporary-check>/faltings-vertical-row-cut-20261021/views/v27:<temporary-check>/faltings-vertical-row-cut-20261021/views/v28:<temporary-check>/faltings-actual-signed-lines-view-20261021:<temporary-check>/faltings-image-prime-20261021:<temporary-check>/faltings-seed-constants-20261021/build:<checked-workspace>/rr-actual-construction01/arithmetic-chi/build:<checked-workspace>/rr-actual-construction01/basechange-quotient/build:<checked-workspace>/rr-actual-construction01/image-density01/build:<checked-workspace>/metric-swap/build:<checked-workspace>/rr-actual-construction01/basechange-naturality/build:<checked-workspace>/rr-actual-construction01/build:<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/producer05:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/producer-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build:<checked-workspace>/runtime/mathlib/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Cli/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Qq/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/aesop/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/batteries/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/plausible/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean:<temporary-check>/faltings-original-connecting-20261021",
+        "LEAN_SRC_PATH": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/source:<checked-workspace>/h1-basechange-factored/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/source:<checked-workspace>/runtime/mathlib:<checked-workspace>/runtime/mathlib/.lake/packages/Cli:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient:<checked-workspace>/runtime/mathlib/.lake/packages/Qq:<checked-workspace>/runtime/mathlib/.lake/packages/aesop:<checked-workspace>/runtime/mathlib/.lake/packages/batteries:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph:<checked-workspace>/runtime/mathlib/.lake/packages/plausible:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets:<checked-workspace>/ordered-family/source"
+      },
+      "lean_executable": "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "lean_options": [
+        "-j1",
+        "-M6500",
+        "-DmaxHeartbeats=200000",
+        "-DsynthInstance.maxHeartbeats=20000",
+        "-DmaxErrors=5"
+      ],
+      "whole_check_timeout_seconds": 180,
+      "persistent_disk_floor_bytes": 5368709120,
+      "per_file_limit_bytes": 4194304,
+      "total_cut_limit_bytes": 67108864,
+      "cut_root": "<temporary-check>/faltings-actual-degree-cut-20261021/build",
+      "direct_imports": [
+        {
+          "module": "FaltingsOriginalTensorCechNaturality",
+          "artifact_path": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalTensorCechNaturality.olean",
+          "resolved_path": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalTensorCechNaturality.olean",
+          "sha256": "cf3ed5ff34b4d197adc875e4a425cd3a65835d2fb64a8c93cd905e273a389e3a"
+        },
+        {
+          "module": "FaltingsOriginalImageGenericRows",
+          "artifact_path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsOriginalImageGenericRows.olean",
+          "resolved_path": "<temporary-check>/faltings-image-density-20261021/FaltingsOriginalImageGenericRows.olean",
+          "sha256": "740512bebe1c762411e5f2e71d687b21f12f4baef486c3427ded678f72bccf63"
+        },
+        {
+          "module": "FaltingsRROriginalCechNaturality",
+          "artifact_path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRROriginalCechNaturality.olean",
+          "resolved_path": "<checked-workspace>/rr-actual-construction01/basechange-naturality/build/FaltingsRROriginalCechNaturality.olean",
+          "sha256": "ec9869e85eaf2890872117e7306680aeca6c8b4cf55ee5fbb04781ff6856dae6"
+        },
+        {
+          "module": "FaltingsRiemannRochBaseChange",
+          "artifact_path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/FaltingsRiemannRochBaseChange.olean",
+          "resolved_path": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+          "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+        },
+        {
+          "module": "FaltingsOriginalCompleteRectangleH1Readback",
+          "artifact_path": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalCompleteRectangleH1Readback.olean",
+          "resolved_path": "<temporary-check>/faltings-original-connecting-20261021/FaltingsOriginalCompleteRectangleH1Readback.olean",
+          "sha256": "2ba3e67018e6f85de6836779728892a92149eabaa1b9c6d63742535de965a847"
+        }
+      ],
+      "output": null,
+      "log_dir": "<temporary-check>/faltings-insertion-rectangle-cech01",
+      "status": "SOURCE_ONLY_EXISTING_RECTANGLE_CECH_TAIL_ACTUAL_INSERTION",
+      "no_dependency_rebuild": true,
+      "scope": "Original rectangle full-Cech naturality proof, evaluated through accepted historical Eq.mp readback on the SAME original map. Actual insertion arrow degrees 0/1; no new comparison.",
+      "source_origin": {
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/insertion-rectangle-cech-origin01.json",
+        "sha256": "eafb08db751f4b9e6e57958723e1c47d046ab71900bfe2577add76e8d5d2679b"
+      }
+    }
+  },
+  "source_inventory_sha256": "534dcea53e4bf01b04ee7ca27b0bafada08d05fa7d924c14f5369522856cb29b",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim.",
+  "execution_record_interpretation": {
+    "frozen_job_role": "Immutable pre-execution command/import specification. A stored status such as PREPARED_NOT_RUN describes preparation, not the later compiler result. The job is preserved to validate the terminal receipt job hash.",
+    "terminal_receipt_role": "The source-matched exit-zero terminal receipt and compiler log below establish the subsequent completed execution. No unrun source is admitted by a preparation record.",
+    "completed_executions": [
+      {
+        "terminal_receipt": "verification/faltings-rr-20261022/isolated/3a25175cacca/evidence/00-receipt.json",
+        "exit_code": 0,
+        "source_sha256": "3a25175cacca65905a276a6d7d2237bdbe58338bfd0a73c93ae80646d23986df",
+        "started_utc": "2026-10-21T17:16:35Z",
+        "ended_utc": "2026-10-21T17:18:36.605244+00:00",
+        "record_role": "Actual completed compiler execution, authoritative for acceptance of this exact source.",
+        "terminal_receipt_job_sha256": "5612ee627df3a80d4ede110903b27aae74bbc79ffdd866c894f2e4fb1a507605",
+        "matches_frozen_job_sha256": true
+      }
+    ],
+    "preserved_preparation_status": "SOURCE_ONLY_EXISTING_RECTANGLE_CECH_TAIL_ACTUAL_INSERTION"
+  }
+}

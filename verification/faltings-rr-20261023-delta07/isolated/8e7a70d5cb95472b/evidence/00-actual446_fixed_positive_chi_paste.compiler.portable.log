@@ -1,0 +1,77 @@
+BEGIN FaltingsRRVerticalFixedPositiveHead.(w
+BEGIN FaltingsRRVerticalFixedPositiveHead.(w
+BEGIN FaltingsRRVerticalFixedPositiveHead.actualRRVerticalFixedPositiveHeadHaarChi_increment
+FIXED POSITIVE CHI: original norm equality bound
+FIXED POSITIVE CHI: original Haar transport pasted
+FIXED POSITIVE ACTUAL HAAR CHI DECLARATION COMPLETE
+FaltingsRRVerticalFixedPositiveHead.lean:137:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "FIXED POSITIVE CHI: original norm equality bound"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+FaltingsRRVerticalFixedPositiveHead.lean:143:2: warning: 'run_tac
+  do
+    let err ← IO.getStderr
+    err.putStrLn "FIXED POSITIVE CHI: original Haar transport pasted"
+    err.flush' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+  (P :
+    (w : InfinitePlace K) →
+      ComplexFibreFiniteFramePartition C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    (w : InfinitePlace K) → ComplexFibreSmoothAreaDensity C w.embedding hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : ∀ (w : InfinitePlace K), PreconnectedSpace (ComplexRationalPoint C w.embedding))
+  (ν0 :
+    (w : InfinitePlace K) →
+      pointLambda C w.embedding (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf)) → ℝ)
+  (hν0Hom :
+    ∀ (w : InfinitePlace K) (c : ℂ)
+      (x : pointLambda C w.embedding (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      ν0 w (c • x) = ‖c‖ * ν0 w x)
+  (hν0Pos :
+    ∀ (w : InfinitePlace K)
+      (x : pointLambda C w.embedding (complexLine C w.embedding (SheafOfModules.unit C.X.ringCatSheaf))),
+      x ≠ 0 → 0 < ν0 w x)
+  (d : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C →₀ ℤ)
+  (ps : List (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝¹ C))
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝² C) (hp : (C.f ↑p).asIdeal ≠ ⊥),
+  (ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C
+        (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p)
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList✝ C hregular hdim d ps))
+        ⋯
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadNorm C hregular hdim hSmooth P A
+          hConnected ν0 hν0Hom hν0Pos d ps p hp) -
+      ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝¹ C
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList✝¹ C hregular hdim d ps) ⋯ fun w =>
+        ↑(ArithCoh.Faltings.RiemannRochConstruction.verticalHeadTailPacket✝ C hregular hdim hSmooth P A hConnected ν0
+            hν0Hom hν0Pos d ps w)) =
+    (↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeLineDegree✝ C p hp
+            ((Scheme.Modules.pullback
+                  (originalVerticalComponentImmersion C p
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯)).obj
+              (originalRegularModel_verticalPositiveTwist C hregular hdim p
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRFiniteSheafList✝² C hregular hdim d ps) ⋯))
+            ⋯) +
+        ↑(originalVerticalComponent_anyLine_eulerDimension C p
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯
+            (SheafOfModules.unit
+              (originalVerticalComponentScheme C p
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C p hp) ⋯).ringCatSheaf)
+            ⋯)) *
+      Real.log ↑(Ideal.absNorm (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁴ C p hp).asIdeal)
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalFixedPositiveHeadHaarChi_increment: [propext,
+ Quot.sound,
+ Classical.choice]

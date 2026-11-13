@@ -1,0 +1,66 @@
+import RequestProject.Archimedean.ThetaFamily.FixedOrderedSupportedCancellation
+
+/-! SOURCE-ONLY paired audit design. No audit has been executed.
+Every declared endpoint has a complete-type check and axiom report.
+Every new declaration is printed to expose its exact origin/proof.
+Future admission must reject truncated output and nonstandard axioms. -/
+
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso_projection
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso_projection
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientSourceCancelIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientSourceCancelIso
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedTransportIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedTransportIso
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_unit
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_unit
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedPulledRestrictionUnit_epi
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedPulledRestrictionUnit_epi
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_normalized
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_normalized
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso_hom
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso_hom
+#check @ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_isIso
+#print axioms ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_isIso
+#check @ArithCoh.RelativeCanonical.moduleSquareComparison_unit
+#print axioms ArithCoh.RelativeCanonical.moduleSquareComparison_unit
+#check @ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized
+#print axioms ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized
+
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientPulledSupportIso_projection
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientSourceCancelIso
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedQuotientTargetCancelIso
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedTransportIso
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportRestrictionIso
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportedRowIso_unit
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_unit
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedPulledRestrictionUnit_epi
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_normalized
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMateIso_hom
+#print ArithCoh.Archimedean.ThetaFamily.fixedOrderedSupportMate_isIso
+#print ArithCoh.RelativeCanonical.moduleSquareComparison_unit
+#print ArithCoh.RelativeCanonical.moduleSquareComparison_unit_normalized

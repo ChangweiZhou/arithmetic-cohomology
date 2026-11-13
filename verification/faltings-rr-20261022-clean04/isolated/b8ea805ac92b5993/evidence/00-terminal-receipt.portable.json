@@ -1,0 +1,53 @@
+{
+  "module": "FaltingsRRActualCompatibleExtensionFrameScalars",
+  "source": "<temporary-check>/faltings-compatible-frame-scalars-repair01-20261022/source/FaltingsRRActualCompatibleExtensionFrameScalars.lean",
+  "source_root": "<temporary-check>/faltings-compatible-frame-scalars-repair01-20261022/source",
+  "source_sha256": "b8ea805ac92b5993930ed218da37aadb15d3aac6fb5a57259d3ffc81c01a6523",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionFrameScalars.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleExtensionOrders",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionOrders.olean",
+      "sha256": "9ec2723d2dde2afc8cbecc2ac5267d3c831796c546162baab6579620fe3343c7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact necessary original determinant-row scalar dependency of the frozen final theorem. Existing rows, sections, maps, bases and signs unchanged; local proof application repaired.",
+  "controlled_validation_config": {
+    "maxHeartbeats": 1000000,
+    "maxErrors": 1,
+    "wall_seconds": 180,
+    "memory_MiB": 6500,
+    "jobs": 1
+  },
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionFrameScalars.olean",
+    "FaltingsRRActualCompatibleExtensionFrameScalars.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:03:41.303886+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 20.108,
+  "finished_utc": "2026-10-22T13:04:01.411716+00:00",
+  "log_sha256": "c2fae87b807847b3ab2f45e2a89ad8afe243b925977645e873e24a346c4b0580",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionFrameScalars.olean",
+      "sha256": "48af9a127eeace06cc93356ab47ef145c805df95a104d919adf640e1de35df26",
+      "bytes": 861976
+    }
+  ]
+}

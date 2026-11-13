@@ -1,0 +1,204 @@
+{
+  "module": "RequestProject.Faltings.OriginalPointNormHaarCoordinates",
+  "source_path": "verification/faltings-rr-20261021/isolated/46174a546cfc/RequestProject/Faltings/OriginalPointNormHaarCoordinates.lean",
+  "source_sha256": "46174a546cfce399f2e341b2ab438951b9a53178d94bf0be33bcb550eb5a963c",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "bd65664b31348ad894abcd5fbdc9fbb5b8615c45cbfd901464cab01e5be3849c",
+  "compiler_log_sha256": "84a6b98a605257205ec402f7399fb83f81a33aa4731b1cc84fc2378b06bafc4b",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalPointNormHaarCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.originalHRFinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalPointNormHaarCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.originalHRBasis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalPointNormHaarCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.originalHRMixedMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalPointNormHaarCoordinates.0.ArithCoh.Faltings.RiemannRochConstruction.originalHRCoordinateMap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      14,
+      "Private RR application, not a new Haar/determinant API. UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "checked complete source unit",
+  "imports": [
+    "RequestProject.Faltings.OriginalCohomologyMixedJacobian",
+    "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+    "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport",
+    "Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic",
+    "Mathlib.Algebra.Module.ZLattice.Covolume",
+    "Mathlib.LinearAlgebra.TensorProduct.Basis",
+    "Mathlib.RingTheory.Localization.BaseChange",
+    "Mathlib.RingTheory.Localization.Integer",
+    "Mathlib.LinearAlgebra.FreeModule.IdealQuotient",
+    "Mathlib.RingTheory.Finiteness.Cardinality",
+    "RequestProject.Faltings.ActualArithmeticChiHaar"
+  ],
+  "fresh_context_scope": "New pinned existing-owner context; historical inherited LEAN_PATH was not recorded",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 21.65983147599036,
+    "receipt_sha256": "83493b869627fffe24b5cce094b458148f8d85f03c84463d046eeaa68646837e",
+    "job_sha256": "491c6f64aeb91a90c16bc3790311469e4f79d829e4f6d53db95d083cb6c180f8",
+    "compiler_log_sha256": "84a6b98a605257205ec402f7399fb83f81a33aa4731b1cc84fc2378b06bafc4b",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.OriginalCohomologyMixedJacobian",
+        "sha256": "d13e8a86c7b35caa0cd0795f9432dc80411817523a465d63781a41fb67df1e0f",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+        "sha256": "0a48f9e9b79900e21c9be832e1288249649a8b2d862ab00135df8b48a85066e0",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.Archimedean.ComplexPointInsertion.ComplexPointNormTransport",
+        "sha256": "922ddb1bfbf6216a26d4286f1ec0db4aa2503d14a6da34919bd54b439c3aeb33",
+        "companions": [
+          {
+            "sha256": "f782ba9bcc5d70de71cdb6b51f5a102fe12f2d4870ce9cbbf4699c47adfec2c9"
+          },
+          {
+            "sha256": "58767b9a63a93a80efeebb53324a1e5c303a30610a1a54a1ee6156f2b0ee94f1"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic",
+        "sha256": "76750540dda3b8d5af42bbdc1b9086cda6b72dddade2bd2a451c3b6311f879d8",
+        "companions": [
+          {
+            "sha256": "a1e841533c03bbf42bfd1383ec99ddb79be3364d6b8927fee32fadd828891f64"
+          },
+          {
+            "sha256": "58eaf2823066c0750451fa792a2c2afebf3443cec35898030bfdf2229693735e"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Algebra.Module.ZLattice.Covolume",
+        "sha256": "d5427730c82689a8af4ae5df8b54dfd1bd4c6c515f9800ad5c379cdc3c06aef5",
+        "companions": [
+          {
+            "sha256": "7034043c8887b254095d478a79ae067093dd19eb51644837e89c51098f9c0adc"
+          },
+          {
+            "sha256": "ff0bd9b77bba05c109b889df8d4a7edd786f67e10566afe77fcd437e4f689dbc"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.TensorProduct.Basis",
+        "sha256": "5402f298cf54d4e3e431b6f205e62cabe1dc1879dda8eb175b13a258b22e8c48",
+        "companions": [
+          {
+            "sha256": "0335f3d5f043821cdd4c034702150a72fcecdde0a3998e996e44a83f7cb556d2"
+          },
+          {
+            "sha256": "1e15b67f1ad0e2c4f41b281f1aa64229ceaaa54025aa7dbb56ac63d6d2bac1b6"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.RingTheory.Localization.BaseChange",
+        "sha256": "9067fe53849af2bd8b0f28b0530bcbe2859837056246a3e979efc11778223b3f",
+        "companions": [
+          {
+            "sha256": "b55ba206ca4124b1aff3517b20015462e9be3601a37a4ae3cbe03a1fa3995155"
+          },
+          {
+            "sha256": "8c2eafe926378f6a102eb4eda132e7ae74a7bc2865c00b667dc2b1dd94f96747"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.RingTheory.Localization.Integer",
+        "sha256": "3d46e3f6e1fd03475f55ab4d0d9a714e5ffabc285ff1fdfa905c887d2063b3fe",
+        "companions": [
+          {
+            "sha256": "00f163139d1dd171a545ac5ace72dd37a702a94946594f158417ed2503c72969"
+          },
+          {
+            "sha256": "7683014150d7a288bd1f848527cfce5d683c9ba74bf60d9df763f588dadb6420"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.FreeModule.IdealQuotient",
+        "sha256": "82a6b9961bbab429ba4cda12122048dc60e453602661bc6c3f60e5492de89e90",
+        "companions": [
+          {
+            "sha256": "33b6088ce68a94be7de0095922feb395dbab5417234c38b3d1ef717f3ef9db10"
+          },
+          {
+            "sha256": "92c690d5400d74ccf19b4fb2780bb3738ce3d328395817b598d35d877ed58749"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.RingTheory.Finiteness.Cardinality",
+        "sha256": "f7775faecb502bdeb2fb8ef0ea04c03c0b008bd148a44b77fc68549c8a1dccac",
+        "companions": [
+          {
+            "sha256": "f4620a52f10c0bcef67b7af0943c59b0283d4faa17a40887f02cf05e0164ee18"
+          },
+          {
+            "sha256": "f94dedda38fce3047fdc64c4359c6096fd063127cb580694c1433ba4f9792286"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Faltings.ActualArithmeticChiHaar",
+        "sha256": "080892a1ebc89bd8a739ec62cf7a8837212ca7871b9b1e3887141670ede7eb0a",
+        "companions": [
+          {
+            "sha256": "1141830eeb6e7d40583abca5706a82e08db4c3147a1e02484aaab35da8b72381"
+          },
+          {
+            "sha256": "f4ab480aefe2f6aa56f2ac17dd590cce1a789aae4df458e0d4d440162c044112"
+          }
+        ]
+      }
+    ]
+  }
+}

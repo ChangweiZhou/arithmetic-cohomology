@@ -27,4 +27,31 @@ The isomorphism is canonical. No local frame of the pullback is chosen, and no h
 needed.
 -/
 
-/-! All original pullback-chart declarations are re-exported from `PullbackChartCore`. -/
+@[expose] public section
+
+noncomputable section
+
+open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
+open ArithCoh.Geom ArithCoh.RelativeCanonical
+
+namespace ArithCoh.DRR.Divisor
+
+section Frames
+
+variable {X : Scheme.{0}} {ι : Type} {U : ι → X.Opens} (g : ChartCocycle U)
+
+end Frames
+
+
+section Pullback
+
+variable {X Y : Scheme.{0}} (f : Y ⟶ X) {ι : Type} {U : ι → X.Opens} (g : ChartCocycle U)
+
+set_option quotPrecheck false in
+local notation "η" f => (Scheme.Modules.pullbackPushforwardAdjunction f).unit
+
+variable (hU : (⨆ i, U i) = ⊤)
+
+end Pullback
+
+end ArithCoh.DRR.Divisor

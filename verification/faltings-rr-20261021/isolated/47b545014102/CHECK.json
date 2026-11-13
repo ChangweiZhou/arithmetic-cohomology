@@ -1,0 +1,149 @@
+{
+  "module": "FaltingsRRPointLaurentComponents",
+  "source_path": "verification/faltings-rr-20261021/isolated/47b545014102/FaltingsRRPointLaurentComponents.lean",
+  "source_sha256": "47b5450141022255198a92bae39f18ea48c3f70d256cdab36892200ad65e29ff",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "83bda7a56adf3b2bdb8f8443b1696f7d7b61ff38d35418ace8abdd36806bc050",
+  "compiler_log_sha256": "e46f13c09617e3abc9b7ee694bf4ee23e4f91f17655fed4cb936f877839d3e71",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RRPointLaurent.pointLaurentComponent_adm",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RRPointLaurent.pointLaurentComponent_top_singleton",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 11
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RRPointLaurent.pointLaurentComponent_zero_univ",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "line": 12
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      9,
+      "/-! SOURCE ONLY. The actual affine-point equations X_(r+1)-a_r X_0."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "imports": [
+    "FaltingsRRPointEquationCofactors",
+    "RequestProject.SerreLambda.ExtEquationChangeOrientation",
+    "RequestProject.PNSerreDuality.LaurentTracePairing",
+    "Mathlib.LinearAlgebra.ExteriorPower.Pairing",
+    "Mathlib.LinearAlgebra.Alternating.Uncurry.Fin",
+    "Mathlib.Order.Interval.Finset.Fin",
+    "Lean.Util.CollectAxioms"
+  ],
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 6.677335320040584,
+    "receipt_sha256": "c47fb30f106814aca7c388b2f67eba95695235ea4e998713c807d8be2f45d0fe",
+    "job_sha256": "8ef54969b31be00fdf9637b4d6bbe33715bc31fd5a402e19e1f3006071787220",
+    "compiler_log_sha256": "e46f13c09617e3abc9b7ee694bf4ee23e4f91f17655fed4cb936f877839d3e71",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "FaltingsRRPointEquationCofactors",
+        "sha256": "c2bd13731cda86574b016ad94de44c19571bfd0dd4928a4dad1c89672266cd30",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.SerreLambda.ExtEquationChangeOrientation",
+        "sha256": "ce424a612b7eb87f050d8d6dbff73f06fcbe56dc034c7f6ee43cb6f729e71be1",
+        "companions": [
+          {
+            "sha256": "b18484709c93db7b099f3606bb33c4b0fb92c3048e1d4da63955659c51076c4a"
+          },
+          {
+            "sha256": "8bd2c53e3f4193bed8a433e7697ebf15db5fbfab5fa9eeeb6c3e401803ec6a48"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.PNSerreDuality.LaurentTracePairing",
+        "sha256": "cb9c77ade226d5ff03d1184da9e928be9addbdb220016fab1654fece49f4a1dd",
+        "companions": [
+          {
+            "sha256": "aace462eec09e2346be4b1b613297dda9ae1880a0448dcad67aa69c045164f9f"
+          },
+          {
+            "sha256": "c5ae807f4f87bfad36789077b3fbe0c798eba778e11b079e13bec3e14791f074"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.ExteriorPower.Pairing",
+        "sha256": "658baf5dbb2f235c9c52ed888bc52c581a26c11710d553594f26511f32072723",
+        "companions": [
+          {
+            "sha256": "dd66be9d6e32bb396b94e9557b0429bcb2fb0492954b714ee2b07c253654a91c"
+          },
+          {
+            "sha256": "9e1300d5e288aa1df5ea54e6b82a55bc9967edc9a9bc0a8c9d155cb0f8197cee"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.LinearAlgebra.Alternating.Uncurry.Fin",
+        "sha256": "70e44b0dfbc9bfd44d46c3354ed517491cc8eb49c762dceaf0ac131dd7b3b2c6",
+        "companions": [
+          {
+            "sha256": "9cadfd858a4542f4858eff77818394983bdea205b9bce8fe81fdedd2087b32dc"
+          },
+          {
+            "sha256": "a58b48ad90a21129314ea1532bc752c2300a3b11b36debe6966e1bdd6ca1e6e6"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Order.Interval.Finset.Fin",
+        "sha256": "3903e2f6494a65e97002c4094b83ca7345d7207f6e3011627c56f3718dfcd243",
+        "companions": [
+          {
+            "sha256": "17924242e9b567f5c29c970805f510f4c0ddba6d6fe91042a087b959aaf479a5"
+          },
+          {
+            "sha256": "997916f18ead6f79e4adb9d8e96ca616cefd93725c38f526ea01d3f0a23b4e00"
+          }
+        ]
+      },
+      {
+        "module": "Lean.Util.CollectAxioms",
+        "sha256": "374c4c841b1aa75cd12438d762ef80d4453b4980c4dc641ef2fbd89a36a3c145",
+        "companions": [
+          {
+            "sha256": "677b218b306627397d02c95e8fe2bdba5bb275884af381fb5ba404fe857d5f32"
+          },
+          {
+            "sha256": "fe46740329d16ca15de50ef93e9cbdf546d04aa892da5cec607c3492288f3661"
+          }
+        ]
+      }
+    ]
+  }
+}

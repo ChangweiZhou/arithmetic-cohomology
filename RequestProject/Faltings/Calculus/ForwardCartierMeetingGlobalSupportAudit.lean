@@ -1,0 +1,18 @@
+import RequestProject.Faltings.Calculus.ForwardCartierMeetingGlobalSupport
+
+/-!
+# Genuine Cartier intersection support identification and finiteness
+Exact original DRR ideal sheaves and their actual fibre-product meeting.
+All theorems remain source-only until focused Lean + kernel receipts.
+-/
+
+#check ArithCoh.Faltings.Calculus.originalCartierMeeting_image_eq_support_inter
+#check ArithCoh.Faltings.Calculus.originalCartierMeeting_image_eq_intrinsicIdealSupport
+#check ArithCoh.Faltings.Calculus.originalCartierMeeting_intrinsicIdealSupport_finite_of_genericDisjoint
+#check ArithCoh.Faltings.Calculus.originalCartierMeeting_intrinsicIdealFiniteSet
+#check ArithCoh.Faltings.Calculus.originalCartierMeeting_intrinsicIdealFiniteSet_coe
+
+#print axioms ArithCoh.Faltings.Calculus.originalCartierMeeting_image_eq_support_inter
+#print axioms ArithCoh.Faltings.Calculus.originalCartierMeeting_image_eq_intrinsicIdealSupport
+#print axioms ArithCoh.Faltings.Calculus.originalCartierMeeting_intrinsicIdealSupport_finite_of_genericDisjoint
+#print axioms ArithCoh.Faltings.Calculus.originalCartierMeeting_intrinsicIdealFiniteSet_coe

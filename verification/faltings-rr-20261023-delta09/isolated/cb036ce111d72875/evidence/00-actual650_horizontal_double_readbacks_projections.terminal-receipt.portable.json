@@ -1,0 +1,70 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRActualCompatibleDoubleReadbacks",
+  "source": "<temporary-check>/faltings-horizontal-double-readbacks-projections02-uncompiled-20261023/source/FaltingsRRActualCompatibleDoubleReadbacks.lean",
+  "source_sha256": "cb036ce111d72875661d1e990f1e2e7d0a2198398439c6617e7ef5e82f9afa70",
+  "source_root": "<temporary-check>/faltings-horizontal-double-readbacks-projections02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-horizontal-double-readbacks-projections02-uncompiled-20261023/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleReadbacks.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleDoubleBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleBaseChange.olean",
+      "sha256": "63fd7d0b234d654bc11105609283aca964d38da03f201694047ee1b13c6832ce",
+      "source": "<temporary-check>/faltings-horizontal-double-direct-attachment10-uncompiled-20261023/source/FaltingsRRActualCompatibleDoubleBaseChange.lean",
+      "source_sha256": "9c2140eebac0ba3896401d783f0e39616a25354e16e57adf96e1ab3e90ca5ac2",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual646_horizontal_double_direct_attachment/receipt.json",
+      "receipt_sha256": "4411f0963d18460ff99005d893e74294f23cf91357a7e3dc2295eabc81de6f6e"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "source_bytes_unchanged": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_EXACT_ORIGINAL_READBACKS",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.originalArithmeticInsertion_point",
+  "reason": "Only the two measured648 literal receiver computations: after unchanged tensor simp, close subtype projection and quotient mkQ evaluation by rfl. Original statements/maps unchanged. Add inline three-name full-type/fatal audits, binding accepted646.",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleCancel_natural",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH0_subtype",
+    "ArithCoh.Faltings.RiemannRochConstruction.originalDoubleFiniteH1_mk"
+  ],
+  "predecessor_job": "<temporary-check>/faltings-horizontal-double-readbacks-current01-metadata-only-20261023/JOB.json",
+  "predecessor_job_sha256": "df60f0b848fa7f584e947f1088554bd661a04e76209cd8e19d43b3e6bb699630",
+  "predecessor_source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRActualCompatibleDoubleReadbacks.lean",
+  "predecessor_source_sha256": "d1476c31b8dbd814d623e6903f2d5322d5c7d69833e75f3faacdb660b7f54e18",
+  "direct_source_imports_verified": [
+    "FaltingsRRActualCompatibleDoubleBaseChange"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleReadbacks.olean",
+    "FaltingsRRActualCompatibleDoubleReadbacks.lean"
+  ],
+  "started_utc": "2026-10-23T17:58:15.696314+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3501284,
+  "elapsed_seconds": 19.589,
+  "finished_utc": "2026-10-23T17:58:35.285904+00:00",
+  "log_sha256": "d72845edad2ce0557773f912c9a117a77971b7088e4d5c52e64cf95a9aa70e6a",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleDoubleReadbacks.olean",
+      "sha256": "d2fca09f68cdc7418a6b37b1c9c853bc8be0cfe02513c6ebff5e26a7e0463072",
+      "bytes": 764368
+    }
+  ]
+}

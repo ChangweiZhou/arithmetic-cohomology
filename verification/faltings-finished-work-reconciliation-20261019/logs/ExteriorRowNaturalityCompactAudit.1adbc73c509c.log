@@ -1,0 +1,32 @@
+'ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport_topDetVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.rowTransport_adaptedBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_naturality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_naturality_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.DRR.InsertionMaps.transportedSection' depends on axioms: [propext, Quot.sound]
+'ArithCoh.DRR.InsertionMaps.split_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Archimedean.ComplexPointInsertion.rowExterior_naturality : ∀ {A : Type u_1} {B : Type u_2} {C : Type u_3}
+  {A' : Type u_4} {B' : Type u_5} {C' : Type u_6} [inst : AddCommGroup A] [inst_1 : Module ℂ A]
+  [inst_2 : AddCommGroup B] [inst_3 : Module ℂ B] [inst_4 : AddCommGroup C] [inst_5 : Module ℂ C]
+  [inst_6 : AddCommGroup A'] [inst_7 : Module ℂ A'] [inst_8 : AddCommGroup B'] [inst_9 : Module ℂ B']
+  [inst_10 : AddCommGroup C'] [inst_11 : Module ℂ C'] (E : ArithCoh.DRR.InsertionMaps.ExactRow ℂ A B C)
+  (E' : ArithCoh.DRR.InsertionMaps.ExactRow ℂ A' B' C') (eA : A ≃ₗ[ℂ] A') (eB : B ≃ₗ[ℂ] B') (eC : C ≃ₗ[ℂ] C'),
+  ↑eB ∘ₗ E.i = E'.i ∘ₗ ↑eA →
+    ↑eC ∘ₗ E.q = E'.q ∘ₗ ↑eB →
+      ∀ [inst_12 : FiniteDimensional ℂ A] [inst_13 : FiniteDimensional ℂ B] [inst_14 : FiniteDimensional ℂ C]
+        [inst_15 : FiniteDimensional ℂ A'] [inst_16 : FiniteDimensional ℂ B'] [inst_17 : FiniteDimensional ℂ C'],
+        ArithCoh.Archimedean.ComplexPointInsertion.rowExterior E ≪≫ₗ
+            ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport eB =
+          TensorProduct.congr (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport eA)
+              (ArithCoh.Archimedean.ComplexPointInsertion.topExteriorTransport eC) ≪≫ₗ
+            ArithCoh.Archimedean.ComplexPointInsertion.rowExterior E'

@@ -1,0 +1,45 @@
+'ArithCoh.Archimedean.ComplexFibreActualChartIdeal.actualQuotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreActualChartIdeal.quotient_includeRight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreActualChartIdeal.quotient_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreActualChartIdeal.kernelEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreActualChartIdeal.kernelEquiv_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.ComplexFibreActualChartIdeal.original_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ComplexFibreActualChartIdeal.quotient_square : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (i : Fin (C.dimension + 1)),
+  (ArithCoh.Archimedean.ComplexFibreActualChartIdeal.actualQuotient C σ i).comp
+      ↑(ArithCoh.Archimedean.complexProjectiveAmbientChartSectionAlgEquiv C σ i) =
+    (↑(ArithCoh.Archimedean.complexFibreCurveChartSectionAlgEquiv C σ i)).comp
+      (ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.quotient C σ i)
+@ArithCoh.Archimedean.ComplexFibreActualChartIdeal.kernelEquiv : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (i : Fin (C.dimension + 1)) →
+            ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.tensorIdeal C σ
+                  i) ≃ₛₗ[↑(ArithCoh.Archimedean.complexProjectiveAmbientChartSectionRingEquiv C σ i)]
+              ↥(ArithCoh.Archimedean.ComplexFibreActualChartIdeal.actualIdeal C σ i)
+@ArithCoh.Archimedean.ComplexFibreActualChartIdeal.original_generator : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (i : Fin (C.dimension + 1))
+  (z : ↥(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.originalIdeal C i)),
+  ↑((ArithCoh.Archimedean.ComplexFibreActualChartIdeal.kernelEquiv C σ i)
+        ((ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.idealEquiv C σ i)
+          (1 ⊗ₜ[NumberField.RingOfIntegers K] 1 ⊗ₜ[↑(ArithCoh.Archimedean.ComplexFibreChartIdealBaseChange.Ambient C i)]
+            z))) =
+    (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Hom.app (ArithCoh.Archimedean.complexProjectiveAmbientProjection C σ)
+          (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension i)))
+      ↑z

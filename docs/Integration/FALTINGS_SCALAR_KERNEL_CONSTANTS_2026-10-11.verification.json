@@ -1,0 +1,126 @@
+{
+  "status": "focused local strict kernel checks and selected recursive axiom audits passed",
+  "checked_at_utc": "2026-10-11T09:56:03.368861+00:00",
+  "base_commit": "586ead567d27db9322593d064acff2a576aa984f",
+  "branch": "codex/faltings-branch",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "threads": 1,
+  "memory_mb": 6500,
+  "timeout_seconds_per_source": 180,
+  "strict_checker_sha256": "a2f9a3c54c44884c7de06b86bb30e8048af0e84ec7696e9b7ceef75adad91b68",
+  "source_scan": [
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarPositiveKernelCarrier.lean",
+      "sha256": "fc7f17ab71002b12f7101f0d2b94e02145e430a857a8a9fb0b6beb57b12d5904",
+      "git_blob_sha1": "843222de98e98dfd8b1c63584ab32694dca0981b",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarHolomorphicConstants.lean",
+      "sha256": "966087e22e2fb400f79b37bd441c78e7cc0b08c3a52588f65a9898e2d6e1be99",
+      "git_blob_sha1": "e43e3e6c06262e1c13590a90e14ff6baddbdb5f1",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarPositiveKernel.lean",
+      "sha256": "52a743403560acc9b94ee3fae389702779d2ad81f3aefb53f8c76889b0d10333",
+      "git_blob_sha1": "57a56f6c6774fe2d6d26b845a7e19d23eebd4d4d",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Verification/ComplexFibreScalarPositiveKernelAudit.lean",
+      "sha256": "8d312b443eb24b9500fe55d36d3ed057d5be5f6e407f018f6d78aa4bc00e8ee7",
+      "git_blob_sha1": "b8d9f3fe6d1fdbc7cf193e4561d1f0d427858202",
+      "proof_escape_matches": []
+    }
+  ],
+  "checks": [
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarPositiveKernelCarrier",
+      "source_sha256": "fc7f17ab71002b12f7101f0d2b94e02145e430a857a8a9fb0b6beb57b12d5904",
+      "exit_code": 0,
+      "seconds": 7.086093361998792,
+      "finished_at_utc": "2026-10-11T09:40:37.346637+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarHolomorphicConstants",
+      "source_sha256": "966087e22e2fb400f79b37bd441c78e7cc0b08c3a52588f65a9898e2d6e1be99",
+      "exit_code": 0,
+      "seconds": 4.576803533011116,
+      "finished_at_utc": "2026-10-11T09:46:53.786908+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarPositiveKernel",
+      "source_sha256": "52a743403560acc9b94ee3fae389702779d2ad81f3aefb53f8c76889b0d10333",
+      "exit_code": 0,
+      "seconds": 22.97496811399469,
+      "finished_at_utc": "2026-10-11T09:53:36.319291+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Verification.ComplexFibreScalarPositiveKernelAudit",
+      "source_sha256": "8d312b443eb24b9500fe55d36d3ed057d5be5f6e407f018f6d78aa4bc00e8ee7",
+      "exit_code": 0,
+      "seconds": 57.27368851499341,
+      "finished_at_utc": "2026-10-11T09:54:33.593472+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "audit_endpoints": 15,
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "The actual scalar T*T kernel equals the literal constant-function L2 range under explicit preconnectedness, using genuine weak-to-smooth reconstruction and actual complex-manifold holomorphicity.",
+  "inputs": [
+    "original arithmetic curve and complex embedding",
+    "smooth relative dimension one",
+    "existing genuine finite frame partition P",
+    "existing positive smooth geometric area density A",
+    "constructed canonical unit line metric",
+    "explicit PreconnectedSpace of the original complex fibre for global constancy"
+  ],
+  "not_claimed": [
+    "canonical probability area identification",
+    "partition independence",
+    "full scalar T*T Laplacian identification",
+    "unshifted normalized Green inverse",
+    "unconditional smooth second-domain membership",
+    "normalized Green kernel or logarithmic regular part",
+    "determinant insertion isometry",
+    "whole-project build",
+    "hosted CI"
+  ],
+  "source_pdf": {
+    "title": "Calculus on arithmetic surfaces",
+    "author": "Gerd Faltings",
+    "year": 1984,
+    "doi": "10.2307/2007043",
+    "pages_visually_verified": [
+      392,
+      393,
+      394
+    ],
+    "sha256": "1b6637e294c1d7de109f1c6180d138e295c66f6768ffd194d5aeac21113623a5"
+  }
+}

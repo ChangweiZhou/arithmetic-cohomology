@@ -1,0 +1,29 @@
+FaltingsRRActualSignedDecomposition.lean:82:62: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp [List.sum_replicate, finitePrime, includeFinite,̵ ̵n̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaltingsRRActualSignedDecomposition.lean:90:10: warning: This simp argument is unused:
+  nsmul_neg
+
+Hint: Omit it from the simp argument list.
+  simp [List.sum_replicate, finitePrime, includeFinite, n̵s̵m̵u̵l̵_̵n̵e̵g̵,̵ ̵nsmul_eq_mul, ← Finsupp.single_neg,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Int.negSucc_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaltingsRRActualSignedDecomposition.lean:90:21: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp [List.sum_replicate, finitePrime, includeFinite, nsmul_neg, n̵s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵ ̵← Finsupp.single_neg,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲Int.negSucc_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'_private.FaltingsRRActualSignedDecomposition.0.ArithCoh.Faltings.RiemannRochConstruction.actualRR_hDecompose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualRR_hDecompose {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (D : actualRRDivisor C) :
+  ∃ xs, (∀ c ∈ xs, actualRRHorizontal C c ∨ actualRRVertical C c ∨ actualRRInfinite C c) ∧ xs.sum = D

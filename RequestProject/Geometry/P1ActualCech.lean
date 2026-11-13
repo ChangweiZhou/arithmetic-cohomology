@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Geometry.P1TwistSections
+public import Mathlib.Algebra.Homology.HomologicalComplex
 
 /-!
 # The standard-cover Čech complex of the actual sheaf `O(n)` (T10, T11)

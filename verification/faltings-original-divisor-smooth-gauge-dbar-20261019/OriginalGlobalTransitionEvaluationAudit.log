@@ -1,0 +1,265 @@
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (W :
+                  AlgebraicGeometry.Scheme.Opens.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)) →
+                (τ :
+                    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                        (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+                        (Opposite.op.{1} W))) →
+                  AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0} τ W →
+                    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen C σ hSmooth
+                              p W ⊓
+                            ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p) →
+                      Complex
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (W :
+                  AlgebraicGeometry.Scheme.Opens.{0}
+                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)) →
+                (τ :
+                    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+                        (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+                          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+                            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+                        (Opposite.op.{1} W))) →
+                  AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0} τ W →
+                    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen C σ hSmooth
+                              p W ⊓
+                            ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p) →
+                      Complex :=
+fun {K} [Field.{0} K] [NumberField.{0} K] C σ hSmooth p W τ hτ Q =>
+  (CommRingCat.Hom.hom.{0}
+      (CategoryTheory.CategoryStruct.comp.{0, 1}
+        (CategoryTheory.Iso.inv.{0, 1}
+          (AlgebraicGeometry.Scheme.Opens.topIso.{0}
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen C σ hSmooth p W ⊓
+              ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)))
+        (CategoryTheory.CategoryStruct.comp.{0, 1} (AlgebraicGeometry.Scheme.Hom.appTop.{0} Q)
+          (CategoryTheory.Iso.hom.{0, 1} (AlgebraicGeometry.Scheme.ΓSpecIso.{0} (CommRingCat.of.{0} Complex))))))
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorCoordinate C σ hSmooth p W τ hτ)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue_eq_ratio : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (b :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)))))
+        (Opposite.op.{1} Top.top.{0})))
+  (v :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)))))
+        (Opposite.op.{1}
+          (AlgebraicGeometry.Scheme.basicOpen.{0}
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) b))))
+  (τ :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+        (Opposite.op.{1}
+          (AlgebraicGeometry.Scheme.basicOpen.{0}
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v))))
+  (hτ :
+    AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0} τ
+      (AlgebraicGeometry.Scheme.basicOpen.{0}
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v)),
+  Eq.{1}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+            (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+              (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)))
+            (AlgebraicGeometry.Scheme.basicOpen.{0}
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v)))
+        τ)
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v) →
+    ∀ (w : Prod.{0, 0} Complex Complex),
+      Membership.mem.{0, 0}
+          (PartialEquiv.target.{0, 0}
+            (OpenPartialHomeomorph.toPartialEquiv.{0, 0}
+              (ArithCoh.Archimedean.ComplexFibreRegularChartData.chart
+                (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p))))
+          w.1 →
+        Membership.mem.{0, 0}
+            (PartialEquiv.target.{0, 0}
+              (OpenPartialHomeomorph.toPartialEquiv.{0, 0}
+                (ArithCoh.Archimedean.ComplexFibreRegularChartData.chart
+                  (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p))))
+            w.2 →
+          Ne.{1} w.1 0 →
+            ∀
+              (L :
+                Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorInnerOpen C σ hSmooth p
+                      (AlgebraicGeometry.Scheme.basicOpen.{0}
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v))),
+              Eq.{1}
+                  (CategoryTheory.CategoryStruct.comp.{0, 1} L
+                    (AlgebraicGeometry.Scheme.Opens.ι.{0}
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorInnerOpen C σ hSmooth p
+                        (AlgebraicGeometry.Scheme.basicOpen.{0}
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v))))
+                  (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p w) →
+                ∀
+                  (Q :
+                    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                      ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen C σ hSmooth p
+                            (AlgebraicGeometry.Scheme.basicOpen.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v) ⊓
+                          ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)),
+                  Eq.{1}
+                      (CategoryTheory.CategoryStruct.comp.{0, 1} Q
+                        (AlgebraicGeometry.Scheme.Opens.ι.{0}
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen C σ
+                              hSmooth p
+                              (AlgebraicGeometry.Scheme.basicOpen.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v) ⊓
+                            ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)))
+                      (ArithCoh.Archimedean.ThetaFamily.originalDivisorPairPoint C σ
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p w.1)
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p w.2)) →
+                    Eq.{1}
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue C σ
+                        hSmooth p
+                        (AlgebraicGeometry.Scheme.basicOpen.{0}
+                          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v)
+                        τ hτ Q)
+                      (HDiv.hDiv.{0, 0, 0} (HSub.hSub.{0, 0, 0} w.1 w.2) w.1)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue_eq_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue_eq_exp : ∀ {K : Type}
+  [inst : Field.{0} K] [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (σ : RingHom.{0, 0} K Complex)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (b :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)))))
+        (Opposite.op.{1} Top.top.{0})))
+  (v :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.PresheafedSpace.presheaf.{0, 1, 0}
+          (AlgebraicGeometry.SheafedSpace.toPresheafedSpace.{1, 0, 0}
+            (AlgebraicGeometry.LocallyRingedSpace.toSheafedSpace.{0}
+              (AlgebraicGeometry.Scheme.toLocallyRingedSpace.{0}
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)))))
+        (Opposite.op.{1}
+          (AlgebraicGeometry.Scheme.basicOpen.{0}
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) b))))
+  (τ :
+    ↑(CategoryTheory.Functor.obj.{0, 0, 0, 1}
+        (AlgebraicGeometry.Scheme.Modules.presheaf.{0}
+          (AlgebraicGeometry.Scheme.IdealSheafData.toModules.{0}
+            (AlgebraicGeometry.Scheme.Hom.ker.{0}
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p))))
+        (Opposite.op.{1}
+          (AlgebraicGeometry.Scheme.basicOpen.{0}
+            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v))))
+  (hτ :
+    AlgebraicGeometry.Scheme.Modules.IsFrameOn.{0} τ
+      (AlgebraicGeometry.Scheme.basicOpen.{0}
+        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v)),
+  Eq.{1}
+      ((CategoryTheory.ConcreteCategory.hom.{0, 0, 1, 0}
+          (AlgebraicGeometry.Scheme.Modules.Hom.app.{0}
+            (AlgebraicGeometry.Scheme.IdealSheafData.toModulesι.{0}
+              (AlgebraicGeometry.Scheme.Hom.ker.{0}
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)))
+            (AlgebraicGeometry.Scheme.basicOpen.{0}
+              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v)))
+        τ)
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.coordinateFrameSection C σ hSmooth p b v) →
+    ∀ (r : Real),
+      LT.lt.{0} 0 r →
+        HasSubset.Subset.{0} (Metric.ball.{0} 0 r)
+            (PartialEquiv.target.{0, 0}
+              (OpenPartialHomeomorph.toPartialEquiv.{0, 0}
+                (ArithCoh.Archimedean.ComplexFibreRegularChartData.chart
+                  (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p)))) →
+          ∀ (a z : Complex),
+            LT.lt.{0} (Norm.norm.{0} a) (HDiv.hDiv.{0, 0, 0} r 4) →
+              LT.lt.{0} (HDiv.hDiv.{0, 0, 0} r 2) (Norm.norm.{0} z) →
+                LT.lt.{0} (Norm.norm.{0} z) r →
+                  ∀
+                    (L :
+                      Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                        ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorInnerOpen C σ hSmooth p
+                            (AlgebraicGeometry.Scheme.basicOpen.{0}
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v))),
+                    Eq.{1}
+                        (CategoryTheory.CategoryStruct.comp.{0, 1} L
+                          (AlgebraicGeometry.Scheme.Opens.ι.{0}
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorInnerOpen C σ hSmooth p
+                              (AlgebraicGeometry.Scheme.basicOpen.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v))))
+                        (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.productPoint C σ hSmooth p
+                          (Prod.mk.{0, 0} z a)) →
+                      ∀
+                        (Q :
+                          Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))
+                            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen C σ
+                                  hSmooth p
+                                  (AlgebraicGeometry.Scheme.basicOpen.{0}
+                                    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)
+                                    v) ⊓
+                                ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)),
+                        Eq.{1}
+                            (CategoryTheory.CategoryStruct.comp.{0, 1} Q
+                              (AlgebraicGeometry.Scheme.Opens.ι.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorInnerOpen C σ
+                                    hSmooth p
+                                    (AlgebraicGeometry.Scheme.basicOpen.{0}
+                                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)
+                                      v) ⊓
+                                  ArithCoh.Archimedean.ThetaFamily.originalGlobalDivisorOuterOpen C σ p)))
+                            (ArithCoh.Archimedean.ThetaFamily.originalDivisorPairPoint C σ
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p z)
+                              (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                                a)) →
+                          Eq.{1}
+                            (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue C
+                              σ hSmooth p
+                              (AlgebraicGeometry.Scheme.basicOpen.{0}
+                                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) v)
+                              τ hτ Q)
+                            (Complex.exp
+                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) Complex.I)
+                                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.divisorLogCocycle a z)))
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalGlobalDivisorTransitionValue_eq_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

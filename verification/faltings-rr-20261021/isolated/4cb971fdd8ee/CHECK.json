@@ -1,0 +1,132 @@
+{
+  "module": "RequestProject.Faltings.OriginalInsertionMiddleMixedImage",
+  "source_path": "verification/faltings-rr-20261021/isolated/4cb971fdd8ee/RequestProject/Faltings/OriginalInsertionMiddleMixedImage.lean",
+  "source_sha256": "4cb971fdd8ee0a1e93e81821ec8b995f0aa7489b219223b44d2681238035b7af",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "f5dcec5e5287a2295e8b0ca4cff7e3a5f7604c4c8b7624e63552695fc6a66676",
+  "compiler_log_sha256": "32c3b0d3213b991861255db2f6bfb20d039677e50f46429ab426128134897c72",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImage.0.ArithCoh.Faltings.RiemannRochConstruction.actualMiddleQ_finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImage.0.ArithCoh.Faltings.RiemannRochConstruction.actualMiddleQ_projective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImage.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_actual_mixed_lattice_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.RequestProject.Faltings.OriginalInsertionMiddleMixedImage.0.ArithCoh.Faltings.RiemannRochConstruction.originalMiddle_actual_matrix_jacobian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      8,
+      "/-! Actual original middle-row application. SOURCE-ONLY, NOT YET CHECKED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "checked complete source unit",
+  "imports": [
+    "RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic",
+    "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+    "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+    "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+    "RequestProject.ClosedImmersion.DerivedTransport",
+    "FaltingsOriginalQuotientProjectiveCut"
+  ],
+  "fresh_context_scope": "New pinned existing-owner context; historical inherited LEAN_PATH was not recorded",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 33.88681201997679,
+    "receipt_sha256": "5ebacb5439b781ba4fa5828edc53cc806a8cc83ec9a8d8a47ce1d5e8263f7a2a",
+    "job_sha256": "fd1bc00a4563a4df9eac14118a01908062c28dc33beaf4db52636d1dffa822fa",
+    "compiler_log_sha256": "32c3b0d3213b991861255db2f6bfb20d039677e50f46429ab426128134897c72",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Faltings.OriginalInsertionMiddleMixedImageDiagnostic",
+        "sha256": "b1119f3b23144ff5595edec54db72206de1216c6e31eeba5f2e248203efc2b4b",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+        "sha256": "67f8a2675aea8fd4127b59cfff0708c44c6f1ea28f83ea01190b5519e98ebc5c",
+        "companions": [
+          {
+            "sha256": "2b82d7b5fd18077283a7d90026231f266df959629bb28225f23953b4427338b8"
+          },
+          {
+            "sha256": "0c3abd49ee2615a8664df089deb212293e5343ecaf311e97a8c01e36ac188889"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+        "sha256": "3209c2a1ad52d27b63e5cd7a61985519aaf5e16adc719f39c742868390c92d00",
+        "companions": [
+          {
+            "sha256": "554b98baa4b3919b8c8472db8fb166371661e2eba5db82d96e8a240536297290"
+          },
+          {
+            "sha256": "f56215a96d58d23eda6eab485c5c7f6a92fdd20467c2d9eca47d605343f7bda3"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.ProjectiveFiniteness.ArithmeticCurve",
+        "sha256": "0a48f9e9b79900e21c9be832e1288249649a8b2d862ab00135df8b48a85066e0",
+        "companions": []
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.DerivedTransport",
+        "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb",
+        "companions": [
+          {
+            "sha256": "6d9c886c8f5770307c56ebd82420beda3e281c36f70ab8afebc3026164c27faf"
+          },
+          {
+            "sha256": "2b7577c9a8d5ce3d449828a5706eaec0877cb3b758f8ed7c59795fbaf4dbe7cf"
+          }
+        ]
+      },
+      {
+        "module": "FaltingsOriginalQuotientProjectiveCut",
+        "sha256": "977b70132521c38c9171a80b88d0f1e8c1219ba988b3d3169bf7ee2c8edd2646",
+        "companions": []
+      }
+    ]
+  }
+}

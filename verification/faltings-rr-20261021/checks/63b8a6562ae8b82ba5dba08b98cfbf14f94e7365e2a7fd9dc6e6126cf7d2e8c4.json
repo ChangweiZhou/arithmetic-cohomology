@@ -1,0 +1,59 @@
+{
+  "module": "FaltingsRRActualPrimeInverseEvaluation",
+  "source_sha256": "63b8a6562ae8b82ba5dba08b98cfbf14f94e7365e2a7fd9dc6e6126cf7d2e8c4",
+  "publication_path": "verification/faltings-rr-20261021/isolated/63b8a6562ae8/FaltingsRRActualPrimeInverseEvaluation.lean",
+  "source_bytes": 7039,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "401719d438fc13a4e5a8630ca17cdd0d3d4a801e72fd1e37bfc9b6a23d177a1e",
+    "original_log_sha256": "c0b44f5a47d1c5e68650e4c3b587b2fe2fd6eeee7960fa947690ce0bd4f01c8e",
+    "portable_log": "verification/faltings-rr-20261021/logs/c0b44f5a47d1c5e68650e4c3b587b2fe2fd6eeee7960fa947690ce0bd4f01c8e.log",
+    "portable_log_sha256": "c0b44f5a47d1c5e68650e4c3b587b2fe2fd6eeee7960fa947690ce0bd4f01c8e",
+    "compiler_source_argument": "FaltingsRRActualPrimeInverseEvaluation.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualPrimeInverseEvaluation.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeInverseCocycle_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualPrimeInverseEvaluation.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeSameFrameInverseIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "_private.FaltingsRRActualPrimeInverseEvaluation.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegativePositiveIso_section_coordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    }
+  ],
+  "own_source_endpoint_audit_count": 3,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRActualSignedDivisorLines",
+  "imports": [
+    "FaltingsRRActualSignedDivisorLines",
+    "RequestProject.SerreLambda.LineInverseFrames",
+    "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore"
+  ],
+  "joint_final_RR_checked": false
+}

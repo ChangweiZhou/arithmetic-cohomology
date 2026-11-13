@@ -1,0 +1,67 @@
+{
+  "schema": "exact_whole_source_checked_unit_v2",
+  "module": "FaltingsRRActualHorizontalGreenUnit",
+  "source_path": "verification/faltings-rr-20261022/isolated/f634e5889587/FaltingsRRActualHorizontalGreenUnit.lean",
+  "source_sha256": "f634e5889587b2baac0573662244a83de41ce6b9423bb0b60ebf5632b961f388",
+  "source_bytes": 15236,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/f634e5889587/evidence/00-receipt.json",
+      "original_receipt_sha256": "aebd8ce25a632063bbc66aae5630bd9042eafe54fb1a9d5953e61e1bb4badbd8",
+      "exit_code": 0,
+      "receipt_source_sha256": "f634e5889587b2baac0573662244a83de41ce6b9423bb0b60ebf5632b961f388",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/f634e5889587/evidence/00-compiler.log",
+      "original_log_sha256": "11d6b9e809d19c68a72a23f31f81a998808cdae95a4c7b87d2deb69f6c492d97",
+      "source_hash_matches": true
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsRRActualHorizontalGreenUnit",
+    "source_sha256": "f634e5889587b2baac0573662244a83de41ce6b9423bb0b60ebf5632b961f388",
+    "log_sha256": "11d6b9e809d19c68a72a23f31f81a998808cdae95a4c7b87d2deb69f6c492d97",
+    "exit_code": 0,
+    "elapsed_seconds": 40.12665359600214,
+    "named_audits": [
+      {
+        "declaration": "_private.FaltingsRRActualHorizontalGreenUnit.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_coordinateRestriction_receiver",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsRRActualHorizontalGreenUnit.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_greenArithmeticNorm_receiver",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "_private.FaltingsRRActualHorizontalGreenUnit.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRHorizontalAffine_frozenGreen_norm_arithmeticEquation",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "job": "<temporary-check>/faltings-local-support-kernel-20261021/green-unit05-job.json",
+    "job_sha256": "f2be90d467e043e37c3fc5973ce2c562cb291194c97cf2705516ea3ccc9982e7",
+    "status": "whole-source accepted; source and log hashes reverified; all named audits standard-only",
+    "publish_compiled_artifacts": false
+  },
+  "source_inventory_sha256": "9eeab2c4db0208965d2fcaea04d0b4e0862be95a64133e634ce047870821c5b4",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

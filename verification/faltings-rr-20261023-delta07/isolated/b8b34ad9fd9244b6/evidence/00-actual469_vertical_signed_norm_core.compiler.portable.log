@@ -1,0 +1,114 @@
+BEGIN FaltingsRRVerticalSignedStep.actualRRVerticalSignedStepNorm
+BEGIN FaltingsRRVerticalSignedStep.actualRRVerticalSignedStepNorm_hom
+BEGIN FaltingsRRVerticalSignedStep.actualRRVerticalSignedStepNorm_pos
+BEGIN FaltingsRRVerticalSignedStep.verticalNativePacket_increment
+ORIGINAL SIGNED NORM / NATIVE CARDINALITY PREFIX COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                (C.f ↑p).asIdeal ≠ ⊥ →
+                  (N : C.X.Modules) →
+                    LocallyRankOne N →
+                      ((w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ) →
+                        (positive : Bool) →
+                          (w : InfinitePlace K) →
+                            pointLambda C w.embedding
+                                (complexLine C w.embedding
+                                  (sheafTensor
+                                    (if positive = true then
+                                      ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+                                    else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p)
+                                    N)) →
+                              ℝ
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_hom : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (c : ℂ) (x : pointLambda C w.embedding (complexLine C w.embedding N)),
+      ν w (c • x) = ‖c‖ * ν w x) →
+    ∀ (positive : Bool) (w : InfinitePlace K) (c : ℂ)
+      (x :
+        pointLambda C w.embedding
+          (complexLine C w.embedding
+            (sheafTensor
+              (if positive = true then
+                ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+              else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p)
+              N))),
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive w
+          (c • x) =
+        ‖c‖ *
+          ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive
+            w x
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_hom: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_pos : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding N)), x ≠ 0 → 0 < ν w x) →
+    ∀ (positive : Bool) (w : InfinitePlace K)
+      (x :
+        pointLambda C w.embedding
+          (complexLine C w.embedding
+            (sheafTensor
+              (if positive = true then
+                ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+              else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p)
+              N))),
+      x ≠ 0 →
+        0 <
+          ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm C hregular hdim p hp N hN ν positive
+            w x
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedStepNorm_pos: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativePacket_increment : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (c : ℂ) (x : pointLambda C w.embedding (complexLine C w.embedding N)),
+      ν w (c • x) = ‖c‖ * ν w x) →
+    (∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding N)), x ≠ 0 → 0 < ν w x) →
+      ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C
+            (originalRegularModel_verticalPositiveTwist C hregular hdim p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN)
+            ⋯
+            (ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarTransportedNorm C hregular hdim p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C p hp) ⋯ N hN ν) -
+          ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝¹ C N hN ν =
+        (↑(ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeRestrictionDegree C p hp
+                (originalRegularModel_verticalPositiveTwist C hregular hdim p
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C p hp) ⋯ N hN)
+                ⋯) +
+            ↑(originalVerticalComponent_anyLine_eulerDimension C p
+                (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C p hp) ⋯
+                (SheafOfModules.unit
+                  (originalVerticalComponentScheme C p
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁴ C p hp) ⋯).ringCatSheaf)
+                ⋯)) *
+          Real.log ↑(Ideal.absNorm (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁵ C p hp).asIdeal)
+_private.FaltingsRRVerticalSignedStepCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativePacket_increment: [propext,
+ Quot.sound,
+ Classical.choice]

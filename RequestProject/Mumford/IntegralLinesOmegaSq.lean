@@ -1,10 +1,12 @@
 module
 
-public import Mathlib.NumberTheory.NumberField.FractionalIdeal
+public import RequestProject.Mumford.DetLatticeCore
 public import RequestProject.Mumford.GenericLine
 public import RequestProject.Mumford.GlobalMumford
 
 /-!
+UNCOMPILED COMPATIBILITY FACADE: declaration-owner relocation only; remaining proofs preserved; full facade not compiled in this checkpoint
+
 # Integral lines at ω²: the powered comparison λ2 ≅ λ ⊗ ⟨ω,ω⟩
 
 Roadmap milestone M2 ("medium–large"). We realize the four protagonists
@@ -60,14 +62,6 @@ open NumberField
 
 namespace ArithCoh.Mumford.IntegralLinesOmegaSq
 
-/-- Determinant lattice data: a nonzero fractional ideal with its lattice certificate.
-This packages one of `λ(𝒪)`, `λ(ω)`, `λ(ω²)` as an actual lattice in the `K`-line `K`.
-`K` is explicit to keep the structure definitions clean. -/
-structure DetLattice (K : Type*) [Field K] [NumberField K] where
-  /-- The underlying fractional ideal (the lattice in the `K`-line `K`). -/
-  ideal : FractionalIdeal (𝓞 K)⁰ K
-  /-- It is nonzero (a genuine line, not the zero submodule). -/
-  ne_zero : ideal ≠ 0
 
 namespace DetLattice
 

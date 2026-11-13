@@ -1,0 +1,74 @@
+BEGIN FaltingsRRVerticalFixedPowerChi.actualRRVerticalPowerTailNorm
+BEGIN FaltingsRRVerticalFixedPowerChi.actualRRVerticalPowerTailNorm_hom
+BEGIN FaltingsRRVerticalFixedPowerChi.actualRRVerticalPowerTailNorm_pos
+WHOLE DECLARATION STAGE RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                (C.f ↑p).asIdeal ≠ ⊥ →
+                  (N : C.X.Modules) →
+                    LocallyRankOne N →
+                      ((w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ) →
+                        (positive : Bool) →
+                          (n : ℕ) →
+                            (w : InfinitePlace K) →
+                              pointLambda C w.embedding
+                                  (complexLine C w.embedding
+                                    (sheafTensor
+                                      (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝ C hregular hdim p
+                                        positive n)
+                                      N)) →
+                                ℝ
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm_hom : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (c : ℂ) (x : pointLambda C w.embedding (complexLine C w.embedding N)),
+      ν w (c • x) = ‖c‖ * ν w x) →
+    ∀ (positive : Bool) (n : ℕ) (w : InfinitePlace K) (c : ℂ)
+      (x :
+        pointLambda C w.embedding
+          (complexLine C w.embedding
+            (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝ C hregular hdim p positive n)
+              N))),
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n w
+          (c • x) =
+        ‖c‖ *
+          ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n
+            w x
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm_hom: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm_pos : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding N)), x ≠ 0 → 0 < ν w x) →
+    ∀ (positive : Bool) (n : ℕ) (w : InfinitePlace K)
+      (x :
+        pointLambda C w.embedding
+          (complexLine C w.embedding
+            (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝ C hregular hdim p positive n)
+              N))),
+      x ≠ 0 →
+        0 <
+          ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν positive n
+            w x
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm_pos: [propext, Quot.sound, Classical.choice]

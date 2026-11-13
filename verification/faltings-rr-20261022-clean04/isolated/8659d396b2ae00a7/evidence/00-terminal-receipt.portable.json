@@ -1,0 +1,66 @@
+{
+  "module": "RequestProject.Arith.TwoTermQuasiIso",
+  "source": "<temporary-check>/faltings-twoterm-quasiiso-oneowner01-20261022/source/RequestProject/Arith/TwoTermQuasiIso.lean",
+  "source_sha256": "8659d396b2ae00a72cc5b38fb226f82f05db03448e945aabe26f31799ae33905",
+  "source_root": "<temporary-check>/faltings-twoterm-quasiiso-oneowner01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIso.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIsoCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIsoCore.olean",
+      "sha256": "44ee3e02c76a98e8c9f7d2fcf23c22fd684904b85e17d05f5470c05a7abba27a"
+    },
+    {
+      "module": "RequestProject.Arith.ConeNaturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ConeNaturality.olean",
+      "sha256": "613ccecd3520d857c8f532cf0bf80f59e7e85c6c09db591a8dd1dc29964d9d3f"
+    },
+    {
+      "module": "RequestProject.Arith.ConeTopology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/ConeTopology.olean",
+      "sha256": "08d626ee1c2f6bd5737d047ed3200e6419edc150846301b861605897a3981a3d"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One-owner facade using accepted Core that already contains byte-identical complete original body. Both original cone imports retained; no redeclarations.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIso.olean",
+    "RequestProject/Arith/TwoTermQuasiIso.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:08:49.207333+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.159,
+  "finished_utc": "2026-10-22T15:08:51.366213+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIso.olean.private",
+      "sha256": "aaba9e279b612746c67c52876d9b0e3baddc22b5696cd21371024f30d16a20fd",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIso.olean.server",
+      "sha256": "3255937eee7592f8d9edd1fc6092b129a19e1092b8a5198aaf676627b4e9af26",
+      "bytes": 4240
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/TwoTermQuasiIso.olean",
+      "sha256": "6008a5a0137946e76c8fa54019dc19393d59caa1f670c3f9e671ac7ed66b6f72",
+      "bytes": 38832
+    }
+  ]
+}

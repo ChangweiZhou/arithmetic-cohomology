@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.Arith.RealChar",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Arith/RealChar.lean",
+  "source_sha256": "ab914363201632a68fd5929e1536fd8e262a87a5b54cfb9f6f56603dbd43301d",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/RealChar.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Lattice.CompactDuality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/CompactDuality.olean",
+      "sha256": "f2b6b9652174428c7535c4a8166e28814b7801c6fc6dcbea4192fbfe1770b899"
+    },
+    {
+      "module": "RequestProject.Arith.Codifferent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/Codifferent.olean",
+      "sha256": "c2096ca5b1d287226bf97c27333575e6b2427b22aced30c5f060825ceb2c6934"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.IntegralDualDeterminant -> RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport -> RequestProject.Arith.TwoTermQuasiIso -> RequestProject.Arith.ConeTopology -> RequestProject.Arith.TwoTermCone -> RequestProject.Arith.RealChar",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/RealChar.olean",
+    "RequestProject/Arith/RealChar.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:25:26.052301+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 8.142,
+  "finished_utc": "2026-10-22T14:25:34.194460+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/RealChar.olean.private",
+      "sha256": "365c2482351828979bda4d9654362252e06e2f27b1749740f00326206cbafc10",
+      "bytes": 428576
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/RealChar.olean.server",
+      "sha256": "7e8bf162611428c93990bec3d4fafa5885dd488cab2b48b8fca720c640db3b6c",
+      "bytes": 17952
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Arith/RealChar.olean",
+      "sha256": "cda30b31df25f4e874aae70d594860659bde4b8a68e52f6d084a618a993888b1",
+      "bytes": 275904
+    }
+  ]
+}

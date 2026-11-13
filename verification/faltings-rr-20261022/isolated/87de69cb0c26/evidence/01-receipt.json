@@ -1,0 +1,51 @@
+{
+  "phase": "03-named-import-audit",
+  "plan": "<temporary-check>/faltings-original-point-augmentation03-20261021/CENTRAL_PLAN.json",
+  "plan_sha256": "b4f65b72a037ea09d84089df2765058c82b8e1a709e8d208b6105cab9da0457b",
+  "source": "<temporary-check>/faltings-original-point-augmentation03-20261021/source/OriginalPointEquationAugmentationAudit.lean",
+  "source_sha256": "b8217a68d6123d6f0c58d0746b8cc2254d9db7e8d64f3d0eaef619dbb41f4c81",
+  "argv": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180s",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "OriginalPointEquationAugmentationAudit.lean"
+  ],
+  "cwd": "<temporary-check>/faltings-original-point-augmentation03-20261021/source",
+  "exit_code": 0,
+  "started_utc": "2026-10-21T23:29:24.192213+00:00",
+  "ended_utc": "2026-10-21T23:29:34.813262+00:00",
+  "elapsed_seconds": 10.621,
+  "log": "<temporary-check>/faltings-original-point-augmentation03-20261021/runs/03-named-import-audit/compiler.log",
+  "log_sha256": "2c25afc1ef20539340c1128bffb0f994aa735d0a38425a0535bfa8d2fac4bdf6",
+  "artifacts": [],
+  "named_axiom_audits": {
+    "ArithCoh.Faltings.RRPointChartApplication.actualPointChartIdeal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_chartIdeal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ArithCoh.Faltings.RRPointChartApplication.primeHorizontalOriginalPoint_equationAugmentation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "accepted": true,
+  "error": null,
+  "prior_receipts": [
+    "<temporary-check>/faltings-original-point-augmentation03-20261021/runs/02-original-point-augmentation/receipt.json"
+  ],
+  "scope": "Reuse accepted actual original-point indexed cache without recompilation; check exact quotient augmentation with only rfl closure; imported named audits. No higher point-Koszul comparison, Laurent class attachment, rho identity, or trace scalar asserted."
+}

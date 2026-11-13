@@ -1,0 +1,102 @@
+{
+  "order": 117,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalQuotientLengthCore",
+  "source": "<temporary-check>/faltings-vertical-quotient-length-owner124-uncompiled-20261023/source/FaltingsRROriginalQuotientLengthCore.lean",
+  "source_sha256": "daa61c9a81030332011646f1acb2060bc23ee11f21653cf0a839d6d6c13e6cbe",
+  "source_root": "<temporary-check>/faltings-vertical-quotient-length-owner124-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-quotient-length-owner124-uncompiled-20261023/FaltingsRROriginalQuotientLengthCore.environment.json",
+  "environment_sha256": "cc4cf6d4d479521f11567b84b4edd6f4e57d848b9775073750c4bd02732ba8c7",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalQuotientLengthCore.olean",
+  "imports": [
+    {
+      "module": "Mathlib.RingTheory.Length",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Length.olean",
+      "sha256": "c636145b16d789de4ab154d450fc0eecc0b6c7abc42a9b9e4e8a2e8e1f4392df",
+      "binding": "EXISTING_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.Algebra.Module.Submodule.Map",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Module/Submodule/Map.olean",
+      "sha256": "e0c2593f66c827e1c40d6c3ad42e28b894ae74bab232f487e0bb4d6ffaebb64d",
+      "binding": "EXISTING_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Ideal/Quotient/Operations.olean",
+      "sha256": "ec57902d4edbd8322c9adc3d405c4d674d8ef6d65b45fe1bdca925b46c1cf8b8",
+      "binding": "EXISTING_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "BIND_SUCCESSFUL_PREDECESSOR_OUTPUT_HASHES_THEN_CENTRAL_SOLE_COMPILER",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact original generic quotient-length proof declaration cut only; name made public for direct ownership.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/Faltings/Calculus/OriginalMeetingStalkWeightedLengthCore.lean",
+    "sha256": "77044cedf5c202b5c9584694c930b6a0fd2439fca5078ff3404f97da3f4d86af",
+    "bytes": 4582
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "originalQuotientLength_ringEquiv"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-final-consumers42-uncompiled-20261023/source/FaltingsRROriginalMeetingLogCardReadback.lean",
+  "supersedes_uncompiled_source_sha256": "63b80f9276d4bf56d7014f9ab20e3375553497a8f8e15bab9c3ef0200827353e",
+  "diagnostic_blocks_annotated": 14,
+  "mathematical_source_byte_invariant": true,
+  "predecessor_job": "<temporary-check>/faltings-vertical-intersection-bindings122-metadata-only-20261023/FaltingsRROriginalMeetingLogCardReadback.JOB.json",
+  "predecessor_job_sha256": "5685b56950333665adce49d3a595659d395bb72df1c69b0d5794479b55d6d21e",
+  "metadata_only_successor": true,
+  "source_bytes_unchanged": false,
+  "direct_import_coverage_verified": [
+    "Mathlib.RingTheory.Length",
+    "Mathlib.Algebra.Module.Submodule.Map",
+    "Mathlib.RingTheory.Ideal.Quotient.Operations"
+  ],
+  "metadata_reason": "Bind exact121 ordinary original quotient and exact75 power consumer to unchanged source61 intersection117/restriction118/verticalhead120. Omit obsolete post-inferred-target diagnostic: actual target is explicit and raw-guarded. All execution gated on successful preceding artifacts.",
+  "suborder": 0,
+  "limits": {
+    "timeout_seconds": 180,
+    "max_memory_mb": 5000,
+    "max_errors": 8,
+    "max_heartbeats": 1000000
+  },
+  "direct_source_imports_verified": [
+    "Mathlib.RingTheory.Length",
+    "Mathlib.Algebra.Module.Submodule.Map",
+    "Mathlib.RingTheory.Ideal.Quotient.Operations"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalQuotientLengthCore.olean",
+    "FaltingsRROriginalQuotientLengthCore.lean"
+  ],
+  "started_utc": "2026-10-23T12:07:14.614213+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 2361152,
+  "elapsed_seconds": 3.803,
+  "finished_utc": "2026-10-23T12:07:18.417791+00:00",
+  "log_sha256": "89a5726051a00e7918b0f49d5483fe511305cacd775834b609e572cbc4b3df53",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalQuotientLengthCore.olean",
+      "sha256": "d7e8b2718f20ca2743c8dbf7d1e5c81286560a3c8db1496d15c0eb97171108a3",
+      "bytes": 87488
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "module": "RequestProject.SerreLambda.IntegralModelDeterminant",
+  "source": "<temporary-check>/faltings-projective-comparison-owner01-20261022/source/RequestProject/SerreLambda/IntegralModelDeterminant.lean",
+  "source_sha256": "fa3ac2b07a71c9272fb1c53ecf600dd8a6a8f4e4abc9e0889eb97c92dc89cb8c",
+  "source_root": "<temporary-check>/faltings-projective-comparison-owner01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelDeterminant.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.IntegralDeterminantComposition",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralDeterminantComposition.olean",
+      "sha256": "d09e01261af1bc488a212340e0f17363e22cacada55c44c7eebbf780d2f8d907"
+    },
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModel.olean",
+      "sha256": "b8efec35baae3677637a62c6a89d6e3cc75ab8d43901600981283fc3766e940d"
+    },
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModelComparison",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModelComparison.olean",
+      "sha256": "0a590fe8872e055e69b85b09475846bb633aa40c2ecda6050bcd83a0aeedfd55"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact accepted original IntegralModelDeterminant bodies plus import of original B8 comparison restored from cached prefix, no new mathematics.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelDeterminant.olean",
+    "RequestProject/SerreLambda/IntegralModelDeterminant.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:28:09.728704+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 3.385,
+  "finished_utc": "2026-10-22T15:28:13.113946+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelDeterminant.olean.private",
+      "sha256": "1c7c2f33d8161fb3169920229a0bf1208d99cc425b8cddc8e17bad019dba2e57",
+      "bytes": 66432
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelDeterminant.olean.server",
+      "sha256": "10a448af1371c9b616480815ec3e6728dc33c3052286fa40c90e771be953c4b8",
+      "bytes": 4384
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/IntegralModelDeterminant.olean",
+      "sha256": "e243e18528581c6d4c744fe0fa87ec8b3aaf80717060a0134b66419302a5d0e7",
+      "bytes": 131072
+    }
+  ]
+}

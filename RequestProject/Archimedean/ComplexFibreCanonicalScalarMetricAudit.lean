@@ -1,0 +1,5 @@
+import RequestProject.Archimedean.ComplexFibreCanonicalScalarMetric
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarUnit_normSq_one
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarPairing_self
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarNormSq_pos
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalScalarNormSq_mul

@@ -1,0 +1,49 @@
+{
+  "module": "RequestProject.Faltings.OriginalSupportedUnitDeterminantCoordinates",
+  "source_sha256": "11421fc0f426a49b8a3ee2dda0f8dbe96b0befa6f1dddb3b5de3a418d0ce1296",
+  "publication_path": "verification/faltings-rr-20261021/isolated/11421fc0f426/RequestProject/Faltings/OriginalSupportedUnitDeterminantCoordinates.lean",
+  "source_bytes": 3373,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "89e649d9330c90c778a8d01f23e65e9c87fe2efd4446871347c78bb13580ae44",
+    "original_log_sha256": "c13f18d99f39fe764e89338f27422eb61a80314414fa0f3a5dd8d55d3952c104",
+    "portable_log": "verification/faltings-rr-20261021/logs/c13f18d99f39fe764e89338f27422eb61a80314414fa0f3a5dd8d55d3952c104.log",
+    "portable_log_sha256": "c13f18d99f39fe764e89338f27422eb61a80314414fa0f3a5dd8d55d3952c104",
+    "compiler_source_argument": "RequestProject/Faltings/OriginalSupportedUnitDeterminantCoordinates.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedUnitBasisChangeScalar_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedUnitDetData_lattice",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "checked complete source unit",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Depends on an isolated or conflicting checked module owner: RequestProject.Faltings.OriginalSupportedQuotientDeterminantCoordinates",
+  "imports": [
+    "RequestProject.Faltings.OriginalSupportedQuotientDeterminantCoordinates",
+    "RequestProject.Faltings.OriginalSupportedUnitH0"
+  ],
+  "joint_final_RR_checked": false
+}

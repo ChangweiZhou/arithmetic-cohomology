@@ -1,0 +1,83 @@
+{
+  "order": 112,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.Faltings.Calculus.IdealSheafStalkComap",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/Faltings/Calculus/IdealSheafStalkComap.lean",
+  "source_sha256": "8559a9c2d3b9b83b8b2fb03a571315f2c4f09c123996f021184147554d212975",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafStalkComap.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.IdealSheafAffinePullbackKernel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.olean",
+      "sha256": "72cd104651106dbacbc693c9f6b6a6b9e5ca8595d41e4751199fd605b9d213a6",
+      "bytes": 69912,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.lean",
+      "source_sha256": "7aecc31a01f11ace3e6f54460692ced6c2888b1b543f40bdb70daf5f8b04de5a",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library262_ideal_pullback_kernel/receipt.json",
+      "receipt_sha256": "bee8cd1c9f0376594db664948862dcde5041584ab3251f1cb9053cc4ae86ea10"
+    },
+    {
+      "module": "RequestProject.Faltings.Calculus.ClosedImmersionAffineOpenStalkKernel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/ClosedImmersionAffineOpenStalkKernel.olean",
+      "sha256": "9b85c8d56eff698d2105778a621f7c15065b084b8a16dd727ab85b64334add69",
+      "bytes": 65240,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/IdealSheafStalkComap.lean",
+    "sha256": "8559a9c2d3b9b83b8b2fb03a571315f2c4f09c123996f021184147554d212975",
+    "bytes": 3677
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafStalkComap.olean",
+    "RequestProject/Faltings/Calculus/IdealSheafStalkComap.lean"
+  ],
+  "started_utc": "2026-10-23T05:14:26.234116+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 2.354,
+  "finished_utc": "2026-10-23T05:14:28.588540+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafStalkComap.olean.private",
+      "sha256": "4fb532c443f1266be325819c83bb088a1567fbabc94012d219317d6e2e140834",
+      "bytes": 122064
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafStalkComap.olean.server",
+      "sha256": "a46140f76a372d8174fa76c5555457f84d929112c755b05c5e5331abf4c1e6a4",
+      "bytes": 3960
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafStalkComap.olean",
+      "sha256": "e0d11e12783033d18aa4fad71a3a023e8093d7e0a04278e50fd9b89c68ff25bb",
+      "bytes": 88488
+    }
+  ]
+}

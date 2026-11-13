@@ -1,0 +1,43 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta06/isolated/2a27fb29a0923cab/audits/e25cfca9613a5877/FaltingsRRActualCompatibleScalarExtensionAudit.lean",
+  "verified_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+  "published_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual139_compatible_scalar_named_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+      "compiled_log_sha256": "d7f118a76f20aaed29f6447943ad02ebd032ba9c98080f729207e65661ae81ff",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    },
+    {
+      "receipt_id": "actual139_compatible_scalar_named_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "e25cfca9613a58779247e9c9afd04e7980ebb31139dfbdf255475d596db64102",
+      "compiled_log_sha256": "d7f118a76f20aaed29f6447943ad02ebd032ba9c98080f729207e65661ae81ff",
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_exterior",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "exact_output": "'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_exterior' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "2a27fb29a0923cab8f70d3e19995c1f33e78dc71a653a4b23f1fd2b97013f035",
+    "primary_module": "FaltingsRRActualCompatibleScalarExtension",
+    "imported_primary_artifact_sha256": "fcab284736dca97fb9d86bfaecd0a4f36416c7dc0f4021a2fe15b7aaac8ccbf2"
+  },
+  "separate_audits_attached_to_this_primary": []
+}

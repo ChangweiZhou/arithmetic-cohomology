@@ -1,0 +1,75 @@
+BEGIN FaltingsRRVerticalCanonicalCorrection.nativeCanonicalCartier_logEuler_neg
+BEGIN FaltingsRRVerticalCanonicalCorrection.nativeCanonicalRestriction_euler
+BEGIN FaltingsRRVerticalCanonicalCorrection.nativeCanonicalRestriction_geometricDegree
+@Faltings.RiemannRochConstruction.nativeCanonicalCartier_logEuler_neg : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (x : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
+  (hx : C.f ↑x = originalFiniteBasePrime v),
+  Real.log ↑(Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalDualQuotientH C hregular hdim x v hx 0)) -
+      Real.log ↑(Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalDualQuotientH C hregular hdim x v hx 1)) =
+    -(Real.log
+          ↑(Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalOriginalQuotientH C hregular hdim x v hx 0)) -
+        Real.log
+          ↑(Nat.card (Faltings.RiemannRochConstruction.nativeCanonicalOriginalQuotientH C hregular hdim x v hx 1)))
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalCartier_logEuler_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalRestriction_euler : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (hp : (C.f ↑p).asIdeal ≠ ⊥),
+  originalVerticalComponent_anyLine_eulerDimension C.toProjectiveFlatRelativeCurve p
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C.toProjectiveFlatRelativeCurve p hp) ⋯
+      ((Scheme.Modules.pullback
+            (originalVerticalComponentImmersion C.toProjectiveFlatRelativeCurve p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C.toProjectiveFlatRelativeCurve p hp)
+              ⋯)).obj
+        (Faltings.RiemannRochConstruction.nativeCanonicalDualLine C hregular hdim p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C.toProjectiveFlatRelativeCurve p hp) ⋯))
+      ⋯ =
+    -originalVerticalComponent_anyLine_eulerDimension C.toProjectiveFlatRelativeCurve p
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C.toProjectiveFlatRelativeCurve p hp) ⋯
+        (SheafOfModules.unit
+          (originalVerticalComponentScheme C.toProjectiveFlatRelativeCurve p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝⁴ C.toProjectiveFlatRelativeCurve p hp)
+              ⋯).ringCatSheaf)
+        ⋯
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalRestriction_euler' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Faltings.RiemannRochConstruction.nativeCanonicalRestriction_geometricDegree : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : LCIProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : { x // ringKrullDim ↑(C.X.presheaf.stalk x) = 1 }) (hp : (C.f ↑p).asIdeal ≠ ⊥),
+  ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeLineDegree✝ C.toProjectiveFlatRelativeCurve p hp
+      ((Scheme.Modules.pullback
+            (originalVerticalComponentImmersion C.toProjectiveFlatRelativeCurve p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C.toProjectiveFlatRelativeCurve p hp)
+              ⋯)).obj
+        (Faltings.RiemannRochConstruction.nativeCanonicalDualLine C hregular hdim p
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝¹ C.toProjectiveFlatRelativeCurve p hp) ⋯))
+      ⋯ =
+    -2 *
+      originalVerticalComponent_anyLine_eulerDimension C.toProjectiveFlatRelativeCurve p
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝² C.toProjectiveFlatRelativeCurve p hp) ⋯
+        (SheafOfModules.unit
+          (originalVerticalComponentScheme C.toProjectiveFlatRelativeCurve p
+              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝³ C.toProjectiveFlatRelativeCurve p hp)
+              ⋯).ringCatSheaf)
+        ⋯
+'ArithCoh.Faltings.RiemannRochConstruction.nativeCanonicalRestriction_geometricDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,59 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "c0ad9a3354ffa93e75198eda90f6a262419ebc021f6fefe6874013e3ffe9fb8e",
+  "original_receipt_bytes": 3412,
+  "module": "RequestProject.DRR.InsertionMaps.ExtensionLiftComparison",
+  "original_source_sha256": "1ddf8cc4c70d3fa08d6bda0a3c2f2ce0251ffe8c5980f79c9db7ec28efd4cca9",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T03:06:34.796082+00:00",
+  "finished_utc": "2026-10-24T03:06:43.266793+00:00",
+  "elapsed_seconds": 8.471,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionDeterminant",
+      "artifact_sha256": "1e7b5fc57dc62eb848f8e66f7c85a8c5ce74e1bb1663596f8361a468b8f32dcc"
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.Naturality",
+      "artifact_sha256": "1e72b9e00d1b01332197bb3f32acbf13a1ca5e58926f6b1b9f4e6af1d5c92425"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionLiftComparison",
+      "artifact_format": ".server",
+      "sha256": "759554046dfdba02b3e709910eb88e7107fb085e19e4e52d56eee4aded712b76",
+      "bytes": 9800
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionLiftComparison",
+      "artifact_format": ".olean",
+      "sha256": "457416a191fcfeed62cd2ff9daced4cdf7272f4448b9fd476265c77c12a030f2",
+      "bytes": 1032496
+    },
+    {
+      "module": "RequestProject.DRR.InsertionMaps.ExtensionLiftComparison",
+      "artifact_format": ".private",
+      "sha256": "da0f55dddd180b2daf186f64ff58c78ad16852a1ccca0eb782aa6310d5da1f0f",
+      "bytes": 547200
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

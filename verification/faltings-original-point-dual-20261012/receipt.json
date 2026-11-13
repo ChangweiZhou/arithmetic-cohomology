@@ -1,0 +1,1339 @@
+{
+  "schema": "faltings-original-point-dual-v1",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "01b7bd7f78989445e4e2aa1887288c65fd8e15b7",
+  "at": "2026-10-12T13:00:54.063540+00:00",
+  "checks": [
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.lean",
+      "source_sha256": "1aa0a090ea02a90bc8ecc3ce3b753d5fbcc3b0627b6c59669b8f6e8e55b7423f",
+      "setup_sha256": "a4d82fb880578fb7a703c11f543d615bbda5a54a7955551d7ef1334ea6734464",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:17:43.335610+00:00",
+        "finished_at_utc": "2026-10-12T12:17:49.104738+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.lean": "1aa0a090ea02a90bc8ecc3ce3b753d5fbcc3b0627b6c59669b8f6e8e55b7423f"
+        },
+        "source_unchanged": true,
+        "seconds": 5.769,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5671300,
+          "VmSize": 5605800,
+          "VmHWM": 3222824,
+          "VmRSS": 3222824
+        },
+        "peak_child_rss_kb": 3231408
+      },
+      "project_import_artifacts": {
+        "RequestProject.RelativeCanonical.PullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean",
+            "sha256": "eaf71709f1a10796d11b8653dec13ab039b019c3624b027e4059deabca11ffbf"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ir",
+            "sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.server",
+            "sha256": "29eecc55ee8f55ac15728f2961caff452f7053b938f7c1b17239c9956f119be5"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.private",
+            "sha256": "39dd2e234485737d006cbea5ba5b46687d2eab768de6ea0142edb520d3f361fc"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSection.olean",
+            "sha256": "f9dc69b37c89a92b3547b3d3fa630a4adf6941e8ba0912a085ba740dec5aab85"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointFibre": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean",
+            "sha256": "6f4caf5dbeca68d58e0373178f8aa05ae8bb70adeb683a7765bfc690b5f9f37d"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.ir",
+            "sha256": "e1e8fcffed65904830ae0e949c7b487663aacc7159f88b8e52e7355048d3a554"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.server",
+            "sha256": "507166b6996aac39c8e91a9c96e26b31e5459af90a2d3eb30f8aa9ada669ad1f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.private",
+            "sha256": "a44a30a24929e5edc4cd90f5616ddfa03469431eaba1790feb53cf56100f005d"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.lean",
+      "source_sha256": "8a664013562e6022e4e06ec4595dd167c399247f20addce25ba4dca243735d08",
+      "setup_sha256": "2cd6138713a308252d198127d37c648db4bae98c8482a4a42c717d20345da753",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:49:57.426681+00:00",
+        "finished_at_utc": "2026-10-12T12:50:01.267331+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.lean": "8a664013562e6022e4e06ec4595dd167c399247f20addce25ba4dca243735d08"
+        },
+        "source_unchanged": true,
+        "seconds": 3.84,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5751252,
+          "VmSize": 5685740,
+          "VmHWM": 3226004,
+          "VmRSS": 3226004
+        },
+        "peak_child_rss_kb": 3234516
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomSheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomSheaf.olean",
+            "sha256": "0cfbb64b92fc6d8e9dc5950e0cb27dd96617c66c9c9550124a45e1bb33489adf"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomScalars": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomScalars.olean",
+            "sha256": "63cfc9783ec8c9b9c24395817e576d0a9a7ce197343d867d4108e96094422f29"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomFrame": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomFrame.olean",
+            "sha256": "bce5900522ddce2a6268766fa4078ba3b92759df8328dfe03f27035b5f34a83f"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomAdditive": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.olean",
+            "sha256": "aadcf1cee2a077adae3d885aa08d3efe3f13853399e6f4ec45dd728dc4a03b2a"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHom": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHom.olean",
+            "sha256": "ea1a3ab4c502e9d38527e3174f0da38b570d414a5d7fd5e9ce2fb12dbb89a157"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleDualFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleDualFrames.olean",
+            "sha256": "3bc28e97df8cb1c126f10bfa8eca2079e07f5cf02ad9e400bc9c7c67f356364e"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicModuleFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleFrames.olean",
+            "sha256": "50f5f4ee4b1f281fd85b5c94b9bdc227a4253229ec95aba8095a7a89d4673c0d"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicAffineSectionBases": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.olean",
+            "sha256": "f2fa814715b1a81cb91262e96bf8cb62e6d036c75bd95326241bdad7d1da5008"
+          }
+        ],
+        "RequestProject.RelativeCanonical.SectionFrameRestrictionFormula": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/SectionFrameRestrictionFormula.olean",
+            "sha256": "0fb71e5ac9d6666712a904e8eafe6a3b266d089005973f077c4f4772f65274d1"
+          }
+        ],
+        "RequestProject.RelativeCanonical.SectionFrameIso": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/SectionFrameIso.olean",
+            "sha256": "822926212ef210dc9bdb277a367f5ac6953656cbb100e1e2802feaaeb00d8a92"
+          }
+        ],
+        "RequestProject.RelativeCanonical.PullbackUnitEndomorphism": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean",
+            "sha256": "8d2cec01e81a65724b0d8370695f31cd73deea46b785b6aebd3503353e3631e7"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.ir",
+            "sha256": "349236877768aacdaf042815ee65d6c0e04e8a9d570b02b78573e3ff6e3a662a"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.server",
+            "sha256": "43228ef13f93c5ac1892dbe7f7bdd1a68affe9572454b02edbba4618b94735e0"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.private",
+            "sha256": "5a61e3e580640a080bc67f175878af12abe31e5a5e1b0ea5af59b19a17ad7453"
+          }
+        ],
+        "RequestProject.RelativeCanonical.PullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean",
+            "sha256": "eaf71709f1a10796d11b8653dec13ab039b019c3624b027e4059deabca11ffbf"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ir",
+            "sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.server",
+            "sha256": "29eecc55ee8f55ac15728f2961caff452f7053b938f7c1b17239c9956f119be5"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.private",
+            "sha256": "39dd2e234485737d006cbea5ba5b46687d2eab768de6ea0142edb520d3f361fc"
+          }
+        ],
+        "RequestProject.RelativeCanonical.LocalFramePullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/LocalFramePullbackUnit.olean",
+            "sha256": "399d3fd1246106d8cad4301cf0064d2e56e50f324b557ab0c5dc793373939fe5"
+          }
+        ],
+        "RequestProject.RelativeCanonical.LocalFramePullbackSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/LocalFramePullbackSection.olean",
+            "sha256": "941aa0839a09b9190129bc4611c3355f1dce8616f7da44c5dd0c3b1c48a7964e"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexUnitCoordinates": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean",
+            "sha256": "4372f1beb0f9e3e08c5e9fbf622e7eeb11f11e14bfde7345cc6cd1d8e1ffc743"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.ir",
+            "sha256": "e4c04172b91f5863097b3fe09a88cecf51eda3168f9cff69d794f4ede7426553"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.server",
+            "sha256": "4e0bd86990517a2700883ff25da850ac2d1c048531d669a68650706f577ca165"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.private",
+            "sha256": "347c6005ac2a6a5e4dc22b961b96c49ae54c62bec08b6a18b5abdad4d6af1569"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSectionCoordinates": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionCoordinates.olean",
+            "sha256": "d0a07c2a737f45106f0b8bea37fa50fb0ee49927b0ccde29d965d30b8c6a6053"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSection.olean",
+            "sha256": "f9dc69b37c89a92b3547b3d3fa630a4adf6941e8ba0912a085ba740dec5aab85"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointFibre": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean",
+            "sha256": "6f4caf5dbeca68d58e0373178f8aa05ae8bb70adeb683a7765bfc690b5f9f37d"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.ir",
+            "sha256": "e1e8fcffed65904830ae0e949c7b487663aacc7159f88b8e52e7355048d3a554"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.server",
+            "sha256": "507166b6996aac39c8e91a9c96e26b31e5459af90a2d3eb30f8aa9ada669ad1f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.private",
+            "sha256": "a44a30a24929e5edc4cd90f5616ddfa03469431eaba1790feb53cf56100f005d"
+          }
+        ],
+        "RequestProject.ClosedImmersion.OpenRestriction": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean",
+            "sha256": "20a9637934e41fd4e189b457cd52d419cf463089215e1cfb317634c2816a8413"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ir",
+            "sha256": "19f759225bebf376369440bd191bb98c554b9b73a5946f289d3c6561e58d06e0"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.server",
+            "sha256": "e2a5d25a80062a9e3c3bcb19b211381a419592480264a30c1427de7ec952bb84"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.private",
+            "sha256": "58219c94aa1d26ee46e9c1261ecd91eca4262728c801922632f4fdd62e5be378"
+          }
+        ],
+        "RequestProject.Archimedean.OriginalPullbackUnitNaturality": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/OriginalPullbackUnitNaturality.olean",
+            "sha256": "69f0a6baa9e36f286648d5f9208421e1b24457bc5b400c17f61e7a44af66579f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.lean",
+      "source_sha256": "58d2c010e92d9fa956f4eef1ab8ee974621e4174204ffabc913b4863f0355590",
+      "setup_sha256": "5ae3cc48cf3bf5d4315451fc8fb1ec17ea6afb486fad0f1b7ce8ff97d59ed57d",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:51:59.604285+00:00",
+        "finished_at_utc": "2026-10-12T12:52:06.567547+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.lean": "58d2c010e92d9fa956f4eef1ab8ee974621e4174204ffabc913b4863f0355590"
+        },
+        "source_unchanged": true,
+        "seconds": 6.963,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5677756,
+          "VmSize": 5612232,
+          "VmHWM": 3232012,
+          "VmRSS": 3232012
+        },
+        "peak_child_rss_kb": 3240832
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomSheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomSheaf.olean",
+            "sha256": "0cfbb64b92fc6d8e9dc5950e0cb27dd96617c66c9c9550124a45e1bb33489adf"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomScalars": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomScalars.olean",
+            "sha256": "63cfc9783ec8c9b9c24395817e576d0a9a7ce197343d867d4108e96094422f29"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomFrame": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomFrame.olean",
+            "sha256": "bce5900522ddce2a6268766fa4078ba3b92759df8328dfe03f27035b5f34a83f"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomAdditive": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.olean",
+            "sha256": "aadcf1cee2a077adae3d885aa08d3efe3f13853399e6f4ec45dd728dc4a03b2a"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHom": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHom.olean",
+            "sha256": "ea1a3ab4c502e9d38527e3174f0da38b570d414a5d7fd5e9ce2fb12dbb89a157"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleDualFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleDualFrames.olean",
+            "sha256": "3bc28e97df8cb1c126f10bfa8eca2079e07f5cf02ad9e400bc9c7c67f356364e"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicModuleFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleFrames.olean",
+            "sha256": "50f5f4ee4b1f281fd85b5c94b9bdc227a4253229ec95aba8095a7a89d4673c0d"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicAffineSectionBases": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.olean",
+            "sha256": "f2fa814715b1a81cb91262e96bf8cb62e6d036c75bd95326241bdad7d1da5008"
+          }
+        ],
+        "RequestProject.RelativeCanonical.SectionFrameRestrictionFormula": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/SectionFrameRestrictionFormula.olean",
+            "sha256": "0fb71e5ac9d6666712a904e8eafe6a3b266d089005973f077c4f4772f65274d1"
+          }
+        ],
+        "RequestProject.RelativeCanonical.SectionFrameIso": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/SectionFrameIso.olean",
+            "sha256": "822926212ef210dc9bdb277a367f5ac6953656cbb100e1e2802feaaeb00d8a92"
+          }
+        ],
+        "RequestProject.RelativeCanonical.PullbackUnitEndomorphism": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean",
+            "sha256": "8d2cec01e81a65724b0d8370695f31cd73deea46b785b6aebd3503353e3631e7"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.ir",
+            "sha256": "349236877768aacdaf042815ee65d6c0e04e8a9d570b02b78573e3ff6e3a662a"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.server",
+            "sha256": "43228ef13f93c5ac1892dbe7f7bdd1a68affe9572454b02edbba4618b94735e0"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.private",
+            "sha256": "5a61e3e580640a080bc67f175878af12abe31e5a5e1b0ea5af59b19a17ad7453"
+          }
+        ],
+        "RequestProject.RelativeCanonical.PullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean",
+            "sha256": "eaf71709f1a10796d11b8653dec13ab039b019c3624b027e4059deabca11ffbf"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ir",
+            "sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.server",
+            "sha256": "29eecc55ee8f55ac15728f2961caff452f7053b938f7c1b17239c9956f119be5"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.private",
+            "sha256": "39dd2e234485737d006cbea5ba5b46687d2eab768de6ea0142edb520d3f361fc"
+          }
+        ],
+        "RequestProject.RelativeCanonical.LocalFramePullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/LocalFramePullbackUnit.olean",
+            "sha256": "399d3fd1246106d8cad4301cf0064d2e56e50f324b557ab0c5dc793373939fe5"
+          }
+        ],
+        "RequestProject.RelativeCanonical.LocalFramePullbackSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/LocalFramePullbackSection.olean",
+            "sha256": "941aa0839a09b9190129bc4611c3355f1dce8616f7da44c5dd0c3b1c48a7964e"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexUnitCoordinates": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean",
+            "sha256": "4372f1beb0f9e3e08c5e9fbf622e7eeb11f11e14bfde7345cc6cd1d8e1ffc743"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.ir",
+            "sha256": "e4c04172b91f5863097b3fe09a88cecf51eda3168f9cff69d794f4ede7426553"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.server",
+            "sha256": "4e0bd86990517a2700883ff25da850ac2d1c048531d669a68650706f577ca165"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.private",
+            "sha256": "347c6005ac2a6a5e4dc22b961b96c49ae54c62bec08b6a18b5abdad4d6af1569"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSectionScalar": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.olean",
+            "sha256": "41b8b9800da8c8e207c6e9d2833d7bdf3f02673eaef08b5543d9593f062bbe1d"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSectionCoordinates": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionCoordinates.olean",
+            "sha256": "d0a07c2a737f45106f0b8bea37fa50fb0ee49927b0ccde29d965d30b8c6a6053"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSection.olean",
+            "sha256": "f9dc69b37c89a92b3547b3d3fa630a4adf6941e8ba0912a085ba740dec5aab85"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointFibre": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean",
+            "sha256": "6f4caf5dbeca68d58e0373178f8aa05ae8bb70adeb683a7765bfc690b5f9f37d"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.ir",
+            "sha256": "e1e8fcffed65904830ae0e949c7b487663aacc7159f88b8e52e7355048d3a554"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.server",
+            "sha256": "507166b6996aac39c8e91a9c96e26b31e5459af90a2d3eb30f8aa9ada669ad1f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.private",
+            "sha256": "a44a30a24929e5edc4cd90f5616ddfa03469431eaba1790feb53cf56100f005d"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointDualFrame": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.olean",
+            "sha256": "241159cae081388815df45baea1f47ae71864106332ca88a99f8facde865edb3"
+          }
+        ],
+        "RequestProject.ClosedImmersion.OpenRestriction": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean",
+            "sha256": "20a9637934e41fd4e189b457cd52d419cf463089215e1cfb317634c2816a8413"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ir",
+            "sha256": "19f759225bebf376369440bd191bb98c554b9b73a5946f289d3c6561e58d06e0"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.server",
+            "sha256": "e2a5d25a80062a9e3c3bcb19b211381a419592480264a30c1427de7ec952bb84"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.private",
+            "sha256": "58219c94aa1d26ee46e9c1261ecd91eca4262728c801922632f4fdd62e5be378"
+          }
+        ],
+        "RequestProject.Archimedean.OriginalPullbackUnitNaturality": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/OriginalPullbackUnitNaturality.olean",
+            "sha256": "69f0a6baa9e36f286648d5f9208421e1b24457bc5b400c17f61e7a44af66579f"
+          }
+        ]
+      }
+    },
+    {
+      "path": "Verification/GeometricComplexPointDualEvaluationAudit.lean",
+      "source_sha256": "1dc0e5db24c1c7d7530d06b31c8094a8ee8a976ce9b3b929b32a7fc0b6e8977d",
+      "setup_sha256": "d22292a1e05f0809a57820f02ff90928ea6fc1840d9c8b0a4362e1945b0ad3ec",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T13:00:18.208487+00:00",
+        "finished_at_utc": "2026-10-12T13:00:33.981716+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "Verification/GeometricComplexPointDualEvaluationAudit.lean",
+          "--setup",
+          "build-logs/original-dual-overlap-20261012T1256-GeometricComplexPointDualEvaluationAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/Verification/GeometricComplexPointDualEvaluationAudit.lean": "1dc0e5db24c1c7d7530d06b31c8094a8ee8a976ce9b3b929b32a7fc0b6e8977d"
+        },
+        "source_unchanged": true,
+        "seconds": 15.773,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5309252,
+          "VmSize": 5243728,
+          "VmHWM": 3210500,
+          "VmRSS": 3210500
+        },
+        "peak_child_rss_kb": 3210344
+      },
+      "project_import_artifacts": {
+        "RequestProject.Archimedean.OriginalPullbackUnitNaturality": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/OriginalPullbackUnitNaturality.olean",
+            "sha256": "69f0a6baa9e36f286648d5f9208421e1b24457bc5b400c17f61e7a44af66579f"
+          }
+        ],
+        "RequestProject.ClosedImmersion.OpenRestriction": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean",
+            "sha256": "20a9637934e41fd4e189b457cd52d419cf463089215e1cfb317634c2816a8413"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.ir",
+            "sha256": "19f759225bebf376369440bd191bb98c554b9b73a5946f289d3c6561e58d06e0"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.server",
+            "sha256": "e2a5d25a80062a9e3c3bcb19b211381a419592480264a30c1427de7ec952bb84"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ClosedImmersion/OpenRestriction.olean.private",
+            "sha256": "58219c94aa1d26ee46e9c1261ecd91eca4262728c801922632f4fdd62e5be378"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointDualEvaluation": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointDualEvaluation.olean",
+            "sha256": "a717e5a5c492c91b96d8970dfe80dcdc9fdda168236cad9ed06fdcd7b0de284c"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointDualFrame": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointDualFrame.olean",
+            "sha256": "241159cae081388815df45baea1f47ae71864106332ca88a99f8facde865edb3"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointFibre": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean",
+            "sha256": "6f4caf5dbeca68d58e0373178f8aa05ae8bb70adeb683a7765bfc690b5f9f37d"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.ir",
+            "sha256": "e1e8fcffed65904830ae0e949c7b487663aacc7159f88b8e52e7355048d3a554"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.server",
+            "sha256": "507166b6996aac39c8e91a9c96e26b31e5459af90a2d3eb30f8aa9ada669ad1f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.private",
+            "sha256": "a44a30a24929e5edc4cd90f5616ddfa03469431eaba1790feb53cf56100f005d"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSection.olean",
+            "sha256": "f9dc69b37c89a92b3547b3d3fa630a4adf6941e8ba0912a085ba740dec5aab85"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSectionCoordinates": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionCoordinates.olean",
+            "sha256": "d0a07c2a737f45106f0b8bea37fa50fb0ee49927b0ccde29d965d30b8c6a6053"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSectionScalar": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.olean",
+            "sha256": "41b8b9800da8c8e207c6e9d2833d7bdf3f02673eaef08b5543d9593f062bbe1d"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexUnitCoordinates": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean",
+            "sha256": "4372f1beb0f9e3e08c5e9fbf622e7eeb11f11e14bfde7345cc6cd1d8e1ffc743"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.ir",
+            "sha256": "e4c04172b91f5863097b3fe09a88cecf51eda3168f9cff69d794f4ede7426553"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.server",
+            "sha256": "4e0bd86990517a2700883ff25da850ac2d1c048531d669a68650706f577ca165"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexUnitCoordinates.olean.private",
+            "sha256": "347c6005ac2a6a5e4dc22b961b96c49ae54c62bec08b6a18b5abdad4d6af1569"
+          }
+        ],
+        "RequestProject.RelativeCanonical.LocalFramePullbackSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/LocalFramePullbackSection.olean",
+            "sha256": "941aa0839a09b9190129bc4611c3355f1dce8616f7da44c5dd0c3b1c48a7964e"
+          }
+        ],
+        "RequestProject.RelativeCanonical.LocalFramePullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/LocalFramePullbackUnit.olean",
+            "sha256": "399d3fd1246106d8cad4301cf0064d2e56e50f324b557ab0c5dc793373939fe5"
+          }
+        ],
+        "RequestProject.RelativeCanonical.PullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean",
+            "sha256": "eaf71709f1a10796d11b8653dec13ab039b019c3624b027e4059deabca11ffbf"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ir",
+            "sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.server",
+            "sha256": "29eecc55ee8f55ac15728f2961caff452f7053b938f7c1b17239c9956f119be5"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.private",
+            "sha256": "39dd2e234485737d006cbea5ba5b46687d2eab768de6ea0142edb520d3f361fc"
+          }
+        ],
+        "RequestProject.RelativeCanonical.PullbackUnitEndomorphism": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean",
+            "sha256": "8d2cec01e81a65724b0d8370695f31cd73deea46b785b6aebd3503353e3631e7"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.ir",
+            "sha256": "349236877768aacdaf042815ee65d6c0e04e8a9d570b02b78573e3ff6e3a662a"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.server",
+            "sha256": "43228ef13f93c5ac1892dbe7f7bdd1a68affe9572454b02edbba4618b94735e0"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnitEndomorphism.olean.private",
+            "sha256": "5a61e3e580640a080bc67f175878af12abe31e5a5e1b0ea5af59b19a17ad7453"
+          }
+        ],
+        "RequestProject.RelativeCanonical.SectionFrameIso": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/SectionFrameIso.olean",
+            "sha256": "822926212ef210dc9bdb277a367f5ac6953656cbb100e1e2802feaaeb00d8a92"
+          }
+        ],
+        "RequestProject.RelativeCanonical.SectionFrameRestrictionFormula": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/SectionFrameRestrictionFormula.olean",
+            "sha256": "0fb71e5ac9d6666712a904e8eafe6a3b266d089005973f077c4f4772f65274d1"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicAffineSectionBases": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.olean",
+            "sha256": "f2fa814715b1a81cb91262e96bf8cb62e6d036c75bd95326241bdad7d1da5008"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicModuleFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleFrames.olean",
+            "sha256": "50f5f4ee4b1f281fd85b5c94b9bdc227a4253229ec95aba8095a7a89d4673c0d"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleDualFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleDualFrames.olean",
+            "sha256": "3bc28e97df8cb1c126f10bfa8eca2079e07f5cf02ad9e400bc9c7c67f356364e"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHom": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHom.olean",
+            "sha256": "ea1a3ab4c502e9d38527e3174f0da38b570d414a5d7fd5e9ce2fb12dbb89a157"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomAdditive": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.olean",
+            "sha256": "aadcf1cee2a077adae3d885aa08d3efe3f13853399e6f4ec45dd728dc4a03b2a"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomFrame": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomFrame.olean",
+            "sha256": "bce5900522ddce2a6268766fa4078ba3b92759df8328dfe03f27035b5f34a83f"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomScalars": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomScalars.olean",
+            "sha256": "63cfc9783ec8c9b9c24395817e576d0a9a7ce197343d867d4108e96094422f29"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomSheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomSheaf.olean",
+            "sha256": "0cfbb64b92fc6d8e9dc5950e0cb27dd96617c66c9c9550124a45e1bb33489adf"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/Vasiu/ModuleLocalHomPresheaf.lean",
+      "source_sha256": "0de68f602961d80928315377f25adc436b0845ddab82084dd0d9d2a3d037c6c6",
+      "setup_sha256": "1c0e08f77db5b03c06abcd0a0ded5090cf09cdad9c207c5d432e9c960e244acf",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:17:11.372297+00:00",
+        "finished_at_utc": "2026-10-12T12:17:19.770549+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomPresheaf.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomPresheaf.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomPresheaf.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomPresheaf.lean": "0de68f602961d80928315377f25adc436b0845ddab82084dd0d9d2a3d037c6c6"
+        },
+        "source_unchanged": true,
+        "seconds": 8.398,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5495228,
+          "VmSize": 5495228,
+          "VmHWM": 3054280,
+          "VmRSS": 3054280
+        },
+        "peak_child_rss_kb": 3053800
+      },
+      "project_import_artifacts": {}
+    },
+    {
+      "path": "RequestProject/Vasiu/ModuleLocalHomAdditive.lean",
+      "source_sha256": "2cc3fb7d1767b732f747a7a825474e786a6808ab9a45a48365660c139ab1228e",
+      "setup_sha256": "4aed621018dc84afe9f732ebb56189afaeb36d50765c9bf6f75249947bfb728c",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:17:25.798113+00:00",
+        "finished_at_utc": "2026-10-12T12:17:36.001933+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomAdditive.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomAdditive.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomAdditive.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomAdditive.lean": "2cc3fb7d1767b732f747a7a825474e786a6808ab9a45a48365660c139ab1228e"
+        },
+        "source_unchanged": true,
+        "seconds": 10.204,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5486264,
+          "VmSize": 5421784,
+          "VmHWM": 3092048,
+          "VmRSS": 3092048
+        },
+        "peak_child_rss_kb": 3091544
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/Vasiu/ModuleLocalHomSheaf.lean",
+      "source_sha256": "75c54d6611d5a30ce84a4df4cc96b30a344a8fe32991e14249617cb5285b0a4c",
+      "setup_sha256": "c1f1aeb65c27c4bc0ea7b2dbc74a5f6ee5c796e2acef5979bd008fff6fb1dde0",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:41:47.947131+00:00",
+        "finished_at_utc": "2026-10-12T12:41:52.332406+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomSheaf.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomSheaf.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomSheaf.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomSheaf.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomSheaf.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomSheaf.lean": "75c54d6611d5a30ce84a4df4cc96b30a344a8fe32991e14249617cb5285b0a4c"
+        },
+        "source_unchanged": true,
+        "seconds": 4.385,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5486264,
+          "VmSize": 5421784,
+          "VmHWM": 3055432,
+          "VmRSS": 3055432
+        },
+        "peak_child_rss_kb": 3054880
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/Vasiu/ModuleLocalHomScalars.lean",
+      "source_sha256": "85a4f8fbfd1c15d263ca0332260c5d07b6f21efba1f39b8de3309f7cf4d20c24",
+      "setup_sha256": "88d9ee16b1cf712d49933c466fc1a60cdb4e78294c610ffd92b010b56760f676",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:41:57.684182+00:00",
+        "finished_at_utc": "2026-10-12T12:42:04.778632+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomScalars.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomScalars.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomScalars.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomScalars.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomScalars.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomScalars.lean": "85a4f8fbfd1c15d263ca0332260c5d07b6f21efba1f39b8de3309f7cf4d20c24"
+        },
+        "source_unchanged": true,
+        "seconds": 7.094,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5495768,
+          "VmSize": 5495768,
+          "VmHWM": 3072096,
+          "VmRSS": 3072096
+        },
+        "peak_child_rss_kb": 3072448
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomAdditive": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.olean",
+            "sha256": "aadcf1cee2a077adae3d885aa08d3efe3f13853399e6f4ec45dd728dc4a03b2a"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/Vasiu/ModuleLocalHom.lean",
+      "source_sha256": "c8ec3c03a917d1bda6c7e292898037aeb7fdba400590926a66343ea4bca23a47",
+      "setup_sha256": "cdc47c9e3eccafa2e7db48726bc8919eeda67105608e39713d1a45b4383c78f5",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:42:10.562281+00:00",
+        "finished_at_utc": "2026-10-12T12:42:17.254062+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHom.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHom.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHom.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHom.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHom.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHom.lean": "c8ec3c03a917d1bda6c7e292898037aeb7fdba400590926a66343ea4bca23a47"
+        },
+        "source_unchanged": true,
+        "seconds": 6.692,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5487144,
+          "VmSize": 5421620,
+          "VmHWM": 3045112,
+          "VmRSS": 3045112
+        },
+        "peak_child_rss_kb": 3052648
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomSheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomSheaf.olean",
+            "sha256": "0cfbb64b92fc6d8e9dc5950e0cb27dd96617c66c9c9550124a45e1bb33489adf"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomScalars": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomScalars.olean",
+            "sha256": "63cfc9783ec8c9b9c24395817e576d0a9a7ce197343d867d4108e96094422f29"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomAdditive": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.olean",
+            "sha256": "aadcf1cee2a077adae3d885aa08d3efe3f13853399e6f4ec45dd728dc4a03b2a"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/Vasiu/ModuleLocalHomFrame.lean",
+      "source_sha256": "caebc6943fa88ce01f2b465e4429aa74357e0c70942c9140ca37bc18c2835848",
+      "setup_sha256": "0d2c38f4a36f7a35bcaeb97903728427d5fe9b30d08514d1db89e4058ab068be",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:42:22.541723+00:00",
+        "finished_at_utc": "2026-10-12T12:42:29.119410+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomFrame.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomFrame.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomFrame.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomFrame.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleLocalHomFrame.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleLocalHomFrame.lean": "caebc6943fa88ce01f2b465e4429aa74357e0c70942c9140ca37bc18c2835848"
+        },
+        "source_unchanged": true,
+        "seconds": 6.577,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5567552,
+          "VmSize": 5567552,
+          "VmHWM": 3143184,
+          "VmRSS": 3143184
+        },
+        "peak_child_rss_kb": 3142692
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicModuleFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleFrames.olean",
+            "sha256": "50f5f4ee4b1f281fd85b5c94b9bdc227a4253229ec95aba8095a7a89d4673c0d"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicAffineSectionBases": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.olean",
+            "sha256": "f2fa814715b1a81cb91262e96bf8cb62e6d036c75bd95326241bdad7d1da5008"
+          }
+        ]
+      }
+    },
+    {
+      "path": "RequestProject/Vasiu/ModuleDualFrames.lean",
+      "source_sha256": "ceaa89c371edf597b64688f970eb131b8be59b49f8cd948bdfe99c25d9a3e32c",
+      "setup_sha256": "5d7e6da0335f2eadd38cbcc0b9fa575174985bfeaccb47a9b52e53ed2ffbd721",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:49:36.726569+00:00",
+        "finished_at_utc": "2026-10-12T12:49:48.705764+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleDualFrames.lean",
+          "-o",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleDualFrames.olean",
+          "-i",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleDualFrames.ilean",
+          "-c",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleDualFrames.c",
+          "--setup",
+          "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Vasiu/ModuleDualFrames.setup.json",
+          "--json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Vasiu/ModuleDualFrames.lean": "ceaa89c371edf597b64688f970eb131b8be59b49f8cd948bdfe99c25d9a3e32c"
+        },
+        "source_unchanged": true,
+        "seconds": 11.979,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5633200,
+          "VmSize": 5568720,
+          "VmHWM": 3157120,
+          "VmRSS": 3157120
+        },
+        "peak_child_rss_kb": 3156512
+      },
+      "project_import_artifacts": {
+        "RequestProject.Vasiu.ModuleLocalHomSheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomSheaf.olean",
+            "sha256": "0cfbb64b92fc6d8e9dc5950e0cb27dd96617c66c9c9550124a45e1bb33489adf"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomScalars": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomScalars.olean",
+            "sha256": "63cfc9783ec8c9b9c24395817e576d0a9a7ce197343d867d4108e96094422f29"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomPresheaf": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomPresheaf.olean",
+            "sha256": "58f58b25b7d718378f6b82cfd058ff1429b4db531df9aa6f538fb2082919193b"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomFrame": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomFrame.olean",
+            "sha256": "bce5900522ddce2a6268766fa4078ba3b92759df8328dfe03f27035b5f34a83f"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHomAdditive": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHomAdditive.olean",
+            "sha256": "aadcf1cee2a077adae3d885aa08d3efe3f13853399e6f4ec45dd728dc4a03b2a"
+          }
+        ],
+        "RequestProject.Vasiu.ModuleLocalHom": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Vasiu/ModuleLocalHom.olean",
+            "sha256": "ea1a3ab4c502e9d38527e3174f0da38b570d414a5d7fd5e9ce2fb12dbb89a157"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicModuleFrames": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicModuleFrames.olean",
+            "sha256": "50f5f4ee4b1f281fd85b5c94b9bdc227a4253229ec95aba8095a7a89d4673c0d"
+          }
+        ],
+        "RequestProject.Reuse.AnthropicAffineSectionBases": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Reuse/AnthropicAffineSectionBases.olean",
+            "sha256": "f2fa814715b1a81cb91262e96bf8cb62e6d036c75bd95326241bdad7d1da5008"
+          }
+        ]
+      }
+    },
+    {
+      "path": "Verification/GeometricComplexPointSectionScalarAudit.lean",
+      "source_sha256": "3864cbdf8075dfe6e91a28dd465f4b679dd678dd2ac0207edea9cc4e4e30d5c3",
+      "setup_sha256": "2e52777b9572e2f54aa3616444440c9cd8aff653fb5ee18cad75a54a0a6f3399",
+      "compiler_receipt": {
+        "started_at_utc": "2026-10-12T12:17:54.240980+00:00",
+        "finished_at_utc": "2026-10-12T12:17:58.889087+00:00",
+        "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+        "command": [
+          "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+          "Verification/GeometricComplexPointSectionScalarAudit.lean",
+          "--setup",
+          "build-logs/original-point-dual-inputs-20261012T1201-GeometricComplexPointSectionScalarAudit.setup.json"
+        ],
+        "source_sha256": {
+          "/workspace/shared/faltings-full-build-20261012T0226/Verification/GeometricComplexPointSectionScalarAudit.lean": "3864cbdf8075dfe6e91a28dd465f4b679dd678dd2ac0207edea9cc4e4e30d5c3"
+        },
+        "source_unchanged": true,
+        "seconds": 4.648,
+        "exit_code": 0,
+        "timeout": false,
+        "memory_mb": 6500,
+        "threads": 1,
+        "sampled_memory_kb": {
+          "VmPeak": 5163468,
+          "VmSize": 5163468,
+          "VmHWM": 3196552,
+          "VmRSS": 3193984
+        },
+        "peak_child_rss_kb": 3196552
+      },
+      "project_import_artifacts": {
+        "RequestProject.RelativeCanonical.GeometricComplexPointFibre": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean",
+            "sha256": "6f4caf5dbeca68d58e0373178f8aa05ae8bb70adeb683a7765bfc690b5f9f37d"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.ir",
+            "sha256": "e1e8fcffed65904830ae0e949c7b487663aacc7159f88b8e52e7355048d3a554"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.server",
+            "sha256": "507166b6996aac39c8e91a9c96e26b31e5459af90a2d3eb30f8aa9ada669ad1f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointFibre.olean.private",
+            "sha256": "a44a30a24929e5edc4cd90f5616ddfa03469431eaba1790feb53cf56100f005d"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSection": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSection.olean",
+            "sha256": "f9dc69b37c89a92b3547b3d3fa630a4adf6941e8ba0912a085ba740dec5aab85"
+          }
+        ],
+        "RequestProject.RelativeCanonical.GeometricComplexPointSectionScalar": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/GeometricComplexPointSectionScalar.olean",
+            "sha256": "41b8b9800da8c8e207c6e9d2833d7bdf3f02673eaef08b5543d9593f062bbe1d"
+          }
+        ],
+        "RequestProject.RelativeCanonical.PullbackUnit": [
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean",
+            "sha256": "eaf71709f1a10796d11b8653dec13ab039b019c3624b027e4059deabca11ffbf"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.ir",
+            "sha256": "8f2e29e9da93ebb401c4a84442792119d2e106083d9f2d9d8ef5277c13c7d35f"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.server",
+            "sha256": "29eecc55ee8f55ac15728f2961caff452f7053b938f7c1b17239c9956f119be5"
+          },
+          {
+            "path": "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackUnit.olean.private",
+            "sha256": "39dd2e234485737d006cbea5ba5b46687d2eab768de6ea0142edb520d3f361fc"
+          }
+        ]
+      }
+    }
+  ],
+  "build_configuration_sha256": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a"
+  },
+  "ordinary_audits": [
+    {
+      "path": "/workspace/shared/faltings-full-build-20261012T0226/build-logs/original-point-dual-inputs-20261012T1201-GeometricComplexPointSectionScalarAudit.log",
+      "sha256": "7844a915ac484c19816440202451b45fe8e773441bd995e7012992677d5fe9ec",
+      "reports": 1
+    },
+    {
+      "path": "/workspace/shared/faltings-full-build-20261012T0226/build-logs/original-dual-overlap-20261012T1256-GeometricComplexPointDualEvaluationAudit.log",
+      "sha256": "8eee3fa9c25ec9441c34f503675ffd12f2055eabd7c03be67247b5c694a1c9c8",
+      "reports": 4
+    }
+  ],
+  "ordinary_standard_only_reports": 5,
+  "source_closure_count": 26,
+  "exact_published_dual_input_provenance": {
+    "repository": "ChangweiZhou/VasiuFormalization",
+    "commit": "60e6ff9e644d32529238742c2de31882fdb11022",
+    "purpose": "Exact published source recovery for the Faltings original O(p) point-dual attachment; no new Vasiu work or acceptance claim.",
+    "files": {
+      "RequestProject/Vasiu/ModuleDualFrames.lean": {
+        "sha256": "ceaa89c371edf597b64688f970eb131b8be59b49f8cd948bdfe99c25d9a3e32c",
+        "git_blob": "48ecf9a59997d8632522afbf380a3bd2abb481cf"
+      },
+      "RequestProject/Vasiu/ModuleLocalHom.lean": {
+        "sha256": "c8ec3c03a917d1bda6c7e292898037aeb7fdba400590926a66343ea4bca23a47",
+        "git_blob": "15f1c1d110ca13aee493deadaef6eaee489fe06a"
+      },
+      "RequestProject/Vasiu/ModuleLocalHomFrame.lean": {
+        "sha256": "caebc6943fa88ce01f2b465e4429aa74357e0c70942c9140ca37bc18c2835848",
+        "git_blob": "fc03a21ea1c99d3d62ccde07af9d226ee4e9af4a"
+      },
+      "RequestProject/Vasiu/ModuleLocalHomScalars.lean": {
+        "sha256": "85a4f8fbfd1c15d263ca0332260c5d07b6f21efba1f39b8de3309f7cf4d20c24",
+        "git_blob": "ac4ce2973f694b6f8e64c35a2f1fb2c851586120"
+      },
+      "RequestProject/Vasiu/ModuleLocalHomSheaf.lean": {
+        "sha256": "75c54d6611d5a30ce84a4df4cc96b30a344a8fe32991e14249617cb5285b0a4c",
+        "git_blob": "08e07a19ce74d98851a3d250e712e36a4fb2b817"
+      },
+      "RequestProject/Vasiu/ModuleLocalHomPresheaf.lean": {
+        "sha256": "0de68f602961d80928315377f25adc436b0845ddab82084dd0d9d2a3d037c6c6",
+        "git_blob": "a0fa0175cb6e90fd53db20d855f4440a8669a0c3"
+      },
+      "RequestProject/Vasiu/ModuleLocalHomAdditive.lean": {
+        "sha256": "2cc3fb7d1767b732f747a7a825474e786a6808ab9a45a48365660c139ab1228e",
+        "git_blob": "fbc3e608d7a8ba808487eac3b295e8c00e774172"
+      }
+    }
+  },
+  "full_branch_build_passed": false,
+  "intrinsic_green_metric_complete": false,
+  "limits": {
+    "seconds_per_source": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  }
+}

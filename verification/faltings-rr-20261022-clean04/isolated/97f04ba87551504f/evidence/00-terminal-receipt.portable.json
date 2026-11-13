@@ -1,0 +1,83 @@
+{
+  "module": "RequestProject.ClosedImmersion.GlobalCoherence",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source/RequestProject/ClosedImmersion/GlobalCoherence.lean",
+  "source_sha256": "97f04ba87551504ff3cce61a1219bd1a1b25aa879f19fa52f19726ffc11591f8",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+  "imports": [
+    {
+      "module": "RequestProject.ClosedImmersion.AffineBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffineBaseChange.olean",
+      "sha256": "a08868948dfe72e692de2064a74b2a95ada1c443481dbcd72c9b9c4ef3a4c29d"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/CoherenceDescent.olean",
+      "sha256": "581432b6adc0dac4248b36c2ebe579ea97b5054e7c220e6e832b76980f2f70f9"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ChartCompatibility",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartCompatibility.olean",
+      "sha256": "fb4b431799124bfdfb513a024ee58d3a3a1ca65672a86af52a332a1a17573cc6"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePushforward",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/AffinePushforward.olean",
+      "sha256": "2cffc94912c5619b3bed2cd9d17bc8ef1133750c8c8f82736c585d19394a694a"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ChartModules",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/ChartModules.olean",
+      "sha256": "0edd09087bcd9c16e37b2f78f79883944d8591185621b6834301d5da6aacf914"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.Noetherian",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/Noetherian.olean",
+      "sha256": "656625db2f9608250ec5d7e896aeb10df779aef09f2bf7f16c3b341d5bf370b0"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRHorizontalQuadraticHead -> FaltingsRRHorizontalCanonicalRestrictionIntersection -> FaltingsRRHorizontalFixedWordRestrictionDegree -> FaltingsRRHorizontalPrimeRestrictionDegree -> FaltingsRRHorizontalSectionGreen -> FaltingsRRHorizontalSectionDeterminant -> FaltingsRRHorizontalSectionCokernel -> RequestProject.DRR.Divisor.NormLineTensor -> RequestProject.ClosedImmersion.ProjectivePushforward -> RequestProject.ClosedImmersion.GlobalCoherence",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings11-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "7259d7bd12e2201a01e501d2f1d33061212e0920b7b7a16453fbba20fa30fa4d",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+    "RequestProject/ClosedImmersion/GlobalCoherence.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:12:20.792752+00:00",
+  "environment_sha256": "1e9d107e2fe795e0d03c2e87fa773568211b59b635c51da5e5ffc1d4150a8d4b",
+  "exit_code": 0,
+  "elapsed_seconds": 16.129,
+  "finished_utc": "2026-10-22T13:12:36.922055+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean.private",
+      "sha256": "2e87fdfc9a426c6fe4418cf092e0e85b0a820097e02e337526cb894676dcc1e8",
+      "bytes": 188640
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean.server",
+      "sha256": "a3f41f77eace4a00fb798020c1cbb8da74695b76dd232f1d1d95cd5a6b274190",
+      "bytes": 7816
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/ClosedImmersion/GlobalCoherence.olean",
+      "sha256": "7a63f80c0e31c22ef61c54228fbf4bfde7ef975a540e23017c1cc446aeb49e7e",
+      "bytes": 343224
+    }
+  ]
+}

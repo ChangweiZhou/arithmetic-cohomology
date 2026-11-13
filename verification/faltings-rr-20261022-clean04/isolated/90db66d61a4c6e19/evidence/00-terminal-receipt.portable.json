@@ -1,0 +1,61 @@
+{
+  "module": "RequestProject.BaseLinear.ProjectiveModelComparison",
+  "source": "<temporary-check>/faltings-projective-comparison-owner01-20261022/source/RequestProject/BaseLinear/ProjectiveModelComparison.lean",
+  "source_sha256": "90db66d61a4c6e19ae1cb66f2f2e4cb19fdb691aad4f8b7f8e1749fc33617c48",
+  "source_root": "<temporary-check>/faltings-projective-comparison-owner01-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModelComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.BaseLinear.ProjectiveModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModel.olean",
+      "sha256": "b8efec35baae3677637a62c6a89d6e3cc75ab8d43901600981283fc3766e940d"
+    },
+    {
+      "module": "RequestProject.Curves.PerfectModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Curves/PerfectModel.olean",
+      "sha256": "97951acabe98d7fd05d1ae489274a18923419941f8afc670e14fc293474270ca"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Verbatim existing original B8 comparison section omitted from cached ProjectiveModel prefix; canonical comparison not reconstructed.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModelComparison.olean",
+    "RequestProject/BaseLinear/ProjectiveModelComparison.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:21:27.483512+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.734,
+  "finished_utc": "2026-10-22T15:21:30.217478+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModelComparison.olean.private",
+      "sha256": "4af5f6fe5c9e11e5a0f7cc0472e8aa90fd93a4c02c3b89149c09dbd72cb6d6da",
+      "bytes": 22584
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModelComparison.olean.server",
+      "sha256": "629b71a9f0bf373c2e98dafeef5dcda76bae82f3a2e3e9c2e5b422091a3378ac",
+      "bytes": 5656
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/BaseLinear/ProjectiveModelComparison.olean",
+      "sha256": "0a590fe8872e055e69b85b09475846bb633aa40c2ecda6050bcd83a0aeedfd55",
+      "bytes": 74880
+    }
+  ]
+}

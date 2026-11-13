@@ -1,0 +1,6 @@
+import RequestProject.Archimedean.ComplexFibreCartierParameterDerivative
+#print axioms ArithCoh.Archimedean.analytic_simpleParameter_factor
+#print axioms ArithCoh.Archimedean.analytic_simpleParameter_zero_iff
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalCotangentEvaluation_D
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalChart_deriv_ne_zero_of_cotangent_span
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalChart_simpleParameter_factor

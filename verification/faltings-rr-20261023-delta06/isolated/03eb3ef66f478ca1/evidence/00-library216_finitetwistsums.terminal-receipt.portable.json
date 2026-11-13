@@ -1,0 +1,58 @@
+{
+  "module": "RequestProject.TwistGeneration.FiniteTwistSums",
+  "source": "<temporary-check>/faltings-finitetwistsums-shared-owner01-uncompiled-20261022/source/RequestProject/TwistGeneration/FiniteTwistSums.lean",
+  "source_sha256": "03eb3ef66f478ca14f501274b820f29f34fbee0629a9eb5c537a6939e3616a3a",
+  "source_root": "<temporary-check>/faltings-finitetwistsums-shared-owner01-uncompiled-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistSumsCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSumsCore.olean",
+      "sha256": "c95133b2d70c24a125bc159c7fb50d5d4e025cc00af3a68d6a3e6a9113c67403"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Existing exact FiniteTwistSums/Core shared-owner integration, no mathematical body edits; necessary S3B original canonical degree dependency.",
+  "source_plan": "<temporary-check>/faltings-finitetwistsums-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "source_plan_sha256": "36f84ea4efb09575556c40f364e0872e3a675277ea76acc6b7729c048cfd6368",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean",
+    "RequestProject/TwistGeneration/FiniteTwistSums.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T18:04:54.714356+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 1.866,
+  "finished_utc": "2026-10-22T18:04:56.580980+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean.private",
+      "sha256": "0f9fbf119b39382980c6beb0c76b95cfc4d56f003e7f02a67b00baf8c9b9ebf9",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean.server",
+      "sha256": "5ded83b9a9cb32304c6b0b0e51be819367a3618ae608ce51f2ee8915da93d0a4",
+      "bytes": 96
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistSums.olean",
+      "sha256": "91858e738b1113955ce3f9d14d55a08ea88ca318f8d8e045bc8667ecae5e5499",
+      "bytes": 38608
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+@ArithCoh.SheafCech.flasque_exactAt.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1})
+  [Fintype.{u_2} ι],
+  ArithCoh.SheafCech.Flasque.{u_1} F →
+    ∀ (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι) (q : Nat),
+      ArithCoh.CechSys.System.ExactAt.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) q
+'ArithCoh.SheafCech.flasque_exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SheafCech.injective_exactAt.{u_1,
+    u_2} : ∀ {X : TopCat.{u_1}} {ι : Type u_2} [inst : LinearOrder.{u_2} ι]
+  (F : CategoryTheory.Sheaf.{u_1, u_1, u_1, u_1 + 1} (Opens.grothendieckTopology.{u_1} ↑X) AddCommGrpCat.{u_1})
+  [Fintype.{u_2} ι] [CategoryTheory.Injective.{u_1, u_1 + 1} F] (O : ArithCoh.SheafCech.OpenSys.{u_1, u_2} X ι)
+  (q : Nat), ArithCoh.CechSys.System.ExactAt.{u_2, u_1, 0} (ArithCoh.SheafCech.sys.{u_1, u_2} F O) q
+'ArithCoh.SheafCech.injective_exactAt' depends on axioms: [propext, Classical.choice, Quot.sound]

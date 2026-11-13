@@ -1,0 +1,63 @@
+{
+  "module": "RequestProject.Faltings.Calculus.IdealSheafAffinePullbackKernel",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.lean",
+  "source_sha256": "7aecc31a01f11ace3e6f54460692ced6c2888b1b543f40bdb70daf5f8b04de5a",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.olean",
+  "imports": [
+    {
+      "module": "RequestProject.Faltings.Calculus.AffineClosedPullbackKernel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/AffineClosedPullbackKernel.olean",
+      "sha256": "b053bcaffaf4a526425dbbc34fb0b22adbf0878205c8eea22610938916facb5c"
+    },
+    {
+      "module": "Mathlib.AlgebraicGeometry.IdealSheaf.Functorial",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/AlgebraicGeometry/IdealSheaf/Functorial.olean",
+      "sha256": "8eadfcdc5af75a938584e6eeb4b82eb6b55e466051e06c3936cc6e66d24646e4"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "One unchanged accepted-source owner required by actual PositiveSectionZeroIdeal, all direct imports present.",
+  "queue_manifest": "<temporary-check>/faltings-idealsheaf-affine-pullback-kernel-cut01-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "queue_manifest_sha256": "db7ec15e6a6812c153d451bc55e6dc030cf1d1c7f362ed8731881de904046419",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.olean",
+    "RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:24:22.162816+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 2.477,
+  "finished_utc": "2026-10-22T19:24:24.640046+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.olean.private",
+      "sha256": "a75237d51522854048407346b09dbda8b858e610bdf329ee3bd98daf0baa8d3b",
+      "bytes": 72688
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.olean.server",
+      "sha256": "458e2b36672b17bd1f504b1a5931507593b8e58d97556cb6ef94d67627636a9a",
+      "bytes": 3616
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Faltings/Calculus/IdealSheafAffinePullbackKernel.olean",
+      "sha256": "72cd104651106dbacbc693c9f6b6a6b9e5ca8595d41e4751199fd605b9d213a6",
+      "bytes": 69912
+    }
+  ]
+}

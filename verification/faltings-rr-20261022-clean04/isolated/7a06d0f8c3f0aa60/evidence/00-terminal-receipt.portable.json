@@ -1,0 +1,93 @@
+{
+  "module": "RequestProject.Lattice.Defs",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/Lattice/Defs.lean",
+  "source_sha256": "7a06d0f8c3f0aa60a741ccf691eddb4577f0bc3028b5aff00ed1ded8b134c2e5",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/Defs.olean",
+  "imports": [
+    {
+      "module": "Mathlib.Analysis.InnerProductSpace.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/InnerProductSpace/Basic.olean",
+      "sha256": "3babf8b13738fa8d898f97642e6c9b1d4d898a5e104ad6206dc02ec6acf7f0b4"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean",
+      "sha256": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.olean",
+      "sha256": "facaba61dec62c8a8f57fd840a2812b61d3d1b24c15498ac4f06877cb5fcd62b"
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Topology/Algebra/InfiniteSum/Basic.olean",
+      "sha256": "232d808099101e060e0f4b1ebc42ed6971c3d9900cf9473b4e50a947d09a4275"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Dimension/Finrank.olean",
+      "sha256": "6852e3f3a57521229c8e4fef8cc621ec788aa169e4a90c43eb3c0d0ac88e1eeb"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Span.Defs",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Span/Defs.olean",
+      "sha256": "0e6d2bc57e8fc36fd8ec453b0974423e7a3c7b15fec1e7409248bc657f8888b7"
+    },
+    {
+      "module": "Mathlib.Tactic.Ring",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Tactic/Ring.olean",
+      "sha256": "cd036a8987e01698b5d2e3ef07f2e59a61202e395395e5b73103819eaf537ece"
+    },
+    {
+      "module": "Lean.Elab.Tactic.NormCast",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Lean/Elab/Tactic/NormCast.olean",
+      "sha256": "7161a7e010160ac3d80186589d48cd4aff5ea2dc83e86eed9b4bcd94a12ba769"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary source in fixed endpoint closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.IntegralDualDeterminant -> RequestProject.SerreLambda.IntegralTwoTermDeterminantTransport -> RequestProject.Arith.TwoTermQuasiIso -> RequestProject.Arith.ConeTopology -> RequestProject.Arith.TwoTermCone -> RequestProject.Arith.RealChar -> RequestProject.Lattice.CompactDuality -> RequestProject.Lattice.Defs",
+  "selection_manifest": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/REQUIRED_SOURCE_OWNER_SELECTION.json",
+  "selection_sha256": "1fcebc9ae62b224ab187c9cfd9215024a3c5189d78bd7744faf0728231ad14ee",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/Defs.olean",
+    "RequestProject/Lattice/Defs.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:06:50.872885+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 1.819,
+  "finished_utc": "2026-10-22T14:06:52.691830+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/Defs.olean.private",
+      "sha256": "e036218e8ec57d1e9e4dc62705aa5c6d37b774c84dffde91d11fd1b4708205ae",
+      "bytes": 49624
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/Defs.olean.server",
+      "sha256": "f96a6cf91cf36d803a1d5c2ca995bd2c637c06cc76090e3ff876b4b7b3296531",
+      "bytes": 5424
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/Lattice/Defs.olean",
+      "sha256": "987443ca8bbc89e8b073178e1931b9494c0359008798e8fe8ccfaad0495b234a",
+      "bytes": 96184
+    }
+  ]
+}

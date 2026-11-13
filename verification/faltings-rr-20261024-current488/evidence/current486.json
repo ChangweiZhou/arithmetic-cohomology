@@ -1,0 +1,149 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 486,
+  "module": "FaltingsOriginalKappaLambdaAssembly",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "c8012755d28baef30529f14fd50f0079358890596f7e5b0778c73d0e55965914",
+  "original_receipt_bytes": 6439,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current486/FaltingsOriginalKappaLambdaAssembly.lean",
+    "sha256": "ccb92fe982ec7ec49c2b6413ed5bbaa6a972c41546e41f607bb405747290ef09",
+    "bytes": 13723
+  },
+  "compiled_source_sha256": "dd227bada84cdbde703225edacdb52f2d3ff9c248b92f05f8583bad7bcdc9454",
+  "compiled_source_bytes": 13677,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:29:46.178484+00:00",
+  "finished_utc": "2026-10-24T13:31:06.208718+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 80.03,
+  "peak_child_rss_kib": 5497292,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalProjectionSquareContinuation",
+      "artifact_sha256": "ee321a7a4b8fbca545170ad2bee730c04f4645e1ab91844d3d6b29185c0a056b"
+    },
+    {
+      "module": "FaltingsOriginalDeltaSquareContinuation",
+      "artifact_sha256": "2cb53212c4ca64bd97e44e760ee311a374834749279453d14f5bc462f46948f9"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalInsertionLastKernel",
+      "artifact_sha256": "72501c9c25015500f530998ba27b1101556af2154793e67d9159dd5de37b9ab1"
+    },
+    {
+      "module": "FaltingsRRActualInsertionPointInclusions",
+      "artifact_sha256": "7e4803f08eb92fdcad30a73fa2dbc73957c71908ccf32596a29f51004064aadd"
+    },
+    {
+      "module": "FaltingsRROriginalQuotientH0TmulOriginal07Check",
+      "artifact_sha256": "b67b6ccc2ba26551ba873ff24b5b9b43a468b8e99ab4f8b8aa99f855d1d3ed69"
+    },
+    {
+      "module": "FaltingsRROriginalCechNaturality",
+      "artifact_sha256": "ec9869e85eaf2890872117e7306680aeca6c8b4cf55ee5fbb04781ff6856dae6"
+    },
+    {
+      "module": "FaltingsPrimeHorizontalOrderedKernelIso",
+      "artifact_sha256": "237873b2f63452650770fe5a6a34bde703cc3dab3cf90441e7cb1ccd5d7fcb2c"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexPointInsertion.SequenceInsertionNaturality",
+      "artifact_sha256": "f325363aa7678d453b7aab68eedc4af7193ffd8bb6a5ea6d3ccc4acfc48c610b"
+    },
+    {
+      "module": "Mathlib.Algebra.FiveLemma",
+      "artifact_sha256": "2f9473037e5d75c76463ce675845b3778c7c06fc17c1f5782cb6ee27d4864927"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Localization",
+      "artifact_sha256": "b058480047a514d74eb02521f26adc90824048abd1c681a8833a6a1ef20e8039"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Stability",
+      "artifact_sha256": "c17b3e0800398c420b5375236c6b1e8964785922c15ffe95d06a497dda958168"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsOriginalKappaLambdaAssembly",
+      "artifact_kind": "olean",
+      "sha256": "62e9e55c7db4d80ac425031d3f7f0fdb4e827f234a43539f5b7d4e82676676be",
+      "bytes": 1109744,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      488,
+      486
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "b6748f24a87db61b53899292e57fbf46ee18a4ecc154b899964caa3314811332",
+    "full_original_log_bytes": 2736,
+    "full_original_log_lines": 49,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 49,
+        "exact_text": "FaltingsOriginalKappaLambdaAssembly.lean:125:23: warning: This simp argument is unused:\n  LinearMap.comp_apply\n\nHint: Omit it from the simp argument list.\n  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵z̵e̵r̵o̵]̵[̲m̲a̲p̲_̲z̲e̲r̲o̲]̲\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFaltingsOriginalKappaLambdaAssembly.lean:126:32: warning: This simp argument is unused:\n  LinearMap.comp_apply\n\nHint: Omit it from the simp argument list.\n  simp only [̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵m̵a̵p̵_̵a̵d̵d̵,̵[̲m̲a̲p̲_̲a̲d̲d̲,̲ hx, hy]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nFaltingsOriginalKappaLambdaAssembly.lean:128:37: warning: This simp argument is unused:\n  LinearMap.baseChange_tmul\n\nHint: Omit it from the simp argument list.\n  simp only [LinearMap.comp_apply,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵b̵a̵s̵e̵C̵h̵a̵n̵g̵e̵_̵t̵m̵u̵l̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'_private.FaltingsOriginalKappaLambdaAssembly.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalConnectingSquare' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelCohomology_bijective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalTwistDownOrderedPointLambdaEquiv' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n@arithmeticOriginalKernelCohomology_bijective : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules),\n  LocallyRankOne N →\n    Function.Bijective\n        ⇑(cohomologyLinearMap (baseHom (complexFibreMap C σ)) (arithmeticOriginalKernelSheafMap C σ E N) 0) ∧\n      Function.Bijective\n        ⇑(cohomologyLinearMap (baseHom (complexFibreMap C σ)) (arithmeticOriginalKernelSheafMap C σ E N) 1)\n@arithmeticOriginalTwistDownOrderedPointLambdaEquiv : {K : Type} →\n  [inst : Field K] →\n    [inst_1 : NumberField K] →\n      (C : ProjectiveFlatRelativeCurve K) →\n        (σ : K →+* ℂ) →\n          (E : RelEffCartierDivisor C.f) →\n            [inst_2 : AlgebraicGeometry.IsIntegral E.D] →\n              (N : C.X.Modules) →\n                LocallyRankOne N →\n                  pointLambda C σ (complexLine C σ (twistDown E.ι N)) ≃ₗ[ℂ]\n                    pointLambda C σ\n                      (iteratedKernel (complexFibreMap C σ) (complexLine C σ N) (primeHorizontalOrderedPoints C E σ))\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalKappaLambdaAssembly.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalConnectingSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 22,
+      "end_line_1based": 24
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelCohomology_bijective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 25,
+      "end_line_1based": 27
+    },
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalTwistDownOrderedPointLambdaEquiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 28,
+      "end_line_1based": 30
+    }
+  ],
+  "named_axiom_target_count": 3,
+  "all_recorded_axioms_standard": true
+}

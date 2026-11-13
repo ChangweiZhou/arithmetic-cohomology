@@ -5,6 +5,7 @@ public import RequestProject.ClosedImmersion.GlobalCoherence
 public import RequestProject.ClosedImmersion.ProjectiveChartModules
 public import RequestProject.ClosedImmersion.DerivedTransport
 public import RequestProject.ClosedImmersion.FiniteLineBundleAtlas
+public import RequestProject.ClosedImmersion.ProjectiveLinePushforwardCore
 
 /-! Closed-immersion pushforward on the one canonical projective-space implementation. -/
 @[expose] public section
@@ -36,13 +37,6 @@ open ArithCoh.Curves ArithCoh.Projective
 variable {R : Type} [CommRing R] [IsNoetherianRing R] {N : ℕ}
   {X : Scheme} [X.IsSeparated] (i : X ⟶ space R N) [IsClosedImmersion i]
   (L : X.Modules) {𝔘 : FiniteAffineCover X} (A : LineBundleAtlas L 𝔘)
-
-include A in
-/-- CI5/CI6 for the canonical projective target and a genuinely locally free line bundle. -/
-theorem projective_pushforward_isFinitePresentation :
-    SheafOfModules.IsFinitePresentation ((Scheme.Modules.pushforward i).obj L) := by
-  haveI := projectiveSpace_isLocallyNoetherian R N
-  exact closedImmersion_pushforward_isFinitePresentation i L A
 
 omit [IsNoetherianRing R] in
 include A in

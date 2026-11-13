@@ -1,0 +1,46 @@
+{
+  "module": "FaltingsRRActualCompatibleScalarFrames",
+  "source": "<temporary-check>/faltings-compatible-scalar-frames-determinant-congr05-20261022/source/FaltingsRRActualCompatibleScalarFrames.lean",
+  "source_sha256": "e40b596fd19a53494ce4b4f3c9f5e7878b7480a780e700eb6844de5deae98471",
+  "source_root": "<temporary-check>/faltings-compatible-scalar-frames-determinant-congr05-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarFrames.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleQuotientCoordinate",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleQuotientCoordinate.olean",
+      "sha256": "25b1284282fb1701704428b05af66d4146407ee05a88c2dfb460b0c29ced3038"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Literal retained determinant frame equality: direct congrArg determinant of existing hv, composed with original scalar-base-change formula; removes eta-sensitive rw only.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarFrames.olean",
+    "FaltingsRRActualCompatibleScalarFrames.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T17:21:28.955474+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 7.705,
+  "finished_utc": "2026-10-22T17:21:36.660378+00:00",
+  "log_sha256": "b12b803a570d2f44c6785ab1bc67c6a85b66299baec92142c9c5d1e9ba83c38a",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleScalarFrames.olean",
+      "sha256": "285a0e17a3116ad0be1e2511716a41b3002d4afb3998b2bf018ce3a29ab003c9",
+      "bytes": 443344
+    }
+  ]
+}

@@ -5,6 +5,7 @@ public import RequestProject.BaseLinear.SectionModuleCore
 public import RequestProject.BaseLinear.CechNaturalityCore
 public import RequestProject.SheafCohomology.SheafActionSectionsCore
 public import RequestProject.Arith.TwoTermQuasiIsoCore
+public import FaltingsRRSectionRestrictionCompatibility
 
 @[expose] public section
 
@@ -20,15 +21,6 @@ variable {X : TopCat.{u}} {R : Type v} [CommRing R]
   {F : Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}} (ρ : SheafRAction R F)
 
 /-! ### Sections -/
-
-/-- **(B1)** Restriction of sections is `R`-linear. -/
-def rres {W W' : Opens X} (h : W' ≤ W) : RSec ρ W →ₗ[R] RSec ρ W' where
-  toFun := sres F h
-  map_add' := map_add _
-  map_smul' r x := (ρ.smul_naturality h r x).symm
-
-@[simp] lemma rres_apply {W W' : Opens X} (h : W' ≤ W) (x : RSec ρ W) :
-    rres ρ h x = sres F h x := rfl
 
 /-! ### The `R`-linear Čech complex -/
 

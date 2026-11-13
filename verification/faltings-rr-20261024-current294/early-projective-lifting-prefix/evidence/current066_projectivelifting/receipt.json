@@ -1,0 +1,59 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "380197e008192d7f966d7c292f60a5edfabae71f7695fa54746d174f27057c2a",
+  "original_receipt_bytes": 3131,
+  "module": "RequestProject.Curves.PerfectModel",
+  "original_source_sha256": "c0ec4fc7655500be5e46c6f00395be72d681ae1b93d27cb67a4c5205d7957138",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-23T23:11:27.306919+00:00",
+  "finished_utc": "2026-10-23T23:11:31.102369+00:00",
+  "elapsed_seconds": 3.795,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.Arith.ProjectiveRangeLiftingCore",
+      "artifact_sha256": "46a2a4877ed0073295e8a3200973fd00425c5f80edc42c442577b23173f979df"
+    },
+    {
+      "module": "RequestProject.Arith.TwoTermQuasiIsoCore",
+      "artifact_sha256": "44ee3e02c76a98e8c9f7d2fcf23c22fd684904b85e17d05f5470c05a7abba27a"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.Curves.PerfectModel",
+      "artifact_format": ".server",
+      "sha256": "ce5d76e4623c16b95693dcf1deda288c1bed7207211d6004c50e07253f6b253e",
+      "bytes": 6328
+    },
+    {
+      "module": "RequestProject.Curves.PerfectModel",
+      "artifact_format": ".private",
+      "sha256": "c043257b4fd799caf7154b199ac5b355a47a99cdfb28f2114771bd062dc289e5",
+      "bytes": 698008
+    },
+    {
+      "module": "RequestProject.Curves.PerfectModel",
+      "artifact_format": ".olean",
+      "sha256": "fbf67281d3d98f597b243c889415a1f5fff15a0bde4f5cf1896edb9fc57b0c3b",
+      "bytes": 155552
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

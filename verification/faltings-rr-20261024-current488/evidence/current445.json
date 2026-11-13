@@ -1,0 +1,199 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 445,
+  "module": "FaltingsRRCurrentInsertionPointInclusionsUnionBoundedAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "e32e5d905648024ea6aec5a01e66a2a0f879d447d33b87decbf3cea56bf0d995",
+  "original_receipt_bytes": 4601,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current445/FaltingsRRCurrentInsertionPointInclusionsUnionBoundedAudit.lean",
+    "sha256": "9c7d28a006ae593bf8b85d4710a2f29157ed7b4047ea2fad30899b9b4c416b18",
+    "bytes": 4006
+  },
+  "compiled_source_sha256": "bb525b536877819078a95aebecca8ef4f843a897fdfc377c32307f810416144e",
+  "compiled_source_bytes": 3977,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T12:41:28.218552+00:00",
+  "finished_utc": "2026-10-24T12:42:01.739092+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 33.52,
+  "peak_child_rss_kib": 4490044,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsRRActualInsertionPointInclusions",
+      "artifact_sha256": "7e4803f08eb92fdcad30a73fa2dbc73957c71908ccf32596a29f51004064aadd"
+    },
+    {
+      "module": "FaltingsRROriginalModelDeterminantPointComparison",
+      "artifact_sha256": "7d3fe97b54832c303df6365f37a05f94fb759126b586d638034681ea1ded0d6a"
+    },
+    {
+      "module": "FaltingsRROriginalProductContraction",
+      "artifact_sha256": "e1f78985e07f0d1ae76b331caec0e447d950ad3fa7bc438f21c463635f6e7596"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleArithmeticRow",
+      "artifact_sha256": "4941f5080154bcd5524878fee759a4ffa2f2a9c4776b82b1a8321d5b9cbafd50"
+    },
+    {
+      "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+      "artifact_sha256": "78636746ae6d44338fa24b4c6440d90e6c1242f7f1c2cd1b62e198edfa29764f"
+    },
+    {
+      "module": "Lean",
+      "artifact_sha256": "11922eb6b028b8cdbe3c12b0af107e371a39f2431477455e6fd7f4f73cd5a47f"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRCurrentInsertionPointInclusionsUnionBoundedAudit",
+      "artifact_kind": "olean",
+      "sha256": "9562649394b49b001ac1773d143118d84395eac5a51e998ca987a0ba3e7d149e",
+      "bytes": 41888,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "7944f828aca6701a15ad50b3485e5458d806057f093b70ce45826cc1520c32ba",
+    "full_original_log_bytes": 6917140,
+    "full_original_log_lines": 81261,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 30,
+        "exact_text": "INSERTION_POINT_INCLUSIONS_AUDIT96 BEGIN\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_BEGIN ArithCoh.Faltings.RiemannRochConstruction.actualInsertionPointHasExt\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_RETURNED ArithCoh.Faltings.RiemannRochConstruction.actualInsertionPointHasExt\nINSERTION_POINT_INCLUSIONS_AUDIT96 AXIOMS_BEGIN ArithCoh.Faltings.RiemannRochConstruction.actualInsertionPointHasExt\nINSERTION_POINT_INCLUSIONS_AUDIT96 FATAL_GATE_PASSED ArithCoh.Faltings.RiemannRochConstruction.actualInsertionPointHasExt\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_RETURNED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 AXIOMS_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 FATAL_GATE_PASSED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH0_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_RETURNED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH0_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 AXIOMS_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH0_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 FATAL_GATE_PASSED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH0_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_RETURNED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 AXIOMS_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 FATAL_GATE_PASSED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_RETURNED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 AXIOMS_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 FATAL_GATE_PASSED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH1_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_RETURNED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH1_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 AXIOMS_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH1_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 FATAL_GATE_PASSED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH1_inclusion_tmul\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 TYPE_RETURNED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 AXIOMS_BEGIN _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 FATAL_GATE_PASSED _private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH1_inclusion\nINSERTION_POINT_INCLUSIONS_AUDIT96 COMPLETE ALL 7 DECLARATIONS\n"
+      },
+      {
+        "start_line_1based": 97,
+        "end_line_1based": 97,
+        "exact_text": "ArithCoh.Faltings.RiemannRochConstruction.actualInsertionPointHasExt: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 22193,
+        "end_line_1based": 22195,
+        "exact_text": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH0_inclusion: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 33643,
+        "end_line_1based": 33645,
+        "exact_text": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH0_inclusion_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 40677,
+        "end_line_1based": 40679,
+        "exact_text": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62775,
+        "end_line_1based": 62777,
+        "exact_text": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH1_inclusion: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 74225,
+        "end_line_1based": 74227,
+        "exact_text": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH1_inclusion_tmul: [propext,\n Quot.sound,\n Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 81259,
+        "end_line_1based": 81261,
+        "exact_text": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH1_inclusion: [propext,\n Quot.sound,\n Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.Faltings.RiemannRochConstruction.actualInsertionPointHasExt",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 97,
+      "end_line_1based": 97
+    },
+    {
+      "name": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH0_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 22193,
+      "end_line_1based": 22195
+    },
+    {
+      "name": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH0_inclusion_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 33643,
+      "end_line_1based": 33645
+    },
+    {
+      "name": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH0_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 40677,
+      "end_line_1based": 40679
+    },
+    {
+      "name": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualEmbeddingH1_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62775,
+      "end_line_1based": 62777
+    },
+    {
+      "name": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualComplexH1_inclusion_tmul",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 74225,
+      "end_line_1based": 74227
+    },
+    {
+      "name": "_private.FaltingsRRActualInsertionPointInclusions.0.ArithCoh.Faltings.RiemannRochConstruction.actualArithmeticPointH1_inclusion",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 81259,
+      "end_line_1based": 81261
+    }
+  ],
+  "named_axiom_target_count": 7,
+  "all_recorded_axioms_standard": true
+}

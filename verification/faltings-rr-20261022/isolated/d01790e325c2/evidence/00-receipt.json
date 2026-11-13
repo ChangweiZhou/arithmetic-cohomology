@@ -1,0 +1,121 @@
+{
+  "status": "CHECKED",
+  "module": "RequestProject.Faltings.OriginalVerticalHaarPointVolumePrefix",
+  "source_path": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/source/RequestProject/Faltings/OriginalVerticalHaarPointVolumePrefix.lean",
+  "source_sha256": "d01790e325c2c3ecb6c7f888ab2b643b1800d4830a20cbe7ba7cf6e14ab9553b",
+  "job_path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/point-volume-prefix.job.json",
+  "job_sha256": "403aee701efb12e1c82a5b3bc715bb4f8a375f4c63f705fb4da4e0caadc57e1c",
+  "runner_sha256": "cd4dbeadfb7a1a493851a1616992e184db0c1eac9d9a32ce20fd6576b9cd4804",
+  "command": [
+    "timeout",
+    "--kill-after=1s",
+    "180s",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointVolumePrefix.olean",
+    "RequestProject/Faltings/OriginalVerticalHaarPointVolumePrefix.lean"
+  ],
+  "cwd": "<checked-workspace>/rr-actual-construction01/arithmetic-chi/source",
+  "environment": {
+    "PATH": "<checked-workspace>/runtime/lean-4.28.0-linux/bin:/usr/bin:/bin",
+    "LEAN_PATH": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/volume-import-view:<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/matrix-import-view:<temporary-check>/faltings-rr-vertical-point-frame-import-view-20261021:<temporary-check>/faltings-rr-first-volume-import-view-20261021:<checked-workspace>/rr-actual-construction01/image-density01/build:<checked-workspace>/rr-actual-construction01/arithmetic-chi/build:<checked-workspace>/rr-actual-construction01/basechange-naturality/build:<checked-workspace>/rr-actual-construction01/build:<checked-workspace>/rr-actual-construction01/basechange-donors/compat-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/producer05:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/context-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/producer-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-build:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/build:<checked-workspace>/runtime/mathlib/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Cli/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/Qq/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/aesop/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/batteries/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/plausible/.lake/build/lib/lean:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets/.lake/build/lib/lean:<checked-workspace>/runtime/lean-4.28.0-linux/lib/lean",
+    "LEAN_SRC_PATH": "<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-rectangle-comparison01/source:<checked-workspace>/h1-basechange-factored/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-evaluation-cohomology-normalization01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-cohomological-determinant-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-quotient-specialized-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-determinant-tensor-point-fibre01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/ordered-inverse-determinant-point-fibre01/fibre-isolated-export01/source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/point-transition-evaluation01/original-unit-module-qualification01/qualified-source:<checked-workspace>/theta-abel-local/source-only-variants/graph-point-slice01/complex-line-cohomology-finiteness01/isolated-compatible-chain02/source:<checked-workspace>/runtime/mathlib:<checked-workspace>/runtime/mathlib/.lake/packages/Cli:<checked-workspace>/runtime/mathlib/.lake/packages/LeanSearchClient:<checked-workspace>/runtime/mathlib/.lake/packages/Qq:<checked-workspace>/runtime/mathlib/.lake/packages/aesop:<checked-workspace>/runtime/mathlib/.lake/packages/batteries:<checked-workspace>/runtime/mathlib/.lake/packages/importGraph:<checked-workspace>/runtime/mathlib/.lake/packages/plausible:<checked-workspace>/runtime/mathlib/.lake/packages/proofwidgets:<checked-workspace>/ordered-family/source"
+  },
+  "verified_import_owners": [
+    {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarPointMapCut",
+      "resolved_owner": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointMapCut.olean",
+      "sha256": "2f1bc167972e1dbf6295671204a70c20c50082e67bac3d3dfab4ec09ffc6d02c"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalVerticalHaarPointMatrixCoordinate",
+      "resolved_owner": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointMatrixCoordinate.olean",
+      "sha256": "da1623b365f5b647e8fbeb980983b38e4913cc6bbf0a7236e69c1df6298adea2"
+    },
+    {
+      "module": "FaltingsImageRowBaseChange",
+      "resolved_owner": "<temporary-check>/faltings-image-density-20261021/FaltingsImageRowBaseChange.olean",
+      "sha256": "b4251aca2fe49539099704e1420d235470c599f72079b4836746c64612e54067"
+    },
+    {
+      "module": "RequestProject.Faltings.OriginalHaarPointFrames",
+      "resolved_owner": "<temporary-check>/faltings-rr-original-haar-point-frames-20261021/RequestProject/Faltings/OriginalHaarPointFrames.olean",
+      "sha256": "1e44a62933b07999e63073a5b0ca954c94dd385ce058313b8f74d1d589bacdf2"
+    },
+    {
+      "module": "FaltingsRRVerticalOwnCoordinateDeterminant",
+      "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/FaltingsRRVerticalOwnCoordinateDeterminant.olean",
+      "sha256": "9b2b502795991af49d3d528c9a1ff35dd2ab377b917203c42d4877162bb50de7"
+    },
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "resolved_owner": "<checked-workspace>/rr-actual-construction01/build/FaltingsRiemannRochBaseChange.olean",
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e"
+    }
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 44.42728065897245,
+  "log": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/point-volume-prefix.log",
+  "named_audits": {
+    "ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPointMatrix_top": {
+      "found": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    "ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPoint_sourceTop": {
+      "found": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    "ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPoint_top": {
+      "found": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    "ArithCoh.Faltings.RiemannRochConstruction.originalVerticalHaarPoint_dual": {
+      "found": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  },
+  "accepted": true,
+  "source_and_job_unchanged": true,
+  "artifact": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/build/RequestProject/Faltings/OriginalVerticalHaarPointVolumePrefix.olean",
+  "artifact_sha256": "81e151196d1960250bad9dbab635fa2e8ac03c4af8fc53f8b28ec274af891386",
+  "per_file_output_cap_bytes": 4194304,
+  "max_compiler_seconds": 180,
+  "prerequisite_receipts": [
+    {
+      "path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/map-cut-cache.json",
+      "sha256": "0fb32db5acb488129a010b03f707735573348d549193d5195e64c94bdd92919f",
+      "artifact_sha256": "2f1bc167972e1dbf6295671204a70c20c50082e67bac3d3dfab4ec09ffc6d02c"
+    },
+    {
+      "path": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/logs/matrix-coordinate-full.json",
+      "sha256": "05f63ccab95922906ba2cf84fdd0f41a9bc5b4bed1680d0fce9a2d1fc74b224c",
+      "artifact_sha256": "da1623b365f5b647e8fbeb980983b38e4913cc6bbf0a7236e69c1df6298adea2"
+    }
+  ],
+  "next_gate": "Only original-frame determinant action is checked here, not the native fixed-unit identification."
+}

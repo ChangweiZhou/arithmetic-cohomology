@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ChartCutoffLogReality
+
+#print axioms ArithCoh.Archimedean.chartLog_directional_conj_fixed
+#print axioms ArithCoh.Archimedean.chartLog_laplacian_conj_fixed
+#print axioms ArithCoh.Archimedean.chartLogCutoff_conj_fixed
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_star
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_im
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_eq_ofReal_re
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_star
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_im

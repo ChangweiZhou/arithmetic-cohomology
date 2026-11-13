@@ -1,0 +1,693 @@
+{
+  "status": "FOCUSED_SUCCESSFUL_EXECUTIONS_VERIFIED",
+  "scope": "Eight exact producers and audits24+6: narrow generic line pushforward finite-presentation recovery and actual original-component arbitrary-line pushforward finite presentation.",
+  "toolchain": "Lean 4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "receiving_parent": "4ef38541bb502402e3929ebc4ab9a4cf9680b1aa",
+  "source_bound_receipts": [
+    {
+      "label": "generic_line_pushforward_fp",
+      "sha256": "379db3579c273c04f8c01149fee8d5cd869ac134f7eb94fb71d114f3e5b88a80",
+      "binding_sha256": "f95ff61216db5e6de5b128f44af54e900361400abb3c61613350852c53985a34",
+      "actual_exec_session_id": 19200
+    },
+    {
+      "label": "original_component_line_fp",
+      "sha256": "69040abf016bb35a6c9107e92a14721ed18c85caaa8fceaf8f004cc9f673ef04",
+      "binding_sha256": "c23af47d144ca126d660ca85000d3471a4dfa0ddedfb91d9134c138ba23c5806",
+      "actual_exec_session_id": 87315
+    }
+  ],
+  "retained_first_five_successful_session_id": 98126,
+  "logs_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+  "logs_sha256": "a176c9df077563412316efd42c12df0952cb2c1e1148031429711682f801a5a6",
+  "execution_count": 10,
+  "producer_count": 8,
+  "audit_declaration_count": 30,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "executions": [
+    {
+      "source": "RequestProject/Curves/FiniteAffineCoverCore.lean",
+      "source_sha256": "cbaffa751176480ec6844b2a561a33326ef41a5347c4a304c9891437b136c5fa",
+      "audit": false,
+      "terminal_sha256": "21424716584b2a3b8b252d95a116872fb1e5a63127d8c825abfee1433569673a",
+      "binding_sha256": "09244e72548cf753ee351db0dc2ac3c4031844fe89f78b98aded8176055e87d6",
+      "started": "2026-10-15T05:48:01.444653+00:00",
+      "completed": "2026-10-15T05:48:08.611939+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "59cd7248531f2816fc501f014a5511250ef2dfa7003ec3bb2972b603ed7f0729",
+      "compiler_log_bytes": 169739,
+      "setup_log_sha256": "d546122cb81e68ce062d2064919bc7270280716726a78f4225704e56304fc8f9",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2684,
+        2686
+      ],
+      "actual_compiler_execution_sha256": "32d976e67592df823a69ce49d125bfc1f222d8157dff66ec39d61dc1c8bf1c00",
+      "actual_compiler_source": "RequestProject/Curves/FiniteAffineCoverCore.lean",
+      "accepted_family_receipt_sha256": "92822874d1f65fd8812c171b86b1e7217c2cc41a43e10be9b7414e10220c4a52"
+    },
+    {
+      "source": "RequestProject/ClosedImmersion/LineBundleCoherenceCore.lean",
+      "source_sha256": "6ed6b03f0266f46937cbc5b3804395a51660c4bdfb5352eb34cb99df79d04804",
+      "audit": false,
+      "terminal_sha256": "7407fbe93f3dfd4503d39979fb6741cb01cb5748a2dfb7ac9b3d82ba0443f6ad",
+      "binding_sha256": "09244e72548cf753ee351db0dc2ac3c4031844fe89f78b98aded8176055e87d6",
+      "started": "2026-10-15T05:48:08.651574+00:00",
+      "completed": "2026-10-15T05:48:19.034688+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "ed8c05c9b16a6da48fe2b017b13e50927eb93d6b50b9e4a6817a4004a1e4193c",
+      "compiler_log_bytes": 175901,
+      "setup_log_sha256": "a380623317ba08e1a49f62ff30e21eade78b90f2e5bc842c6ed099836053bbdd",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2701,
+        2703
+      ],
+      "actual_compiler_execution_sha256": "414ac5030e26bb40447c996cbf778428a10ecbbafb980cf575e94f3f0acf5dd9",
+      "actual_compiler_source": "RequestProject/ClosedImmersion/LineBundleCoherenceCore.lean",
+      "accepted_family_receipt_sha256": "32a849923ad569cd56d29c64a654d7870945233a853ffa088bb0fa4e938cb6d6"
+    },
+    {
+      "source": "RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.lean",
+      "source_sha256": "77f1dbc142d51b12550d3cce11a4e7e85c67ec859972a2fee94b48daeea7a80f",
+      "audit": false,
+      "terminal_sha256": "de1b0631ec5d84351a7f82639b8dd564543d593359d80f6b743667f1e8ac7352",
+      "binding_sha256": "09244e72548cf753ee351db0dc2ac3c4031844fe89f78b98aded8176055e87d6",
+      "started": "2026-10-15T05:48:19.077767+00:00",
+      "completed": "2026-10-15T05:48:26.458861+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "8f7949c88e4621a62e585b0bcd73742f559349cb825c2b4d8ad0793e9f10f709",
+      "compiler_log_bytes": 180942,
+      "setup_log_sha256": "6017b9df4f5caee884fa5a8f614ec15206b46a882093ff673d31c98ac19dc362",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2726,
+        2728
+      ],
+      "actual_compiler_execution_sha256": "a9c4da51e208412aec7a6d414b880c161a21d1076aaa212766647542cf37d193",
+      "actual_compiler_source": "RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.lean",
+      "accepted_family_receipt_sha256": "ddf77c1c7a8e8b2b82c91dd0ba205fbb15f5db0e23d2f18669ae06828c761731"
+    },
+    {
+      "source": "RequestProject/ClosedImmersion/AffineLineBundleCore.lean",
+      "source_sha256": "6ebce64a50ace1f1666096d1bb29704388706190162356ef1573ac21d63caa15",
+      "audit": false,
+      "terminal_sha256": "e99bdf92a0ecdb3937a61eabd176f63db6b5e48a6fff7b21fe6be6a788d5164a",
+      "binding_sha256": "09244e72548cf753ee351db0dc2ac3c4031844fe89f78b98aded8176055e87d6",
+      "started": "2026-10-15T05:48:26.499959+00:00",
+      "completed": "2026-10-15T05:48:35.713246+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "3fa71b218055804d026404e9a1da89616a4b9afc1f6a22e30eb1e6988ef92b56",
+      "compiler_log_bytes": 186287,
+      "setup_log_sha256": "029cdaa25ae87c504b67bac927110d88abbf4198196f5a8375ef495dd7b2e6ec",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2735,
+        2737
+      ],
+      "actual_compiler_execution_sha256": "7d52d8f2232ea08eaf93dc1a5a281102f5aa0e3eead034ee331ea1d0940bef08",
+      "actual_compiler_source": "RequestProject/ClosedImmersion/AffineLineBundleCore.lean",
+      "accepted_family_receipt_sha256": "e1d561176d5fe55c949a1549f94eea7aa878c842938ced314aa160a0ddae3934"
+    },
+    {
+      "source": "RequestProject/ClosedImmersion/LineChartModulesCore.lean",
+      "source_sha256": "7a9f6cbf17bfb9b67b06ed5173a5614d1549351a72f0207470f49b8b12daa569",
+      "audit": false,
+      "terminal_sha256": "5d96ea59334acd150c238fd1fa21aa8f4832a32f9f0f9686d6450364e811f5ba",
+      "binding_sha256": "09244e72548cf753ee351db0dc2ac3c4031844fe89f78b98aded8176055e87d6",
+      "started": "2026-10-15T05:48:35.755510+00:00",
+      "completed": "2026-10-15T05:48:45.420931+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "1dddcbd28f7b857fba7a48fb66fd49e84870a9700b6ffc942811f6275a58ff8f",
+      "compiler_log_bytes": 188080,
+      "setup_log_sha256": "e4cad7bbcb2c51100434060c17b6b96c1df9ae63980b06c54a55726ee6258fae",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2737,
+        2739
+      ],
+      "actual_compiler_execution_sha256": "b0b3e1afa3a5f6e748c6deb0db8bb94c236dd22e4d68dc694205a4ea20528d6e",
+      "actual_compiler_source": "RequestProject/ClosedImmersion/LineChartModulesCore.lean",
+      "accepted_family_receipt_sha256": "bb787a609edacfcdf040e4b6f9f41c16111c47f433b12ab26ffa3b4e9516cf04"
+    },
+    {
+      "source": "RequestProject/ClosedImmersion/LinePushforwardFinitePresentationCore.lean",
+      "source_sha256": "049759eaa2ba0eadb392a211eb1bea43646cf144b2f2c1c7131b58c0d564c2ec",
+      "audit": false,
+      "terminal_sha256": "3a4fd8e1b2370a15afdf516c0b2fa95d329a079da2eb79d923e878e8614bbe59",
+      "binding_sha256": "f95ff61216db5e6de5b128f44af54e900361400abb3c61613350852c53985a34",
+      "started": "2026-10-15T06:00:00.072930+00:00",
+      "completed": "2026-10-15T06:00:13.586221+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "c1fec34432e8e556860353e00674152b9ac5475540919ec4b0e471bdd73a5dbc",
+      "compiler_log_bytes": 198427,
+      "setup_log_sha256": "804d0c580de5b54c9fb3a618481ab82f440cd136bb28fdfc6609f0b61fd3089b",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        2771,
+        2773
+      ],
+      "actual_compiler_execution_sha256": "11aa8e81026ec68a90ff90476adf9d822d35ea2594a8549cd491ce7e0600110c",
+      "actual_compiler_source": "RequestProject/ClosedImmersion/LinePushforwardFinitePresentationCore.lean",
+      "accepted_family_receipt_sha256": "dbc8ae055f0fcb9fb0a02646ceb75b0cda77a3b6b111efafc18657fb33b35c5b"
+    },
+    {
+      "source": "RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.lean",
+      "source_sha256": "80c83e75817266a7753c51356a139f7c472be5daafe260088bc4a62b82a6b84b",
+      "audit": false,
+      "terminal_sha256": "f910703328237005fbe50d8251d728636a915198ac4d68891153fb8ee70f0f74",
+      "binding_sha256": "f95ff61216db5e6de5b128f44af54e900361400abb3c61613350852c53985a34",
+      "started": "2026-10-15T06:00:13.629047+00:00",
+      "completed": "2026-10-15T06:00:22.026902+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "7f46b3445b6ce35698ee63905ecf922b1dca587b606bce116a07b1b36963f47d",
+      "compiler_log_bytes": 221278,
+      "setup_log_sha256": "22614707dd784aaf32d7b4930eaad3252d283c1458b47bf329a1890e2560fba2",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        3000,
+        3002
+      ],
+      "actual_compiler_execution_sha256": "124db0712930a77a1ce72fff2f91444fed13b181b389769f468c17200a15db31",
+      "actual_compiler_source": "RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.lean",
+      "accepted_family_receipt_sha256": "b29c68e0a8c1fab6e08344c5ce9687e7894416edcb5306fa3e2b00f4a6648fac"
+    },
+    {
+      "source": "Verification/FaltingsProjectiveLinePushforwardGateAudit.lean",
+      "source_sha256": "c1b48166eb018451d49a95bcda6c75086ca0e82a7dd459a1522351139cc87d2a",
+      "audit": true,
+      "terminal_sha256": "ae3c80b8e4f8ace794fba0fa7ea56841d800d07e9ad5c7205614614f67bef4ba",
+      "binding_sha256": "f95ff61216db5e6de5b128f44af54e900361400abb3c61613350852c53985a34",
+      "started": "2026-10-15T06:00:22.067478+00:00",
+      "completed": "2026-10-15T06:00:51.183334+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "20a4795f21b2730cf4dd2e95cca346d7b1a83adad8c86525e57183d004bdace5",
+      "compiler_log_bytes": 2773,
+      "setup_log_sha256": "831242705cb9e1605968b3c368c8e4a7542b42c00d1c44d3dfe0e9bcd30382ca",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "complete exact audit log",
+      "reports": [
+        {
+          "declaration": "ArithCoh.Curves.ModuleTrivialOn.overIsoUnit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Curves.ModuleTrivialOn.restrict",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Curves.FiniteAffineCover.comapIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Curves.FiniteAffineCover.atlasComapIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Curves.FiniteAffineCover.onAffineOpen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Curves.FiniteAffineCover.atlasOnAffineOpen",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.lineBundleQuasicoherentData",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.lineBundle_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.lineBundle_isQuasicoherent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.exists_finiteAffineAtlas",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.finite_sections_of_lineBundleAtlas",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.finitePresentation_sections_of_lineBundleAtlas",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.affineSourceModuleSectionsIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.affineSourceAtlas",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.affineSourceModule_finite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.affineChartModule_finite",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.affineChartModule_finitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.affineChartTildeIso",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.finiteTildePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.finiteAffineOverPresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.closedImmersion_pushforward_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.projectiveSpace_isLocallyNoetherian",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.ClosedImmersion.projective_pushforward_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OriginalVerticalComponentProjectiveLineFP.lean",
+      "source_sha256": "6f43dfbbfb6789ca90be12c3a9ada2dbba380046a8efc038d2a55b20374ac435",
+      "audit": false,
+      "terminal_sha256": "3691961a2a66b37e192a85d4bee010fbd3fc0e44119b1f939509ce8874e8b19e",
+      "binding_sha256": "c23af47d144ca126d660ca85000d3471a4dfa0ddedfb91d9134c138ba23c5806",
+      "started": "2026-10-15T06:09:58.237396+00:00",
+      "completed": "2026-10-15T06:10:09.305231+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "ab43dcad870479d0684720115da7c1ae9372384f4d178ef113112e1fb08843b2",
+      "compiler_log_bytes": 307487,
+      "setup_log_sha256": "cc3e224ec8e121f3a3b5fda123090f10751c0e098a9c981f09efd432d8389e16",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "exact selected success lines; full log hash above",
+      "excerpt_original_line_numbers": [
+        4032,
+        4034
+      ],
+      "actual_compiler_execution_sha256": "5e80533980f49693f94b8453c5468565b4e3cfe1e44945c327fea949d6331ce7",
+      "actual_compiler_source": "RequestProject/Faltings/Calculus/OriginalVerticalComponentProjectiveLineFP.lean",
+      "accepted_family_receipt_sha256": "8bf77b4e82a6081cda29c43247b93713d678caa2d41f381b3ad476205aaf403f"
+    },
+    {
+      "source": "Verification/FaltingsOriginalVerticalComponentProjectiveLineFPGateAudit.lean",
+      "source_sha256": "82a25ccb60a99bce664130d721cb821eccffddee1dc78a350d8167d532ee2334",
+      "audit": true,
+      "terminal_sha256": "1e18e546cac665af21bd12fa59f5021a84ce110f461133e5f963d38335c8d9c6",
+      "binding_sha256": "c23af47d144ca126d660ca85000d3471a4dfa0ddedfb91d9134c138ba23c5806",
+      "started": "2026-10-15T06:10:09.352715+00:00",
+      "completed": "2026-10-15T06:10:27.621565+00:00",
+      "exit_codes": [
+        0,
+        0
+      ],
+      "compiler_log_sha256": "5bd137d0fac0ccdd187ce9940ff492a1378777c783bb2c48a407a0a914ae5792",
+      "compiler_log_bytes": 840,
+      "setup_log_sha256": "c936626a5c3bcad74ab704b707a429f9260e4d8d04507fd0f6a7255673debb49",
+      "compiler_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_log_path": "docs/Faltings/verification/ORIGINAL_COMPONENT_LINE_FP_SUCCESS_LOGS_2026-10-15.txt",
+      "published_log_form": "complete exact audit log",
+      "reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_projectiveEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_projectiveEmbedding_isClosed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_compactSpace",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_isSeparated",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_projectiveEmbedding_overBase",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_pushforward_isFinitePresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ],
+  "source_closure": [
+    {
+      "path": "RequestProject/Curves/FiniteAffineCoverCore.lean",
+      "sha256": "cbaffa751176480ec6844b2a561a33326ef41a5347c4a304c9891437b136c5fa"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6"
+    },
+    {
+      "path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LineBundleCoherenceCore.lean",
+      "sha256": "6ed6b03f0266f46937cbc5b3804395a51660c4bdfb5352eb34cb99df79d04804"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/FiniteLineBundleAtlasCore.lean",
+      "sha256": "77f1dbc142d51b12550d3cce11a4e7e85c67ec859972a2fee94b48daeea7a80f"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLineBundleCore.lean",
+      "sha256": "6ebce64a50ace1f1666096d1bb29704388706190162356ef1573ac21d63caa15"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LineChartModulesCore.lean",
+      "sha256": "7a9f6cbf17bfb9b67b06ed5173a5614d1549351a72f0207470f49b8b12daa569"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/LinePushforwardFinitePresentationCore.lean",
+      "sha256": "049759eaa2ba0eadb392a211eb1bea43646cf144b2f2c1c7131b58c0d564c2ec"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffineBaseChange.lean",
+      "sha256": "41183b8a218b9c7d063a298411abc217b0a09e0c1cf5114dadf47625a34486b4"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/RestrictionPushforward.lean",
+      "sha256": "410a1f982b0f02b0d1261a00079e8ad25638f52af3b1a1ebe292b37c7261fa71"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663"
+    },
+    {
+      "path": "RequestProject/ClosedImmersion/ProjectiveLinePushforwardCore.lean",
+      "sha256": "80c83e75817266a7753c51356a139f7c472be5daafe260088bc4a62b82a6b84b"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e"
+    },
+    {
+      "path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b"
+    },
+    {
+      "path": "RequestProject/Round4E/GradedPieces.lean",
+      "sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8"
+    },
+    {
+      "path": "Verification/FaltingsProjectiveLinePushforwardGateAudit.lean",
+      "sha256": "c1b48166eb018451d49a95bcda6c75086ca0e82a7dd459a1522351139cc87d2a"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentProjectiveLineFP.lean",
+      "sha256": "6f43dfbbfb6789ca90be12c3a9ada2dbba380046a8efc038d2a55b20374ac435"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalVerticalComponentGeometry.lean",
+      "sha256": "873610a3f1dd7ceaf142dff8f6151210d5128f25a45f3fc41ce700d79d75b174"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalFinitePlaceResidueFields.lean",
+      "sha256": "62d051381dfd35b42dd6abed2364bc228d13f100268d34792d79a15a30b431a3"
+    },
+    {
+      "path": "RequestProject/Faltings/Calculus/OriginalHorizontalVerticalLocalCore.lean",
+      "sha256": "b250abd075dce4461d07d512a6fa07e1d2bade2978e5b07cf4da1f5863a4172e"
+    },
+    {
+      "path": "RequestProject/DRR/Divisor/RelativeCartierCore.lean",
+      "sha256": "f9d18eb0541da9593d1c5302dc49503b7af2152b978341d685a2aed022cd62d9"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "sha256": "96326951ce717d6ab7ed289a8fc05e8ef5d05a4f28b682793fc2fbc57c7c390d"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "sha256": "6eaed99d91021c9e7b638e4e54d0febd316ad963bffe7a09fb1f88cbbef2bf91"
+    },
+    {
+      "path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a"
+    },
+    {
+      "path": "Verification/FaltingsOriginalVerticalComponentProjectiveLineFPGateAudit.lean",
+      "sha256": "82a25ccb60a99bce664130d721cb821eccffddee1dc78a350d8167d532ee2334"
+    }
+  ],
+  "project_configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "all_other_bound_sources_equal_receiving_parent": true,
+  "held_insertion_dependency_excluded": true,
+  "no_compiled_artifacts_published": true,
+  "no_compiler_calls_during_publication_preparation": true,
+  "not_claimed": [
+    "Native canonical insertion/exact row and held TwistTensorCore",
+    "Component cohomology finiteness or nonzero-section construction",
+    "Component or arithmetic Riemann-Roch",
+    "Whole-branch or CI acceptance"
+  ]
+}

@@ -48,10 +48,10 @@ theorem restrictionFrame_app_generator {X : Scheme.{0}} {F : X.Modules}
     (ht : t.hom = q.hom ≫ e.hom)
     (s : Γ(F, U)) (z : Γ(G, ⊤)) (b : Fin n)
     (hq : q.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s) = z)
-    (he : e.hom.app ⊤ z = (SheafOfModules.ιFree b).val.app (op ⊤)
+    (he : e.hom.app ⊤ z = (SheafOfModules.ιFree (R := (U.toScheme).ringCatSheaf) b).val.app (op ⊤)
       (1 : Γ(U.toScheme, ⊤))) :
     t.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤)) := by
+      (SheafOfModules.ιFree (R := (U.toScheme).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤)) := by
   exact sectionMap_comp_generator (S := U.toScheme) (F.restrict U.ι) G
     (SheafOfModules.free (R := U.toScheme.ringCatSheaf) (Fin n))
     q.hom e.hom t.hom ht _ _ _ hq he
@@ -63,7 +63,7 @@ theorem restrictionFrameCoordinates_of_app_generator {X : Scheme.{0}} {F : X.Mod
     (t : F.restrict U.ι ≅ SheafOfModules.free (R := U.toScheme.ringCatSheaf) (Fin n))
     (b : Fin n) (s : Γ(F, U))
     (h : t.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤))) :
+      (SheafOfModules.ιFree (R := (U.toScheme).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤))) :
     (moduleRankFrameOfRestrictionIso t).e U le_rfl s = Pi.single b 1 := by
   exact moduleRankFrameOfRestrictionIso_generator t b s h
 
@@ -81,7 +81,7 @@ theorem restrictionFrameCoordinates_literalFrame {X : Scheme.{0}} {F : X.Modules
     (E : ModuleRankFrameOn F U n) (hE : E = moduleRankFrameOfRestrictionIso t)
     (b : Fin n) (s : Γ(F, U))
     (h : t.hom.app ⊤ (F.presheaf.map (eqToHom U.ι_image_top).op s) =
-      (SheafOfModules.ιFree b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤))) :
+      (SheafOfModules.ιFree (R := (U.toScheme).ringCatSheaf) b).val.app (op ⊤) (1 : Γ(U.toScheme, ⊤))) :
     E.e U le_rfl s = Pi.single b 1 := by
   subst E
   exact restrictionFrameCoordinates_of_app_generator t b s h

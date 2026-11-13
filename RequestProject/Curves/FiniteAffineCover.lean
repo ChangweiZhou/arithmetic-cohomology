@@ -9,6 +9,7 @@ public import RequestProject.RelativeCanonical.ModuleLineCoordinatesCore
 public import RequestProject.Curves.FiniteCech
 public import RequestProject.SheafCohomology.H2Vanishing
 public import RequestProject.SheafCohomology.P1SheafCohomology
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 /-!
 # Round 4C: finite affine covers, trivialisations, affine intersections, affine vanishing

@@ -1,8 +1,9 @@
 module
 
+public import RequestProject.ClosedImmersion.LineBundleCoherenceCore
+public import RequestProject.ClosedImmersion.AffineLocalization
 public import RequestProject.Curves.FiniteAffineCoverCore
 public import Mathlib.AlgebraicGeometry.AffineScheme
-public import RequestProject.ClosedImmersion.AffineLocalization
 
 /-! A genuine finite affine trivializing atlas from local rank-one frames.
 Compactness supplies a finite subcover after refinement to affine neighborhoods. -/

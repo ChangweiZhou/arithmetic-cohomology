@@ -1,0 +1,98 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsRRVerticalFixedPositiveUnitPairing",
+  "source_path": "verification/faltings-rr-20261022/isolated/841e2b2f29ae/FaltingsRRVerticalFixedPositiveUnitPairing.lean",
+  "source_sha256": "841e2b2f29aedff379fba51445b560f8c5e9e36de12faccc2a198a458dda5538",
+  "source_bytes": 6414,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/841e2b2f29ae/evidence/00-receipt.json",
+      "original_receipt_sha256": "b39ae0a6eb8ba663023e01895c88994163366d14a4b70f912ed6af787a6b8030",
+      "exit_code": 0,
+      "receipt_source_sha256": "841e2b2f29aedff379fba51445b560f8c5e9e36de12faccc2a198a458dda5538",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/841e2b2f29ae/evidence/00-compiler.log",
+      "original_log_sha256": "566fabbe91f92a2fd7779aba3e64319a199198a91e3a84b65759f348c6f53f27",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/841e2b2f29ae/FaltingsRRVerticalFixedPositiveUnitPairing.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsRRVerticalFixedPositiveUnitPairing",
+    "category": "completed_vertical_application",
+    "working_source": "<checked-workspace>/rr-actual-construction01/vertical-index/ephemeral-check01/source/FaltingsRRVerticalFixedPositiveUnitPairing.lean",
+    "source_sha256": "841e2b2f29aedff379fba51445b560f8c5e9e36de12faccc2a198a458dda5538",
+    "source_bytes": 6414,
+    "source_snapshot_matches_receipt": true,
+    "working_source_matches_receipt": true,
+    "receipt_sha256": "b39ae0a6eb8ba663023e01895c88994163366d14a4b70f912ed6af787a6b8030",
+    "exit_code": 0,
+    "accepted": true,
+    "elapsed_seconds": 9.189904963946901,
+    "log_sha256": "566fabbe91f92a2fd7779aba3e64319a199198a91e3a84b65759f348c6f53f27",
+    "job": "<temporary-check>/faltings-rr-vertical-k-coordinate-20261021/fixed-positive-unit-pairing01.job.json",
+    "job_sha256": "8a0c9e7e8647546b2451c2e85f3d0ac469bb3986b43d9c3e47e32e2eba213ff6",
+    "named_axiom_audits": {
+      "ArithCoh.Faltings.RiemannRochConstruction.verticalFixedPositiveUnit_pairing": {
+        "found": true,
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "standard_only": true
+      }
+    },
+    "raw_audit_text": "ArithCoh.Faltings.RiemannRochConstruction.verticalFixedPositiveUnit_pairing: [propext, Quot.sound, Classical.choice]\n",
+    "scope": "Only the same fixed positive unit pairing; native original arrow application remains distinct.",
+    "imports": [
+      "FaltingsRRActualVerticalSignedFactors",
+      "RequestProject.Archimedean.RankOneTildeTensorNormalization",
+      "FaltingsRRVerticalNativeInverseCoordinates",
+      "FaltingsRRVerticalNativeInverseIso",
+      "FaltingsRRVerticalNativeSameFrameInverse",
+      "FaltingsRRActualPrimeInverseEvaluation",
+      "FaltingsRRVerticalNativeFixedIdealInclusion",
+      "RequestProject.Faltings.Calculus.OriginalVerticalComponentPositiveTwist",
+      "RequestProject.SerreLambda.LineInverseCoherence",
+      "Lean.Util.CollectAxioms"
+    ],
+    "previous_publication_same_source": false,
+    "joint_library_checked": false,
+    "full_RR_endpoint_proved": false,
+    "compiled_outputs_publish": false,
+    "forbidden_source_tokens_found": [],
+    "named_audits_verified_in_log": true,
+    "log_has_error_or_sorryAx": false
+  },
+  "source_inventory_sha256": "e69cbddc88ed148fad0bb2f3beabd8056ecf9a1274a8d8b3d8ea7e957fd5ac4e",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim.",
+  "execution_record_interpretation": {
+    "frozen_job_role": "Immutable pre-execution command/import specification. A stored status such as PREPARED_NOT_RUN describes preparation, not the later compiler result. The job is preserved to validate the terminal receipt job hash.",
+    "terminal_receipt_role": "The source-matched exit-zero terminal receipt and compiler log below establish the subsequent completed execution. No unrun source is admitted by a preparation record.",
+    "completed_executions": [
+      {
+        "terminal_receipt": "verification/faltings-rr-20261022/isolated/841e2b2f29ae/evidence/00-receipt.json",
+        "exit_code": 0,
+        "source_sha256": "841e2b2f29aedff379fba51445b560f8c5e9e36de12faccc2a198a458dda5538",
+        "started_utc": null,
+        "ended_utc": null,
+        "record_role": "Actual completed compiler execution, authoritative for acceptance of this exact source.",
+        "terminal_receipt_job_sha256": "8a0c9e7e8647546b2451c2e85f3d0ac469bb3986b43d9c3e47e32e2eba213ff6",
+        "matches_frozen_job_sha256": true
+      }
+    ]
+  }
+}

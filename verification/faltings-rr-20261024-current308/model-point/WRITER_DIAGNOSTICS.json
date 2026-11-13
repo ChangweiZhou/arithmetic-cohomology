@@ -1,0 +1,21 @@
+{
+  "representation": "EXACT_PATH_FREE_DIAGNOSTIC_EXCERPTS",
+  "full_original_log_sha256": "9cd8a80f20db93b651daf1fbb24459beafe4bd725caaff0a613ee3821d47d27f",
+  "diagnostic_count": 2,
+  "diagnostic_kind": "Lean.LibrarySuggestions.SymbolFrequency unsafeRunMetaM heartbeat-timeout PANIC messages during official writer call",
+  "exact_spans": [
+    {
+      "start_line_1based": 590,
+      "end_line_1based": 593,
+      "exact_text": "PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)\nbacktrace:\n"
+    },
+    {
+      "start_line_1based": 694,
+      "end_line_1based": 697,
+      "exact_text": "PANIC at _private.Lean.LibrarySuggestions.SymbolFrequency.0.Lean.Environment.unsafeRunMetaM Lean.LibrarySuggestions.SymbolFrequency:75:24: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)\nbacktrace:\n"
+    }
+  ],
+  "observed_continuation": "The official writer subsequently returned output_exists=true, producer307 exited0, and unchanged required importing audit308 exited0. These diagnostics did not terminate this recorded run. No claim is made that the writer log was diagnostic-free.",
+  "private_path_backtraces": "Omitted publicly and preserved unchanged in the local raw log.",
+  "theorem_qualification": "Depends on the exact artifact hash, unchanged original mathematical prefix, ordinary kernel-enabled frontend, unchanged two-name importing audit308 and explicit promotion; no precise resource-lifetime cause is inferred."
+}

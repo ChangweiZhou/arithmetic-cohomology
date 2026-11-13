@@ -3,6 +3,7 @@ module
 public import RequestProject.SheafCohomology.H0Sections
 public import RequestProject.SheafCohomology.TwoOpenSections
 public import RequestProject.Geometry.MayerVietorisBridge
+public import Mathlib.Topology.Sheaves.MayerVietoris
 
 /-!
 # The two-open Čech complex computes `H⁰` and `H¹` (Mayer–Vietoris, sections form)
@@ -46,7 +47,7 @@ lemma map_range_fromBiprod :
       H0AddEquiv F (U ⊓ V) (S.fromBiprod F 0 ((AddCommGrpCat.biprodIsoProd _ _).inv ⟨y₁, y₂⟩)) =
         twoOpenD F U V (-(H0AddEquiv F U y₁), -(H0AddEquiv F V y₂)) := by
     intro y₁ y₂
-    rw [MayerVietorisSquare.fromBiprod_biprodIsoProd_inv_apply, map_sub]
+    rw [MayerVietorisSquare.fromBiprod_biprodIsoProd_inv_apply S F y₁ y₂, map_sub]
     have n1 := H0AddEquiv_naturality F (homOfLE (inf_le_left : U ⊓ V ≤ U)) y₁
     have n2 := H0AddEquiv_naturality F (homOfLE (inf_le_right : U ⊓ V ≤ V)) y₂
     refine (congrArg₂ (· - ·) n1 n2).trans ?_

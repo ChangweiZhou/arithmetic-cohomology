@@ -1,0 +1,120 @@
+{
+  "order": 22,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.DRR.Divisor.CurveInsertionH0Naturality",
+  "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+  "source_sha256": "36800d3e8e3275d61265c32fb3bcb56cd303950c50ad5d091f127adff9cde4d7",
+  "source_root": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionSequence",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionSequence.olean",
+      "sha256": "b4516074bb813a014c18d22a6650594b115bf59191b3f9c4dba527bcfce70535",
+      "source": "<temporary-check>/faltings-horizontal-projective-cech-geometric03-uncompiled-20261023/source/RequestProject/DRR/Divisor/CurveInsertionSequence.lean",
+      "source_sha256": "1f8f1abea2c4f7d4a963e1b45bf174f4e2fb70dae70b09898f846e34ce9936bf",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual685_horizontal_curve_insertion_sequence_compatible/receipt.json",
+      "receipt_sha256": "82284f8c3f1955764d98599bb68fdbbd3849fdd9d8f835ae6367beec52986fb4"
+    },
+    {
+      "module": "RequestProject.SerreLambda.CommonCechH0Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/CommonCechH0Naturality.olean",
+      "sha256": "68f03fceba9f086ce3afc320c056797e71933c1d29acba888f9d36a65f526286",
+      "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/CommonCechH0Naturality.lean",
+      "source_sha256": "b587751debf95bc0e7811d5d162bec5ff232e60e2d01cff213cc1175662ea3cf",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library539_vertical_cohomology078/receipt.json",
+      "receipt_sha256": "ff7b98b6e3597b78195cd6ea0124b5c061f2719ecfc63217db2de7e22c9e2c57"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionCohomologyMaps.olean",
+      "sha256": "122c8fbc18362c8d599bd32b3bc8c798fe9818b45e047bc5488d20bd5131d045",
+      "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionCohomologyMaps.lean",
+      "source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+      "job": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "e0ddb75e0696ba27ecfbc06401fe58c99c855f4a414c6d414f2431d77a9ef433",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual699_horizontal_insertion_cohomology_maps/receipt.json",
+      "binding_receipt_sha256": "c7055ac75fc6e7bef88c9031190802b1d23e2e3d37428de6959e22f5cc6f3603",
+      "binding_source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e"
+    }
+  ],
+  "predecessor": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean",
+  "predecessor_sha256": "2312317f494a6b203c0caab5a685822959b88a2dfd6bd139f0f9cd324f5af1a7",
+  "required_audits": [
+    "ArithCoh.DRR.Divisor.curveInsertionH0_injection",
+    "ArithCoh.DRR.Divisor.curveInsertionH0_projection"
+  ],
+  "reason": "Original selected mathematical signatures and bodies unchanged; safe declaration-boundary markers and named audits only. Actual arithmetic row consumer graph, not a new theorem premise. Shared vertical owners selected separately, never redeclared.",
+  "all_direct_imports_accepted": false,
+  "pending_direct_dependencies": [
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/InsertionCohomologyMaps.olean",
+      "sha256": null,
+      "source": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/source/RequestProject/DRR/Divisor/InsertionCohomologyMaps.lean",
+      "source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+      "job": "<temporary-check>/faltings-horizontal-insertion-cohomology-maps01-uncompiled-20261023/01-PRIMARY_JOB.json",
+      "job_sha256": "e0ddb75e0696ba27ecfbc06401fe58c99c855f4a414c6d414f2431d77a9ef433"
+    }
+  ],
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "audit_source": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/source/FaltingsRRHorizontalCurveInsertionH0NaturalityAudit.lean",
+  "audit_source_sha256": "3fb5b90607a3388eaaea9e3e2879b42ad30bee773edb09459cbd483279373553",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-connecting-current01-metadata-only-20261023/01-PRIMARY_JOB.json",
+  "predecessor_job_sha256": "1471cc0024f74d867e3e1b56bd44519060e21d003755ea2b8cfd2fe88ba47c3c",
+  "source_local_resource_overrides": [
+    {
+      "option": "maxHeartbeats",
+      "value": 800000,
+      "status": "PREEXISTING_UNCHANGED"
+    },
+    {
+      "option": "maxRecDepth",
+      "value": 4096,
+      "status": "PREEXISTING_UNCHANGED"
+    },
+    {
+      "option": "synthInstance.maxHeartbeats",
+      "value": 400000,
+      "status": "PREEXISTING_UNCHANGED"
+    }
+  ],
+  "direct_source_imports_verified": [
+    "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+    "RequestProject.DRR.Divisor.CurveInsertionSequence",
+    "RequestProject.SerreLambda.CommonCechH0Naturality"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.olean",
+    "RequestProject/DRR/Divisor/CurveInsertionH0Naturality.lean"
+  ],
+  "started_utc": "2026-10-23T19:11:55.851460+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 4096296,
+  "elapsed_seconds": 22.242,
+  "finished_utc": "2026-10-23T19:12:18.093409+00:00",
+  "log_sha256": "0cac8f9b6e53477d53fa1f2dba5b9c28375f6a98d709183e101494f3b42e72a5",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Divisor/CurveInsertionH0Naturality.olean",
+      "sha256": "4710d4b726b22ba4e13a555903dc55d1a10059cfdbcc5df844b42c3a35b88bb2",
+      "bytes": 234672
+    }
+  ]
+}

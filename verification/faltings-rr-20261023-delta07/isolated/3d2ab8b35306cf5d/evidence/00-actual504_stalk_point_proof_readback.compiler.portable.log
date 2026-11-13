@@ -1,0 +1,9 @@
+BEGIN ABSTRACT LITERAL POINT PROOF READBACK
+ABSTRACT LITERAL POINT PROOF READBACK DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.originalSchemeStalkPointProof_readback : ∀ {X Q : Scheme} (iq : Q ⟶ X)
+  {zq : ↥Q} {x : ↥X} (e e' : iq zq = x) (J : Ideal ↑(X.presheaf.stalk x)),
+  J = e ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq)) →
+    J = e' ▸ RingHom.ker (CommRingCat.Hom.hom (Scheme.Hom.stalkMap iq zq))
+'ArithCoh.Faltings.RiemannRochConstruction.originalSchemeStalkPointProof_readback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

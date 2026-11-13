@@ -1,0 +1,31 @@
+import RequestProject.Archimedean.ChartCutoffLogParametrix
+
+/-! Direct recursive audit of the genuine cutoff point charge and integral compatibility. -/
+
+#print axioms ArithCoh.Archimedean.chartLogTestProduct
+#print axioms ArithCoh.Archimedean.chartLogTestProduct_apply
+#print axioms ArithCoh.Archimedean.chartLogTestProduct_add_left
+#print axioms ArithCoh.Archimedean.chartLogTestProduct_add_right
+#print axioms ArithCoh.Archimedean.chartLogTestProduct_directional
+#print axioms ArithCoh.Archimedean.chartLogTestProduct_directional_squared
+#print axioms ArithCoh.Archimedean.chartLogTestProduct_laplacian
+#print axioms ArithCoh.Archimedean.chartLogNormAt_test_integrable
+#print axioms ArithCoh.Archimedean.chartLogNormAtTestPairing
+#print axioms ArithCoh.Archimedean.chartLogNormAtTestPairing_apply
+#print axioms ArithCoh.Archimedean.chartReciprocalAt_re_test_integrable
+#print axioms ArithCoh.Archimedean.chartReciprocalAt_neg_im_test_integrable
+#print axioms ArithCoh.Archimedean.chartLogNormAtTestPairing_directional_one
+#print axioms ArithCoh.Archimedean.chartLogNormAtTestPairing_directional_I
+#print axioms ArithCoh.Archimedean.chartLogTranslateTest
+#print axioms ArithCoh.Archimedean.chartLog_laplacian_comp_add_right
+#print axioms ArithCoh.Archimedean.chartLogNormAtTestPairing_laplacian
+#print axioms ArithCoh.Archimedean.chartLogResidual_test_integral
+#print axioms ArithCoh.Archimedean.chartLogResidual_laplacian_test_identity
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_laplacian_test_identity
+#print axioms ArithCoh.Archimedean.chartCutoffNegLogPotential_flat_test_identity
+#print axioms ArithCoh.Archimedean.chartLogCompatibilityTest
+#print axioms ArithCoh.Archimedean.chartLogCompatibilityTest_eventuallyEq_one
+#print axioms ArithCoh.Archimedean.chartLog_testLaplacian_eq_zero_of_eventuallyEq_const
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_integrable
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_integral
+#print axioms ArithCoh.Archimedean.chartCutoffLogResidual_normalized_integral

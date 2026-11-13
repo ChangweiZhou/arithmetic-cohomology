@@ -1,0 +1,73 @@
+{
+  "module": "RequestProject.PNSerreDuality.S3BTwoTermCech",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNSerreDuality/S3BTwoTermCech.lean",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "source_sha256": "b869a6d357c099cf6c424860912b5dce5750b7bfbb0a105df49141d168150384",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BTwoTermCech.olean",
+  "imports": [
+    {
+      "module": "RequestProject.TwistGeneration.FiniteTwistResolution",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/TwistGeneration/FiniteTwistResolution.olean",
+      "sha256": "370398464371635147e6f4e2bcac572ee55c7a0bbf7ef16c7f218e35a9128318"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/SheafCechComplex.olean",
+      "sha256": "1494409235ecf37a96aa068c509ee0d813c474d41fdbdf7740f4ae6044547568"
+    },
+    {
+      "module": "RequestProject.PNCohomology.TwistResolution",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/TwistResolution.olean",
+      "sha256": "3b0182ebda22d07654b40109d80173eaf256af428edb89dde79dd869422067d7"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.HomotopyCategory.MappingCone",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.olean",
+      "sha256": "6db1ca2f68a731ff40119a94108add63408c253919d05bb8f9a4bea653510dd6"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Necessary fixed original S3B dependency owner integration: PNMain existing finite Core and verbatim unique tail; dependent current accepted bodies unchanged. No cohomology proof reconstruction.",
+  "queue_manifest": "<temporary-check>/faltings-pnmain-shared-owner01-uncompiled-20261022/CENTRAL_EXECUTION_ORDER.json",
+  "queue_manifest_sha256": "39c8e13426622fa9a8b8176c48e6005359f4395ddf6918ae03bca2db0a65d65f",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BTwoTermCech.olean",
+    "RequestProject/PNSerreDuality/S3BTwoTermCech.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T19:05:14.857697+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 7.98,
+  "finished_utc": "2026-10-22T19:05:22.837932+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BTwoTermCech.olean.private",
+      "sha256": "050e87b046596da5084e453003077980386d0412537295679695d29726b6d641",
+      "bytes": 30640
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BTwoTermCech.olean.server",
+      "sha256": "c1641a75b7b1bbb036b23d8e0bab79fb7cac993d3a7882f3bccab346ce3689c3",
+      "bytes": 5192
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/S3BTwoTermCech.olean",
+      "sha256": "b4518413ac04fcc97aa3f984b2870073330775cffbcce2d48f601c2ce8c91b22",
+      "bytes": 126048
+    }
+  ]
+}

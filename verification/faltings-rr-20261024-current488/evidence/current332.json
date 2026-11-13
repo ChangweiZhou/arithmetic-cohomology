@@ -1,0 +1,234 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 332,
+  "module": "FaltingsRRHorizontalCurveInsertionSequenceAudit",
+  "role": "required_importing_audit",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "99767770156bdec16fc830bfffaa70c8ab61dcdceb78c0b3f4ca2623eb082dae",
+  "original_receipt_bytes": 2642,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current332/FaltingsRRHorizontalCurveInsertionSequenceAudit.lean",
+    "sha256": "704f2265d98ba37a9dfc0895ce46a82710891dc89fabf985860d71e1f539797b",
+    "bytes": 1306
+  },
+  "compiled_source_sha256": "704f2265d98ba37a9dfc0895ce46a82710891dc89fabf985860d71e1f539797b",
+  "compiled_source_bytes": 1306,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:16:14.299341+00:00",
+  "finished_utc": "2026-10-24T10:16:43.120808+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 28.821,
+  "peak_child_rss_kib": 3922040,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Divisor.CurveInsertionSequence",
+      "artifact_sha256": "f431a7ab8d46c279587fe68c540ec96ab4370fd95a735d472c9246d89790577e"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsRRHorizontalCurveInsertionSequenceAudit",
+      "artifact_kind": "olean",
+      "sha256": "926a8b6aad61752ecfd96f19a36b5facf4b9b70a7a66e56e7963b3b75f6f0cb7",
+      "bytes": 39920,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "04718f2f7aa3976f76986a018c0c6690c28d35556a71477af44de1d90b811894",
+    "full_original_log_bytes": 6521,
+    "full_original_log_lines": 88,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 8,
+        "end_line_1based": 8,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionSheafSequence: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 13,
+        "end_line_1based": 13,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionSheafSequence_shortExact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 19,
+        "end_line_1based": 19,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionQuotient_isQuasicoherent: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 31,
+        "end_line_1based": 31,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionExact: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 37,
+        "end_line_1based": 37,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionExact_injection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 43,
+        "end_line_1based": 43,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionExact_projection: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 55,
+        "end_line_1based": 55,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionQuotientH0: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 62,
+        "end_line_1based": 62,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionQuotientH0_projective: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 69,
+        "end_line_1based": 69,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionQuotientH0_finite: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 76,
+        "end_line_1based": 76,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionQuotientH1_subsingleton: [propext, Quot.sound, Classical.choice]\n"
+      },
+      {
+        "start_line_1based": 88,
+        "end_line_1based": 88,
+        "exact_text": "ArithCoh.DRR.Divisor.curveInsertionMiddleModel: [propext, Quot.sound, Classical.choice]\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionSheafSequence",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 8,
+      "end_line_1based": 8
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionSheafSequence_shortExact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 13,
+      "end_line_1based": 13
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionQuotient_isQuasicoherent",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 19,
+      "end_line_1based": 19
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionExact",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 31,
+      "end_line_1based": 31
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionExact_injection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 37,
+      "end_line_1based": 37
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionExact_projection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 43,
+      "end_line_1based": 43
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionQuotientH0",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 55,
+      "end_line_1based": 55
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionQuotientH0_projective",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 62,
+      "end_line_1based": 62
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionQuotientH0_finite",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 69,
+      "end_line_1based": 69
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionQuotientH1_subsingleton",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 76,
+      "end_line_1based": 76
+    },
+    {
+      "name": "ArithCoh.DRR.Divisor.curveInsertionMiddleModel",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "start_line_1based": 88,
+      "end_line_1based": 88
+    }
+  ],
+  "named_axiom_target_count": 11,
+  "all_recorded_axioms_standard": true
+}

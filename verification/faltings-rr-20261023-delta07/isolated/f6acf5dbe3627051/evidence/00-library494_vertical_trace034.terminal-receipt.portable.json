@@ -1,0 +1,71 @@
+{
+  "order": 34,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.SerreLambda.SerreEvaluationHomologyComparison",
+  "source": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source/RequestProject/SerreLambda/SerreEvaluationHomologyComparison.lean",
+  "source_sha256": "f6acf5dbe36270513d350faeab766d26e921587b28315b55ccae0c089985bb4a",
+  "source_root": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-whole-endpoint01-uncompiled-20261023/environment.json",
+  "environment_sha256": "39da2fbe87f294c98e27cb55b7c0431979d7705f9991bfc8a55de7f55bd1d459",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/SerreEvaluationHomologyComparison.olean",
+  "imports": [
+    {
+      "module": "RequestProject.SerreLambda.S3BSerreAffineHomology",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/S3BSerreAffineHomology.olean",
+      "sha256": "7ff2dbdab84c4537c73d929a37cd8e41dbf0e083cbc5014adbd204675d6a8bec",
+      "bytes": 933008,
+      "binding": "CURRENT_ACCEPTED_SOURCE_RECEIPT",
+      "source": "<temporary-check>/faltings-s3b214-batched-owner-cut03-uncompiled-20261023/source/RequestProject/SerreLambda/S3BSerreAffineHomology.lean",
+      "source_sha256": "2f8927c052c6a29e37174acd6e4687b1799c05c34886032aff00eede6cafafcd",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/library451_s3b214_owner_111/receipt.json",
+      "receipt_sha256": "bfbdf7bbf2e389c6c1468de4692412234042132e70e073830fc5c212e3d7b042"
+    },
+    {
+      "module": "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Kernels.olean",
+      "sha256": "922200fcc10002e9e6956b0947e250d3a1c73edab122e025929e474f3be7a91f",
+      "bytes": 340912,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact whole vertical quadratic endpoint dependency cut; actual original norm, same native restriction degree, two actual Cartier rows, original intersection. No conditional replacement endpoint.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/SerreLambda/SerreEvaluationHomologyComparison.lean",
+    "sha256": "f6acf5dbe36270513d350faeab766d26e921587b28315b55ccae0c089985bb4a",
+    "bytes": 3868
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [],
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/SerreEvaluationHomologyComparison.olean",
+    "RequestProject/SerreLambda/SerreEvaluationHomologyComparison.lean"
+  ],
+  "started_utc": "2026-10-23T02:46:48.777159+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.5,
+  "finished_utc": "2026-10-23T02:46:52.277740+00:00",
+  "log_sha256": "8d25950d6d706e694c7bd4739002a2de55c329324d2b54a206d88faf027ca6db",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/SerreLambda/SerreEvaluationHomologyComparison.olean",
+      "sha256": "a1a61cc4a31d9172662cea5747f9f646b941a7b521a19ef2fb870d7dda7ed7f0",
+      "bytes": 209992
+    }
+  ]
+}

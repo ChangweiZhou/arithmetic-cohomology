@@ -1,0 +1,87 @@
+{
+  "module": "FaltingsPrimeHorizontalOrderedKernelIso",
+  "source_sha256": "28894c5426b899f586e3ef42b4f32b667de5efd1bd90c8e13d3771d35198ef6d",
+  "publication_path": "verification/faltings-rr-20261021/isolated/28894c5426b8/FaltingsPrimeHorizontalOrderedKernelIso.lean",
+  "source_bytes": 12950,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "6f16998edb69d076503c4acad3cb68d6b9887b38edf8e3695f59fe1ac9977315",
+    "original_log_sha256": "3df4060c6fff5c7bdffcaf873708055732581b052178f8b28642f96d73ab383f",
+    "portable_log": "verification/faltings-rr-20261021/logs/3df4060c6fff5c7bdffcaf873708055732581b052178f8b28642f96d73ab383f.log",
+    "portable_log_sha256": "3df4060c6fff5c7bdffcaf873708055732581b052178f8b28642f96d73ab383f",
+    "compiler_source_argument": "FaltingsPrimeHorizontalOrderedKernelIso.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedKernelIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedKernelIso_hom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedKernelIso_inv_inclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedKernelMap_isIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedQuotientIso_hom",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalOrderedQuotientMap_isIso",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    }
+  ],
+  "own_source_endpoint_audit_count": 6,
+  "provenance_notes": [],
+  "scope": "Inverse of the same actual ordered kernel map using existing distinct-point cross restrictions; same quotient map isomorphism. No cohomology or metric compatibility premise. No dependency build",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsPrimeHorizontalOrderedKernel",
+  "imports": [
+    "FaltingsPrimeHorizontalOrderedKernel",
+    "RequestProject.Archimedean.ComplexPointInsertion.DistinctPointKernelSwap",
+    "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+    "Mathlib.Data.List.FinRange"
+  ],
+  "joint_final_RR_checked": false
+}

@@ -1,0 +1,93 @@
+{
+  "order": 15,
+  "status": "ACCEPTED_SOURCE",
+  "module": "RequestProject.RelativeCanonical.GlobalConormalCharts",
+  "action": "rebuild_same_accepted_source",
+  "source": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source/RequestProject/RelativeCanonical/GlobalConormalCharts.lean",
+  "source_sha256": "41cec7eaec85a9fb75e752c50eea51c6aa2160448aa7af7640f5f3a788f9d043",
+  "source_root": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/environment.json",
+  "environment_sha256": "4db6c35b5c44e62404415bad09859388d90155735ec92ecb3c51ad78e0512dec",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/GlobalConormalCharts.olean",
+  "imports": [
+    {
+      "module": "RequestProject.RelativeCanonical.AffineIdealModel",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineIdealModel.olean",
+      "sha256": "2caa27d08f9cca39c840c35e90a7dae4eb8e4355ad5932b75d6c806092fb331b",
+      "binding": "EARLIER_JOB_ACCEPTED_OUTPUT_HASH_REQUIRED",
+      "dependency_job_order": 2,
+      "required_successor_source_sha256": "228d7746fc4f073389f82d1f81c5c35ae25079e3c3bed6b50ad6578bbac39c1c",
+      "predecessor_artifact_sha256": "2caa27d08f9cca39c840c35e90a7dae4eb8e4355ad5932b75d6c806092fb331b",
+      "do_not_use_predecessor_hash_as_rebuild_dependency": true
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffineSourceConormal",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/AffineSourceConormal.olean",
+      "sha256": "11327833e170167b87088d4f8dd6852458ae4652c4a403e3ab11d35f24789be7",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ChartAdjunction",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/ChartAdjunction.olean",
+      "sha256": "c1c74d1047862a178e81ec48876213ef6795ed458a0eec0c250faace45702f37",
+      "binding": "EXISTING_PINNED_UNCHANGED_ARTIFACT"
+    }
+  ],
+  "direct_reverse_cut_predecessors": [
+    "RequestProject.RelativeCanonical.AffineIdealModel"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Minimal exact duplicate-owner compatibility cut required only for unchanged S3B173 integration. No new proof or assumption.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/RelativeCanonical/GlobalConormalCharts.lean",
+    "sha256": "41cec7eaec85a9fb75e752c50eea51c6aa2160448aa7af7640f5f3a788f9d043",
+    "bytes": 3565
+  },
+  "original_receipt": {
+    "path": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/s3b156_globalconormalcharts/receipt.json",
+    "sha256": "81a6624d43ec9ac027eab015370721c1bd6af114227f88236717988e18aed894",
+    "bytes": 3624
+  },
+  "prior_acceptance_preserved": true,
+  "execution_gate": "Central validator only; first preserve all 26 old families, then bind null dependency hashes from earlier successful new receipts and execute serially. Never treat old predecessor hashes as current accepted replacement dependencies.",
+  "job_json": "<temporary-check>/faltings-s3b173-affine-sections-owner02-uncompiled-20261023/jobs/15_GlobalConormalCharts/JOB.json",
+  "job_sha256": "4dfbf961de284207e32f6f58cb1b534d58e160f9cfe3b9436c83f82ad1f3a072",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/GlobalConormalCharts.olean",
+    "RequestProject/RelativeCanonical/GlobalConormalCharts.lean"
+  ],
+  "started_utc": "2026-10-23T00:09:21.858124+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.889,
+  "finished_utc": "2026-10-23T00:09:28.746932+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/GlobalConormalCharts.olean.private",
+      "sha256": "8ae9804eae0912a6beaa99138a2cf474f2c369565cc1a2e3fbb1618e4cb35a34",
+      "bytes": 40920
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/GlobalConormalCharts.olean.server",
+      "sha256": "aec9567eb52ae9dc891f093b3454e07c9b60d7e777053f0e3056a17132c15356",
+      "bytes": 3984
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/RelativeCanonical/GlobalConormalCharts.olean",
+      "sha256": "c52f252436b26b1085c84e68a4b4a8e03c2412d46c73890b15318b63d2f7bf70",
+      "bytes": 177224
+    }
+  ]
+}

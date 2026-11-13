@@ -1,0 +1,9 @@
+import RequestProject.TwistGeneration.TwistSumEpimorphismsCore
+
+#print axioms ArithCoh.TwistGeneration.affine_epi_of_surjective_sections
+#print axioms ArithCoh.TwistGeneration.epi_of_over_cover
+#print axioms ArithCoh.TwistGeneration.epi_of_restrict_cover
+#print axioms ArithCoh.TwistGeneration.restrictFunctor_faithful_of_isIso
+#print axioms ArithCoh.TwistGeneration.epi_restrict_of_affine_sections
+#print axioms ArithCoh.TwistGeneration.epi_of_affine_cover_sections
+#print axioms ArithCoh.TwistGeneration.twistSumDesc_epi_of_span

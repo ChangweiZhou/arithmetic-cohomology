@@ -1,0 +1,79 @@
+{
+  "schema": "exact-named-axiom-audit-v1",
+  "source_role": "audit",
+  "verified_source_path": "verification/faltings-rr-20261023-delta09/isolated/024244b50d63bd55/audits/75e26641456f1ec6/FaltingsRRHorizontalInsertionCohomologyMapsAudit.lean",
+  "verified_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+  "published_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+  "status": "PRINTED_NAMED_AUDIT_RESULTS_VERIFIED_STANDARD_ONLY",
+  "named_results": [
+    {
+      "receipt_id": "actual700_horizontal_insertion_cohomology_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "compiled_log_sha256": "f0f701d80d871c693fe47c6590e7cd67be0b502db8aafcb27207cff0f24e29f9",
+      "declaration": "ArithCoh.DRR.Divisor.acyclicInsertionInjection",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.acyclicInsertionInjection: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual700_horizontal_insertion_cohomology_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "compiled_log_sha256": "f0f701d80d871c693fe47c6590e7cd67be0b502db8aafcb27207cff0f24e29f9",
+      "declaration": "ArithCoh.DRR.Divisor.insertionRestrictionOnX",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.insertionRestrictionOnX: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    },
+    {
+      "receipt_id": "actual700_horizontal_insertion_cohomology_maps_audit",
+      "receipt_role": "audit",
+      "audit_source_sha256": "75e26641456f1ec6fd5f96051c91fc09d6bfe41852326c0fc209669476dbc7fd",
+      "compiled_log_sha256": "f0f701d80d871c693fe47c6590e7cd67be0b502db8aafcb27207cff0f24e29f9",
+      "declaration": "ArithCoh.DRR.Divisor.acyclicInsertionRestriction",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "exact_output": "ArithCoh.DRR.Divisor.acyclicInsertionRestriction: [propext, Quot.sound, Classical.choice]",
+      "output_format": "Lean.collectAxioms named output; guard permits standard axioms only."
+    }
+  ],
+  "claim_limit": "Only the printed named declarations are audited. Whole-file exit zero and a no-placeholder source scan are not a blanket named/transitive axiom audit. Absence is disclosed, not converted into an audit claim.",
+  "separate_audit_relation": {
+    "primary_source_sha256": "024244b50d63bd55a8726a438170b01a5c75a05758f21d94c780a16dd811004e",
+    "primary_module": "RequestProject.DRR.Divisor.InsertionCohomologyMaps",
+    "imported_primary_artifact_sha256": "122c8fbc18362c8d599bd32b3bc8c798fe9818b45e047bc5488d20bd5131d045"
+  },
+  "separate_audits_attached_to_this_primary": [],
+  "required_target_audit_verification": {
+    "required_declarations": [
+      "ArithCoh.DRR.Divisor.acyclicInsertionInjection",
+      "ArithCoh.DRR.Divisor.insertionRestrictionOnX",
+      "ArithCoh.DRR.Divisor.acyclicInsertionRestriction"
+    ],
+    "all_required_named_axiom_results_present": true,
+    "ordinary_kernel_checking_guard_present": true,
+    "synchronous_elaboration_required": true,
+    "full_type_command_present": true,
+    "explicit_and_universe_printing_enabled": false,
+    "fatal_transitive_standard_only_guard_present": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "actual_named_result_count": 3,
+    "claim_limit": "The exact audit source and terminal log are included. Named-target full-type commands and fatal transitive standard-only guards were present in the accepted audit execution. This is not a blanket audit claim for every declaration."
+  }
+}

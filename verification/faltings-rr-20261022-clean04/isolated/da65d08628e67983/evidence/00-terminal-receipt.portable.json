@@ -1,0 +1,56 @@
+{
+  "module": "RequestProject.PNSerreDuality.LaurentAlgebra",
+  "source": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/source/RequestProject/PNSerreDuality/LaurentAlgebra.lean",
+  "source_sha256": "da65d08628e67983e34e8bb7610ea93c17cf29d5575a8fee68acb96b02147c85",
+  "source_root": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentAlgebra.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.LaurentEmbed",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/LaurentEmbed.olean",
+      "sha256": "ba916c36a502a06cb03adf1d20f25e7c8f1a3c000746d998e709bf631e5928f7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged required owner in final theorem closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.S3BSerreFiniteModel -> RequestProject.SerreLambda.S3BSerreDualTotalComparison -> RequestProject.SerreLambda.S3BSerreLaurentColumns -> RequestProject.PNSerreDuality.TwistSumCechLaurentEquiv -> RequestProject.PNSerreDuality.TwistCechLaurentEquiv -> RequestProject.PNSerreDuality.CechTracePairing -> RequestProject.PNSerreDuality.ActualMatrix -> RequestProject.PNSerreDuality.CupCech -> RequestProject.PNSerreDuality.LaurentMultiplication -> RequestProject.PNSerreDuality.LaurentAlgebra",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentAlgebra.olean",
+    "RequestProject/PNSerreDuality/LaurentAlgebra.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:12:00.162153+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 2.097,
+  "finished_utc": "2026-10-22T11:12:02.258831+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentAlgebra.olean.private",
+      "sha256": "3eae2a77cc87bb9ee47c6175e3028b2fb1bc44758cbc4bbc64413e30b604d372",
+      "bytes": 2720
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentAlgebra.olean.server",
+      "sha256": "109f01e4b6c16d6c27cfa553abeeba14c1a787f00ef4339e655a91401141ea2c",
+      "bytes": 3104
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/LaurentAlgebra.olean",
+      "sha256": "259871db41600ca87195a56372aa98bd2f734c0f34108cd501d35d2185938831",
+      "bytes": 45336
+    }
+  ]
+}

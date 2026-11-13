@@ -1,0 +1,170 @@
+{
+  "schema": "faltings.full_fibre_residue_finiteness_checked.v1",
+  "parent": "088daa63fa94848768a99a6f2a9876f6a0265bee",
+  "base_tree": "a40306d24048b544f0d04dfe3828aa4f6d7e4836",
+  "source": {
+    "path": "RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.lean",
+    "sha256": "5868f05f0a052be93f6d9704851541e1d7ec828be5c0fae696adb03f9960edc1",
+    "bytes": 4688
+  },
+  "audit_source": {
+    "path": "Verification/MuseFibreResidueFinitenessAudit.lean",
+    "sha256": "957c59542461d20bbf278cf4b65d233e512e4fa42af442122b3dbfbadaabd07c",
+    "bytes": 309
+  },
+  "result": "Module.Finite (kappaV v) (HR (residueFieldAction C v) M q), for every natural q.",
+  "new_theorem": "ArithCoh.Faltings.Calculus.verticalFibre_cohomology_finite_over_residueField",
+  "explicit_hypotheses": [
+    "Number field K",
+    "ProjectiveFlatRelativeCurve K",
+    "height-one prime v of its ring of integers",
+    "module sheaf M on the actual full scheme-theoretic fibre",
+    "a genuine LineBundleAtlas M U on a FiniteAffineCover"
+  ],
+  "now_derived": [
+    "Separatedness of the full fibre from C.proper and base change",
+    "Finite presentation of the actual composite projective pushforward",
+    "All-degree O_K-finiteness from the accepted projective endpoint",
+    "The compatible scalar tower for the native O_K and actual residue-field cohomology actions",
+    "Finite generation over the actual residue field in all degrees, hence H0/H1 finiteness"
+  ],
+  "remaining_obligations": [
+    "Higher-cohomology vanishing q>=2, whose current two-affine route is blocked by the eight missing official Mayer-Vietoris families and prior extraction-isolation denial.",
+    "A complete FibreCohomologyFiniteness structure still needs its H2plus_vanish field. Its H01_finite field is now obtainable directly from this all-degree theorem.",
+    "Individual irreducible-component identification and any degree/Riemann-Roch conclusions are outside this theorem."
+  ],
+  "proof_reuse": [
+    "ComponentCohomologyTransport.verticalFibre_pushforward_isFinitePresentation",
+    "ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite",
+    "ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv",
+    "residueScalar_compat",
+    "Module.Finite.equiv",
+    "Module.Finite.of_restrictScalars_finite"
+  ],
+  "accepted_receipt": {
+    "path": "verification/accepted-families/RequestProject.Faltings.Calculus.FibreResidueCohomologyFiniteCore.json",
+    "sha256": "6bb774d018bc9b2427f95e394b17dcc6cd998277a9fdc49868de82cc879a2a9a",
+    "bytes": 4584
+  },
+  "artifact_pins": {
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.olean.private": "57b29236541089c807725321cae1a5fd0fef401d13d5a99188dee5d525647ca8",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.olean.server": "2df8e2583ad07d185797a4db2d2abc6b631ef825d1e81e05e0fac5f8d84f45bb",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.olean.private.hash": "00c0c5b8bea5e7676b151b533fea74b88e7f5d3698ac6974e03606727f555c75",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.ir.hash": "ba334812d520f5639988f1700b39c2c74a621cd62502df873908d4f683c15372",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.ilean.hash": "597f7d95562347c3092a9f6d72e3ad9a33b99df8927e73050ca15761ca64416d",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.ilean": "847207e1b28a54c4218096de0bfa940d7d3e342660bff5947e103dadf1581356",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.ir": "988b5da6977706fe0f476fee5aa99eea45f746de058c97522ee9b305eccf2063",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.olean.server.hash": "01e372ef2bea9727427351f5adb06162de9d0d6c5ad62f83b856227d6952e6b5",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.trace": "385fa172335487f1b0066c3c099ab5852c23d275b4eb76ddaa9e0f1b34ebdeb7",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.olean.hash": "1d6d2f0ce9d72a50f930a2290d85626f106b2abd88f2fa0e996907f9f5abc446",
+    ".lake/build/lib/lean/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.olean": "c0302099fd85e20242ae773433ccbd63fad543aac43fbbb6d79bc0b2397c2428",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.c.hash": "256636e5dae178089745b28a3f2b035707bf4bda5218bcac21f1c70fe7b4342f",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.setup.json": "1cfdf458ec6a674a12c282b5aa8a392fe31521b37cb2df15dcfe991cdcd847ae",
+    ".lake/build/ir/RequestProject/Faltings/Calculus/FibreResidueCohomologyFiniteCore.c": "f3d575e06764d96ff686b1cd452425f75baeb30abe58225f71b34bb19f4eaeae"
+  },
+  "all_14_artifact_hashes_rechecked": true,
+  "gate_terminal": {
+    "path": "preparation/verify-fibre-residue-finiteness-20261016T1706/PROOF_GATE_TERMINAL.json",
+    "sha256": "0a541e314c7c2e3be5b38ca430f816c363c282bae4b08bb6b4f645e4ba1b94ef",
+    "bytes": 4731
+  },
+  "audit_validation": {
+    "path": "preparation/verify-fibre-residue-finiteness-20261016T1706/AUDIT_VALIDATION.json",
+    "sha256": "a3892cb9c4db3f66fa7c2801eb8220e80cbbbf3e12698027444dbc82adf85585",
+    "bytes": 710
+  },
+  "postcheck": {
+    "path": "preparation/verify-fibre-residue-finiteness-20261016T1706/PROOF_POSTCHECK.json",
+    "sha256": "d6e36e7a41f9062a78fb514b3ca54504936ada46258613368d78f8d45739ef3f",
+    "bytes": 257
+  },
+  "binding": {
+    "path": "preparation/verify-fibre-residue-finiteness-20261016T1706/PROOF_BINDING_CANDIDATE.json",
+    "sha256": "0cbb5d2315ff6c7fc0de7da38c6b8b0db873e36741823e96d8711d031f608df8",
+    "bytes": 42890
+  },
+  "handoff": {
+    "path": "preparation/review-fibre-residue-finiteness-20261016T1703/FINITENESS_ACCEPTED_HANDOFF.json",
+    "sha256": "7d7e72da2000fbf57484bfa51b85fab9c58f511b4aa0a6951d1d80aa196d378c",
+    "bytes": 9488
+  },
+  "compiler_evidence": {
+    "verification/faltings-fibre-residue-finiteness1706-1/TERMINAL.json": "4f5b4b95ee0e2c5159ef5b112407139adcb5a3b95fc5dfedc62c98b949439e83",
+    "verification/faltings-fibre-residue-finiteness1706-1/setup.log": "a22663aba229d41459ac60106b640e59646a46533def30b124749746d5fc7994",
+    "verification/faltings-fibre-residue-finiteness1706-1/setup.stderr": "5392eb8598d215c8bb1055f293bd337f98b657db8e56b4a8242fc9a8e35afcc3",
+    "verification/faltings-fibre-residue-finiteness1706-1/compiler.log": "b07e5675cb53eb4a7c493d37bc3a244acf33ca2d0172447123098c2550ca4ab3",
+    "verification/faltings-fibre-residue-finiteness1706-1/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/faltings-fibre-residue-finiteness1706-1/ACTUAL_IMPORT_ARTIFACTS.json": "80586977a7e90c2d695bb8dc46aaac2ef987737262389464bc54ac2f2f570435",
+    "verification/faltings-fibre-residue-finiteness1706-1/ACTUAL_COMPILER_EXECUTION.json": "aa52911b7c261e428b02505640bfaf2a0ee919f5da337599b6dd81eaaa6ffe35",
+    "verification/faltings-fibre-residue-finiteness1706-audit/TERMINAL.json": "a5aa12bc4e4cacf9a9fc437f88c95f6ba6e6d71c0034cacfb9849b287d377858",
+    "verification/faltings-fibre-residue-finiteness1706-audit/setup.log": "818e6d631d0b698f01cd78d1a7c43913a680e9ffde628058996cb02bb6a38eec",
+    "verification/faltings-fibre-residue-finiteness1706-audit/setup.stderr": "b57d86f84ff1ff3ef3476d153c7b0b3b6ab8dcb552746bfe9d726119d5735760",
+    "verification/faltings-fibre-residue-finiteness1706-audit/compiler.log": "d8bcad2f7bbc94feb162b1d41b84d1349a3edecafd747217d4483124a2a4ad28",
+    "verification/faltings-fibre-residue-finiteness1706-audit/compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification/faltings-fibre-residue-finiteness1706-audit/ACTUAL_IMPORT_ARTIFACTS.json": "a2f3d086210992fb0e7e7fb645e86445d7cd00fdf522379c3aa5666691b1bc07"
+  },
+  "own_header_import_facet_counts": {
+    "producer": 9372,
+    "audit": 12532
+  },
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.residueScalar_compat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.verticalFibre_cohomology_finite_over_residueField",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "checks": {
+    "producer_exit": 0,
+    "audit_exit": 0,
+    "compiler_stderr_empty": true,
+    "producer_count": 1,
+    "audit_report_count": 3,
+    "completed": "2026-10-16T17:08:26.708860+00:00",
+    "source_body_changed_after_review": false,
+    "sorryAx": false
+  },
+  "toolchain_pins": {
+    "lean_sha256": "3e0d0d3d801675359f2d4cf9815bfdb417b20b92fdd9d48b3b14c95bbae28bbf",
+    "lake_sha256": "a608ff084d7e2af228b92a29d7c2fd083ba0580e46889175ec74a81678c98359",
+    "official_manifest_sha256": "0aa0968dda4ebd0a3d47c86c7c57fe83a34d852237264698a90bfbb2095c6275",
+    "configs": {
+      "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+      "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+      "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+    }
+  },
+  "closure": {
+    "source_count": 137,
+    "new_lean_files": 2,
+    "retained_byte_identical": 135,
+    "missing_sources": [],
+    "comparison": {
+      "path": "preparation/publish-fibre-residue-finiteness-20261016T1709/SOURCE_CLOSURE_COMPARISON.json",
+      "sha256": "b130798d889cda3553324874d7e4449b24bf5b3dea03b65eb50bae1479937b27",
+      "bytes": 39674
+    },
+    "gate_source_closure_sha256": "9ab3b6bb9401957d45c20f4a3efb71f81a932b6dd4fead6620e6f04d827ec911"
+  },
+  "publication_scope": "Two exact checked Lean sources, this receipt, audit output, note and prepend-only gap update. No other source or facade changes.",
+  "qualification": "H0/H1 finiteness is now a theorem for full-fibre line sheaves with finite affine atlases. Higher vanishing, individual-component attachment/Euler and full RR remain open. No whole-branch/CI acceptance."
+}

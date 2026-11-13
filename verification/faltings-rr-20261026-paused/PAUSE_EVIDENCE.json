@@ -1,0 +1,57 @@
+{
+  "scope": "Finished pause/diagnostic evidence only; no new proof acceptance.",
+  "baseline_commit": "485ff71ca2c50bf65828054f5795cb60111ba0bf",
+  "pause": {
+    "status": "PAUSED_BY_USER_EXECUTION_TERMINATED",
+    "tool_observed_exit_code": 130,
+    "observed_utc": "2026-10-26T00:10:09.358620+00:00",
+    "compiler_lock": "FREE",
+    "artifact_exists": false,
+    "outputs": [],
+    "original_receipt_status": "RUNNING interrupted snapshot, not current execution status",
+    "superseding_observation_sha256": "5cf3ca182f54ccbb88189fb1f745a72d36ded44df61ee8c3dd98658042acfd9a",
+    "original_receipt_sha256": "85d1aa925849b606f7ee0e4b7dc08ceeff5228736d9804699e4f9581761c9107",
+    "log_sha256": "c4d28b22040367fe61629ca22c2152f7ac8712f1f74b13af77ed108040651146",
+    "no_new_proof_edits_or_compilation_after_pause": true
+  },
+  "diagnostic186": {
+    "status": "FAILED",
+    "exit_code": 1,
+    "finished_utc": "2026-10-26T00:00:42.259371+00:00",
+    "outputs": [],
+    "source_sha256": "8f6c7965348281fd38e31e9a87a0178a96ac4e3f5e65622d95572edc82e12240",
+    "receipt_sha256": "433d47391689c1e12699ce6919522cec826ee0b41c0b6e6dd8e37cde133d3992",
+    "complete_log_sha256": "018bc671564afa9b9331fd9adb73be214b73fcb2ba3d00aa0dba35a9583f2977",
+    "complete_log_bytes": 68043668,
+    "exact_log_excerpts": [
+      {
+        "start_line": 687,
+        "lines": [
+          "              (@ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension K inst\u271d\u00b9 inst\u271d",
+          "                (@ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve.toProjectiveFlatRelativeCurve K inst\u271d\u00b9 inst\u271d",
+          "                  C))"
+        ]
+      },
+      {
+        "start_line": 409205,
+        "lines": [
+          "              (@ArithCoh.Curves.ProjectiveFlatRelativeCurve.dimension ?m.78 ?m.79 ?m.80",
+          "                (sorryAx.{2} ((tag : Unit) \u2192 @ArithCoh.Curves.ProjectiveFlatRelativeCurve ?m.78 ?m.79 ?m.80) Bool.true",
+          "                  (@Function.const.{1, 1} Unit Lean.Name Unit.unit",
+          "                    (Lean.Name.num",
+          "                      (Lean.Name.str",
+          "                        (Lean.Name.str"
+        ]
+      }
+    ],
+    "interpretation": "Expected actual C; supplied Q0 carrier unresolved curve parameters and synthetic elaborator-recovery term. Failed elaboration diagnostic, not accepted theorem or intentional axiom addition."
+  },
+  "accepted_delta_since_baseline": false,
+  "excluded": [
+    "all unfinished candidate Lean sources",
+    "compiled artifacts",
+    "large diagnostic trace",
+    "private environments",
+    "raw execution identifiers"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/timeout",
+    "--foreground",
+    "180",
+    "/workspace/shared/faltings-fresh-20261017T2346/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=5",
+    "-o",
+    "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechOrderedSpecializationAudit.olean",
+    "FaltingsOrderedRelativeCechOrderedSpecializationAudit.lean"
+  ],
+  "source_sha256": "eaea7d1480c2daa4d3a6d076334ddce1cde2e17339388622f44d2e5fc36c39a4",
+  "exit_code": 0,
+  "seconds": 119.534,
+  "artifact": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/build/FaltingsOrderedRelativeCechOrderedSpecializationAudit.olean",
+  "artifact_sha256": "6e41107f6cc32d94f4bf2c155a27dcdf90c84b90be378d5e25710ce953365a4a",
+  "peak_rss_kib": 3797032,
+  "log": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/ordered-relative-cech-comparison01/logs/ordered-audit01/compiler.log",
+  "published": false
+}

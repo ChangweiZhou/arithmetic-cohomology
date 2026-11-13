@@ -1,0 +1,413 @@
+@ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv : {R S : CommRingCat} →
+  (φ : R ⟶ S) →
+    ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map φ)))) ≃+
+      ↥(RingHom.ker (CommRingCat.Hom.hom φ))
+'ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv.{u} : {R S : CommRingCat} →
+  (φ : R ⟶ S) →
+    ↥(RingHom.ker (CommRingCat.Hom.hom (AlgebraicGeometry.Scheme.Hom.appTop (AlgebraicGeometry.Spec.map φ)))) ≃+
+      ↥(RingHom.ker (CommRingCat.Hom.hom φ)) :=
+fun {R S} φ =>
+  {
+    toFun := fun x =>
+      ⟨(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso R).hom) ↑x,
+        ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv._proof_3 φ x⟩,
+    invFun := fun x =>
+      ⟨(CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso R).inv) ↑x,
+        ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv._proof_4 φ x⟩,
+    left_inv := ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv._proof_6 φ,
+    right_inv := ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv._proof_8 φ,
+    map_add' := ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv._proof_10 φ }
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso : {R S : CommRingCat} →
+  (φ : R ⟶ S) →
+    AlgebraicGeometry.moduleSpecΓFunctor.obj
+        (ArithCoh.RelativeCanonical.immersionIdealSheaf (AlgebraicGeometry.Spec.map φ)) ≅
+      ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom φ))
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso.{u} : {R S : CommRingCat} →
+  (φ : R ⟶ S) →
+    AlgebraicGeometry.moduleSpecΓFunctor.obj
+        (ArithCoh.RelativeCanonical.immersionIdealSheaf (AlgebraicGeometry.Spec.map φ)) ≅
+      ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom φ)) :=
+fun {R S} φ =>
+  let I := ArithCoh.RelativeCanonical.immersionIdealSheaf (AlgebraicGeometry.Spec.map φ);
+  let e :=
+    (ArithCoh.Archimedean.originalIdealSectionsIso (AlgebraicGeometry.Spec.map φ) ⊤).toLinearEquiv.toAddEquiv.trans
+      (ArithCoh.Archimedean.ThetaFamily.originalSpecKernelSectionsAddEquiv φ);
+  (let __spread.0 := e;
+    { toFun := __spread.0.toFun, map_add' := ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso._proof_4 φ,
+      map_smul' := ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso._proof_5 φ,
+      invFun := __spread.0.invFun, left_inv := ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso._proof_6 φ,
+      right_inv := ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso._proof_7 φ }).toModuleIso
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_apply : ∀ {R S : CommRingCat} (φ : R ⟶ S)
+  (s :
+    ↑(AlgebraicGeometry.moduleSpecΓFunctor.obj
+        (ArithCoh.RelativeCanonical.immersionIdealSheaf (AlgebraicGeometry.Spec.map φ)))),
+  ↑((CategoryTheory.ConcreteCategory.hom (ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso φ).hom) s) =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso R).hom)
+      ↑((CategoryTheory.ConcreteCategory.hom
+            (ArithCoh.Archimedean.originalIdealSectionsIso (AlgebraicGeometry.Spec.map φ) ⊤).hom)
+          s)
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecTildeSelfUnit_apply : ∀ {R : CommRingCat} (r : ↑R),
+  (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.tilde.adjunction.unit.app (ModuleCat.of ↑R ↑R))) r =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.ΓSpecIso R).inv) r
+'ArithCoh.Archimedean.ThetaFamily.originalSpecTildeSelfUnit_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_inclusion : ∀ {R S : CommRingCat} (φ : R ⟶ S),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso φ).hom
+      (CategoryTheory.CategoryStruct.comp (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom φ))))
+        (AlgebraicGeometry.tilde.adjunction.unit.app (ModuleCat.of ↑R ↑R))) =
+    AlgebraicGeometry.moduleSpecΓFunctor.map
+      (ArithCoh.RelativeCanonical.immersionIdealInclusion (AlgebraicGeometry.Spec.map φ))
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso : {R S : CommRingCat} →
+  (φ : R ⟶ S) →
+    [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)] →
+      ArithCoh.RelativeCanonical.immersionIdealSheaf (AlgebraicGeometry.Spec.map φ) ≅
+        AlgebraicGeometry.tilde (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom φ)))
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso.{u} : {R S : CommRingCat} →
+  (φ : R ⟶ S) →
+    [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)] →
+      ArithCoh.RelativeCanonical.immersionIdealSheaf (AlgebraicGeometry.Spec.map φ) ≅
+        AlgebraicGeometry.tilde (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom φ))) :=
+fun {R S} φ [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)] =>
+  let I := ArithCoh.RelativeCanonical.immersionIdealSheaf (AlgebraicGeometry.Spec.map φ);
+  (CategoryTheory.asIso I.fromTildeΓ).symm ≪≫
+    (AlgebraicGeometry.tilde.functor R).mapIso (ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso φ)
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_unit : ∀ {R S : CommRingCat} (φ : R ⟶ S)
+  [inst : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)],
+  CategoryTheory.CategoryStruct.comp
+      (AlgebraicGeometry.tilde.adjunction.unit.app (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom φ))))
+      (AlgebraicGeometry.moduleSpecΓFunctor.map (ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso φ).inv) =
+    (ArithCoh.Archimedean.ThetaFamily.originalSpecIdealSectionsIso φ).inv
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inv_inclusion : ∀ {R S : CommRingCat} (φ : R ⟶ S)
+  [inst : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)],
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso φ).inv
+      (ArithCoh.RelativeCanonical.immersionIdealInclusion (AlgebraicGeometry.Spec.map φ)) =
+    CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.tilde.functor R).map
+        (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom φ)))))
+      AlgebraicGeometry.tildeSelf.hom
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inv_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inclusion : ∀ {R S : CommRingCat} (φ : R ⟶ S)
+  [inst : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map φ)],
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso φ).hom
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.tilde.functor R).map
+          (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom φ)))))
+        AlgebraicGeometry.tildeSelf.hom) =
+    ArithCoh.RelativeCanonical.immersionIdealInclusion (AlgebraicGeometry.Spec.map φ)
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso : {A B : CommRingCat} →
+  (ψ : A ⟶ B) →
+    [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ψ)] →
+      (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map ψ)).toModules ≅
+        AlgebraicGeometry.tilde (ModuleCat.of ↑A ↥(RingHom.ker (CommRingCat.Hom.hom ψ)))
+'ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso : {A B : CommRingCat} →
+  (ψ : A ⟶ B) →
+    [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ψ)] →
+      (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map ψ)).toModules ≅
+        AlgebraicGeometry.tilde (ModuleCat.of ↑A ↥(RingHom.ker (CommRingCat.Hom.hom ψ))) :=
+fun {A B} ψ [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ψ)] =>
+  (ArithCoh.Archimedean.originalClosedImmersion_idealModulesIso (AlgebraicGeometry.Spec.map ψ)).symm ≪≫
+    ArithCoh.Archimedean.ThetaFamily.originalSpecIdealTildeIso ψ
+@ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso_inclusion : ∀ {A B : CommRingCat} (ψ : A ⟶ B)
+  [inst : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ψ)],
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso ψ).hom
+      (CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.tilde.functor A).map
+          (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom ψ)))))
+        AlgebraicGeometry.tildeSelf.hom) =
+    (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map ψ)).toModulesι
+'ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecIdealPullback_tilde_inclusion : ∀ {R S A B : CommRingCat} (μ : R ⟶ A)
+  (s : R ⟶ S) (ε : S ⟶ B)
+  (e :
+    (ModuleCat.extendScalars (CommRingCat.Hom.hom s)).obj (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≅
+      ModuleCat.of ↑S ↥(RingHom.ker (CommRingCat.Hom.hom ε))),
+  (∀ (x : ↥(RingHom.ker (CommRingCat.Hom.hom μ))),
+      ↑((CategoryTheory.ConcreteCategory.hom e.hom) (1 ⊗ₜ[↑R] x)) = (CategoryTheory.ConcreteCategory.hom s) ↑x) →
+    CategoryTheory.CategoryStruct.comp
+        ((ArithCoh.RelativeCanonical.affineTildePullbackIso s).hom.app
+          (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))))
+        (CategoryTheory.CategoryStruct.comp ((AlgebraicGeometry.tilde.functor S).map e.hom)
+          (CategoryTheory.CategoryStruct.comp
+            ((AlgebraicGeometry.tilde.functor S).map
+              (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom ε)))))
+            AlgebraicGeometry.tildeSelf.hom)) =
+      CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map s)).map
+          (CategoryTheory.CategoryStruct.comp
+            ((AlgebraicGeometry.tilde.functor R).map
+              (ModuleCat.ofHom (Submodule.subtype (RingHom.ker (CommRingCat.Hom.hom μ)))))
+            AlgebraicGeometry.tildeSelf.hom))
+        (ArithCoh.RelativeCanonical.pullbackUnitIso (AlgebraicGeometry.Spec.map s)).hom
+'ArithCoh.Archimedean.ThetaFamily.originalSpecIdealPullback_tilde_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso : {R S A B : CommRingCat} →
+  (μ : R ⟶ A) →
+    (s : R ⟶ S) →
+      (ε : S ⟶ B) →
+        [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map μ)] →
+          [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ε)] →
+            ((ModuleCat.extendScalars (CommRingCat.Hom.hom s)).obj
+                  (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≅
+                ModuleCat.of ↑S ↥(RingHom.ker (CommRingCat.Hom.hom ε))) →
+              ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map s)).obj
+                  (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map μ)).toModules ≅
+                (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map ε)).toModules)
+'ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso : {R S A B : CommRingCat} →
+  (μ : R ⟶ A) →
+    (s : R ⟶ S) →
+      (ε : S ⟶ B) →
+        [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map μ)] →
+          [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ε)] →
+            ((ModuleCat.extendScalars (CommRingCat.Hom.hom s)).obj
+                  (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≅
+                ModuleCat.of ↑S ↥(RingHom.ker (CommRingCat.Hom.hom ε))) →
+              ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map s)).obj
+                  (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map μ)).toModules ≅
+                (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map ε)).toModules) :=
+fun {R S A B} μ s ε [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map μ)]
+    [AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ε)] e =>
+  (AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map s)).mapIso
+      (ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso μ) ≪≫
+    (ArithCoh.RelativeCanonical.affineTildePullbackIso s).app
+        (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≪≫
+      (AlgebraicGeometry.tilde.functor S).mapIso e ≪≫
+        (ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealTildeIso ε).symm
+@ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso_inclusion : ∀ {R S A B : CommRingCat} (μ : R ⟶ A)
+  (s : R ⟶ S) (ε : S ⟶ B) [inst : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map μ)]
+  [inst_1 : AlgebraicGeometry.IsClosedImmersion (AlgebraicGeometry.Spec.map ε)]
+  (e :
+    (ModuleCat.extendScalars (CommRingCat.Hom.hom s)).obj (ModuleCat.of ↑R ↥(RingHom.ker (CommRingCat.Hom.hom μ))) ≅
+      ModuleCat.of ↑S ↥(RingHom.ker (CommRingCat.Hom.hom ε))),
+  (∀ (x : ↥(RingHom.ker (CommRingCat.Hom.hom μ))),
+      ↑((CategoryTheory.ConcreteCategory.hom e.hom) (1 ⊗ₜ[↑R] x)) = (CategoryTheory.ConcreteCategory.hom s) ↑x) →
+    CategoryTheory.CategoryStruct.comp (ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso μ s ε e).hom
+        (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map ε)).toModulesι =
+      CategoryTheory.CategoryStruct.comp
+        ((AlgebraicGeometry.Scheme.Modules.pullback (AlgebraicGeometry.Spec.map s)).map
+          (AlgebraicGeometry.Scheme.Hom.ker (AlgebraicGeometry.Spec.map μ)).toModulesι)
+        (ArithCoh.RelativeCanonical.pullbackUnitIso (AlgebraicGeometry.Spec.map s)).hom
+'ArithCoh.Archimedean.ThetaFamily.originalSpecClosedIdealPullbackIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineScheme C σ hSmooth p ⟶
+                  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSliceSpec : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineScheme C σ hSmooth p ⟶
+                  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorScheme C σ hSmooth p) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a =>
+  AlgebraicGeometry.Spec.map
+    (CommRingCat.ofHom (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.diagonalSlice C σ hSmooth p a).toRingHom)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineScheme C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              ℂ →
+                (AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶
+                  ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.affineScheme C σ hSmooth p) :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a =>
+  AlgebraicGeometry.Spec.map
+    (CommRingCat.ofHom (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p a).toRingHom)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorMultiplication_surjective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ), Function.Surjective ⇑(Algebra.TensorProduct.lmul' ℂ)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorMultiplication_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_isClosedImmersion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ),
+  AlgebraicGeometry.IsClosedImmersion (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal C σ hSmooth p)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.tensorDiagonal_isClosedImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_surjective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  Function.Surjective ⇑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation C σ hSmooth p a)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluation_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_isClosedImmersion : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  AlgebraicGeometry.IsClosedImmersion
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_isClosedImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ → ArithCoh.Archimedean.ComplexRationalPoint C σ
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C) →
+            ArithCoh.Archimedean.ComplexRationalPoint C σ → ℂ → ArithCoh.Archimedean.ComplexRationalPoint C σ :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a =>
+  ArithCoh.Archimedean.ComplexFibreAffinePoint.toComplexRationalPoint C σ
+    (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen
+    (↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm a)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_val : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a) =
+    CategoryTheory.CategoryStruct.comp (↑(↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm a))
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen.ι
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_val' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_fromSpec : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec =
+    CategoryTheory.CategoryStruct.comp (↑(↑(ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).chart.symm a))
+      (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).affineOpen.ι
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_fromSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_isClosedImmersion : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  AlgebraicGeometry.IsClosedImmersion
+    ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint_isClosedImmersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                (AlgebraicGeometry.Scheme.Hom.ker
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                              a)).toModules.restrict
+                    (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec ≅
+                  (AlgebraicGeometry.Scheme.Hom.ker
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)).toModules
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) →
+              (a : ℂ) →
+                (AlgebraicGeometry.Scheme.Hom.ker
+                          ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p
+                              a)).toModules.restrict
+                    (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec ≅
+                  (AlgebraicGeometry.Scheme.Hom.ker
+                      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)).toModules :=
+fun {K} [Field K] [NumberField K] C σ hSmooth p a =>
+  ArithCoh.Archimedean.ThetaFamily.originalPointRestrict_closedIso✝
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso._proof_1 C σ hSmooth p).fromSpec
+    (↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a))
+    (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec_fromSpec C σ hSmooth p a)
+@ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso_inclusion : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ) (a : ℂ),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso C σ hSmooth p a).hom
+      (AlgebraicGeometry.Scheme.Hom.ker
+          (ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.evaluationSpec C σ hSmooth p a)).toModulesι =
+    CategoryTheory.CategoryStruct.comp
+      ((AlgebraicGeometry.Scheme.Modules.restrictFunctor
+            (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec).map
+        (AlgebraicGeometry.Scheme.Hom.ker
+            ↑(ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalChartPoint C σ hSmooth p a)).toModulesι)
+      (AlgebraicGeometry.Scheme.Modules.restrictUnitIso
+          (ArithCoh.Archimedean.complexFibreChosenChart C σ hSmooth p).isAffineOpen.fromSpec).hom
+'ArithCoh.Archimedean.ThetaFamily.ChosenChartProduct.originalPointIdealChartIso_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,3 @@
+import FaltingsRRActualBoundaryFlagHaar
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.carrierHaar_det
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.ActualBoundaryFlag.actualMap_card_coker_eq_norm_ratio

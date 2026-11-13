@@ -1,0 +1,25 @@
+=== RequestProject.Archimedean.ThetaFamily.OriginalPointDivisorOuterSection source 7dc6091cb425a02c180f5d4081ce25b7722660ca9af3eda716bd0afd1f5c998f ===
+RequestProject/Archimedean/ThetaFamily/OriginalPointDivisorOuterSection.lean:35:31: error(lean.unknownIdentifier): Unknown identifier `«X».Modules`
+RequestProject/Archimedean/ThetaFamily/OriginalPointDivisorOuterSection.lean:39:36: error: maximum number of errors (1; from option `maxErrors`) reached, exiting
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalPointDivisorOuterSection source 1d72985aacd0de0a2cbcf725fd4200a62128ababcbb37b50f0f7faf737ff5453 ===
+RequestProject/Archimedean/ThetaFamily/OriginalPointDivisorOuterSection.lean:132:83: error: unsolved goals
+K : Type
+inst✝¹ : Field K
+inst✝ : NumberField K
+C : ProjectiveFlatRelativeCurve K
+σ : K →+* ℂ
+p q : ComplexRationalPoint C σ
+V : X.Opens
+hV : V ≤ originalPointDivisorOuterOpen C σ p q
+⊢ (sheafTensorSection ((Scheme.Hom.ker ↑q).toModules.localHom (SheafOfModules.unit X.ringCatSheaf))
+        (Scheme.Hom.ker ↑p).toModules V)
+      (originalModuleHomSection (Scheme.Hom.ker ↑q).toModulesι V ⊗ₜ[↑Γ(X, V)]
+        originalIdealComplementSection (Scheme.Hom.ker ↑p) V ⋯) =
+    (sheafTensorSection (Scheme.Hom.ker ↑q).toModules.dual (Scheme.Hom.ker ↑p).toModules V)
+      (originalModuleHomSection (Scheme.Hom.ker ↑q).toModulesι V ⊗ₜ[↑Γ(X, V)]
+        originalIdealComplementSection (Scheme.Hom.ker ↑p) V ⋯)
+
+=== RequestProject.Archimedean.ThetaFamily.OriginalPointDivisorOuterFrame source 8d73693fb4b81b250bec14b4a957890a53d50fc2c16f803bdd69dd5470167a34 ===
+RequestProject/Archimedean/ThetaFamily/OriginalPointDivisorOuterFrame.lean:47:53: error(lean.unknownIdentifier): Unknown identifier `hSmooth`
+RequestProject/Archimedean/ThetaFamily/OriginalPointDivisorOuterFrame.lean:54:48: error: maximum number of errors (1; from option `maxErrors`) reached, exiting

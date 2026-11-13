@@ -1,0 +1,110 @@
+'ArithCoh.Archimedean.complexFibreOriginalFormCoefficient_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentativeLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryHolomorphicSectionSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneToComplementaryHolomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryInverseMetricFormMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Archimedean.complexFibreComplementaryInverseMetricForm_metricConjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.complexFibreOriginalFormCoefficient_transition : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (L : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.X C))
+  (α : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L Top.top.{0}))
+  (i j : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) {z : Complex},
+  Membership.mem.{0, 0}
+      (PartialEquiv.source.{0, 0}
+        (OpenPartialHomeomorph.toPartialEquiv.{0, 0}
+          (OpenPartialHomeomorph.trans.{0, 0, 0}
+            (OpenPartialHomeomorph.symm.{0, 0} (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i))
+            (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))))
+      z →
+    Eq.{1} (ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth L α i z)
+      (HMul.hMul.{0, 0, 0} (ArithCoh.Archimedean.complexFibreLineFrameCoefficient C σ hSmooth L i j z)
+        (HMul.hMul.{0, 0, 0}
+          (ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth L α j
+            (↑(OpenPartialHomeomorph.trans.{0, 0, 0}
+                  (OpenPartialHomeomorph.symm.{0, 0} (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i))
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j))
+              z))
+          (Star.star.{0}
+            (deriv.{0, 0}
+              (↑(OpenPartialHomeomorph.trans.{0, 0, 0}
+                  (OpenPartialHomeomorph.symm.{0, 0} (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L i))
+                  (ArithCoh.Archimedean.complexFibreLineFrameChart C σ hSmooth L j)))
+              z))))
+@ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficientMap : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.X C)) →
+              ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L →
+                LinearMap.{0, 0, 0, 0} (starRingEnd.{0} Complex)
+                  (↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L Top.top.{0}))
+                  (ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L → Complex → Complex)
+@ArithCoh.Archimedean.complexFibreIntegratedHarmonicOne_smoothRepresentativeLinear : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.X C)) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    LinearMap.{0, 0, 0, 0} (RingHom.id.{0} Complex)
+                      ↥(ArithCoh.Archimedean.ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H)
+                      ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L Top.top.{0})
+@ArithCoh.Archimedean.complexFibreIntegratedHarmonicOneToComplementaryHolomorphic : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.X C)) →
+              (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L) →
+                (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L) →
+                  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L) →
+                    LinearMap.{0, 0, 0, 0} (starRingEnd.{0} Complex)
+                      (↥(ArithCoh.Archimedean.ComplexFibreIntegratedHarmonicOne C σ hSmooth L P A H))
+                      (ArithCoh.Archimedean.ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+@ArithCoh.Archimedean.complexFibreComplementaryInverseMetricFormMap : {K : Type} →
+  [inst : Field.{0} K] →
+    [inst_1 : NumberField.{0} K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : RingHom.{0, 0} K Complex) →
+          (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C)) →
+            (L : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.X C)) →
+              ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L →
+                LinearMap.{0, 0, 0, 0} (starRingEnd.{0} Complex)
+                  (ArithCoh.Archimedean.ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+                  ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L Top.top.{0})
+@ArithCoh.Archimedean.complexFibreComplementaryInverseMetricForm_metricConjugate : ∀ {K : Type} [inst : Field.{0} K]
+  [inst_1 : NumberField.{0} K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : RingHom.{0, 0} K Complex)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension.{0} 1 (ArithCoh.Archimedean.genericFibreMap C))
+  (L : AlgebraicGeometry.Scheme.Modules.{0} (ArithCoh.Curves.ProjectiveFlatRelativeCurve.X C))
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (t : ArithCoh.Archimedean.ComplexFibreComplementaryHolomorphicSections C σ hSmooth L)
+  (i : ArithCoh.Archimedean.ComplexFibreLineFrameChartIndex C σ L) (z : Complex),
+  Eq.{1}
+    (ArithCoh.Archimedean.complexFibreMetricConjugateFormCoefficient C σ hSmooth L H
+      (ArithCoh.Archimedean.complexFibreComplementaryInverseMetricForm C σ hSmooth L H t) i z)
+    (↑t i z)

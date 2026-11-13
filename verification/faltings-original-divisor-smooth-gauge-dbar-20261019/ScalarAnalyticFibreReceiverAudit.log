@@ -1,0 +1,249 @@
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] →
+          [ChartedSpace H M] → ModelWithCorners ℂ E H → TopCat.PrelocalPredicate fun x => ℂ
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] →
+          [ChartedSpace H M] → ModelWithCorners ℂ E H → TopCat.PrelocalPredicate fun x => ℂ :=
+fun {E H M} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : TopologicalSpace H]
+    [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] I =>
+  { pred := fun {U} a => ∃ g, ContMDiffOn I (modelWithCornersSelf ℂ ℂ) ⊤ g ↑U ∧ ∀ (x : ↥U), g ↑x = a x,
+    res :=
+      @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal._proof_1 E H M inst inst_1 inst_2
+        inst_3 inst_4 I }
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℂ E H → TopCat.LocalPredicate fun x => ℂ
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] →
+          [ChartedSpace H M] → ModelWithCorners ℂ E H → TopCat.LocalPredicate fun x => ℂ :=
+fun {E H M} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] I =>
+  (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticPrelocal I).sheafify
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_of_contMDiffOn : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (I : ModelWithCorners ℂ E H) (U : TopologicalSpace.Opens ↑{ carrier := M, str := inst_3 })
+  (g : M → ℂ),
+  ContMDiffOn I (modelWithCornersSelf ℂ ℂ) ⊤ g ↑U →
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms I).pred fun x => g ↑x
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_of_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear : ∀ {E H M : Type}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] (I : ModelWithCorners ℂ E H),
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarLinear
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms I)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] →
+          [ChartedSpace H M] →
+            ModelWithCorners ℂ E H →
+              (U : TopologicalSpace.Opens ↑{ carrier := M, str := inst_3 }) → Submodule ℂ (↥U → ℂ)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] →
+          [ChartedSpace H M] →
+            ModelWithCorners ℂ E H →
+              (U : TopologicalSpace.Opens ↑{ carrier := M, str := inst_3 }) → Submodule ℂ (↥U → ℂ) :=
+fun {E H M} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : TopologicalSpace H]
+    [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] I U =>
+  { carrier := {a | (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms I).pred a},
+    add_mem' :=
+      @ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule._proof_1 E H M inst inst_1
+        inst_2 inst_3 inst_4 I U,
+    zero_mem' := ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule._proof_2 I U,
+    smul_mem' := ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule._proof_3 I U }
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.familyFrameSectionLinearEquiv : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] →
+          [inst_4 : ChartedSpace H M] →
+            (I : ModelWithCorners ℂ E H) →
+              {F G : ↑{ carrier := M, str := inst_3 } → ModuleCat ℂ} →
+                (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G) →
+                  (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms I).pred d.transition →
+                    (i : Bool) →
+                      (V : TopologicalSpace.Opens ↑{ carrier := M, str := inst_3 }) →
+                        V ≤ d.opens i →
+                          ↥(ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule F d.opens
+                                d.familyCoord
+                                (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms I)
+                                (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear I)
+                                V) ≃ₗ[ℂ]
+                            ↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule I V)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.familyFrameSectionLinearEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalFrameSectionLinearEquiv : {E H M : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      [inst_2 : TopologicalSpace H] →
+        [inst_3 : TopologicalSpace M] →
+          [inst_4 : ChartedSpace H M] →
+            (I : ModelWithCorners ℂ E H) →
+              {F G : ↑{ carrier := M, str := inst_3 } → ModuleCat ℂ} →
+                (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G) →
+                  (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms I).pred d.transition →
+                    (i : Bool) →
+                      (V : TopologicalSpace.Opens ↑{ carrier := M, str := inst_3 }) →
+                        V ≤ d.opens i →
+                          ↥(ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionSubmodule G d.opens
+                                d.originalCoord
+                                (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms I)
+                                (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms_linear I)
+                                V) ≃ₗ[ℂ]
+                            ↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.scalarSectionSubmodule I V)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalFrameSectionLinearEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk : ℝ → TopologicalSpace.Opens ℂ
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk : ℝ → TopologicalSpace.Opens ℂ :=
+fun r =>
+  { carrier := {q | ‖q‖ < r / 4},
+    is_open' := ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk._proof_2 r }
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct : {K : Type} →
+  [inst : Field K] → [inst_1 : NumberField K] → ArithCoh.Curves.ProjectiveFlatRelativeCurve K → (K →+* ℂ) → ℝ → TopCat
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@[reducible] def ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] → ArithCoh.Curves.ProjectiveFlatRelativeCurve K → (K →+* ℂ) → ℝ → TopCat :=
+fun {K} [Field K] [NumberField K] C σ r =>
+  {
+    carrier :=
+      ArithCoh.Archimedean.ComplexRationalPoint C σ ×
+        ↥(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.parameterDisk r),
+    str := instTopologicalSpaceProd }
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℝ) →
+            (q : ℂ) →
+              ‖q‖ < r / 4 →
+                ArithCoh.Archimedean.ComplexRationalPoint C σ →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct C σ r)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) →
+        (σ : K →+* ℂ) →
+          (r : ℝ) →
+            (q : ℂ) →
+              ‖q‖ < r / 4 →
+                ArithCoh.Archimedean.ComplexRationalPoint C σ →
+                  ↑(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct C σ r) :=
+fun {K} [Field K] [NumberField K] C σ r q hq x => (x, ⟨q, hq⟩)
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (r : ℝ) (q : ℂ)
+  (hq : ‖q‖ < r / 4),
+  ContMDiff (modelWithCornersSelf ℂ ℂ) ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)) ⊤
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ r q hq)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (r : ℝ) (q : ℂ)
+  (hq : ‖q‖ < r / 4),
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.ScalarPullbackPreserves
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ r q hq)
+    (ContMDiff.continuous
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth r q hq))
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+      ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+    (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (modelWithCornersSelf ℂ ℂ))
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_parameter_square : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (r : ℝ) (q : ℂ)
+  (hq : ‖q‖ < r / 4)
+  {F G : ↑(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct C σ r) → ModuleCat ℂ}
+  (d : ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data F G)
+  (V :
+    TopologicalSpace.Opens ↑(ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveProduct C σ r))
+  (s :
+    ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Sections F d.opens d.familyCoord
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+        ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+      V),
+  ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ r q hq)
+      (ContMDiff.continuous
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth r q hq))
+      G d.opens d.originalCoord
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+        ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (modelWithCornersSelf ℂ ℂ))
+      (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves C σ hSmooth r q hq) V
+      ((ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv d
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+            ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+          V)
+        s) =
+    (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.sectionEquiv
+        (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.Data.pullback
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ r q hq)
+          (ContMDiff.continuous
+            (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth r q
+              hq))
+          d)
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (modelWithCornersSelf ℂ ℂ))
+        (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.preimageOpen
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ r q hq)
+          (ContMDiff.continuous
+            (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth r q
+              hq))
+          V))
+      (ArithCoh.Archimedean.ThetaFamily.TwoFrameFibreSectionSheaf.restrictParameter
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice C σ r q hq)
+        (ContMDiff.continuous
+          (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_contMDiff C σ hSmooth r q
+            hq))
+        F d.opens d.familyCoord
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms
+          ((modelWithCornersSelf ℂ ℂ).prod (modelWithCornersSelf ℂ ℂ)))
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.analyticGerms (modelWithCornersSelf ℂ ℂ))
+        (ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_preserves C σ hSmooth r q hq) V
+        s)
+'ArithCoh.Archimedean.ThetaFamily.ScalarAnalyticFibreSections.originalCurveSlice_parameter_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

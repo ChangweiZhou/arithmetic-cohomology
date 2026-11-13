@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.ComplexFibreOriginalPointTwistTensor
+
+#print axioms ArithCoh.Archimedean.complexFibreOriginalPointInsertionKernelTensorIso
+#print axioms ArithCoh.Archimedean.complexFibreOriginalTwistedPointInsertionKernelTensorIso

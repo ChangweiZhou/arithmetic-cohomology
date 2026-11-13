@@ -1,0 +1,415 @@
+{
+  "status": "Two checked analytic modules, four audited public theorems; original geometric specialization remains open",
+  "date": "2026-10-17",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "5300323b24cb1f8ba0c0e737ac64d33ebc49ec17",
+  "base_tree": "7e56c190297f6259d7a5a948db0fd1083b360ac5",
+  "historical_header_clarification": "Both exact checked sources preserve pre-check UNCOMPILED candidate comments. The later executed successful terminals and independent acceptance supersede those comments only for the pinned sources. No status is extended to other candidates.",
+  "lemmas": [
+    {
+      "source": "RequestProject/Faltings/Calculus/Section3ReciprocalIntegral.lean",
+      "source_sha256": "2944a21a3bc9e0f79ac42f34fc15c342056aa9a5fb58616326b45b418dfd380a",
+      "audit": "Verification/Section3ReciprocalIntegralAudit.lean",
+      "audit_sha256": "50bfc8e9403a9b9af66703a214c98c3fa12cc9a2bb4df663e9f78a7b9a495822",
+      "scope": "Actual Bochner reciprocal-integral identity and lower-volume bound from explicit pointwise determinant identity and r! normalization. Those geometric predecessors remain explicit; no full Faltings Theorem2 or canonical-volume completion claim.",
+      "root_acceptance": "Accepted by root independent verification at2026-10-17T00:13:31Z. No publication by this worker.",
+      "accepted_receipt_sha256": "37fc5f6753366306e7a0e8a5d80df5524f831b6b925bad13ac19d5abcd7c50f9",
+      "handoff_sha256": "e9a240fa083696a61802499ba4561e2e1b53ecdb7fb9bd905af7d37e6344b304",
+      "gate": "verify-section3-reciprocal-integral-20261017T0008",
+      "gate_terminal_sha256": "6216709d063cb79148fbdee25c3330c9e3e2cc9b7224d3dbc85e58b027bba7b1",
+      "gate_completed": "2026-10-17T00:12:19.836705+00:00",
+      "postcheck_sha256": "b6e625cd0b0d02b6121abeaf8b7086b5cdb439a5d087f134b3229664015026bd",
+      "audit_validation_sha256": "78cbd68e497054415b3fad4f34bc95d9dc4e0a3f2608a1823d34befca4382840",
+      "control_sha256": "7dc198a48d5e9e8301ddc772991f1bc46a261cc1a30dc8259b8a902526c56bf0",
+      "binding_sha256": "acabada65340ec00bf78d972ca8757bdd7c766d39335cd08b996a6ab2402b967",
+      "source_closure_sha256": "6f3c319994bc0308b937e6a6f08aef888d58ad7991d84dcf09c0df8fb6c6d405",
+      "capacity_helper_sha256": "a78063b10b54033b79047e1f1aaf8960979c5512da548f39b60f0f4bf6f8c3ec",
+      "direct_official_imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ],
+      "direct_official_facets_rehashed": 24,
+      "project_donor_count": 0,
+      "producer_artifact_facets_rehashed": 14,
+      "configuration_pins": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "executions": [
+        {
+          "source": "RequestProject/Faltings/Calculus/Section3ReciprocalIntegral.lean",
+          "source_sha256": "2944a21a3bc9e0f79ac42f34fc15c342056aa9a5fb58616326b45b418dfd380a",
+          "terminal_sha256": "a48f89a1cae33d46126556f857b12d77d2fb6e41e17ba593aa439c433bf7f683",
+          "completed": "2026-10-17T00:12:06.690328+00:00",
+          "actual_imports_sha256": "17f8f341a03999d894ece4e652ed1c143aafa165717efe55a31735d9f4f6214e",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Faltings/Calculus/Section3ReciprocalIntegral.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.4625475429929793,
+              "terminal": "2026-10-17T00:12:00.821885+00:00",
+              "log": "verification/faltings-reciprocal-integral0008-1/setup.log",
+              "log_sha256": "dc0fca0408d3a5c63cc9b85a26005275c53d66e04dde95254c4f813a7f171179",
+              "stderr": "verification/faltings-reciprocal-integral0008-1/setup.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Faltings.Calculus.Section3ReciprocalIntegral:leanArts"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 4.813284198986366,
+              "terminal": "2026-10-17T00:12:06.679162+00:00",
+              "log": "verification/faltings-reciprocal-integral0008-1/compiler.log",
+              "log_sha256": "e0b3be34fab181f59af1dbe47b324fc39160e048dfa4f146185d6bd3e7c66729",
+              "stderr": "verification/faltings-reciprocal-integral0008-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        {
+          "source": "Verification/Section3ReciprocalIntegralAudit.lean",
+          "source_sha256": "50bfc8e9403a9b9af66703a214c98c3fa12cc9a2bb4df663e9f78a7b9a495822",
+          "terminal_sha256": "8eade608c2702ce074a64f5289772e979fc1da7407d3721b92cc3c04c5e65a5a",
+          "completed": "2026-10-17T00:12:16.559959+00:00",
+          "actual_imports_sha256": "5110145de1da66784a09cfab88b2c4a790cfa14ce3d65be04fa2ebf053cdbcfb",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "Verification/Section3ReciprocalIntegralAudit.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.3027915449929424,
+              "terminal": "2026-10-17T00:12:10.738181+00:00",
+              "log": "verification/faltings-reciprocal-integral0008-audit/setup.log",
+              "log_sha256": "5011a696929a315d7c4ad9202a274aa387ec1499e3a2bcef17d439a15c985bc1",
+              "stderr": "verification/faltings-reciprocal-integral0008-audit/setup.stderr",
+              "stderr_sha256": "274b565d7383e78607c34af2468d7b4cecc3abf89204d4b8989fcc3644683032"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "env",
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+                "-j1",
+                "--setup",
+                "verification/faltings-reciprocal-integral0008-audit/setup.log",
+                "Verification/Section3ReciprocalIntegralAudit.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 3.9634669040096924,
+              "terminal": "2026-10-17T00:12:16.551998+00:00",
+              "log": "verification/faltings-reciprocal-integral0008-audit/compiler.log",
+              "log_sha256": "0e821ae18836acaf26e146cc969145b9f7bd8acbfccc4a075633cf7e9a8844e5",
+              "stderr": "verification/faltings-reciprocal-integral0008-audit/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      ],
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.section3_reciprocalIntegral_of_evaluation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.section3_volumeLower_of_evaluation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "audit_log_sha256": "0e821ae18836acaf26e146cc969145b9f7bd8acbfccc4a075633cf7e9a8844e5",
+      "failure_chain": [],
+      "preserved_failed_files": [],
+      "repair_history": [
+        {
+          "header_adaptation_only_sha256": "b951d56fb1f5bc381815983afac12a7f9987d2f32a1d23b1e2fdb47e83d78b95",
+          "proof_bodies_unchanged_from_original": true
+        }
+      ],
+      "capacity": {
+        "captured": "2026-10-17T00:12:20.812733+00:00",
+        "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261017T0002.json",
+        "ledger_sha256": "c5fe128d49d1a108279c69466318e5e03f34c1d7d4b9d53b93b379866df93e0b",
+        "F_actual_used": 892821504,
+        "F_remaining": 13148160,
+        "other_frozen_remaining": 552513536,
+        "free_bytes": 5912305664,
+        "required_free_bytes": 834097152,
+        "projected_reserve": 5346643968,
+        "reserve_floor": 268435456,
+        "allowed": true,
+        "charged_paths": 8467,
+        "gate_phase": "receipt-persisted",
+        "gate_allocation_delta": 7098368
+      }
+    },
+    {
+      "source": "RequestProject/Faltings/Calculus/OrthonormalEvaluationDeterminantIntegral.lean",
+      "source_sha256": "57422fc794145b089634d08aea0fd7b0ad2035dd57ec9f30b24461434a13c3ef",
+      "audit": "Verification/OrthonormalEvaluationDeterminantIntegralAudit.lean",
+      "audit_sha256": "96e4243126f44e78ac6b8a15703a9e4a98123d3ec5fe30e3daca7c44b3ebad8d",
+      "scope": "Actual finite product-measure integral of squared evaluation determinant equals r!, with integrability proved from genuine one-point L2/orthonormality inputs. Zero-dimensional case included. Global Hermitian line-frame identification and actual-H0 specialization remain later.",
+      "root_acceptance": "Accepted by root independent verification2026-10-17T00:25:49Z; no publication by this worker.",
+      "accepted_receipt_sha256": "aefc3b11677659190bfe6e96b27a62f99ab8d65d18d7d51f309bb958271b0687",
+      "handoff_sha256": "cd21091f696704174e9b801de663bf249d576c1a39537d35fa889f21e9f87199",
+      "gate": "verify-orthonormal-determinant-integral-final-repair-20261017T0023",
+      "gate_terminal_sha256": "6cc8f3f139c7d0de9c160ac27a2a09a37840f3b8d413d09f0f68e1578f7fc731",
+      "gate_completed": "2026-10-17T00:24:28.731799+00:00",
+      "postcheck_sha256": "4a0caeb661324dafa5ea77b2ce8fad907cf5dd62b9107a68a1b145c5740418c6",
+      "audit_validation_sha256": "97286ed36f899a87faca5256858fb7ac590fcd251f31e2300903c5bf299f6e03",
+      "control_sha256": "e084297237c2a12e8067992d0c47a0ef8db6234d00e5a162020cdc3133411b89",
+      "binding_sha256": "4f0ea6818bd2f378b4a626c8643616c40b6805c79998e0ebeb8a8946cb2b699d",
+      "source_closure_sha256": "ef10e426e8c7820bf711c39624e45fa04eda1337e3c91744c995e1b95cd62b9b",
+      "capacity_helper_sha256": "add57064e0b913fa1ea28596b9d8bcdfed6f15e4516f42ad03ea034c8af1156d",
+      "direct_official_imports": [
+        "Mathlib.MeasureTheory.Integral.Pi",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.Star.BigOperators",
+        "Mathlib.Tactic.Ring"
+      ],
+      "direct_official_facets_rehashed": 24,
+      "project_donor_count": 0,
+      "producer_artifact_facets_rehashed": 14,
+      "configuration_pins": {
+        "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+        "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+        "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+      },
+      "executions": [
+        {
+          "source": "RequestProject/Faltings/Calculus/OrthonormalEvaluationDeterminantIntegral.lean",
+          "source_sha256": "57422fc794145b089634d08aea0fd7b0ad2035dd57ec9f30b24461434a13c3ef",
+          "terminal_sha256": "81526ad1da9c702c68a7bd27c6b5b568fdb90c4fe40761df39e032579aba9f6d",
+          "completed": "2026-10-17T00:24:14.899589+00:00",
+          "actual_imports_sha256": "5f093f32e932e80f3c45eb53af0236ef09aea5f16f29f93327eadb7ed5a842f0",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "RequestProject/Faltings/Calculus/OrthonormalEvaluationDeterminantIntegral.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.4531694499892183,
+              "terminal": "2026-10-17T00:24:07.801862+00:00",
+              "log": "verification/faltings-determinant-normalization0023-1/setup.log",
+              "log_sha256": "dd8c6ea2998068fb2827e3cd456cb47e93e6d9b183c2599352dbb8dbf26154ef",
+              "stderr": "verification/faltings-determinant-normalization0023-1/setup.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-cache",
+                "-v",
+                "build",
+                "+RequestProject.Faltings.Calculus.OrthonormalEvaluationDeterminantIntegral:leanArts"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 5.966602994012646,
+              "terminal": "2026-10-17T00:24:14.886226+00:00",
+              "log": "verification/faltings-determinant-normalization0023-1/compiler.log",
+              "log_sha256": "c03df7bbb02d13882fa0831397855efdb5e794557c6bfbfe0f21b5b4843dac47",
+              "stderr": "verification/faltings-determinant-normalization0023-1/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        },
+        {
+          "source": "Verification/OrthonormalEvaluationDeterminantIntegralAudit.lean",
+          "source_sha256": "96e4243126f44e78ac6b8a15703a9e4a98123d3ec5fe30e3daca7c44b3ebad8d",
+          "terminal_sha256": "6556d707b70020b3f48e760ea71fb848ad2b803c2722a12ab746857047f651a7",
+          "completed": "2026-10-17T00:24:25.865409+00:00",
+          "actual_imports_sha256": "5b1c08d4d2cb99894709098210ad48c6a011ce8a93cb20090f0e3fc185a575a4",
+          "calls": [
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "--no-build",
+                "setup-file",
+                "Verification/OrthonormalEvaluationDeterminantIntegralAudit.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 1.3494079379597679,
+              "terminal": "2026-10-17T00:24:19.311300+00:00",
+              "log": "verification/faltings-determinant-normalization0023-audit/setup.log",
+              "log_sha256": "0af0c65f189a84a906978d4f4ab2739bbe3a0bcf04151daaf690d57aa6439c73",
+              "stderr": "verification/faltings-determinant-normalization0023-audit/setup.stderr",
+              "stderr_sha256": "dad344146d8bba26be0864e505ff8d90cbe32db3b4e52e5571477c39b4c0174b"
+            },
+            {
+              "command": [
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+                "env",
+                "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+                "-j1",
+                "--setup",
+                "verification/faltings-determinant-normalization0023-audit/setup.log",
+                "Verification/OrthonormalEvaluationDeterminantIntegralAudit.lean"
+              ],
+              "exit_code": 0,
+              "elapsed_seconds": 4.3975548630114645,
+              "terminal": "2026-10-17T00:24:25.859223+00:00",
+              "log": "verification/faltings-determinant-normalization0023-audit/compiler.log",
+              "log_sha256": "4f2ab14ee5a2ec14ef7fcb376921482e93ae33479157a8b4f0dc554cd1590fde",
+              "stderr": "verification/faltings-determinant-normalization0023-audit/compiler.stderr",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ]
+        }
+      ],
+      "audit_reports": [
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.finiteEvaluationDeterminant_normSq_integral_of_pairings",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "ArithCoh.Faltings.Calculus.finiteEvaluationDeterminant_normSq_integral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "audit_log_sha256": "4f2ab14ee5a2ec14ef7fcb376921482e93ae33479157a8b4f0dc554cd1590fde",
+      "failure_chain": [
+        {
+          "directory": "preparation/verify-orthonormal-determinant-integral-20261017T0015",
+          "terminal_sha256": "5ee30085f1ce101948484e67c9d6e2cc54be2cb51f3683a81f3aa437528c79e6",
+          "postcheck_sha256": "d04a35f0428f8ea84cf993c21d9e10ee0cfe2de9af5b2f4dcb85064378f4913b",
+          "failed_source_sha256": "ad8a49440c1e22a848a3bb54fa281a1584bca6e77daf31726ea7a7aecb871bcc",
+          "preserved_failed_files": [],
+          "failed_execution_terminals_verified": true
+        },
+        {
+          "directory": "preparation/verify-orthonormal-determinant-integral-repair-20261017T0019",
+          "terminal_sha256": "44bcf4fba1900852037ff1213b90b47e5c04240ebfa28addce96be951c1c38fe",
+          "postcheck_sha256": "bb2f9be128b2c1027c6a0a0c65d0d06497670cf96d2c8fbaa9871ce55fc1e135",
+          "failed_source_sha256": "14a1100d20b91eee316efd7111f33e6c8705792afad157f4826fbe00d76381a7",
+          "preserved_failed_files": [
+            {
+              "original": "RequestProject/Faltings/Calculus/OrthonormalEvaluationDeterminantIntegral.lean",
+              "archive": "verification/faltings-determinant-normalization0019-preserved-failure/OrthonormalEvaluationDeterminantIntegral.lean",
+              "sha256": "ad8a49440c1e22a848a3bb54fa281a1584bca6e77daf31726ea7a7aecb871bcc"
+            },
+            {
+              "original": ".lake/build/ir/RequestProject/Faltings/Calculus/OrthonormalEvaluationDeterminantIntegral.setup.json",
+              "archive": "verification/faltings-determinant-normalization0019-preserved-failure/OrthonormalEvaluationDeterminantIntegral.setup.json",
+              "sha256": "df15b44b77e1a6df6daecdd7f051fe11ad50d702d9b171db2db57cb35d4ec6bf"
+            }
+          ],
+          "failed_execution_terminals_verified": true
+        }
+      ],
+      "preserved_failed_files": [
+        {
+          "original": "RequestProject/Faltings/Calculus/OrthonormalEvaluationDeterminantIntegral.lean",
+          "archive": "verification/faltings-determinant-normalization0023-preserved-failure/OrthonormalEvaluationDeterminantIntegral.lean",
+          "sha256": "14a1100d20b91eee316efd7111f33e6c8705792afad157f4826fbe00d76381a7"
+        },
+        {
+          "original": ".lake/build/ir/RequestProject/Faltings/Calculus/OrthonormalEvaluationDeterminantIntegral.setup.json",
+          "archive": "verification/faltings-determinant-normalization0023-preserved-failure/OrthonormalEvaluationDeterminantIntegral.setup.json",
+          "sha256": "df15b44b77e1a6df6daecdd7f051fe11ad50d702d9b171db2db57cb35d4ec6bf"
+        }
+      ],
+      "repair_history": [
+        {
+          "review_path": "preparation/verify-orthonormal-determinant-integral-repair-20261017T0019/SOURCE_REPAIR_REVIEW.json",
+          "review_sha256": "8a5b6ce44f3dae5f2ed644834a7a391538e80ae25e2ea786b08b3bb5170cc678",
+          "patch_sha256": "9bc5a07a7b966361a10b2327135f2e0f77eb15113b5a47c19d7d3bcb0c84cc6e",
+          "summary": [
+            "Explicit actual product-measure and integrand family for Fubini",
+            "Swap finite double-sum order before termwise comparison",
+            "Expose Complex.re in the integrability proof before hRe rewrite"
+          ]
+        },
+        {
+          "review_path": "preparation/verify-orthonormal-determinant-integral-final-repair-20261017T0023/SOURCE_REPAIR_REVIEW.json",
+          "review_sha256": "08dadc4b2c62be9823a307849bf539dc09b0e4fda909cf22d7caebe887dc5945",
+          "patch_sha256": "64ae6e1e827be794a6eba553a444586e06fc2e18bcab9aae225db36cf19c6e9c",
+          "summary": "simp only [if_pos rfl, mul_one] -> simp only [if_true, mul_one]"
+        }
+      ],
+      "capacity": {
+        "original_origin": 892833792,
+        "cap_history": [
+          12582912,
+          16777216,
+          20971520
+        ],
+        "terminal_capacity": {
+          "captured": "2026-10-17T00:24:29.859296+00:00",
+          "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261017T0019.json",
+          "ledger_sha256": "b87a20ac81ce8c61bb2778f8ccadd39c0be56dee71b62cae38c713169c17fdea",
+          "F_actual_used": 909336576,
+          "F_remaining": 13410304,
+          "other_frozen_remaining": 552513536,
+          "free_bytes": 5895778304,
+          "required_free_bytes": 834359296,
+          "projected_reserve": 5329854464,
+          "reserve_floor": 268435456,
+          "allowed": true,
+          "charged_paths": 8601,
+          "gate_phase": "receipt-persisted",
+          "gate_allocation_delta": 16502784
+        },
+        "ledger": "/workspace/scratch/cbb599bc73b9/PROOF_ALLOCATION_LEDGER_20261017T0019.json"
+      }
+    }
+  ],
+  "scope_limits": [
+    "Generic determinant normalization proved on actual finite product measure from one-point integrability/Gram inputs.",
+    "Reciprocal/volume bridge retains explicit pointwise determinant identity, normalization, positivity and residual/Green bounds.",
+    "No original actual-H0, canonical metric/measure or geometric specialization; full T04/T05 and RR remain open."
+  ],
+  "remote_project_closure": {
+    "new_producers": 2,
+    "new_audits": 2,
+    "other_project_dependencies": 0,
+    "all_four_source_paths_absent_at_parent": true
+  },
+  "protected_memo": {
+    "path": "docs/FALTINGS_HOSTILE_BISECTION_GAPS_2026-10-16.md",
+    "git_blob": "60ac80608bd8a4be09bb86bc0cb904bdb96957fd"
+  },
+  "previous_gap_sha256": "7b2774d49323d974b5861ae9af7133ec0a7ff73d65569e462e041026e566005c",
+  "publication_tree_cap_bytes": 1048576,
+  "current_F_cap_bytes": 922746880,
+  "current_ledger_sha256": "b87a20ac81ce8c61bb2778f8ccadd39c0be56dee71b62cae38c713169c17fdea",
+  "full_publication_tree_charged_to_next_capacity_successor": true
+}

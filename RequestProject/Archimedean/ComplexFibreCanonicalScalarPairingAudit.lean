@@ -1,0 +1,12 @@
+import RequestProject.Archimedean.ComplexFibreCanonicalScalarPairing
+
+open ArithCoh.Archimedean
+
+#check complexFibreScalarToUnitCore
+#check complexFibreScalarUnitCoreEquiv
+#check complexFibreScalarToUnitCore_dbar
+#check complexFibreIntegratedLinePairing_scalar
+#print axioms complexFibreScalarUnitCoreEquiv
+#print axioms complexFibreScalarToUnitCore_dbar
+#print axioms complexFibreCanonicalUnitMetric_scalar_pairing
+#print axioms complexFibreIntegratedLinePairing_scalar

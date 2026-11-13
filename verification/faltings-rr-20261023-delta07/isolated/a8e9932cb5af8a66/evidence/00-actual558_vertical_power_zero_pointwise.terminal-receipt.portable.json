@@ -1,0 +1,107 @@
+{
+  "order": 95,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRRVerticalPowerZeroPointwise",
+  "source": "<temporary-check>/faltings-vertical-power-zero-pointwise82-uncompiled-20261023/source/FaltingsRRVerticalPowerZeroPointwise.lean",
+  "source_sha256": "a8e9932cb5af8a6605ff2d45a34072d2823cf531ddcffa85c30edcbfd9dedd5e",
+  "source_root": "<temporary-check>/faltings-vertical-power-zero-pointwise82-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-power-zero-pointwise82-uncompiled-20261023/environment.json",
+  "environment_sha256": "83c90faba893d2fabbfaf7bda18a2f84ab5accaf67d42bc9d125592f725e3f55",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroPointwise.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalPowerTailNormCore",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerTailNormCore.olean",
+      "sha256": "aa0a394c365634644ed6bf8417a3ba54a6fb605aa9ad7c7ff1855315177528f8",
+      "source": "<temporary-check>/faltings-vertical-power-scope75-uncompiled-20261023/source/FaltingsRRVerticalPowerTailNormCore.lean",
+      "source_sha256": "d32c8e64fd71ccd4b377dc90c70272f75a299777a93b31505c2a51b86da0c1ac",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual539_vertical_power_core_scope/receipt.json",
+      "receipt_sha256": "717020e05c7da0048b719b9ddfb0041fef47d5c2d214b3c177b6f1596b05cdb5"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_PREDECESSOR",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact551 declared-result boundary: inferred original zero-iso evaluation on literal unit tensor N section, no \u03bc-positive0 function target or witness-proof variant. Original maps/\u03bd/zero equality remain the same;548 is preserved for later exact attachment.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRRVerticalFixedPowerChi.lean",
+    "sha256": "5671ad097e7c07835b885348cfd3db6f4825b9dce0cef977ac00bbc49ecf890b",
+    "bytes": 17641
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "verticalPowerZero_norm_pointwise"
+  ],
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-norm-notation45-uncompiled-20261023/source/FaltingsRRVerticalFixedPowerChi.lean",
+  "supersedes_uncompiled_source_sha256": "a30699e46d211cf4b8c7aa0adcd3f06b70d92563ee06200aae3131ecd08f0096",
+  "proof_only_variable_inclusions": {
+    "actualRRVerticalPowerTailNorm_hom": "h\u03bd",
+    "actualRRVerticalPowerTailNorm_pos": "h\u03bdpos",
+    "actualRRVerticalPowerHaarChi_increment": "h\u03bd h\u03bdpos",
+    "actualRRVerticalIntegerHaarChi_increment": "h\u03bd h\u03bdpos",
+    "actualRRFixedVerticalWholeHeadHaarChi_canonical": "eOmega"
+  },
+  "diagnostic_blocks_annotated": 12,
+  "mathematical_source_byte_invariant": true,
+  "predecessor_job": "<temporary-check>/faltings-vertical-power-zero-nat81-uncompiled-20261023/JOB.json",
+  "predecessor_job_sha256": "26b1f868fb317abb251490e3466e31a9ec76bf6a72f034e68d8b7210b93a7533",
+  "norm_application_repairs_match_accepted469": true,
+  "later_telescope_byte_invariant": true,
+  "required_transitive_bindings": [
+    {
+      "module": "FaltingsRRVerticalCanonicalPresentationDegree",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalCanonicalPresentationDegree.olean",
+      "sha256": "7796204fc8e6bec16003928822a00ada02feaf9bd86ffbad8ad4efeb44fbe4d1",
+      "source": "<temporary-check>/faltings-vertical-immediate-synchronous25-uncompiled-20261023/source/FaltingsRRVerticalCanonicalPresentationDegree.lean",
+      "source_sha256": "a3518a732db9483967378f888b2fc5219473c0c5b8ec3c03e75337d2023ca73e",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual320_vertical_canonical_presentation_degree/receipt.json",
+      "receipt_sha256": "4f24e94bdc9fbe13bc06c0641fd5459487ea1aa39f85fe88573a3fe26ffb55fc",
+      "binding": "EXACT_ACCEPTED320_TRANSITIVE_VIA_SIGNED_STEP_CORE"
+    }
+  ],
+  "declaration_byte_slices": [
+    {
+      "first_line": 112,
+      "last_line": 172,
+      "sha256": "5081cab54a75d642d258aff8f20b3b379e9a547f1818bcb789502d61bd96b749"
+    }
+  ],
+  "original_owner_for_final_facade": "FaltingsRRVerticalFixedPowerChi",
+  "private_owner_redirects": [],
+  "scope_name_only_reversible_byte_invariant": true,
+  "direct_source_imports_verified": [
+    "FaltingsRRVerticalPowerTailNormCore"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroPointwise.olean",
+    "FaltingsRRVerticalPowerZeroPointwise.lean"
+  ],
+  "started_utc": "2026-10-23T12:32:35.637333+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3555880,
+  "elapsed_seconds": 46.246,
+  "finished_utc": "2026-10-23T12:33:21.883069+00:00",
+  "log_sha256": "45f0d5f6e4e7f4211cfa0998ee4e7594aaa93ba1f2a910c5ed9fb1cf79b90aa3",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalPowerZeroPointwise.olean",
+      "sha256": "2161457487f8f30e825c3e205f68ce4d1ec6677d77c2a76c9e97130de0324128",
+      "bytes": 1156448
+    }
+  ]
+}

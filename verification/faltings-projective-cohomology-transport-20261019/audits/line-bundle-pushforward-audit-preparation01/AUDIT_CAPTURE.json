@@ -1,0 +1,300 @@
+{
+  "status": "LINE_BUNDLE_PUSHFORWARD_FULL_TYPE_STANDARD_AXIOM_AUDIT_PASSED_PENDING_REVIEW",
+  "source": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/line-bundle-pushforward-audit-preparation01/LineBundlePushforwardDonorsAudit.lean",
+    "sha256": "76ce3bdfee04070e36cfa5191816cbbf515ce7244b61370017cde041a3c44077",
+    "bytes": 5255
+  },
+  "terminal": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/line-bundle-pushforward-audit-preparation01/run01/TERMINAL_RECEIPT.json",
+    "sha256": "e278bd39795178274d69d7e1105d0116d870280af2524fb00564bfd90b9d05ea",
+    "bytes": 1621
+  },
+  "log": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/line-bundle-pushforward-audit-preparation01/run01/audit.log",
+    "sha256": "b92b65cb7e8c2dcbbe2b758c6430b5f50c636142d247482b3ff6861c79944a58",
+    "bytes": 17697
+  },
+  "reports": [
+    {
+      "declaration": "ArithCoh.Curves.ModuleTrivialOn.overIsoUnit",
+      "full_type": "@ArithCoh.Curves.ModuleTrivialOn.overIsoUnit.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} \u2192\n    {U : AlgebraicGeometry.Scheme.Opens.{u_1} X} \u2192\n      ArithCoh.Curves.ModuleTrivialOn.{u_1} L U \u2192\n        CategoryTheory.Iso.{u_1, u_1 + 1} (SheafOfModules.over.{u_1, u_1, u_1, u_1} L U)\n          (SheafOfModules.unit.{u_1, u_1, u_1}\n            (CategoryTheory.Sheaf.over.{u_1, u_1, u_1 + 1, u_1} (AlgebraicGeometry.Scheme.ringCatSheaf.{u_1} X) U))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Curves.ModuleTrivialOn.restrict",
+      "full_type": "@ArithCoh.Curves.ModuleTrivialOn.restrict.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} \u2192\n    {U : AlgebraicGeometry.Scheme.Opens.{u_1} X} \u2192\n      {Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n        (f : Quiver.Hom.{u_1, u_1 + 1} Y X) \u2192\n          [inst : AlgebraicGeometry.IsOpenImmersion.{u_1} f] \u2192\n            ArithCoh.Curves.ModuleTrivialOn.{u_1} L U \u2192\n              ArithCoh.Curves.ModuleTrivialOn.{u_1} (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} L f) (f \u207b\u00b9\u1d41 U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Curves.FiniteAffineCover.comapIso",
+      "full_type": "@ArithCoh.Curves.FiniteAffineCover.comapIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  ArithCoh.Curves.FiniteAffineCover.{u_1} X \u2192\n    (f : Quiver.Hom.{u_1, u_1 + 1} Y X) \u2192\n      [CategoryTheory.IsIso.{u_1, u_1 + 1} f] \u2192 ArithCoh.Curves.FiniteAffineCover.{u_1} Y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Curves.FiniteAffineCover.atlasComapIso",
+      "full_type": "@ArithCoh.Curves.FiniteAffineCover.atlasComapIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} \u2192\n    {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} \u2192\n      ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18 \u2192\n        (f : Quiver.Hom.{u_1, u_1 + 1} Y X) \u2192\n          [inst : CategoryTheory.IsIso.{u_1, u_1 + 1} f] \u2192\n            ArithCoh.Curves.LineBundleAtlas.{u_1} (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} L f)\n              (ArithCoh.Curves.FiniteAffineCover.comapIso.{u_1} \ud835\udd18 f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Curves.FiniteAffineCover.onAffineOpen",
+      "full_type": "@ArithCoh.Curves.FiniteAffineCover.onAffineOpen.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] \u2192\n    ArithCoh.Curves.FiniteAffineCover.{u_1} X \u2192\n      (U : AlgebraicGeometry.Scheme.Opens.{u_1} X) \u2192\n        AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192 ArithCoh.Curves.FiniteAffineCover.{u_1} \u2191U",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.Curves.FiniteAffineCover.atlasOnAffineOpen",
+      "full_type": "@ArithCoh.Curves.FiniteAffineCover.atlasOnAffineOpen.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  [inst : AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] \u2192\n    {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} \u2192\n      {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} \u2192\n        ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18 \u2192\n          (U : AlgebraicGeometry.Scheme.Opens.{u_1} X) \u2192\n            (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) \u2192\n              ArithCoh.Curves.LineBundleAtlas.{u_1}\n                (AlgebraicGeometry.Scheme.Modules.restrict.{u_1} L (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} U))\n                (ArithCoh.Curves.FiniteAffineCover.onAffineOpen.{u_1} \ud835\udd18 U hU)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.lineBundleQuasicoherentData",
+      "full_type": "@ArithCoh.ClosedImmersion.lineBundleQuasicoherentData.{u_1} : {X : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} \u2192\n    {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} \u2192\n      ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18 \u2192 SheafOfModules.QuasicoherentData.{u_1, u_1, u_1, u_1} L",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.lineBundle_isFinitePresentation",
+      "full_type": "@ArithCoh.ClosedImmersion.lineBundle_isFinitePresentation.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X}\n  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18), SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1} L",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.lineBundle_isQuasicoherent",
+      "full_type": "@ArithCoh.ClosedImmersion.lineBundle_isQuasicoherent.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X}\n  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18), SheafOfModules.IsQuasicoherent.{u_1, u_1, u_1} L",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "LineBundlePushforwardAudit.lineBundleQuasicoherentDataFinite",
+      "full_type": "@LineBundlePushforwardAudit.lineBundleQuasicoherentDataFinite.{u_1} : \u2200 {X : AlgebraicGeometry.Scheme.{u_1}}\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} X} {C : ArithCoh.Curves.FiniteAffineCover.{u_1} X}\n  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L C),\n  SheafOfModules.QuasicoherentData.IsFinitePresentation.{u_1, u_1, u_1, u_1}\n    (ArithCoh.ClosedImmersion.lineBundleQuasicoherentData.{u_1} A)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.finite_sections_of_lineBundleAtlas",
+      "full_type": "@ArithCoh.ClosedImmersion.finite_sections_of_lineBundleAtlas.{u_1} : \u2200 {R : CommRingCat.{u_1}}\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}\n  {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}\n  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18),\n  Module.Finite.{u_1, u_1} \u2191R\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpec\u0393Functor.{u_1} L)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.finitePresentation_sections_of_lineBundleAtlas",
+      "full_type": "@ArithCoh.ClosedImmersion.finitePresentation_sections_of_lineBundleAtlas.{u_1} : \u2200 {R : CommRingCat.{u_1}}\n  {L : AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} R)}\n  {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} (AlgebraicGeometry.Spec.{u_1} R)} [IsNoetherianRing.{u_1} \u2191R]\n  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18),\n  Module.FinitePresentation.{u_1, u_1} \u2191R\n    \u2191(CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} AlgebraicGeometry.moduleSpec\u0393Functor.{u_1} L)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineSourceSheaf",
+      "full_type": "@ArithCoh.ClosedImmersion.affineSourceSheaf.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      AlgebraicGeometry.Scheme.Modules.{u_1} X \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192\n            AlgebraicGeometry.Scheme.Modules.{u_1} (AlgebraicGeometry.Spec.{u_1} \u0393(X, i \u207b\u00b9\u1d41 U))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineSourceModule",
+      "full_type": "@ArithCoh.ClosedImmersion.affineSourceModule.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      AlgebraicGeometry.Scheme.Modules.{u_1} X \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192 ModuleCat.{u_1, u_1} \u2191\u0393(X, i \u207b\u00b9\u1d41 U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineChartModule",
+      "full_type": "@ArithCoh.ClosedImmersion.affineChartModule.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      AlgebraicGeometry.Scheme.Modules.{u_1} X \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192 ModuleCat.{u_1, u_1} \u2191\u0393(Y, U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineSourceModuleSectionsIso",
+      "full_type": "@ArithCoh.ClosedImmersion.affineSourceModuleSectionsIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) \u2192\n            CategoryTheory.Iso.{u_1, u_1 + 1}\n              (AddCommGrpCat.of.{u_1} \u2191(ArithCoh.ClosedImmersion.affineSourceModule.{u_1} i L U hU)) \u0393(L, i \u207b\u00b9\u1d41 U)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineSourceAtlas",
+      "full_type": "@ArithCoh.ClosedImmersion.affineSourceAtlas.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) \u2192\n            [inst_1 : AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] \u2192\n              {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} \u2192\n                ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18 \u2192\n                  ArithCoh.Curves.LineBundleAtlas.{u_1} (ArithCoh.ClosedImmersion.affineSourceSheaf.{u_1} i L U hU)\n                    (ArithCoh.Curves.FiniteAffineCover.comapIso.{u_1}\n                      (ArithCoh.Curves.FiniteAffineCover.onAffineOpen.{u_1} \ud835\udd18 (i \u207b\u00b9\u1d41 U)\n                        (AlgebraicGeometry.IsAffineOpen.preimage.{u_1} hU i))\n                      (CategoryTheory.Iso.inv.{u_1, u_1 + 1}\n                        (AlgebraicGeometry.IsAffineOpen.isoSpec.{u_1}\n                          (AlgebraicGeometry.IsAffineOpen.preimage.{u_1} hU i))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineSourceModule_finite",
+      "full_type": "@ArithCoh.ClosedImmersion.affineSourceModule_finite.{u_1} : \u2200 {X Y : AlgebraicGeometry.Scheme.{u_1}}\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]\n  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)\n  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X]\n  {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18),\n  Module.Finite.{u_1, u_1} \u2191\u0393(X, i \u207b\u00b9\u1d41 U) \u2191(ArithCoh.ClosedImmersion.affineSourceModule.{u_1} i L U hU)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineChartModule_finite",
+      "full_type": "@ArithCoh.ClosedImmersion.affineChartModule_finite.{u_1} : \u2200 {X Y : AlgebraicGeometry.Scheme.{u_1}}\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]\n  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)\n  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X]\n  {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18),\n  Module.Finite.{u_1, u_1} \u2191\u0393(Y, U) \u2191(ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineChartModule_finitePresentation",
+      "full_type": "@ArithCoh.ClosedImmersion.affineChartModule_finitePresentation.{u_1} : \u2200 {X Y : AlgebraicGeometry.Scheme.{u_1}}\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i]\n  (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y)\n  (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X]\n  {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} [IsNoetherianRing.{u_1} \u2191\u0393(Y, U)]\n  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18),\n  Module.FinitePresentation.{u_1, u_1} \u2191\u0393(Y, U) \u2191(ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.affineChartTildeIso",
+      "full_type": "@ArithCoh.ClosedImmersion.affineChartTildeIso.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) \u2192\n            [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] \u2192\n              {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} \u2192\n                ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18 \u2192\n                  CategoryTheory.Iso.{u_1, u_1 + 1}\n                    (AlgebraicGeometry.Scheme.Modules.restrict.{u_1}\n                      (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n                        (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} i) L)\n                      (AlgebraicGeometry.IsAffineOpen.fromSpec.{u_1} hU))\n                    (AlgebraicGeometry.tilde.{u_1} (ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation",
+      "full_type": "@ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U) \u2192\n            [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] \u2192\n              {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} \u2192\n                ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18 \u2192\n                  SheafOfModules.Presentation.{u_1, u_1, u_1}\n                      (AlgebraicGeometry.tilde.{u_1} (ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)) \u2192\n                    SheafOfModules.Presentation.{u_1, u_1, u_1}\n                      (AlgebraicGeometry.Scheme.Modules.restrict.{u_1}\n                        (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1}\n                          (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} i) L)\n                        (AlgebraicGeometry.Scheme.Opens.\u03b9.{u_1} U))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.finiteTildePresentation",
+      "full_type": "@ArithCoh.ClosedImmersion.finiteTildePresentation.{u_1} : {R : CommRingCat.{u_1}} \u2192\n  (M : ModuleCat.{u_1, u_1} \u2191R) \u2192\n    [Module.FinitePresentation.{u_1, u_1} \u2191R \u2191M] \u2192\n      Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.finiteAffineOverPresentation",
+      "full_type": "@ArithCoh.ClosedImmersion.finiteAffineOverPresentation.{u_1} : {X Y : AlgebraicGeometry.Scheme.{u_1}} \u2192\n  (i : Quiver.Hom.{u_1, u_1 + 1} X Y) \u2192\n    [AlgebraicGeometry.IsClosedImmersion.{u_1} i] \u2192\n      (L : AlgebraicGeometry.Scheme.Modules.{u_1} X) \u2192\n        (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) \u2192\n          AlgebraicGeometry.IsAffineOpen.{u_1} U \u2192\n            [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] \u2192\n              {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X} \u2192\n                [AlgebraicGeometry.IsLocallyNoetherian.{u_1} Y] \u2192\n                  ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18 \u2192\n                    Subtype.{u_1 + 2} fun P => SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "ArithCoh.ClosedImmersion.closedImmersion_pushforward_isFinitePresentation",
+      "full_type": "@ArithCoh.ClosedImmersion.closedImmersion_pushforward_isFinitePresentation.{u_1} : \u2200\n  {X Y : AlgebraicGeometry.Scheme.{u_1}} (i : Quiver.Hom.{u_1, u_1 + 1} X Y)\n  [AlgebraicGeometry.IsClosedImmersion.{u_1} i] (L : AlgebraicGeometry.Scheme.Modules.{u_1} X)\n  [AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] {\ud835\udd18 : ArithCoh.Curves.FiniteAffineCover.{u_1} X}\n  [AlgebraicGeometry.IsLocallyNoetherian.{u_1} Y] (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L \ud835\udd18),\n  SheafOfModules.IsFinitePresentation.{u_1, u_1, u_1}\n    (CategoryTheory.Functor.obj.{u_1, u_1, u_1 + 1, u_1 + 1} (AlgebraicGeometry.Scheme.Modules.pushforward.{u_1} i) L)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    },
+    {
+      "declaration": "LineBundlePushforwardAudit.presentationOnAffineOfChartPresentationFinite",
+      "full_type": "@LineBundlePushforwardAudit.presentationOnAffineOfChartPresentationFinite.{u_1} : \u2200\n  {X Y : AlgebraicGeometry.Scheme.{u_1}} (i : Quiver.Hom.{u_1, u_1 + 1} X Y)\n  [inst : AlgebraicGeometry.IsClosedImmersion.{u_1} i] (L : AlgebraicGeometry.Scheme.Modules.{u_1} X)\n  (U : AlgebraicGeometry.Scheme.Opens.{u_1} Y) (hU : AlgebraicGeometry.IsAffineOpen.{u_1} U)\n  [inst_1 : AlgebraicGeometry.Scheme.IsSeparated.{u_1} X] {C : ArithCoh.Curves.FiniteAffineCover.{u_1} X}\n  (A : ArithCoh.Curves.LineBundleAtlas.{u_1} L C)\n  (P :\n    SheafOfModules.Presentation.{u_1, u_1, u_1}\n      (AlgebraicGeometry.tilde.{u_1} (ArithCoh.ClosedImmersion.affineChartModule.{u_1} i L U hU)))\n  [SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1} P],\n  SheafOfModules.Presentation.IsFinite.{u_1, u_1, u_1}\n    (ArithCoh.ClosedImmersion.presentationOnAffineOfChartPresentation.{u_1} i L U hU A P)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "standard_only": true
+    }
+  ],
+  "artifact_facets": {
+    ".olean": {
+      "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/line-bundle-pushforward-audit-preparation01/run01/LineBundlePushforwardDonorsAudit.olean",
+      "sha256": "dccc63691ddedf02fe1b55c7692edb0d846431fc2bf65d8a71f6c6f749c3984d",
+      "bytes": 119872
+    }
+  },
+  "input_plan": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/line-bundle-pushforward-audit-preparation01/AUDIT_PLAN.json",
+    "sha256": "d7c6b2ee0eb804f7bcefce04a526db7c5f833bfeb369169643531d5b2d2c845a",
+    "bytes": 154587
+  },
+  "driver": {
+    "path": "/workspace/shared/faltings-fresh-20261017T2346/theta-abel-local/source-only-variants/graph-point-slice01/official-projective-cache-restoration01/line-bundle-pushforward-audit-preparation01/run_audit_once.py",
+    "sha256": "92451f693e02e7d9b02563f3a8044d1a9529b9fc9b9cac842d0f605d49aabb50",
+    "bytes": 5220
+  },
+  "validation_passed": true,
+  "failure": null,
+  "no_canonical_source_artifact_or_manifest_changed": true
+}

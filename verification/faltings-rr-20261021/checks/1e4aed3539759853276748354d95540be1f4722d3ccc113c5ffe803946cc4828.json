@@ -1,0 +1,48 @@
+{
+  "module": "FaltingsRRActualVerticalCardinalityDonorPrefix",
+  "source_sha256": "1e4aed3539759853276748354d95540be1f4722d3ccc113c5ffe803946cc4828",
+  "publication_path": "FaltingsRRActualVerticalCardinalityDonorPrefix.lean",
+  "source_bytes": 2021,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "c4bec88bed33315907ffd9704e46a8a98b92a5d2a5e4e715f617f768936e9a94",
+    "original_log_sha256": "a544feaf1102449338d6d0e6a5bd880319ef7f78dfd95fa4614f03dfdf4ab5b9",
+    "portable_log": "verification/faltings-rr-20261021/logs/a544feaf1102449338d6d0e6a5bd880319ef7f78dfd95fa4614f03dfdf4ab5b9.log",
+    "portable_log_sha256": "a544feaf1102449338d6d0e6a5bd880319ef7f78dfd95fa4614f03dfdf4ab5b9",
+    "compiler_source_argument": "FaltingsRRActualVerticalCardinalityDonorPrefix.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueCard",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_Hq_card_pow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineResidue"
+  ],
+  "joint_final_RR_checked": false
+}

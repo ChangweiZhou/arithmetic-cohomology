@@ -1,0 +1,23 @@
+BEGIN ORIGINAL ZERO POWER HAAR ATTACHMENT
+ZERO CHI EXACT ENDPOINT GUARDS left=true right=true
+ORIGINAL ZERO POWER HAAR ATTACHMENT DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerHaarChi_zero : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ),
+  (∀ (w : InfinitePlace K) (c : ℂ) (x : pointLambda C w.embedding (complexLine C w.embedding N)),
+      ν w (c • x) = ‖c‖ * ν w x) →
+    (∀ (w : InfinitePlace K) (x : pointLambda C w.embedding (complexLine C w.embedding N)), x ≠ 0 → 0 < ν w x) →
+      ∀ (positive : Bool),
+        ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝ C
+            (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝ C hregular hdim p positive 0) N)
+            ⋯
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailNorm C hregular hdim p hp N hN ν
+              positive 0) =
+          ArithCoh.Faltings.RiemannRochConstruction.originalPointNormHaarChi✝¹ C N hN ν
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerHaarChi_zero: [propext, Quot.sound, Classical.choice]

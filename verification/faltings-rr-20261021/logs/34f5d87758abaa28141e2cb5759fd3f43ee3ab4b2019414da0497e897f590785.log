@@ -1,0 +1,26 @@
+ArithCoh.Faltings.Calculus.originalFinitePrime_quotResidueEquiv {K : Type} [Field K] [NumberField K]
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) :
+  NumberField.RingOfIntegers K ⧸ v.asIdeal ≃+* v.asIdeal.ResidueField
+'ArithCoh.Faltings.Calculus.originalFinitePrime_quotResidueEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueEquiv {K : Type} [Field K] [NumberField K]
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) :
+  ↑((AlgebraicGeometry.Spec
+            { carrier := NumberField.RingOfIntegers K,
+              commRing := NumberField.RingOfIntegers.instCommRing K }).residueField
+        (ArithCoh.Faltings.Calculus.originalFiniteBasePrime v)) ≃+*
+    NumberField.RingOfIntegers K ⧸ v.asIdeal
+'ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite {K : Type} [Field K] [NumberField K]
+  (v : IsDedekindDomain.HeightOneSpectrum (NumberField.RingOfIntegers K)) :
+  Finite
+    ↑((AlgebraicGeometry.Spec
+            { carrier := NumberField.RingOfIntegers K,
+              commRing := NumberField.RingOfIntegers.instCommRing K }).residueField
+        (ArithCoh.Faltings.Calculus.originalFiniteBasePrime v))
+'ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

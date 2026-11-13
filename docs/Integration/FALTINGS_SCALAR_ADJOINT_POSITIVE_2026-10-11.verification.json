@@ -1,0 +1,125 @@
+{
+  "status": "focused local strict kernel checks and selected recursive axiom audits passed",
+  "checked_at_utc": "2026-10-11T07:20:04.191277+00:00",
+  "base_commit": "d4faa935f4a7701d37ad04590d723b1e8ef5694a",
+  "branch": "codex/faltings-branch",
+  "lean": "4.28.0",
+  "mathlib": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "threads": 1,
+  "memory_mb": 6500,
+  "timeout_seconds_per_source": 180,
+  "strict_checker_sha256": "a2f9a3c54c44884c7de06b86bb30e8048af0e84ec7696e9b7ceef75adad91b68",
+  "source_scan": [
+    {
+      "path": "RequestProject/Archimedean/LinearPMapUnitaryGraphComparison.lean",
+      "sha256": "086ca74c5773a03b77b65e75a7b8d1309d3c608780c62e075dd6103a0c8500d1",
+      "git_blob_sha1": "4bcad9b4e813a32a58802043da68cda6eb006f9a",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarAdjointComparison.lean",
+      "sha256": "ddc49df867d854cb35e2ee8b2e510c06987524bbe802ef29aaff3922d7a67712",
+      "git_blob_sha1": "5206adad66709b624bcce4ffeebb0ca5f2ccf6b9",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Archimedean/ComplexFibreScalarPositiveOperator.lean",
+      "sha256": "506b54b93c006106301a543a1becd4d4324abf14124508f08d75f69551b2e7b1",
+      "git_blob_sha1": "ba20e48ee5d76000e2cfcb5f93d7af69fe68a52a",
+      "proof_escape_matches": []
+    },
+    {
+      "path": "RequestProject/Verification/ComplexFibreScalarAdjointPositiveAudit.lean",
+      "sha256": "47a496c9aedf4a48792c1bf52ac1fb6c34a51eda46e3bd124ef11f6d46b7b4c6",
+      "git_blob_sha1": "7a0179ae605a2a7a9b17d8c7821afa87c0e9978a",
+      "proof_escape_matches": []
+    }
+  ],
+  "checks": [
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.LinearPMapUnitaryGraphComparison",
+      "source_sha256": "086ca74c5773a03b77b65e75a7b8d1309d3c608780c62e075dd6103a0c8500d1",
+      "exit_code": 0,
+      "seconds": 3.174003009000444,
+      "finished_at_utc": "2026-10-11T07:06:09.995647+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarAdjointComparison",
+      "source_sha256": "ddc49df867d854cb35e2ee8b2e510c06987524bbe802ef29aaff3922d7a67712",
+      "exit_code": 0,
+      "seconds": 17.925962327994057,
+      "finished_at_utc": "2026-10-11T07:12:11.703697+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Archimedean.ComplexFibreScalarPositiveOperator",
+      "source_sha256": "506b54b93c006106301a543a1becd4d4324abf14124508f08d75f69551b2e7b1",
+      "exit_code": 0,
+      "seconds": 22.425330069003394,
+      "finished_at_utc": "2026-10-11T07:17:16.229860+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    },
+    {
+      "lean_exit_code": 0,
+      "strict_diagnostic_rejection": false,
+      "module": "RequestProject.Verification.ComplexFibreScalarAdjointPositiveAudit",
+      "source_sha256": "47a496c9aedf4a48792c1bf52ac1fb6c34a51eda46e3bd124ef11f6d46b7b4c6",
+      "exit_code": 0,
+      "seconds": 60.97964576000231,
+      "finished_at_utc": "2026-10-11T07:18:17.210026+00:00",
+      "memory_mb": 6500,
+      "threads": 1,
+      "timeout_seconds": 180
+    }
+  ],
+  "audit_endpoints": 21,
+  "audit_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "scope": "Actual scalar Hilbert adjoint with full graph/domain/action comparison; independent literal T* T composition with positivity and chart-integral energy.",
+  "inputs": [
+    "original arithmetic curve and complex embedding",
+    "smooth relative dimension one",
+    "existing genuine finite frame partition P",
+    "existing positive smooth geometric area density A",
+    "constructed canonical unit line metric"
+  ],
+  "not_claimed": [
+    "canonical probability area identification",
+    "partition independence",
+    "local scalar PDE identification",
+    "unshifted normalized Green inverse",
+    "unconditional smooth second-domain membership",
+    "normalized Green kernel or logarithmic regular part",
+    "determinant insertion isometry",
+    "whole-project build",
+    "hosted CI"
+  ],
+  "source_pdf": {
+    "title": "Calculus on arithmetic surfaces",
+    "author": "Gerd Faltings",
+    "year": 1984,
+    "doi": "10.2307/2007043",
+    "pages_visually_verified": [
+      392,
+      393,
+      394
+    ],
+    "sha256": "1b6637e294c1d7de109f1c6180d138e295c66f6768ffd194d5aeac21113623a5"
+  }
+}

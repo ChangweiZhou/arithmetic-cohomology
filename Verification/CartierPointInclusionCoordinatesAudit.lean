@@ -1,0 +1,3 @@
+import RequestProject.RelativeCanonical.CartierPointInclusionCoordinates
+#print axioms ArithCoh.RelativeCanonical.cartierPointEquationEvaluation_eq_appLE
+#print axioms ArithCoh.RelativeCanonical.cartierGeometricPointInclusion_eq_evaluation

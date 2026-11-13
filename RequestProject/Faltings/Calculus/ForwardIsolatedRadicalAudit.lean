@@ -1,0 +1,15 @@
+import RequestProject.Faltings.Calculus.ForwardIsolatedRadicalCartier
+
+/-! Faltings 1984 forward §2: local isolated higher-multiplicity
+Cartier quotient, with no hFinite or hDimensionZero premise.
+This file is a PENDING narrow compiler/kernel audit. -/
+
+#check ArithCoh.Faltings.Calculus.finiteCartierIntersectionLength_ne_top_of_radical
+#check ArithCoh.Faltings.Calculus.projectiveCurve_cartier_length_ne_top_of_radical
+#check ArithCoh.Faltings.Calculus.projectiveCurve_finiteResidueIntersection_mul_left_of_radical
+#check ArithCoh.Faltings.Calculus.originalSurface_residue_forward_reverse_glue_of_radical
+
+#print axioms ArithCoh.Faltings.Calculus.finiteCartierIntersectionLength_ne_top_of_radical
+#print axioms ArithCoh.Faltings.Calculus.projectiveCurve_cartier_length_ne_top_of_radical
+#print axioms ArithCoh.Faltings.Calculus.projectiveCurve_finiteResidueIntersection_mul_left_of_radical
+#print axioms ArithCoh.Faltings.Calculus.originalSurface_residue_forward_reverse_glue_of_radical

@@ -1,0 +1,5 @@
+import RequestProject.Faltings.Calculus.OriginalVerticalComponentAnyLineResidue
+
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_Hq_finiteResidue
+#print axioms ArithCoh.Faltings.Calculus.originalVerticalComponent_anyLine_eulerDimension
+#print axioms ArithCoh.Faltings.Calculus.originalFinitePrime_schemeResidueFinite

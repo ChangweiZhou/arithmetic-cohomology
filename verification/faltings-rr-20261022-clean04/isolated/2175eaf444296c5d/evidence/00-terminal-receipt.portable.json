@@ -1,0 +1,66 @@
+{
+  "module": "RequestProject.DRR.Duality",
+  "source": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source/RequestProject/DRR/Duality.lean",
+  "source_root": "<temporary-check>/faltings-integraldualdeterminant-owner-import02-uncompiled-20261022/source",
+  "source_sha256": "2175eaf444296c5d17d80d0c86918b1e6c5ff965f18041d3b21bb8001e1ee6ff",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Duality.olean",
+  "imports": [
+    {
+      "module": "RequestProject.DRR.Chart",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Chart.olean",
+      "sha256": "ce2165827fa334bb49c79f4cdf522cb6b10fa9cc9eb9bbe1257cce486195c01e"
+    },
+    {
+      "module": "RequestProject.DRR.Lattice",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Lattice.olean",
+      "sha256": "9cf98017e1ce3e5a66e90ba063a0dd43c3383eb94efa88e676402d5397e336e0"
+    },
+    {
+      "module": "RequestProject.DRR.CauchyBinet",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/CauchyBinet.olean",
+      "sha256": "4de41c27aabae42bdef4cf33ea3ea8f7c48e059ab664d9c547c5a5b55f010420"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Exact existing original dual determinant owner closure restored from immutable selected source; accepted Chart reused, no new duality or determinant proof.",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Duality.olean",
+    "RequestProject/DRR/Duality.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T15:17:41.007227+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 4.268,
+  "finished_utc": "2026-10-22T15:17:45.275671+00:00",
+  "log_sha256": "c679271844d27d7d95ac4a752675f4e731f1ccbe846002098b86371919eeda7c",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Duality.olean.private",
+      "sha256": "1c0d7aca23931ba234756cc7b5080c066f29d8791a332b73ef00e85394e51667",
+      "bytes": 471736
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Duality.olean.server",
+      "sha256": "0681adb31e8e88e24e3460c5e5b9c230442f04d5477ea867284267b271f4bd37",
+      "bytes": 4936
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/DRR/Duality.olean",
+      "sha256": "ffd9f2d321a78ba8641901dca47155ee4b1909f382bfbd34a448e9c846ad9797",
+      "bytes": 182936
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+@ArithCoh.Archimedean.OrderedFamily.locallyRankFrame_middle_of_shortExact : ∀ {B : Scheme.{0}}
+  {S : ShortComplex.{0, 1} (Scheme.Modules.{0} B)} {k : Nat},
+  ShortComplex.ShortExact.{0, 1} S →
+    LocallyRankOne (ShortComplex.X₁.{0, 1} S) →
+      (∀ (x : ↥B),
+          ∃ V, And (Membership.mem.{0, 0} V x) (Nonempty.{1} (ModuleRankFrameOn (ShortComplex.X₃.{0, 1} S) V k))) →
+        ∀ (x : ↥B),
+          ∃ V,
+            And (Membership.mem.{0, 0} V x)
+              (Nonempty.{1} (ModuleRankFrameOn (ShortComplex.X₂.{0, 1} S) V (HAdd.hAdd.{0, 0, 0} k 1)))
+'ArithCoh.Archimedean.OrderedFamily.locallyRankFrame_middle_of_shortExact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

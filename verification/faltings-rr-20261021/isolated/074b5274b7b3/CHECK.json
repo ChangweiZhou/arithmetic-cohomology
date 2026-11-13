@@ -1,0 +1,258 @@
+{
+  "module": "FaltingsRiemannRochBaseChange",
+  "source_path": "verification/faltings-rr-20261021/isolated/074b5274b7b3/FaltingsRiemannRochBaseChange.lean",
+  "source_sha256": "074b5274b7b310c0264a84860c03be3dd0c28723748de67055ee217b2aeb8ca0",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "1ecfafe1cc4813d1703faa6b02fd97542dbd75b4e875e70d506a7156ada80d72",
+  "compiler_log_sha256": "d0124ac77496cb32eb84dcf11ded67cfff50b7da4d1b7efa1bebe06a652d2ad9",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRiemannRochBaseChange.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCechLifts",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 7
+    },
+    {
+      "declaration": "_private.FaltingsRiemannRochBaseChange.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalInsertionCechClass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 10
+    },
+    {
+      "declaration": "_private.FaltingsRiemannRochBaseChange.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingCechHomologyIso_original_cycle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 13
+    },
+    {
+      "declaration": "_private.FaltingsRiemannRochBaseChange.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticEmbeddingCechHomologyIso_original_cycle_cochain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 16
+    },
+    {
+      "declaration": "_private.FaltingsRiemannRochBaseChange.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticCechH1_original_cycle_class",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 19
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      507,
+      "/- SOURCE-ONLY INSERTION FRAGMENT."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Same private module owner, original necessary prefix and unchanged arithmetic representative, then literal original lifts/cycle class transport only; NOT final delta square",
+  "imports": [
+    "RequestProject.DRR.Divisor.RelativeCartierCore",
+    "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+    "RequestProject.TwistGeneration.KernelSequences",
+    "FaltingsOrderedRelativeCechComparison",
+    "FaltingsComplexFibreCanonicalOpenSys",
+    "FaltingsRelativeRectangleOpenSys",
+    "FaltingsRRFullCechCohomologyCompatibility",
+    "FaltingsRROriginalCechNaturality",
+    "RequestProject.ClosedImmersion.DerivedTransport",
+    "RequestProject.PNCohomology.CohomologyIsoCore",
+    "RequestProject.BaseLinear.ExtClassNaturalityCore",
+    "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore",
+    "Mathlib.RingTheory.Flat.Stability",
+    "Mathlib.Algebra.Homology.ShortComplex.ExactFunctor",
+    "Mathlib.Algebra.Homology.ShortComplex.ModuleCat"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 81.18488383101067,
+    "receipt_sha256": "16ddcb28c000785c302e1f773e82fb09fb239d0d1cabeca83a9d7ef09daa0bc2",
+    "job_sha256": "882940b41331cf986ef0072b893fd9c819bd59a6035118497cf758be63237375",
+    "compiler_log_sha256": "d0124ac77496cb32eb84dcf11ded67cfff50b7da4d1b7efa1bebe06a652d2ad9",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.DRR.Divisor.RelativeCartierCore",
+        "sha256": "ee40f16b437f1980e1306f4ace6a58461719b61af5cfc9bf6fee62a2c6197cc5",
+        "companions": [
+          {
+            "sha256": "0ceb029d1e030c97983599febdd51e3e4bbac01c1bdb8e99df008df6fbff26b8"
+          },
+          {
+            "sha256": "01f539607e3c6c4426676d562fb95e44bd154ca4178a17481999375d453e8115"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.DRR.Divisor.SheafLinearH0ExactCore",
+        "sha256": "67f8a2675aea8fd4127b59cfff0708c44c6f1ea28f83ea01190b5519e98ebc5c",
+        "companions": [
+          {
+            "sha256": "2b82d7b5fd18077283a7d90026231f266df959629bb28225f23953b4427338b8"
+          },
+          {
+            "sha256": "0c3abd49ee2615a8664df089deb212293e5343ecaf311e97a8c01e36ac188889"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.TwistGeneration.KernelSequences",
+        "sha256": "ea5d499022db928606d9191410845ec068682feaaf0f39d6437bb08fca0a576e",
+        "companions": [
+          {
+            "sha256": "6d96e2445366ced5850a1a42ad4f0081209e9f167a03aaeb29064295d52b4fc8"
+          },
+          {
+            "sha256": "75c39d932d58727ceefd8a6ca0a5931304cf1ed1bdba2cf2373b4274edcfa0da"
+          }
+        ]
+      },
+      {
+        "module": "FaltingsOrderedRelativeCechComparison",
+        "sha256": "e88898af44f041991d791ca1e7fcfd507580d051fdd6a2797814a0af5c35e2e7",
+        "companions": []
+      },
+      {
+        "module": "FaltingsComplexFibreCanonicalOpenSys",
+        "sha256": "3689055eeba07837a7773cd459230e84b86bb3d0e5cf08d786a563106910b670",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRelativeRectangleOpenSys",
+        "sha256": "299ca81ae1f63185fdce9e9af5428a3d16b7235f8365f584ca4a44afd638eb58",
+        "companions": []
+      },
+      {
+        "module": "FaltingsRRFullCechCohomologyCompatibility",
+        "sha256": "67f609a95d98168a2462879022f8a107352832d0cb8311d3e04be7d7f0cf4080",
+        "companions": [
+          {
+            "sha256": "c481c4d8483580467a963b5ee4cbb6d219d21407e2e69e7c9f260b73dfa04448"
+          },
+          {
+            "sha256": "ee20a7ea3ef168d29c744bcf48f173f515604b099bd785aaeefb5ba7b30344e9"
+          }
+        ]
+      },
+      {
+        "module": "FaltingsRROriginalCechNaturality",
+        "sha256": "ec9869e85eaf2890872117e7306680aeca6c8b4cf55ee5fbb04781ff6856dae6",
+        "companions": [
+          {
+            "sha256": "cbca4b498ee58c02cf311ac43b53f094d52811abdd5cd226757d4ad3ed9cfeaa"
+          },
+          {
+            "sha256": "a67455ce7fdf556f4da89805dfaed8516de85a5d8d963110193638bad3192615"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.ClosedImmersion.DerivedTransport",
+        "sha256": "f4464b39a43d98dd7675ee1cebf18f54df6f38fe08f3cecc8d1afafa77d687bb",
+        "companions": [
+          {
+            "sha256": "6d9c886c8f5770307c56ebd82420beda3e281c36f70ab8afebc3026164c27faf"
+          },
+          {
+            "sha256": "2b7577c9a8d5ce3d449828a5706eaec0877cb3b758f8ed7c59795fbaf4dbe7cf"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.PNCohomology.CohomologyIsoCore",
+        "sha256": "7de03b078fc14cfdc22a9b1ec1c2a80ddbd0f0f623535600e0c092f3264dc247",
+        "companions": [
+          {
+            "sha256": "5711dd3a0dae07f51b6d95f332ecc8163882698a08bbffe9c9cfa341aae9a426"
+          },
+          {
+            "sha256": "2ad67ecd8a1738c24e333de2ee763d7658ee0f467d08011cd4aa9426a00f5e27"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.BaseLinear.ExtClassNaturalityCore",
+        "sha256": "0dbfdcf7c389b046c9eb47f13486b34b262c0da0ff9945cb42263182289dd46c",
+        "companions": [
+          {
+            "sha256": "0e9de018fd0b5d7768f279a2ac398b565890240e990b198f56baddaba0072afe"
+          },
+          {
+            "sha256": "adb86cd42febcc250fcfb59716221514e71bbd266cb8d9c103814bcf6794cc95"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentAcyclicCore",
+        "sha256": "d2c49da662cb7052afc02276e8a55d4930d29211d8988c15b4160f0d31005193",
+        "companions": [
+          {
+            "sha256": "aac65dcf15285fb0b5d78ba1cb12ce12df4666b883825d86baf441acf7481260"
+          },
+          {
+            "sha256": "9c5551df65e61733bb792892676f40976ed6fd32a97bc8bab4f2e27b3d783a5e"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.RingTheory.Flat.Stability",
+        "sha256": "c17b3e0800398c420b5375236c6b1e8964785922c15ffe95d06a497dda958168",
+        "companions": [
+          {
+            "sha256": "71d1b976ab9f97cc7143ff35badb7f155da624b885b5fda8509f431475f3e5c5"
+          },
+          {
+            "sha256": "5f9c309e0c068751919296e64f4fd2e3659c486a14938fb934cb6090298c73d9"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Algebra.Homology.ShortComplex.ExactFunctor",
+        "sha256": "4d0b4c820311db2764f773e4f750f2f426230b791e5e1aef283aa414267fa972",
+        "companions": [
+          {
+            "sha256": "b4687a048674b49e79c17af2d586bcfd020cb885dd0336aefd5820adc0c43357"
+          },
+          {
+            "sha256": "33163658bf5983ca8e89e45a8ed391fd8e61f8ae65b76400d0bffd0adba00bb8"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+        "sha256": "3fb6131e76cbd2d3ebabddcb713375738b88eb82541134c5300025147d7b5aa7",
+        "companions": [
+          {
+            "sha256": "26be018f86333ac18e24ac9c4920bc346fd2579970a409848c9a1d35903d818b"
+          },
+          {
+            "sha256": "806d0c0b385ac53efe0114c95c2240473c388f54e8c3b7a5a611573a7eedac98"
+          }
+        ]
+      }
+    ]
+  }
+}

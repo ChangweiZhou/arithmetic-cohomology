@@ -1,0 +1,24 @@
+import RequestProject.Archimedean.ComplexFibrePartitionErrorL2Transport
+
+/-! Direct trust audit of actual Jacobian-weighted compact-overlap transport. -/
+
+#print axioms ArithCoh.Archimedean.chartCompactJacobianDensity_measurable
+#print axioms ArithCoh.Archimedean.chartCompactJacobianMeasure_eq_restrict
+#print axioms ArithCoh.Archimedean.chartCompactJacobianTransition_aemeasurable
+#print axioms ArithCoh.Archimedean.chartCompactJacobianMeasure_map
+#print axioms ArithCoh.Archimedean.chartCompactJacobianMeasure_map_le
+#print axioms ArithCoh.Archimedean.chartCompactJacobianPullback
+#print axioms ArithCoh.Archimedean.chartCompactJacobianPullback_ae
+#print axioms ArithCoh.Archimedean.chartCompactTransportCoefficient_measurable
+#print axioms ArithCoh.Archimedean.chartCompactTransportCoefficient_bound
+#print axioms ArithCoh.Archimedean.chartCompactJacobianL2Transport
+#print axioms ArithCoh.Archimedean.chartCompactJacobianL2Transport_ae_of_ae
+#print axioms ArithCoh.Archimedean.chartCompactJacobianL2Transport_ae
+#print axioms ArithCoh.Archimedean.chartCompactJacobianL2Transport_support
+#print axioms ArithCoh.Archimedean.complexFibrePartitionOverlapJacobianMeasure_map
+#print axioms ArithCoh.Archimedean.exists_complexFibrePartitionErrorL2Transport_bound
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Transport
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Transport_ae_of_ae
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Transport_ae
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Transport_support
+#print axioms ArithCoh.Archimedean.complexFibrePartitionErrorL2Transport_ofSmooth_ae

@@ -1,0 +1,10 @@
+import RequestProject.Archimedean.ComplexPointInsertion.ExteriorFiveTermNaturality
+
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.cohomologyExteriorTransport_tmul
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.fiveTermExteriorMap_naturality
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.map_range_eq_of_square
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.rangeEquivOfSquare_val
+#print axioms ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_naturality
+#check @ArithCoh.Archimedean.ComplexPointInsertion.imageFiveTermInsertion_naturality

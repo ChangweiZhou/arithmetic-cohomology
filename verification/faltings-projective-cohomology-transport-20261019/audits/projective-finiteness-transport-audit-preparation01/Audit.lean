@@ -1,0 +1,86 @@
+import RequestProject.TwistGeneration.FiniteTwistResolutionConstructionCore
+import RequestProject.ProjectiveFiniteness.ProjectiveCohomologyCore
+import RequestProject.ClosedImmersion.DerivedAdjunction
+import RequestProject.ClosedImmersion.DerivedTransport
+
+set_option pp.proofs true
+set_option pp.proofs.threshold 1000000
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+set_option pp.universes true
+set_option pp.fullNames true
+
+#check @ArithCoh.TwistGeneration.FiniteTwistResolutionStage
+#print axioms ArithCoh.TwistGeneration.FiniteTwistResolutionStage
+#check @ArithCoh.TwistGeneration.finiteTwistResolutionStage
+#print axioms ArithCoh.TwistGeneration.finiteTwistResolutionStage
+#check @ArithCoh.TwistGeneration.finiteTwistResolution
+#print axioms ArithCoh.TwistGeneration.finiteTwistResolution
+#check @ArithCoh.TwistGeneration.finiteTwistResolution_monicFirst
+#print axioms ArithCoh.TwistGeneration.finiteTwistResolution_monicFirst
+#check @ArithCoh.TwistGeneration.resolutionKernel
+#print axioms ArithCoh.TwistGeneration.resolutionKernel
+#check @ArithCoh.TwistGeneration.resolutionKernel_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.resolutionKernel_isFinitePresentation
+#check @ArithCoh.TwistGeneration.resolutionPresentation
+#print axioms ArithCoh.TwistGeneration.resolutionPresentation
+#check @ArithCoh.TwistGeneration.resolutionTerm
+#print axioms ArithCoh.TwistGeneration.resolutionTerm
+#check @ArithCoh.TwistGeneration.resolutionTerm_isFinitePresentation
+#print axioms ArithCoh.TwistGeneration.resolutionTerm_isFinitePresentation
+#check @ArithCoh.TwistGeneration.resolutionπ
+#print axioms ArithCoh.TwistGeneration.resolutionπ
+#check @ArithCoh.TwistGeneration.resolutionπ_epi
+#print axioms ArithCoh.TwistGeneration.resolutionπ_epi
+#check @ArithCoh.TwistGeneration.resolutionKernel_zero
+#print axioms ArithCoh.TwistGeneration.resolutionKernel_zero
+#check @ArithCoh.TwistGeneration.resolutionKernel_succ
+#print axioms ArithCoh.TwistGeneration.resolutionKernel_succ
+#check @ArithCoh.TwistGeneration.FiniteTwistResolutionStage.mk
+#print axioms ArithCoh.TwistGeneration.FiniteTwistResolutionStage.mk
+#check @ArithCoh.TwistGeneration.FiniteTwistResolutionStage.arrows
+#print axioms ArithCoh.TwistGeneration.FiniteTwistResolutionStage.arrows
+#check @ArithCoh.TwistGeneration.FiniteTwistResolutionStage.monicFirst
+#print axioms ArithCoh.TwistGeneration.FiniteTwistResolutionStage.monicFirst
+#check @ArithCoh.TwistGeneration.FiniteTwistResolutionStage.leftFinitePresentation
+#print axioms ArithCoh.TwistGeneration.FiniteTwistResolutionStage.leftFinitePresentation
+#check @ArithCoh.ProjectiveFiniteness.resolutionTerm_cohomology_finite
+#print axioms ArithCoh.ProjectiveFiniteness.resolutionTerm_cohomology_finite
+#check @ArithCoh.ProjectiveFiniteness.resolutionKernel_cohomology_finite_of_terminal
+#print axioms ArithCoh.ProjectiveFiniteness.resolutionKernel_cohomology_finite_of_terminal
+#check @ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite
+#print axioms ArithCoh.ProjectiveFiniteness.projective_fp_sheaf_cohomology_finite
+#check @ArithCoh.ClosedImmersion.exactAdjunctionOnComplexes
+#print axioms ArithCoh.ClosedImmersion.exactAdjunctionOnComplexes
+#check @ArithCoh.ClosedImmersion.exactAdjunctionOnDerived
+#print axioms ArithCoh.ClosedImmersion.exactAdjunctionOnDerived
+#check @ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv
+#print axioms ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv
+#check @ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_hom
+#print axioms ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_hom
+#check @ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_naturality_right
+#print axioms ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_naturality_right
+#check @ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_symm_naturality_right
+#print axioms ArithCoh.ClosedImmersion.exactAdjunctionExtAddEquiv_symm_naturality_right
+#check @ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic
+#print axioms ArithCoh.ClosedImmersion.pushforwardAb_injective_acyclic
+#check @ArithCoh.ClosedImmersion.sectionsTypeFunctor
+#print axioms ArithCoh.ClosedImmersion.sectionsTypeFunctor
+#check @ArithCoh.ClosedImmersion.sectionsCorepresentable
+#print axioms ArithCoh.ClosedImmersion.sectionsCorepresentable
+#check @ArithCoh.ClosedImmersion.pullbackFreeYonedaIso
+#print axioms ArithCoh.ClosedImmersion.pullbackFreeYonedaIso
+#check @ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv
+#print axioms ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv
+#check @ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality
+#print axioms ArithCoh.ClosedImmersion.closedEmbedding_sheafH'_equiv_naturality
+#check @ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_equiv
+#check @ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_linearEquiv
+#check @ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_overBase_linearEquiv
+#check @ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_smul
+#check @ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv
+#print axioms ArithCoh.ClosedImmersion.closedImmersion_sheafH_over_linearEquiv

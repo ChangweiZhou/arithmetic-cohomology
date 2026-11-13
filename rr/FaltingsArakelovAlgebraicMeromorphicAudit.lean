@@ -1,0 +1,61 @@
+import FaltingsArakelovAlgebraicMeromorphicCurrent
+
+/-! Axiom audit for `FaltingsArakelovAlgebraicMeromorphic{Points,Continuity,Centres,Dim}`
+(M5b-close), and `FaltingsArakelovAlgebraicMeromorphicCurrent`. -/
+open ArithCoh.Faltings.RR ArithCoh.Faltings.RiemannRochConstruction
+
+#print axioms arakelovStalk_algebraMap_germ_eq
+#print axioms arakelovStalk_eq_of_algebraMap_eq
+#print axioms arakelovStalk_exists_iff_of_eq
+#print axioms arakelovStalk_exists_unit_iff_of_eq
+#print axioms arakelovStalk_generic_isUnit
+#print axioms arakelovStalkClosedPointTo_germ_of_eq
+#print axioms arakelovSectionEvaluation_appLE
+#print axioms arakelovStalkClosedPointTo_germ_eq_sectionEvaluation
+#print axioms arakelovComplexPointValue_germ_eq_sectionEvaluation
+#print axioms arakelovComplexPointCenter_eq
+#print axioms arakelovLogAbs_eq_of_germ
+#print axioms arakelovLogAbs_continuousAt_of_isUnit
+#print axioms arakelovOriginalPoint_toArithmetic
+#print axioms arakelovOriginalPoint_center_eq_generic
+#print axioms arakelovComplexPointValue_originalPoint_germ
+#print axioms arakelovComplexPointValue_originalPoint
+#print axioms arakelovOriginalPoint_exists_transfer
+#print axioms arakelovLogAbs_originalPoint
+#print axioms arakelovPrimeRestriction_ne_zero_of_isUnit
+#print axioms arakelovOrderedPoints_logSum
+#print axioms arakelovPrimePointIndex_nonempty
+#print axioms arakelovPrimeGenericCenter_eq
+#print axioms arakelovPrimeGenericCenter_horizontal
+#print axioms arakelovPrimeRestriction_ne_zero
+#print axioms arakelovPrincipalPointLogSum_eq_embeddings
+#print axioms arakelovPrincipal_placePointLogSum_eq
+#print axioms arakelovComplexPointCentres_of_parts
+#print axioms arakelovPrincipal_isUnit_of_not_mem
+#print axioms arakelovPrincipal_isUnit_at_center
+#print axioms arakelovPrincipalLogAbsContinuous_of_centres
+#print axioms arakelovPrincipalLogAbsContinuous_of_parts
+#print axioms arakelovSpecHom_ext
+#print axioms arakelovStalkClosedPointTo_factor
+#print axioms arakelovStalkClosedPointTo_surjective_comp
+#print axioms ArithCoh.Faltings.RR.ComplexRationalPoint.ext_of_toArithmetic
+#print axioms arakelovPrimeGenericMap_eq_spec
+#print axioms arakelovSpecIncludeRight_surjective
+#print axioms arakelovPrimeStalkToField_surjective
+#print axioms arakelovPrimeGenericMap_over
+#print axioms arakelovComplexPoint_eq_originalPoint
+#print axioms arakelovHorizontalPrimePointsComplete
+#print axioms arakelovStalk_dim_add_one_le
+#print axioms arakelovComplexPointCenter_exists_specialization
+#print axioms arakelovComplexPointCentreDim_holds
+#print axioms arakelovComplexPointCentres_holds
+#print axioms arakelovPrincipalLogAbsContinuous_holds
+#print axioms arakelovPrincipalFiniteProduct_of_normFormula
+#print axioms arakelovPrincipal_pair_eq_zero_of_current_normFormula
+#print axioms arakelovChartLog_mul_smooth_integrable
+#print axioms arakelovHarmonic_test_integral_zero
+#print axioms arakelovDivisor_sum_eq_single
+#print axioms arakelovCur_ae_ne
+#print axioms arakelovLog_localCurrent
+#print axioms arakelovLog_current_of_localForm
+#print axioms arakelovPrincipalLogAbsCurrent_of_localForm

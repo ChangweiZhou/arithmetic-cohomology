@@ -1,0 +1,29 @@
+import RequestProject.Archimedean.ThetaFamily.AbelCompactDiskOverlap
+
+set_option pp.proofs true
+set_option pp.deepTerms true
+set_option pp.maxSteps 1000000
+
+#check @ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core_subset_outer
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core_subset_outer
+#check @ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.inner_subset_core
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.inner_subset_core
+#check @ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.isCompact_core
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.isCompact_core
+#check @ArithCoh.Archimedean.ThetaFamily.exists_abelCompactChartDisk_at
+#print axioms ArithCoh.Archimedean.ThetaFamily.exists_abelCompactChartDisk_at
+#check @ArithCoh.Archimedean.ThetaFamily.exists_finite_abelCompactChartDisk_cover
+#print axioms ArithCoh.Archimedean.ThetaFamily.exists_finite_abelCompactChartDisk_cover
+#check @ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.isCompact_overlap
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.isCompact_overlap
+#check @ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.overlap_subset_outer
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.overlap_subset_outer
+#check @ArithCoh.Archimedean.ThetaFamily.exists_finite_abelCompactCore_cover
+#print axioms ArithCoh.Archimedean.ThetaFamily.exists_finite_abelCompactCore_cover
+#check @ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.inner
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.inner
+#check @ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core
+#print axioms ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core
+#print ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.inner
+#print ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk.core
+#print ArithCoh.Archimedean.ThetaFamily.AbelCompactChartDisk

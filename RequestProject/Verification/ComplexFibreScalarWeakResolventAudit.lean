@@ -1,0 +1,24 @@
+import RequestProject.Archimedean.ComplexFibreScalarResolventUniqueness
+
+/-! Direct recursive audit of the actual shifted scalar positive resolvent and
+its uniqueness in the genuine positive-operator domain. -/
+
+#print axioms ArithCoh.Archimedean.linearIsometryEquivOperatorConjugate
+#print axioms ArithCoh.Archimedean.linearIsometryEquivOperatorConjugate_apply
+#print axioms ArithCoh.Archimedean.linearIsometryEquivOperatorConjugate_unit
+#print axioms ArithCoh.Archimedean.isCompactOperator_linearIsometryEquiv_conjugate
+#print axioms ArithCoh.Archimedean.linearIsometryEquivOperatorConjugate_isCompactOperator
+#print axioms ArithCoh.Archimedean.complexFibreIntegratedWeakResolvent_mem_positiveGraph
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_apply
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_unit
+#print axioms ArithCoh.Archimedean.complexFibreUnitWeakResolvent_mem_positiveGraph
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_mem_positiveGraph
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_mem_positiveDomain
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_positive_apply
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_shiftedEquation
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_isCompactOperator
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_isSelfAdjoint
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_injective
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_shiftedEquation_unique
+#print axioms ArithCoh.Archimedean.complexFibreScalarWeakResolvent_shiftedEquation_existsUnique

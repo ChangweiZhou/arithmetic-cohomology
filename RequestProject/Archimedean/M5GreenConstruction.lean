@@ -7,11 +7,12 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 /-!
 # Arakelov Green function from Laplacian spectral data (M5B / Stage 1B)
 
-This module discharges the named analytic input `M5ArakelovGreenData`:
-starting from the spectral resolution of the Arakelov Laplacian on the
-closed Riemann surface `X_σ(ℂ)`, we define the Green function by its
-eigenfunction expansion, and PROVE symmetry, the zero-mean normalization,
-and the inversion property (the usable form of `∂∂̄g = μ_Ar − δ_P`).
+This module constructs a symmetric zero-mean inverse-kernel input from
+supplied spectral data and an independently supplied coefficient metric.
+Its eigenmode inversion theorem is spectral: it does not identify the
+original scalar Laplacian's distributional PDE or pole normalization.
+In particular neither a canonical measure nor a residual metric follows
+from the existence proposition below.
 
 ## Mathematical design
 
@@ -27,8 +28,8 @@ Then:
 
 ## What is proved vs assumed
 
-PROVED (from the spectral data): the Green kernel is well-defined off the
-diagonal, symmetric, has zero mean, inverts the spectral Laplacian on
+PROVED (from the spectral data): the Green kernel is specified off the
+diagonal by the supplied convergent series, symmetric, has zero mean, inverts the spectral Laplacian on
 eigenfunctions, and assembles into `M5ArakelovGreenData`.
 
 ASSUMED (one named hypothesis `ArakelovGreenSpectralDataExists`): that the
@@ -77,7 +78,8 @@ orthonormal eigenbasis of `(constants)ᗮ` in `L²(vol)`.
 -/
 structure ArakelovGreenSpectralData (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
     (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C)) where
-  /-- The Arakelov volume form as a probability measure. -/
+  /-- A supplied normalization probability measure; canonical realization
+  is an independent obligation. -/
   vol : MeasureTheory.Measure (ComplexRationalPoint C σ)
   [volFinite : MeasureTheory.IsFiniteMeasure vol]
   /-- Total mass one. -/
@@ -166,8 +168,8 @@ theorem green_zero_mean (P : ComplexRationalPoint C σ) :
   exact h.unique hasSum_zero
 
 /-- Inversion on eigenfunctions: integrating the kernel against `φₘ`
-    returns `μₘ • φₘ`.  This is the usable form of `∂∂̄g = μ_Ar − δ_P`:
-    the Green operator inverts the (spectral) Laplacian on eigenfunctions.
+    returns `μₘ • φₘ`.  This is spectral inversion on the supplied eigenfunctions, not an
+    identification with the scalar distributional Green PDE.
     Proof: integrate termwise (Fubini); orthonormality collapses the sum. -/
 theorem green_inversion (m : ℕ) (P : ComplexRationalPoint C σ) :
     ∫ Q, m5GreenExtend C σ D.green P Q * D.eigfun m Q ∂D.vol
@@ -211,13 +213,10 @@ def toM5ArakelovGreenData (L : C.X.Modules)
 
 end ArakelovGreenSpectralData
 
-/-- Existence of Arakelov Green spectral data for the actual Arakelov
-    Laplacian.  This is THE analytic input of Stage 1B: the scalar Laplacian
-    on the closed Riemann surface has compact resolvent with the stated
-    spectral resolution (eigenvalues, continuous orthonormal eigenfunctions,
-    kernel convergence).  The L² spectral pattern is proved available via
-    the ported theory (`M5ResolventPort`); eigenfunction regularity and
-    Mercer convergence for the closed surface are the remaining analysis. -/
+/-- Existence of the supplied spectral record. The legacy name is retained.
+The record encodes eigenfunction integrals and a convergent kernel, not an
+identification of its operator or measure with the canonical scalar Green
+PDE. Such a comparison, including the pole coefficient, remains separate. -/
 def ArakelovGreenSpectralDataExists : Prop :=
   Nonempty (ArakelovGreenSpectralData C σ hSmooth)
 

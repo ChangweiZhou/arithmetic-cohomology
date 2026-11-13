@@ -1,0 +1,188 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 476,
+  "module": "FaltingsOriginalReceivingRectangleClass",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "5b0c62fba2e7dbe4cfd370f3fcb94f1fc31632a732e5e422ed5c5a5790bfff45",
+  "original_receipt_bytes": 3611,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current476/FaltingsOriginalReceivingRectangleClass.lean",
+    "sha256": "4d5317869099b36fad73f3bd05ef4e81d629930ce57db9b08a8de805276bc82e",
+    "bytes": 19788
+  },
+  "compiled_source_sha256": "def5b719a67eb2b2de4269726221686ff952fd2ed3e9326af949de82ce07f55a",
+  "compiled_source_bytes": 19775,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T13:16:21.439502+00:00",
+  "finished_utc": "2026-10-24T13:16:46.776643+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 25.337,
+  "peak_child_rss_kib": 4065380,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "05b96fd1001277aa66f9fda21ff433da56fd702fcbac6bf68b4691bfd918c4a6",
+  "imports": [
+    {
+      "module": "FaltingsOriginalReceivingPositiveLifts",
+      "artifact_sha256": "ec56de257b9352d746e0ebefa0f9c278f0dec4acc5b59afba3409c67af08ba3f"
+    },
+    {
+      "module": "FaltingsOriginalReceivingAugmented",
+      "artifact_sha256": "e4302b27d6205948e3ff9f1b8d72e8bdab3e24dc5c9bea18f17cb1fbe6d430b7"
+    },
+    {
+      "module": "FaltingsOriginalRectangleConnectingApplication",
+      "artifact_sha256": "9ed5f9ebe5962da40d32e4acc29092ef8b99e1bc0ba00f7f466e584ced393bbe"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "FaltingsOriginalReceivingRectangleClass",
+      "artifact_kind": "olean",
+      "sha256": "8fcb9c272c122f352fd17c416e024c90a27575f9c742da1ed7674564d74a8eac",
+      "bytes": 722184,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      477,
+      476
+    ],
+    [
+      481,
+      479,
+      476
+    ],
+    [
+      484,
+      482,
+      480,
+      479,
+      476
+    ],
+    [
+      488,
+      486,
+      483,
+      482,
+      480,
+      479,
+      476
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "a612d55ef270d8c597a5bef76e392f64af22277e79a26224c95a5ea37988cf23",
+    "full_original_log_bytes": 5224,
+    "full_original_log_lines": 64,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": [
+      {
+        "start_line_1based": 1,
+        "end_line_1based": 64,
+        "exact_text": "FaltingsOriginalReceivingRectangleClass.lean:233:6: warning: unused variable `A`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nFaltingsOriginalReceivingRectangleClass.lean:234:6: warning: unused variable `hA`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforward_shortExact' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleConnecting_sameRow' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforwardFunctor' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforward_comp_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingC_closed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingCB' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingBA' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingRectangleClass' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n@arithmeticOriginalReceivingRectangleClass : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]\n  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ) (E : RelEffCartierDivisor C.f) (N : C.X.Modules)\n  (hN : LocallyRankOne N) (aσ : ↑ArithCoh.Faltings.RiemannRochConstruction.embeddingScalarRing✝)\n  (q : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝ C) 0 ⟶ modAb (restrictQuot E.ι N))\n  (b : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝¹ C) 1 ⟶ modAb N)\n  (c : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝² C) 2 ⟶ modAb (twistDown E.ι N))\n  (hc : dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝³ C) 2 ≫ c = 0),\n  c ≫ (TwistGeneration.abelianKernelSequence ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).f =\n      dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁴ C) 1 ≫ b →\n    b ≫ (SheafOfModules.toSheaf C.X.ringCatSheaf).map (insertionSequence E.ι N).g =\n        dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁵ C) 0 ≫ q →\n      cechClassHom (originalRectangleTargetCover C σ) ⋯ 0 (originalRectangleReceivingC C σ E N hN aσ c) ⋯ =\n        (Ext.mk₀ ((k0Iso (originalRectangleTargetCover C σ)).hom ≫ originalRectangleReceivingA C σ E N hN aσ q)).comp\n          ⋯.extClass ⋯\nprivate def ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingRectangleClass : ∀ {K : Type}\n  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)\n  (E : RelEffCartierDivisor C.f) (N : C.X.Modules) (hN : LocallyRankOne N)\n  (aσ : ↑ArithCoh.Faltings.RiemannRochConstruction.embeddingScalarRing✝)\n  (q : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝ C) 0 ⟶ modAb (restrictQuot E.ι N))\n  (b : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝¹ C) 1 ⟶ modAb N)\n  (c : CechRes.K (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝² C) 2 ⟶ modAb (twistDown E.ι N))\n  (hc : dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝³ C) 2 ≫ c = 0),\n  c ≫ (TwistGeneration.abelianKernelSequence ((Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).f =\n      dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁴ C) 1 ≫ b →\n    b ≫ (SheafOfModules.toSheaf C.X.ringCatSheaf).map (insertionSequence E.ι N).g =\n        dK (ArithCoh.Faltings.RiemannRochConstruction.arithmeticStandardOpens✝⁵ C) 0 ≫ q →\n      cechClassHom (originalRectangleTargetCover C σ) ⋯ 0 (originalRectangleReceivingC C σ E N hN aσ c) ⋯ =\n        (Ext.mk₀ ((k0Iso (originalRectangleTargetCover C σ)).hom ≫ originalRectangleReceivingA C σ E N hN aσ q)).comp\n          ⋯.extClass ⋯ :=\nfun {K} [Field K] [NumberField K] C σ E N hN aσ q b c hc hcb hbq =>\n  originalRectangleConnecting_sameRow C σ E N hN (originalRectangleReceivingA C σ E N hN aσ q)\n    (originalRectangleReceivingB C σ E N hN aσ b) (originalRectangleReceivingC C σ E N hN aσ c)\n    (originalRectangleReceivingC_closed C σ E N hN aσ c hc) (originalRectangleReceivingCB C σ E N hN aσ b c hcb)\n    (originalRectangleReceivingBA C σ E N hN aσ q b hbq)\n"
+      }
+    ]
+  },
+  "named_axiom_evidence": [
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforward_shortExact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 7,
+      "end_line_1based": 9
+    },
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleConnecting_sameRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 10,
+      "end_line_1based": 12
+    },
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforwardFunctor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 13,
+      "end_line_1based": 15
+    },
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalModuleAbPushforward_comp_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 16,
+      "end_line_1based": 18
+    },
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingC_closed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 19,
+      "end_line_1based": 21
+    },
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingCB",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 22,
+      "end_line_1based": 24
+    },
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.originalRectangleReceivingBA",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 25,
+      "end_line_1based": 27
+    },
+    {
+      "name": "_private.FaltingsOriginalReceivingRectangleClass.0.ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalReceivingRectangleClass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "start_line_1based": 28,
+      "end_line_1based": 30
+    }
+  ],
+  "named_axiom_target_count": 8,
+  "all_recorded_axioms_standard": true
+}

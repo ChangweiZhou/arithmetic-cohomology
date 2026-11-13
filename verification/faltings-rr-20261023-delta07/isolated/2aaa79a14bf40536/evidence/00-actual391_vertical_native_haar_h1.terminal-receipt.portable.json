@@ -1,0 +1,72 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "source_root": "<temporary-check>/faltings-vertical-native-haar-notation-hygiene28-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-native-haar-notation-hygiene28-uncompiled-20261023/environment.json",
+  "environment_sha256": "b0fee86da678f84cd678f8e7e739729897d33878c054d18acd6a4250fa68cdc4",
+  "source_only_not_kernel_acceptance": true,
+  "predecessor_job": "<temporary-check>/faltings-vertical-native-haar-degree-split27-uncompiled-20261023/02-FaltingsRRVerticalNativeHaarH1Naturality.JOB.json",
+  "predecessor_job_sha256": "95ac7485223cf66029fff2e31987ad02688ad1dcd9f4df598d477f4b427b019e",
+  "supersedes_uncompiled_source": "<temporary-check>/faltings-vertical-native-haar-degree-split27-uncompiled-20261023/source/FaltingsRRVerticalNativeHaarH1Naturality.lean",
+  "supersedes_uncompiled_source_sha256": "5436bfecdc05ca2dbb19e31f23784ca732ac6734c0968e8de48a20c05f127691",
+  "module": "FaltingsRRVerticalNativeHaarH1Naturality",
+  "source": "<temporary-check>/faltings-vertical-native-haar-notation-hygiene28-uncompiled-20261023/source/FaltingsRRVerticalNativeHaarH1Naturality.lean",
+  "source_sha256": "2aaa79a14bf40536d2be5ad0bcaa60b77e54c51ed006b149fd8482cab2e9e0ba",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeHaarH1Naturality.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRVerticalNativeHaarH0Naturality",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeHaarH0Naturality.olean",
+      "sha256": "a1ad8f31ca4022d4fa51fa0273ea0c3930a8064e65eb035272d79c421f5df913",
+      "binding": "BIND_SUCCESSFUL_PRECEDING_SLICE_RECEIPT_BEFORE_EXECUTION",
+      "source": "<temporary-check>/faltings-vertical-native-haar-notation-hygiene28-uncompiled-20261023/source/FaltingsRRVerticalNativeHaarH0Naturality.lean",
+      "source_sha256": "3bbc1e83612a5d699570605345c94b16c357d030b2b7234a734dc274a4ab02d0",
+      "pending_job": "<temporary-check>/faltings-vertical-native-haar-notation-hygiene28-uncompiled-20261023/01-FaltingsRRVerticalNativeHaarH0Naturality.JOB.json",
+      "binding_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual390_vertical_native_haar_h0_syntax/receipt.json",
+      "binding_receipt_sha256": "9664c4c669b92ae7c753d47f028e270be6859e76b8e1c996c1b22aec4c81ddd1",
+      "binding_source_sha256": "3bbc1e83612a5d699570605345c94b16c357d030b2b7234a734dc274a4ab02d0"
+    }
+  ],
+  "pending_direct_dependencies": [
+    "FaltingsRRVerticalNativeHaarH0Naturality"
+  ],
+  "all_direct_imports_accepted": false,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY_AFTER_EXACT_IMPORT_BINDING",
+  "required_audits": [
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadEmbeddingH1_naturality",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadComplexH1_naturality_tmul",
+    "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadPointH1_naturality"
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.verticalHeadPointH1_naturality",
+  "reason": "Exact388 syntax-only repair: fresh sectionMap binder instead of reserved v notation; fully parenthesized actual fA application in tensor; fresh haddLeft/haddRight instead of reserved hx notation. Same original maps and equalities.",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeHaarH1Naturality.olean",
+    "FaltingsRRVerticalNativeHaarH1Naturality.lean"
+  ],
+  "started_utc": "2026-10-23T06:40:20.102880+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3611936,
+  "elapsed_seconds": 125.665,
+  "finished_utc": "2026-10-23T06:42:25.767966+00:00",
+  "log_sha256": "ea66a443ac52abcbf04bf357a4b6a134943635ecd4cb503a75688a7326268dcf",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRVerticalNativeHaarH1Naturality.olean",
+      "sha256": "fd72539f9a1028d76ec9f93f852710e10bcd91147d213ecfc2bc7ae50c16b2a8",
+      "bytes": 1780400
+    }
+  ]
+}

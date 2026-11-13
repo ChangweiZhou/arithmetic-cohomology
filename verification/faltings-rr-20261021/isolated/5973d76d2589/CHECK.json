@@ -1,0 +1,132 @@
+{
+  "module": "FaltingsRRActualSignedDecomposition",
+  "source_path": "verification/faltings-rr-20261021/isolated/5973d76d2589/FaltingsRRActualSignedDecomposition.lean",
+  "source_sha256": "5973d76d2589befa066395180a1d5844de86f5f57b76fab7db7f8948dcef3d05",
+  "whole_file_exit_code": 0,
+  "original_receipt_sha256": "d46c203fe41c7637ec3b0901f6971ad69e7625738be0ed8d060d8fe9485732d5",
+  "compiler_log_sha256": "189eb3259ebcdce617259c553dc694f2ed4905790cca00b98bc1e5a4b1943a92",
+  "compiler": "Lean4.28.0",
+  "printed_endpoint_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualSignedDecomposition.0.ArithCoh.Faltings.RiemannRochConstruction.actualRR_hDecompose",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 24
+    }
+  ],
+  "preserved_historical_label_lines": [
+    [
+      10,
+      "PRIVATE ACTUAL RR APPLICATION, SOURCE ONLY / UNCOMPILED."
+    ]
+  ],
+  "exact_byte_reconciliation": "Current source bytes equal the successful compiler receipt source hash; label lines are present in those same bytes. Receipt and log hashes match the pre-gate manifest. All actual printed axiom sets are standard-only; listed endpoints are declared in this exact source.",
+  "jointly_compiled_library": false,
+  "actual_RR_proved": false,
+  "source_edited": false,
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "imports": [
+    "RequestProject.Round4E.ProjectiveCurve",
+    "RequestProject.Faltings.Calculus.FormalArakelovDivisor",
+    "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic",
+    "Mathlib.RingTheory.KrullDimension.Basic",
+    "Mathlib.Algebra.BigOperators.Group.List.Basic",
+    "Mathlib.Algebra.BigOperators.Pi",
+    "Mathlib.Data.Finsupp.SMulWithZero"
+  ],
+  "fresh_context_scope": "Recorded original isolated import context reused; no joint library build",
+  "fresh_unchanged_source_recheck": {
+    "date_utc": "2026-10-21",
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 5.247542001015972,
+    "receipt_sha256": "1a4192251d7efe36c1e112e15cd0aa2843d649f58f18b67d91932483ace7e330",
+    "job_sha256": "c2bbadbabfa14b9a422abcf077e4be17480bdbc94e78fd60435f65073f60425e",
+    "compiler_log_sha256": "189eb3259ebcdce617259c553dc694f2ed4905790cca00b98bc1e5a4b1943a92",
+    "standard_only_printed_audits": true,
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "direct_imports": [
+      {
+        "module": "RequestProject.Round4E.ProjectiveCurve",
+        "sha256": "4141dfb126becbbcc90e06b31f43d795c14251c244bee6aac5ab721c3d2b2617",
+        "companions": [
+          {
+            "sha256": "23f6d54cc0c9ea9d995acba2c5c1ab3862ed8ee24c1140483a0be14e40f7fdb1"
+          },
+          {
+            "sha256": "f32bd9ee1c1b89aee0a56ebf992d0fe24fd07e4d76df2a081686fec9fc5044da"
+          }
+        ]
+      },
+      {
+        "module": "RequestProject.Faltings.Calculus.FormalArakelovDivisor",
+        "sha256": "2b9e78ea32b1fe45926f6e17b0b5f2c38de580f15bde12360a512534b8219660",
+        "companions": []
+      },
+      {
+        "module": "Mathlib.NumberTheory.NumberField.InfinitePlace.Basic",
+        "sha256": "4fddf102dacd41a66434711f05326650eea14fd0dec9d16f3eb2eb74670b39d9",
+        "companions": [
+          {
+            "sha256": "372843b79b53d3b6a7c2484280d99a8b2a4bf3a9075b5021c8f1ee07ce9dcef1"
+          },
+          {
+            "sha256": "1f481e0e3819bddb8c09a7def6cce5d58c075eb3f778ef7a096eb5a7f31f7e7b"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.RingTheory.KrullDimension.Basic",
+        "sha256": "3eefe28d115c0f88e98a74b836226289c1df5951566aa3e96417a98578998e1c",
+        "companions": [
+          {
+            "sha256": "acfe876aa37c7db944c37605d0a172429772eb370165b3aec2cc93fa35e10e4d"
+          },
+          {
+            "sha256": "9150148bfe5f41321800aa42afc2a11b4cae032562594701eccc4c8a914e5b40"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Algebra.BigOperators.Group.List.Basic",
+        "sha256": "dd522be2af9374a7aba1586cdf7508c07a2912a8e4fa6268d51c10428edbbdf5",
+        "companions": [
+          {
+            "sha256": "9386b13f5423e5bad26bfbefa878dfbf6c2ff8a719855a17b545ea36db002d0d"
+          },
+          {
+            "sha256": "52af527d57381c2e3e06b6347b4da4361a47e15085f67f0ec56262d3c2bcbc23"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Algebra.BigOperators.Pi",
+        "sha256": "56e3ec3caa1a64da56603be6fdc61612cd776861de8a36a4157deaeee33041ff",
+        "companions": [
+          {
+            "sha256": "103e9205d628478ba4a82b8b2695a2d9229a55e2fd82203adce652bce5bdbcd6"
+          },
+          {
+            "sha256": "9e18c49dd6a67d759b90c9c58fa4ab3bd432cba5e40835fdfe888d6a68777e2c"
+          }
+        ]
+      },
+      {
+        "module": "Mathlib.Data.Finsupp.SMulWithZero",
+        "sha256": "bef4b907e0e6c48fdcab5db4bddd6e7183f7d95377542e39c169ebaa4709de03",
+        "companions": [
+          {
+            "sha256": "64620d52940961c1af2b3f51f3c25885f8b1e521a4f4a8caeaae2fb3c84887d1"
+          },
+          {
+            "sha256": "340dda247f8ee0e325b951f33cc4aabe1c9b058926bb9a8c7e1720462513b9fb"
+          }
+        ]
+      }
+    ]
+  }
+}

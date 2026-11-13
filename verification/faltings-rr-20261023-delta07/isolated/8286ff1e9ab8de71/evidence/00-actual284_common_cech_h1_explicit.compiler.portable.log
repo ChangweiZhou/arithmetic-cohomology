@@ -1,0 +1,8 @@
+COMMON_CECH_H1 before original naturality application
+'ArithCoh.SerreLambda.commonCechTruncationH1_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.SerreLambda.commonCechTruncationH1_naturality : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) {L L' : C.X.Modules} (f : L ⟶ L') (hL : LocallyRankOne L)
+  (hL' : LocallyRankOne L') (x : ArithCoh.TwoTermH1 (ArithCoh.SerreLambda.commonCechTruncation C L)),
+  (ArithCoh.SerreLambda.commonCechTruncationH1 C L' hL') ((ArithCoh.SerreLambda.commonCechTruncationMap C f).H1map x) =
+    (ArithCoh.TwistGeneration.cohomologyLinearMap (baseHom C.f) f 1)
+      ((ArithCoh.SerreLambda.commonCechTruncationH1 C L hL) x)

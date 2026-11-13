@@ -1,0 +1,95 @@
+{
+  "order": 106,
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalRestrictionFiniteCard",
+  "source": "<temporary-check>/faltings-vertical-restriction-quotient-length01-uncompiled-20261023/source/FaltingsRROriginalRestrictionFiniteCard.lean",
+  "source_sha256": "1414e2872156c9ad1579408c21c75d015641b18fd6982b4451a64c04be28fc19",
+  "source_root": "<temporary-check>/faltings-vertical-restriction-quotient-length01-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-vertical-restriction-quotient-length01-uncompiled-20261023/environment.json",
+  "environment_sha256": "5c97cabbcf152b3d6eac79414616b9c3394ac258673c738a145ed96599de0524",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRestrictionFiniteCard.olean",
+  "imports": [
+    {
+      "module": "Mathlib.RingTheory.Length",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/Length.olean",
+      "sha256": "c636145b16d789de4ab154d450fc0eecc0b6c7abc42a9b9e4e8a2e8e1f4392df",
+      "bytes": 149992,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.RingTheory.LocalRing.ResidueField.Defs",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/LocalRing/ResidueField/Defs.olean",
+      "sha256": "efcc5b790e2105a000c16e54a7553e8e8e94f2be37280bedceb2168cb7a2641e",
+      "bytes": 56648,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/RingTheory/LocalRing/MaximalIdeal/Basic.olean",
+      "sha256": "b1a0c197233f3af4910d08d7585a711596cf8ce6941c68fc05c0b29374b93deb",
+      "bytes": 88320,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Quotient.Card",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/LinearAlgebra/Quotient/Card.olean",
+      "sha256": "a3ed7610e9eb41f2c38b14f5a3e1c38c25bc1458da4965d1a242fc155c7a91e5",
+      "bytes": 44776,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Analysis/SpecialFunctions/Log/Basic.olean",
+      "sha256": "e459fad64f7b093f50555c18c903d00d01932d621ad92f2dcf70d4be05e18da6",
+      "bytes": 337520,
+      "binding": "EXISTING_DONOR_OR_LIBRARY_ARTIFACT_UNCHANGED"
+    }
+  ],
+  "pending_direct_dependencies": [],
+  "all_direct_imports_accepted": true,
+  "execution_gate": "CENTRAL_SOLE_COMPILER_ONLY",
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualRRFixedVerticalWholeHead_quadratic_increment",
+  "reason": "Exact340 correction: use existing hsimple to bind the quotient M/S length1 explicitly, not unqualified rewrite that targets S. Original finite-length induction unchanged.",
+  "original_source": {
+    "path": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/FaltingsRROriginalRestrictionFiniteCard.lean",
+    "sha256": "a7996679eab8155405e98e1e47d56a53fc84005ba9f516fcce6d74db710708f6",
+    "bytes": 3471
+  },
+  "source_only_not_kernel_acceptance": true,
+  "required_audits": [
+    "originalRestrictionLocalModule_card",
+    "originalRestrictionLocalModule_log_card",
+    "originalRestrictionModule_residue_factors"
+  ],
+  "failure_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual340_vertical_restriction_finite_card/receipt.json",
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRestrictionFiniteCard.olean",
+    "FaltingsRROriginalRestrictionFiniteCard.lean"
+  ],
+  "started_utc": "2026-10-23T05:03:53.360693+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 3.059,
+  "finished_utc": "2026-10-23T05:03:56.419880+00:00",
+  "log_sha256": "1be3b222336e39e77f4344aba49905450e8ec898f406d837cd12b07fe2c704b4",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRestrictionFiniteCard.olean",
+      "sha256": "ddcfdfb364753f34d966f09e00d874e18a6366d3f17a958cd2157886ed25c73f",
+      "bytes": 159224
+    }
+  ]
+}

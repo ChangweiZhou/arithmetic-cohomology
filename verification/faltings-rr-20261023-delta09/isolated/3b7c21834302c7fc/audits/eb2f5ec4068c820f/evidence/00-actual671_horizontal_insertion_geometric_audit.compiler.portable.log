@@ -1,0 +1,78 @@
+@ArithCoh.DRR.Divisor.insertionSequence_shortExact : ∀ {X D : AlgebraicGeometry.Scheme} (ι : D ⟶ X)
+  [AlgebraicGeometry.IsClosedImmersion ι] (N : X.Modules),
+  (∀ (x : ↥X), ∃ U, x ∈ U ∧ Nonempty (N.restrict U.ι ≅ SheafOfModules.unit (↑U).ringCatSheaf)) →
+    (ArithCoh.DRR.Divisor.insertionSequence ι N).ShortExact
+ArithCoh.DRR.Divisor.insertionSequence_shortExact: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.abelianInsertionSequence_shortExact : ∀ {X D : AlgebraicGeometry.Scheme} (ι : D ⟶ X)
+  [AlgebraicGeometry.IsClosedImmersion ι] (N : X.Modules),
+  (∀ (x : ↥X), ∃ U, x ∈ U ∧ Nonempty (N.restrict U.ι ≅ SheafOfModules.unit (↑U).ringCatSheaf)) →
+    (ArithCoh.TwistGeneration.abelianKernelSequence
+        ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction ι).unit.app N)).ShortExact
+ArithCoh.DRR.Divisor.abelianInsertionSequence_shortExact: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.restrictQuot_linearEquiv : {X D : AlgebraicGeometry.Scheme} →
+  (ι : D ⟶ X) →
+    [AlgebraicGeometry.IsClosedImmersion ι] →
+      {R : Type u_1} →
+        [inst : CommRing R] →
+          (p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) →
+            (N : X.Modules) →
+              (q : ℕ) →
+                ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.restrictQuot ι N) q ≃ₗ[R]
+                  ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp ι p))
+                    ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj N) q
+ArithCoh.DRR.Divisor.restrictQuot_linearEquiv: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.restrictQuot_H_subsingleton : ∀ {X D : AlgebraicGeometry.Scheme} (ι : D ⟶ X)
+  [AlgebraicGeometry.IsClosedImmersion ι] {R : Type u_1} [inst : CommRing R]
+  (p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) [AlgebraicGeometry.IsAffine D] (N : X.Modules)
+  [SheafOfModules.IsQuasicoherent ((AlgebraicGeometry.Scheme.Modules.pullback ι).obj N)] (q : ℕ),
+  0 < q → Subsingleton (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.restrictQuot ι N) q)
+ArithCoh.DRR.Divisor.restrictQuot_H_subsingleton: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.module_finite_of_subsingleton : ∀ {R : Type u_1} {M : Type u_2} [inst : Semiring R]
+  [inst_1 : AddCommMonoid M] [inst_2 : _root_.Module R M] [Subsingleton M], Module.Finite R M
+ArithCoh.DRR.Divisor.module_finite_of_subsingleton: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrict_isQuasicoherent : ∀ {R : Type} [inst : CommRing R]
+  {X : AlgebraicGeometry.Scheme} {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p) (N : X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    SheafOfModules.IsQuasicoherent ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N)
+ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrict_isQuasicoherent: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrictQuot_H_subsingleton : ∀ {R : Type} [inst : CommRing R]
+  {X : AlgebraicGeometry.Scheme} {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p) (N : X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    ∀ (q : ℕ),
+      0 < q → Subsingleton (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.restrictQuot E.ι N) q)
+ArithCoh.DRR.Divisor.RelEffCartierDivisor.restrictQuot_H_subsingleton: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.insertion_comm₁ : ∀ {R : Type} [inst : CommRing R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p)
+  (N : X.Modules) (r : R),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Curves.baseAct (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.twistDown E.ι N) r)
+      (ArithCoh.TwistGeneration.abelianKernelSequence
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).f =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.TwistGeneration.abelianKernelSequence
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).f
+      (ArithCoh.Curves.baseAct (ArithCoh.Curves.baseHom p) N r)
+ArithCoh.DRR.Divisor.insertion_comm₁: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.insertion_comm₂ : ∀ {R : Type} [inst : CommRing R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p)
+  (N : X.Modules) (r : R),
+  CategoryTheory.CategoryStruct.comp (ArithCoh.Curves.baseAct (ArithCoh.Curves.baseHom p) N r)
+      (ArithCoh.TwistGeneration.abelianKernelSequence
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).g =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.TwistGeneration.abelianKernelSequence
+          ((AlgebraicGeometry.Scheme.Modules.pullbackPushforwardAdjunction E.ι).unit.app N)).g
+      (ArithCoh.Curves.baseAct (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.restrictQuot E.ι N) r)
+ArithCoh.DRR.Divisor.insertion_comm₂: [propext, Quot.sound, Classical.choice]
+@ArithCoh.DRR.Divisor.finite_restrict_H0 : ∀ {R : Type} [inst : CommRing R] [IsDomain R] [IsDedekindDomain R]
+  {X : AlgebraicGeometry.Scheme} {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor p) (N : X.Modules),
+  ArithCoh.RelativeCanonical.LocallyRankOne N →
+    ∀ [Module.Finite R (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) N 0)]
+      [Module.Finite R (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom p) (ArithCoh.DRR.Divisor.twistDown E.ι N) 1)],
+      Module.Finite R
+        (ArithCoh.Curves.HR (ArithCoh.Curves.baseHom (CategoryTheory.CategoryStruct.comp E.ι p))
+          ((AlgebraicGeometry.Scheme.Modules.pullback E.ι).obj N) 0)
+ArithCoh.DRR.Divisor.finite_restrict_H0: [propext, Quot.sound, Classical.choice]

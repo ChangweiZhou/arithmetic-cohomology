@@ -1,0 +1,6 @@
+import RequestProject.RelativeCanonical.GeneratingSectionMapDetection
+
+#print axioms ArithCoh.RelativeCanonical.generatingSectionTrivialOn
+#print axioms ArithCoh.RelativeCanonical.generatingSectionTrivialOn_symm_one
+#print axioms ArithCoh.RelativeCanonical.generatingSectionTransition_mul_generator
+#print axioms ArithCoh.RelativeCanonical.sheafHom_eq_of_cover_generators

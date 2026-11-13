@@ -1,0 +1,92 @@
+@ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_toWeak : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (α : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)),
+  (ArithCoh.Archimedean.complexFibreIntegratedH1EquivWeak C σ hSmooth L P A H)
+      ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth L) α) =
+    (↑(ArithCoh.Archimedean.complexFibreIntegratedGlobalGraphDerivative C σ hSmooth L P A H)).range.mkQ
+      ((ArithCoh.Archimedean.complexFibreSmoothFormToL2 C σ hSmooth L P H) α)
+'ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_toWeak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_harmonic_difference : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (α : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤)),
+  (ArithCoh.Archimedean.complexFibreSmoothFormToL2 C σ hSmooth L P H) α -
+      (ArithCoh.Archimedean.complexFibreIntegratedAdjointGraphInput C σ hSmooth L P A H)
+        ↑((ArithCoh.Archimedean.complexFibreIntegratedH1IsometryHarmonic C σ hSmooth L P A H)
+            ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth L) α)) ∈
+    (↑(ArithCoh.Archimedean.complexFibreIntegratedGlobalGraphDerivative C σ hSmooth L P A H)).range
+'ArithCoh.Archimedean.ThetaFamily.abelSmoothDolbeaultClass_harmonic_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (α : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤))
+  (t : ArithCoh.Archimedean.ComplexFibreComplementaryHolomorphicSections C σ hSmooth L),
+  ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth L P A H)
+        ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth L) α))
+      t =
+    ArithCoh.Archimedean.complexFibreHarmonicSerrePairing C σ hSmooth L P A H α
+      ((ArithCoh.Archimedean.complexFibreComplementaryHolomorphicToHarmonicOne C σ hSmooth L P A H) t)
+'ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass_eq_integral : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C)) (L : C.X.Modules)
+  (P : ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth L)
+  (A : ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C σ hSmooth L)
+  (H : ArithCoh.Archimedean.ComplexFibreSmoothLineCoefficientMetric C σ hSmooth L)
+  (α : ↥(ArithCoh.Archimedean.complexFibreOpenSmoothLineOneSubmodule C σ hSmooth L ⊤))
+  (t : ArithCoh.Archimedean.ComplexFibreComplementaryHolomorphicSections C σ hSmooth L),
+  ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth L P A H)
+        ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth L) α))
+      t =
+    ∑ i,
+      ∫ (z : ℂ),
+        ↑(ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth L P i z) *
+          (2 * Complex.I * ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth L α (↑i) z * ↑t (↑i) z)
+'ArithCoh.Archimedean.ThetaFamily.abelSerrePairing_smoothClass_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Archimedean.ThetaFamily.abelCharacterSerrePairing_eq_integral : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  (hSmooth : AlgebraicGeometry.SmoothOfRelativeDimension 1 (ArithCoh.Archimedean.genericFibreMap C))
+  [inst_2 : ConnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C σ)]
+  (D : ArithCoh.Archimedean.ThetaFamily.AbelSmoothDiskCover C σ hSmooth)
+  (p : ArithCoh.Archimedean.ComplexRationalPoint C σ)
+  (χ : ↥(ArithCoh.Archimedean.ThetaFamily.abelIntegralPeriods C σ hSmooth p) →ₗ[ℤ] ℝ)
+  (ω : ArithCoh.Archimedean.ComplexFibreUnitCorrectedHolomorphicOneForms C σ hSmooth),
+  ((ArithCoh.Archimedean.complexFibreIntegratedAnalyticSerrePairing C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth)
+          (ArithCoh.Archimedean.complexFibreSmoothAreaDensityOfPartition C σ hSmooth
+            (SheafOfModules.unit C.X.ringCatSheaf)
+            (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth))
+          (ArithCoh.Archimedean.complexFibreCanonicalUnitMetric C σ hSmooth))
+        ((ArithCoh.Archimedean.complexFibreOpenFormDolbeaultClass C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+          (ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm C σ hSmooth D p χ)))
+      ((ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ω) =
+    ∑ i,
+      ∫ (z : ℂ),
+        ↑(ArithCoh.Archimedean.complexFibrePartitionChartWeight C σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf)
+              (ArithCoh.Archimedean.complexFibreCanonicalUnitPartition C σ hSmooth) i z) *
+          (2 * Complex.I *
+              ArithCoh.Archimedean.complexFibreOriginalFormCoefficient C σ hSmooth
+                (SheafOfModules.unit C.X.ringCatSheaf)
+                (ArithCoh.Archimedean.ThetaFamily.abelCharacterDolbeaultForm C σ hSmooth D p χ) (↑i) z *
+            ↑((ArithCoh.Archimedean.complexFibreComplementaryUnitCorrectionEquiv C σ hSmooth).symm ω) (↑i) z)
+'ArithCoh.Archimedean.ThetaFamily.abelCharacterSerrePairing_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

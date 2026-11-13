@@ -1,0 +1,37 @@
+FaltingsOriginalImageGeneratorCongruence.lean:135:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsOriginalImageGeneratorCongruence.0.ArithCoh.Faltings.RiemannRochConstruction.originalPointHaarSmallProof_eq`:
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(complexFibre C σ)) AddCommGrpCat)]
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  [EnoughInjectives
+  (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [HasExt
+  (Sheaf (Opens.grothendieckTopology ↥(complexFibre C σ))
+    AddCommGrpCat)] [HasExt
+  (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing }))
+    AddCommGrpCat)] [EnoughInjectives
+  (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing }))
+    AddCommGrpCat)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ArithCoh.Faltings.RiemannRochConstruction.originalPointHaarTransition_generator {K : Type} [Field K] [NumberField K]
+  (C : ProjectiveFlatRelativeCurve K) (σ : K →+* ℂ)
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(complexFibre C σ)) AddCommGrpCat)]
+  [HasExt (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  [EnoughInjectives
+      (Sheaf (Opens.grothendieckTopology ↥(Spec { carrier := ℂ, commRing := Complex.commRing })) AddCommGrpCat)]
+  (p : ComplexRationalPoint C σ) (N : (complexFibre C σ).Modules) (hN : LocallyRankOne N)
+  [FiniteDimensional ℂ (pointH C σ (twistDown (↑p) N) 0)] [FiniteDimensional ℂ (pointH C σ (twistDown (↑p) N) 1)]
+  [FiniteDimensional ℂ (pointH C σ N 0)] [FiniteDimensional ℂ (pointH C σ N 1)]
+  [FiniteDimensional ℂ (pointH C σ (restrictQuot (↑p) N) 0)]
+  (bA0 : Module.Basis (Fin (Module.finrank ℂ (pointH C σ (twistDown (↑p) N) 0))) ℂ (pointH C σ (twistDown (↑p) N) 0))
+  (bB0 : Module.Basis (Fin (Module.finrank ℂ (pointH C σ N 0))) ℂ (pointH C σ N 0))
+  (bQ :
+    Module.Basis (Fin (Module.finrank ℂ (pointH C σ (restrictQuot (↑p) N) 0))) ℂ (pointH C σ (restrictQuot (↑p) N) 0))
+  (bA1 : Module.Basis (Fin (Module.finrank ℂ (pointH C σ (twistDown (↑p) N) 1))) ℂ (pointH C σ (twistDown (↑p) N) 1))
+  (bB1 : Module.Basis (Fin (Module.finrank ℂ (pointH C σ N 1))) ℂ (pointH C σ N 1)) :
+  (complexPointCohomologyInsertion C σ p N hN) (detLineVector bA0 bA1 ⊗ₜ[ℂ] detVector bQ) =
+    ArithCoh.Faltings.RiemannRochConstruction.originalPointHaarTransitionScalar C σ p N hN bA0 bB0 bQ bA1 bB1 •
+      detLineVector bB0 bB1
+'ArithCoh.Faltings.RiemannRochConstruction.originalPointHaarTransition_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

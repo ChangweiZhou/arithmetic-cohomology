@@ -1,0 +1,68 @@
+{
+  "module": "RequestProject.PNCohomology.PNMain",
+  "source": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source/RequestProject/PNCohomology/PNMain.lean",
+  "source_sha256": "487f0512bc1fac8a25ff523feefd04ea9abc86c8f0f6ccacadab2f6d20f14188",
+  "source_root": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNMain.olean",
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.PNH0",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNH0.olean",
+      "sha256": "b74765c41fee87d982bb8f6c4f6c9bd7993770142d9b0d43cb551813215ab86e"
+    },
+    {
+      "module": "Mathlib.Data.Sym.Card",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Sym/Card.olean",
+      "sha256": "536ca7381e8a11f06ff87b18eee57191e7058e7df92c8f1ac8e95a75114a1bc1"
+    },
+    {
+      "module": "Mathlib.Data.Finsupp.Multiset",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Finsupp/Multiset.olean",
+      "sha256": "ab040fb85db6989f7598ad36bec002a8580ab47e4e32caa81edc5abe48572a6b"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Pinned unchanged required S3B arithmetic Euler-rank dependency for actual whole-infinity increment. No alternative duality/trace proof.",
+  "queue_manifest": "<temporary-check>/faltings-s3b-twoterm-dependency-cut01-20261022/S3B_TWO_TERM_DEPENDENCY_CUT.json",
+  "queue_manifest_sha256": "17942564a80fea463a4c61a2dd81da183c16098aba811c0f0378ece344833a24",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNMain.olean",
+    "RequestProject/PNCohomology/PNMain.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T16:35:45.360632+00:00",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "exit_code": 0,
+  "elapsed_seconds": 14.358,
+  "finished_utc": "2026-10-22T16:35:59.718667+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNMain.olean.private",
+      "sha256": "5bcb5f0a3c2a38c763cdb7710b9ed489a6108aee87899756d4b4e340a58295cf",
+      "bytes": 498944
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNMain.olean.server",
+      "sha256": "944fa00e867ea5709921ba27f2c5b9456e266ba575f2333950293961c9a0b3ad",
+      "bytes": 14568
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNCohomology/PNMain.olean",
+      "sha256": "6915ca3060093db67ff5455b65a9cc2937faec8d7d542de95656b05536e32bda",
+      "bytes": 268784
+    }
+  ]
+}

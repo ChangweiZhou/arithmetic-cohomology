@@ -1,0 +1,4 @@
+import FaltingsArakelovAdmissibleOmegaFinal2
+open ArithCoh.Faltings.RiemannRochConstruction
+#print axioms arakelovGreenBergmanIdentity_holds
+#print axioms arakelovOmegaResidueMetric_omegaAdmissible_of_gagaOnly

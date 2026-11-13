@@ -1,0 +1,2 @@
+import RequestProject.RelativeCanonical.SectionCartierPointInclusionOffPole
+#print axioms ArithCoh.RelativeCanonical.sectionCartierGeometricPointInclusion_bijective_of_ne

@@ -1,0 +1,54 @@
+{
+  "module": "FaltingsOriginalProjectionSquareContinuation",
+  "source": "<temporary-check>/faltings-original-projection-square-continuation05-20261022/source/FaltingsOriginalProjectionSquareContinuation.lean",
+  "source_root": "<temporary-check>/faltings-original-projection-square-continuation05-20261022/source",
+  "source_sha256": "518aac0107483a6acc63da7e6fae177f74cf7fbb3e1f46dc5402aa339003d867",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquareContinuation.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalProjectionSquare",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquare.olean",
+      "sha256": "bddbd700b2f606ccafef9e1db09c31fee4801acfa33f9ca79c5775581fcd7cb0"
+    },
+    {
+      "module": "FaltingsOriginalImageGenericRows",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalImageGenericRows.olean",
+      "sha256": "740512bebe1c762411e5f2e71d687b21f12f4baef486c3427ded678f72bccf63"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original projection continuation: explicit coefficient-cast endpoint type and positional accepted theorem arguments avoid named-argument macro mismatch. No map or assumption changes.",
+  "split_manifest": "<temporary-check>/faltings-original-projection-square-continuation01-20261022/OWNER_SPLIT_MANIFEST.json",
+  "split_manifest_sha256": "500160125c2297c30b9dafb281f40dbb4f7ce5a2bf2ca5a97f0ddb68f49a148c",
+  "predecessor_source_sha256": "f159409cc495df6ea1865eaa549668290ee876bca6aeee968ff43d1b1f93a3ba",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquareContinuation.olean",
+    "FaltingsOriginalProjectionSquareContinuation.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T14:07:16.103159+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 98.02,
+  "finished_utc": "2026-10-22T14:08:54.122902+00:00",
+  "log_sha256": "de7dbe2778717e94bebe7d7ca96071062c98f4f8e0c2b324df5e06a6cb0ea5e1",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalProjectionSquareContinuation.olean",
+      "sha256": "ee321a7a4b8fbca545170ad2bee730c04f4645e1ab91844d3d6b29185c0a056b",
+      "bytes": 2176296
+    }
+  ]
+}

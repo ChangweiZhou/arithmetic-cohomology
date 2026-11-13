@@ -1,0 +1,34 @@
+import RequestProject.RelativeCanonical.SectionCartierDualOffPole
+import RequestProject.RelativeCanonical.CartierCanonicalDualAtPole
+
+/-! The original canonical section of O(p) vanishes at exactly p among the
+actual complex-valued sections of the original smooth separated curve. -/
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory
+namespace ArithCoh.RelativeCanonical
+variable {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of ℂ))
+  [IsSeparated f] [SmoothOfRelativeDimension 1 f]
+  (p q : Spec (CommRingCat.of ℂ) ⟶ X)
+  (hp : p ≫ f = 𝟙 _) (hq : q ≫ f = 𝟙 _)
+
+include f hp hq in
+/-- The original point geometry supplies every Cartier chart used in the
+proof; neither a frame nor a zero-locus identity is a premise. -/
+theorem sectionCartierCanonicalDualPoint_eq_zero_iff :
+    cartierCanonicalDualPoint p.ker q = 0 ↔ q = p := by
+  constructor
+  · intro hz
+    by_contra hne
+    have h := sectionCartierDualOffPoleCoordinate_canonical f p q hp hq hne
+    rw [hz, map_zero] at h
+    exact zero_ne_one h
+  · intro he
+    subst q
+    obtain ⟨V, hV, hpV, _⟩ := exists_isAffineOpen_mem_and_subset
+      (U := (⊤ : X.Opens)) (x := p default) (by simp)
+    obtain ⟨a, t, ht, hI, hrange, _⟩ :=
+      sectionCartierGeometricPointFrame_exists_at f p hp p ⟨V, hV⟩ hpV
+    exact cartierCanonicalDualPoint_at_pole p (X.affineBasicOpen a) t ht hI hrange
+
+end ArithCoh.RelativeCanonical

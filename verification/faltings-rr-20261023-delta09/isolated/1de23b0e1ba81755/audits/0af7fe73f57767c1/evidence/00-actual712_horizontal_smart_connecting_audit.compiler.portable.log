@@ -1,0 +1,32 @@
+@ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (x : ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)))),
+  have T := ArithCoh.DRR.Divisor.curveInsertionExact C E N hN;
+  let S := ArithCoh.DRR.Divisor.curveInsertionSheafSequence C E N;
+  have hS := ⋯;
+  let ρ := ArithCoh.Curves.baseAction (ArithCoh.PNCoh.pnBase (NumberField.RingOfIntegers K) C.dimension) S.X₁;
+  let O := ArithCoh.PNCoh.pnSys (NumberField.RingOfIntegers K) C.dimension;
+  have hA := ⋯;
+  (ArithCoh.PNSerre.baseCechCohomologyEquiv ρ O ⋯ ⋯ 0) (T.connecting x) =
+    CategoryTheory.Abelian.Ext.comp
+      ((ArithCoh.SerreLambda.commonCechAmbientH0 C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)) x) hS.extClass ⋯
+ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting_ambient: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.Curves.ProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (N : C.X.Modules)
+  (hN : ArithCoh.RelativeCanonical.LocallyRankOne N)
+  (x : ↥(ArithCoh.TwoTermH0 (ArithCoh.SerreLambda.commonCechTruncation C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)))),
+  let A := ArithCoh.DRR.Divisor.twistDown E.ι N;
+  have hA := ⋯;
+  have hS := ⋯;
+  (ArithCoh.SerreLambda.commonCechTruncationH1 C A hA)
+      ((ArithCoh.DRR.Divisor.curveInsertionExact C E N hN).connecting x) =
+    CategoryTheory.Abelian.Ext.comp
+      ((ArithCoh.SerreLambda.commonCechTruncationH0 C (ArithCoh.DRR.Divisor.restrictQuot E.ι N)) x) hS.extClass ⋯
+ArithCoh.Faltings.RiemannRochConstruction.originalCurveInsertion_smartConnecting: [propext,
+ Quot.sound,
+ Classical.choice]

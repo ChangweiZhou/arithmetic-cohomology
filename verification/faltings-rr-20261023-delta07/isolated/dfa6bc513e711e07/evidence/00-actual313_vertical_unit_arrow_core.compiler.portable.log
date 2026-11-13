@@ -1,0 +1,46 @@
+BEGIN unitArrow_cancel
+BEGIN unitArrow_mate_section
+BEGIN unitArrow_section_comp
+BEGIN verticalNativeNegativeUnit_hom
+BODY COMPLETE verticalNativeNegativeUnit_hom
+BEGIN verticalNativePositiveComplexIso
+CORE COMPLETE FaltingsRRVerticalNativeUnitArrowCore
+FaltingsRRVerticalNativeUnitArrowCore.lean:109:8: warning: automatically included section variable(s) unused in theorem `_private.FaltingsRRVerticalNativeUnitArrowCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_hom`:
+  [AlgebraicGeometry.IsIntegral C.X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AlgebraicGeometry.IsIntegral C.X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+@ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                (hp : (C.f ↑p).asIdeal ≠ ⊥) →
+                  (N : C.X.Modules) →
+                    (hN : LocallyRankOne N) →
+                      (σ : K →+* ℂ) →
+                        (Scheme.Modules.pullback (complexFibreι C σ)).obj
+                            (originalRegularModel_verticalPositiveTwist C hregular hdim p
+                              (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPlace✝ C p hp) ⋯ N hN) ≅
+                          (Scheme.Modules.pullback (complexFibreι C σ)).obj N
+_private.FaltingsRRVerticalNativeUnitArrowCore.0.ArithCoh.Faltings.RiemannRochConstruction.unitArrow_cancel: [propext,
+ Quot.sound,
+ Classical.choice]
+_private.FaltingsRRVerticalNativeUnitArrowCore.0.ArithCoh.Faltings.RiemannRochConstruction.unitArrow_mate_section: [propext,
+ Quot.sound,
+ Classical.choice]
+_private.FaltingsRRVerticalNativeUnitArrowCore.0.ArithCoh.Faltings.RiemannRochConstruction.unitArrow_section_comp: [propext,
+ Quot.sound,
+ Classical.choice]
+_private.FaltingsRRVerticalNativeUnitArrowCore.0.ArithCoh.Faltings.RiemannRochConstruction.unitArrow_apply_trans: []
+_private.FaltingsRRVerticalNativeUnitArrowCore.0.ArithCoh.Faltings.RiemannRochConstruction.verticalNativeNegativeUnit_hom: [propext,
+ Quot.sound,
+ Classical.choice]
+ArithCoh.Faltings.RiemannRochConstruction.verticalNativePositiveComplexIso: [propext, Quot.sound, Classical.choice]

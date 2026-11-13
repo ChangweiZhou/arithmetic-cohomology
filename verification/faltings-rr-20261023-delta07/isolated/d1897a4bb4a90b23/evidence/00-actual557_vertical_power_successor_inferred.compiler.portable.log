@@ -1,0 +1,48 @@
+BEGIN ORIGINAL SUCCESSOR THREE-FACTOR APPLICATION
+ORIGINAL SUCCESSOR THREE-FACTOR DECLARATION RETURNED
+@ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_norm_pointwise : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (N : C.X.Modules)
+  (hN : LocallyRankOne N) (ν : (w : InfinitePlace K) → pointLambda C w.embedding (complexLine C w.embedding N) → ℝ)
+  (positive : Bool) (n : ℕ) (w : InfinitePlace K)
+  (x :
+    pointLambda C w.embedding
+      (complexLine C w.embedding
+        (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝ C hregular hdim p positive (n + 1))
+          N))),
+  let F :=
+    if positive = true then ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p
+    else ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p;
+  have hF := ⋯;
+  let Q :=
+    sheafTensor F
+      (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝¹ C hregular hdim p positive n) N);
+  have E :=
+    tensorAssocLineIso F (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝² C hregular hdim p positive n) N
+      hF ⋯ hN;
+  ν w
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso C hregular hdim p hp
+            w.embedding N hN positive n))
+        ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp
+              w.embedding
+              (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePower✝³ C hregular hdim p positive n)
+                N)
+              ⋯ positive))
+          ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+              ((Scheme.Modules.pullback (complexFibreι C w.embedding)).mapIso E))
+            x))) =
+    ν w
+      ((determinantEquiv (baseHom (complexFibreMap C w.embedding))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPowerTailComplexIso C hregular hdim p hp
+            w.embedding N hN positive (n + 1)))
+        x)
+_private.FaltingsRRVerticalPowerSuccessorPointwise.0.ArithCoh.Faltings.RiemannRochConstruction.verticalPowerSuccessor_norm_pointwise: [propext,
+ Quot.sound,
+ Classical.choice]

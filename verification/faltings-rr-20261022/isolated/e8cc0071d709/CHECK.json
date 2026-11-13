@@ -1,0 +1,75 @@
+{
+  "schema": "exact_whole_source_checked_unit_v2",
+  "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+  "source_path": "verification/faltings-rr-20261022/isolated/e8cc0071d709/FaltingsOriginalRestrictionCanonicalPointFrames.lean",
+  "source_sha256": "e8cc0071d709709a1c8bbd9d496051eec574081082e494f2b6fcd3e9493b39ae",
+  "source_bytes": 6112,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/e8cc0071d709/evidence/00-receipt.json",
+      "original_receipt_sha256": "a48f1b85552c0d4c31963d0bef3523809e0ccea83b599b38f845ccca52f76bd3",
+      "exit_code": 0,
+      "receipt_source_sha256": "e8cc0071d709709a1c8bbd9d496051eec574081082e494f2b6fcd3e9493b39ae",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/e8cc0071d709/evidence/00-compiler.log",
+      "original_log_sha256": "c1c520a261cdd1ba55755fe7cba5794240ece53387d34cccd18896643db9f2e0",
+      "source_hash_matches": true
+    }
+  ],
+  "audit_sources": [],
+  "provenance": {
+    "module": "FaltingsOriginalRestrictionCanonicalPointFrames",
+    "source_sha256": "e8cc0071d709709a1c8bbd9d496051eec574081082e494f2b6fcd3e9493b39ae",
+    "log_sha256": "c1c520a261cdd1ba55755fe7cba5794240ece53387d34cccd18896643db9f2e0",
+    "exit_code": 0,
+    "elapsed_seconds": 21.298972090997268,
+    "named_audits": [
+      {
+        "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedCanonicalPointScalarExtension",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedUnitPointScalarExtension",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedCanonicalPointBasis",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedUnitPointBasis",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "job": "<checked-workspace>/rr-actual-construction01/restriction-intersection-readback01/point-frames01.job.json",
+    "job_sha256": "05046735c20b8dd11e1384ebdbd90eec6a8b778de73ad11bed3f393ef7aa0cab",
+    "status": "whole-source accepted; exact source/log hashes reverified; all named audits standard-only",
+    "publish_compiled_artifacts": false
+  },
+  "source_inventory_sha256": "158b261adf91abfc85cb14bb893ac6d8b2f11b9c95ee258495eefcc8d6ae3c4b",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

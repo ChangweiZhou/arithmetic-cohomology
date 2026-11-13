@@ -1,0 +1,71 @@
+{
+  "representation": "PORTABLE_RECEIPT_SUMMARY_NOT_RAW_ORIGINAL",
+  "original_receipt_sha256": "59eb477ff83c3be75f135b48482346a86648145044810a4bc22bb88cf5f811f6",
+  "original_receipt_bytes": 4109,
+  "module": "RequestProject.SerreLambda.FullCechFlatness",
+  "original_source_sha256": "2a183858feac60cd74a43b9053676e34b4300d7a72101fca21609f8489a52472",
+  "original_environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "status_as_recorded": "COMPILED_CURRENT_DEPENDENCY",
+  "status_scope_as_recorded": "NEW_CURRENT_DEPENDENCY_VALIDATION_NOT_HISTORICAL_REPLAY",
+  "exit_code": 0,
+  "started_utc": "2026-10-24T00:32:01.529195+00:00",
+  "finished_utc": "2026-10-24T00:32:04.505234+00:00",
+  "elapsed_seconds": 2.976,
+  "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "toolchain": "Lean 4.28.0",
+  "compiler_options_summary": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o"
+  ],
+  "normal_cli_output_flag_used": true,
+  "imports": [
+    {
+      "module": "RequestProject.PNCohomology.SheafStandardSystemCore",
+      "artifact_sha256": "d312610c84670b75767d09372a712e058e62c8d0db7f516734ca978e068e46ce"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.SheafCechComplex",
+      "artifact_sha256": "1494409235ecf37a96aa068c509ee0d813c474d41fdbdf7740f4ae6044547568"
+    },
+    {
+      "module": "RequestProject.PNSerreDuality.ConcentratedTerms",
+      "artifact_sha256": "05c883226bc853f54faac8c4387322242b38f758994164371cefd41d88cba3c4"
+    },
+    {
+      "module": "RequestProject.BaseLinear.OKModelRestrictionCompatible",
+      "artifact_sha256": "e9e818841bdbaa29dd3dd4e08db99cd9d5b0fdfee7746313f9c35331b15a96d2"
+    },
+    {
+      "module": "Mathlib.RingTheory.Flat.Basic",
+      "artifact_sha256": "57776592c2ed36a6a2626ea50f8a9f2533bddd0bcf74ccc3d16d3cb706764eca"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.SerreLambda.FullCechFlatness",
+      "artifact_format": ".private",
+      "sha256": "2960729ad5ed6c54cbd62a9110edb04113572406f8811bd6cdf68e9be9cc4574",
+      "bytes": 89968
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechFlatness",
+      "artifact_format": ".server",
+      "sha256": "becd311c96dee9324ee8be1d2fafa0af873340200b923feb187b996037abf93a",
+      "bytes": 5976
+    },
+    {
+      "module": "RequestProject.SerreLambda.FullCechFlatness",
+      "artifact_format": ".olean",
+      "sha256": "a2c8eef30e2f57926e7ad04f80e7a119eb90e6bf7d87a00cc6afe189618b5ff7",
+      "bytes": 157432
+    }
+  ],
+  "purpose_as_recorded": "Necessary source dependency for actual vertical Haar-chi successor or horizontal determinant endpoint",
+  "raw_original_preservation": "Exact receipt and original source are preserved locally, not published as raw originals. Private paths are omitted; this summary has its own published hash.",
+  "qualification_note": null
+}

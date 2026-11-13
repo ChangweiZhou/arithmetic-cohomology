@@ -1,0 +1,109 @@
+{
+  "representation": "PORTABLE_RECEIPT_AND_EXACT_LABELED_LOG_EXTRACTS_NOT_RAW_RECEIPT_OR_FULL_TRANSCRIPT",
+  "run": 319,
+  "module": "RequestProject.PNCohomology.LESFiniteness",
+  "role": "checked_primary",
+  "accepted_status": "COMPILED_CURRENT_DEPENDENCY_WITH_IMPORTING_AUDIT",
+  "original_receipt_status": "COMPILED_CURRENT_DEPENDENCY",
+  "original_receipt_sha256": "9d97604c30362b59515b7ffea061c2aae37af5a8ce467b2606464a91f582e689",
+  "original_receipt_bytes": 3682,
+  "source": {
+    "path": "verification/faltings-rr-20261024-current488/source/current319/RequestProject/PNCohomology/LESFiniteness.lean",
+    "sha256": "39b8b08bfade8e81e8630e03776565374c66d21dd512d3607ab5d1da8f6eae4c",
+    "bytes": 4892
+  },
+  "compiled_source_sha256": "39b8b08bfade8e81e8630e03776565374c66d21dd512d3607ab5d1da8f6eae4c",
+  "compiled_source_bytes": 4892,
+  "source_scope": "complete checked source; only recorded obsolete comments changed",
+  "started_utc": "2026-10-24T10:03:11.436293+00:00",
+  "finished_utc": "2026-10-24T10:03:23.543634+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 12.107,
+  "peak_child_rss_kib": 1724576,
+  "toolchain": "Lean 4.28.0",
+  "options": [
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=4000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-DmaxRecDepth=4096"
+  ],
+  "wall_seconds": 1800,
+  "environment_sha256": "9ee7ed53acb25ea661c94124f00a3335a33d2334c294ded06add52a04680110a",
+  "imports": [
+    {
+      "module": "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+      "artifact_sha256": "54067bd636a502f5675718eeaeb06b598acf15e5042b3b07a23ada76d1dfc3d3"
+    },
+    {
+      "module": "RequestProject.BaseLinear.ExtClassNaturalityCore",
+      "artifact_sha256": "0dbfdcf7c389b046c9eb47f13486b34b262c0da0ff9945cb42263182289dd46c"
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFinitenessCore",
+      "artifact_sha256": "07ec17f40527299655d1dc724b41b7ec457315ea152b3401d1012bf6c72f38b8"
+    }
+  ],
+  "outputs": [
+    {
+      "module": "RequestProject.PNCohomology.LESFiniteness",
+      "artifact_kind": "olean.private",
+      "sha256": "fc01d155b73a0d2e5809e23bba5ee0f3ed2bedae5298a74605750c6c3b04c5d3",
+      "bytes": 193232,
+      "current_local_artifact_bytes_verified": true
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFiniteness",
+      "artifact_kind": "olean",
+      "sha256": "58c620e362fdb8a523b3a6ed8d9579e65e2571b759cef2a41fd5b88168ede9fc",
+      "bytes": 197832,
+      "current_local_artifact_bytes_verified": true
+    },
+    {
+      "module": "RequestProject.PNCohomology.LESFiniteness",
+      "artifact_kind": "olean.server",
+      "sha256": "b6b565b4bd110ac52421e29a73e5e4a65870f8a77db68dd470227025e4680e37",
+      "bytes": 5904,
+      "current_local_artifact_bytes_verified": true
+    }
+  ],
+  "importing_audit_binding_paths": [
+    [
+      320,
+      319
+    ],
+    [
+      322,
+      321,
+      319
+    ],
+    [
+      359,
+      358,
+      319
+    ],
+    [
+      361,
+      360,
+      319
+    ]
+  ],
+  "binding_meaning": "Each listed audit imports this exact output artifact directly or through the listed checked artifact chain. Named target coverage is recorded by that audit, not a claim that every declaration in every imported module was separately audited.",
+  "writer_qualification_file": null,
+  "log": {
+    "representation": "EXACT_LABELED_EXTRACTS_NOT_FULL_TRANSCRIPT",
+    "full_original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "full_original_log_bytes": 0,
+    "full_original_log_lines": 0,
+    "local_preservation": "plain local original",
+    "private_path_lines_omitted": 0,
+    "exactness_rule": "Every included line is exact. Whole lines containing private paths are omitted, never edited. Full logs remain durably local. Printed type text can be elided; extracts are not full type dumps. Exact audit source retains every typecheck and fatal axiom gate.",
+    "terminal_success_basis": "Original exit-zero completed receipt and matching output artifact, not progress markers alone.",
+    "spans": []
+  },
+  "named_axiom_evidence": [],
+  "named_axiom_target_count": 0,
+  "all_recorded_axioms_standard": true
+}

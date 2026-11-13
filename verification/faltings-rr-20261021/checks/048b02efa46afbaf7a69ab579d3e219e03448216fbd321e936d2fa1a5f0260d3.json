@@ -1,0 +1,42 @@
+{
+  "module": "FaltingsRRLineInverseEvaluationSection",
+  "source_sha256": "048b02efa46afbaf7a69ab579d3e219e03448216fbd321e936d2fa1a5f0260d3",
+  "publication_path": "FaltingsRRLineInverseEvaluationSection.lean",
+  "source_bytes": 2099,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "7e09f6f3fe026fb3aba4b5d9607ff191ce0b2606448cf96e9f707385e47a447e",
+    "original_log_sha256": "1e2288e8f16e97075a9649e009398c3295c4b71ca4ef8f4a6d11f752a1810e3a",
+    "portable_log": "verification/faltings-rr-20261021/logs/1e2288e8f16e97075a9649e009398c3295c4b71ca4ef8f4a6d11f752a1810e3a.log",
+    "portable_log_sha256": "1e2288e8f16e97075a9649e009398c3295c4b71ca4ef8f4a6d11f752a1810e3a",
+    "compiler_source_argument": "FaltingsRRLineInverseEvaluationSection.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "ArithCoh.SerreLambda.lineInverseEvaluation_section",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    }
+  ],
+  "own_source_endpoint_audit_count": 1,
+  "provenance_notes": [],
+  "scope": "Accepted as this exact module with its actual imported dependencies in the recorded companion-complete view; no all-inventory joint import or final RR claim.",
+  "limited_conclusion": "Unchanged existing first-declaration section formula for original inverse-line evaluation; no later theorem tail.",
+  "composition_status": "original_module_path_source_compatible_no_joint_build",
+  "isolation_reason": null,
+  "imports": [
+    "RequestProject.SerreLambda.LineInverseCoherence",
+    "RequestProject.SerreLambda.SheafTensorFrameCoordinatesCore",
+    "RequestProject.SerreLambda.SheafTensorSectionCore",
+    "Lean.Util.CollectAxioms"
+  ],
+  "joint_final_RR_checked": false
+}

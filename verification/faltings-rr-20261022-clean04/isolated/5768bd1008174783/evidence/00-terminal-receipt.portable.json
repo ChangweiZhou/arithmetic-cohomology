@@ -1,0 +1,66 @@
+{
+  "module": "RequestProject.PNSerreDuality.FiniteCechFiltration",
+  "source": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/source/RequestProject/PNSerreDuality/FiniteCechFiltration.lean",
+  "source_sha256": "5768bd1008174783648a8a90ad6fa3c98d1a036b52bc6d8ea91bc7bbbfcbb1b4",
+  "source_root": "<temporary-check>/faltings-whole-infinity-import-plan12-20261022/source",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean",
+  "imports": [
+    {
+      "module": "Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.olean",
+      "sha256": "2bf82388d275904673bd516afe86c1552d5420a5afce8bf6f2836f98cc886b89"
+    },
+    {
+      "module": "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.olean",
+      "sha256": "3fb6131e76cbd2d3ebabddcb713375738b88eb82541134c5300025147d7b5aa7"
+    },
+    {
+      "module": "Mathlib.Data.Nat.Init",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/Mathlib/Data/Nat/Init.olean",
+      "sha256": "e808e3f9597c7ec931ece2a8c606c1147d8cbd9293880819cf3a5b32818020c7"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Unchanged required owner in final theorem closure: FaltingsRRActualFinalAssembly03 -> FaltingsRRActualTerminalFold -> FaltingsRRActualWholeInfinity -> RequestProject.SerreLambda.S3BSerreTwoTermComparison -> RequestProject.SerreLambda.S3BSerreFiniteModel -> RequestProject.SerreLambda.S3BSerreCechQuasiIso -> RequestProject.SerreLambda.S3BSerreFiniteFiltration -> RequestProject.PNSerreDuality.FiniteCechFiltration",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=200000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean",
+    "RequestProject/PNSerreDuality/FiniteCechFiltration.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T11:11:58.255270+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 1.872,
+  "finished_utc": "2026-10-22T11:12:00.127525+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean.private",
+      "sha256": "7111ff807a71a36cb1708c3ef1a70c6b835b0d4d2ff5ba47bb999c8b000f6c6d",
+      "bytes": 107968
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean.server",
+      "sha256": "26ef7bb26428968b9b28882c6e5c1a4cdce1cabe6a8ba0397e4f979daf9b1337",
+      "bytes": 3488
+    },
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/RequestProject/PNSerreDuality/FiniteCechFiltration.olean",
+      "sha256": "07a28e86ff0a76f5631a6625e35f29f18ff620c18c194e443ac919c770716f98",
+      "bytes": 69192
+    }
+  ]
+}

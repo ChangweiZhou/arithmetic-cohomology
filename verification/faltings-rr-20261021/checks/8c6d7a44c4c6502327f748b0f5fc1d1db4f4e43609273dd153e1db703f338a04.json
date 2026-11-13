@@ -1,0 +1,50 @@
+{
+  "module": "FaltingsRRActualNativeDivisorDegree",
+  "source_sha256": "8c6d7a44c4c6502327f748b0f5fc1d1db4f4e43609273dd153e1db703f338a04",
+  "publication_path": "verification/faltings-rr-20261021/isolated/8c6d7a44c4c6/FaltingsRRActualNativeDivisorDegree.lean",
+  "source_bytes": 3361,
+  "source_bytes_reverified": true,
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "91bed1b7cde4d524a52f6eafbf71df7ecdd71bc88b62e3d8d9a6991a906fedfe",
+    "original_log_sha256": "f2f63f06aed1ed69476a989d5188b4df6dd9f980ef63fadcd7dd6426508477ae",
+    "portable_log": "verification/faltings-rr-20261021/logs/f2f63f06aed1ed69476a989d5188b4df6dd9f980ef63fadcd7dd6426508477ae.log",
+    "portable_log_sha256": "f2f63f06aed1ed69476a989d5188b4df6dd9f980ef63fadcd7dd6426508477ae",
+    "compiler_source_argument": "FaltingsRRActualNativeDivisorDegree.lean"
+  },
+  "audit_status": "actual_named_endpoint_audits_standard_only",
+  "printed_axiom_audits": [
+    {
+      "declaration": "_private.FaltingsRRActualNativeDivisorDegree.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeDivisorRestriction_locallyRankOne",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 1
+    },
+    {
+      "declaration": "_private.FaltingsRRActualNativeDivisorDegree.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRNativeDivisorRestrictionDegree_euler",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "line": 4
+    }
+  ],
+  "own_source_endpoint_audit_count": 2,
+  "provenance_notes": [],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Original import owner is not supplied by the published base/source closure: FaltingsRRActualSignedDivisorLines",
+  "imports": [
+    "FaltingsRRActualSignedDivisorLines",
+    "FaltingsRRActualVerticalGeometricDegree",
+    "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+  ],
+  "joint_final_RR_checked": false
+}

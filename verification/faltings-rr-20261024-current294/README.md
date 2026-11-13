@@ -1,0 +1,17 @@
+# Finished Faltings source/evidence at current294
+
+This additive packet follows commit 64578a8ba53848242826545533319d0ede1ca41e on codex/faltings-branch. It freezes current294 and excludes every later run, irrespective of later outcomes. Root publication must preserve every existing tree entry and external memo. Source counts describe checked snapshots, not counts of new theorems or remote-deduplicated contributions.
+
+Included are 207 ordinary primary/dependency snapshots, 44 separate audit snapshots, and the qualified current293 standard-writer producer for the exact original three-theorem point-coordinate prefix. The 44 separate audits record 594 printed named axiom entries; four same-source fatal gates record another 26 entries. Scope remains the actual listed declarations, not every declaration of every imported owner. Bounded prefixes and import facades are explicitly labeled. Earlier incompatible owner branches are isolated, with the original compatible-owner corrections documented; they are not merged into a purported single compiled union.
+
+The three-theorem point prefix was checked by the ordinary kernel-enabled frontend. The official public Lean.writeModule wrote the same environment while an extra reference remained alive, and unchanged importing audit294 verified the exact artifact. Root-approved promotion is explicitly recorded. No custom serializer, changed theorem, dropped entry or kernel bypass was used. Normal CLI late export is not claimed to have succeeded, and the precise reference-count cleanup cause is not claimed proved.
+
+Readable source copies remove only obsolete compilation-status comments. Exact checked originals reconstruct from plain reversible historical-comment patches, with original SHA256, comment-erased byte equality and no-recompile labels. Portable terminal receipt summaries retain the original historical statuses, including293's provisional diagnostic status; only the included later qualification manifest supports its promotion. Failed diagnostics287/291/292 and all unfinished candidates are excluded.
+
+Public logs are compact exact extracts, explicitly not full transcripts. The complete 33,919,836 log bytes and exact original sources remain preserved in a local evidence archive identified by SHA256 8f99413953307d36ea85ce095b62fd6b34f74e1bb74940149ec94771021ad43d. Published source, audit and portable receipt evidence stays plain text; denied source material has not been encoded for publication.
+
+The historical BaseChange14 unavailable-source exception remains. Original environment bytes for current002-current006 were not snapshotted and later changed; their exact recorded hashes and direct-import hashes are retained without claiming those environment bytes were recovered. This is not a clean from-source whole-project rebuild. No compiled artifact or secret is included.
+
+The original arithmetic point insertion and full horizontal increment, vertical chi successor, and final arithmetic Riemann-Roch theorem remain open. See RR_STATUS.md and each source CHECK for exact qualifications.
+
+Portable-publication qualification: all private absolute filesystem paths are omitted. Exact raw receipts, environments, owner-selection records and producer293 remain local only. Public summaries preserve original hashes and report their distinct representation. Original mathematical sources and audits are not rewritten to remove executable paths; any such source is withheld instead.

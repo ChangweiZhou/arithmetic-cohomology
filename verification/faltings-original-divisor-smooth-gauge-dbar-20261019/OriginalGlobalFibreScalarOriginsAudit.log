@@ -1,0 +1,107 @@
+@ArithCoh.RelativeCanonical.GeometricComplexPointFibre : {X : AlgebraicGeometry.Scheme.{0}} →
+  AlgebraicGeometry.Scheme.Modules.{0} X →
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) X → ModuleCat.{0, 0} Complex
+'ArithCoh.RelativeCanonical.GeometricComplexPointFibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def ArithCoh.RelativeCanonical.GeometricComplexPointFibre : {X : AlgebraicGeometry.Scheme.{0}} →
+  AlgebraicGeometry.Scheme.Modules.{0} X →
+    Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) X → ModuleCat.{0, 0} Complex :=
+fun {X} F p =>
+  CategoryTheory.Functor.obj.{0, 0, 1, 1} AlgebraicGeometry.moduleSpecΓFunctor.{0}
+    (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} p) F)
+@ArithCoh.RelativeCanonical.pointPullbackFrameIso : {X : AlgebraicGeometry.Scheme.{0}} →
+  (F : AlgebraicGeometry.Scheme.Modules.{0} X) →
+    (p : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) X) →
+      (U : AlgebraicGeometry.Scheme.Opens.{0} X) →
+        (pU : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) ↑U) →
+          Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} pU (AlgebraicGeometry.Scheme.Opens.ι.{0} U)) p →
+            CategoryTheory.Iso.{0, 1}
+                (AlgebraicGeometry.Scheme.Modules.restrict.{0} F (AlgebraicGeometry.Scheme.Opens.ι.{0} U))
+                (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} ↑U)) →
+              CategoryTheory.Iso.{0, 1}
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} p) F)
+                (SheafOfModules.unit.{0, 0, 0}
+                  (AlgebraicGeometry.Scheme.ringCatSheaf.{0} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex))))
+'ArithCoh.RelativeCanonical.pointPullbackFrameIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.RelativeCanonical.pointPullbackFrameIso : {X : AlgebraicGeometry.Scheme.{0}} →
+  (F : AlgebraicGeometry.Scheme.Modules.{0} X) →
+    (p : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) X) →
+      (U : AlgebraicGeometry.Scheme.Opens.{0} X) →
+        (pU : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) ↑U) →
+          Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} pU (AlgebraicGeometry.Scheme.Opens.ι.{0} U)) p →
+            CategoryTheory.Iso.{0, 1}
+                (AlgebraicGeometry.Scheme.Modules.restrict.{0} F (AlgebraicGeometry.Scheme.Opens.ι.{0} U))
+                (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} ↑U)) →
+              CategoryTheory.Iso.{0, 1}
+                (CategoryTheory.Functor.obj.{0, 0, 1, 1} (AlgebraicGeometry.Scheme.Modules.pullback.{0} p) F)
+                (SheafOfModules.unit.{0, 0, 0}
+                  (AlgebraicGeometry.Scheme.ringCatSheaf.{0}
+                    (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))) :=
+fun {X} F p U pU hp e =>
+  CategoryTheory.Iso.trans.{0, 1}
+    (CategoryTheory.Iso.app.{0, 0, 1, 1}
+      (AlgebraicGeometry.Scheme.Modules.pullbackCongr.{0}
+        (ArithCoh.RelativeCanonical.pointPullbackFrameIso._proof_3 p U pU hp))
+      F)
+    (CategoryTheory.Iso.trans.{0, 1}
+      (CategoryTheory.Iso.app.{0, 0, 1, 1}
+        (CategoryTheory.Iso.symm.{1, 1}
+          (AlgebraicGeometry.Scheme.Modules.pullbackComp.{0} pU (AlgebraicGeometry.Scheme.Opens.ι.{0} U)))
+        F)
+      (CategoryTheory.Iso.trans.{0, 1}
+        (CategoryTheory.Functor.mapIso.{0, 1, 1, 0} (AlgebraicGeometry.Scheme.Modules.pullback.{0} pU)
+          (CategoryTheory.Iso.trans.{0, 1}
+            (CategoryTheory.Iso.app.{0, 0, 1, 1}
+              (CategoryTheory.Iso.symm.{1, 1}
+                (AlgebraicGeometry.Scheme.Modules.restrictFunctorIsoPullback.{0}
+                  (AlgebraicGeometry.Scheme.Opens.ι.{0} U)))
+              F)
+            e))
+        (ArithCoh.RelativeCanonical.pullbackUnitIso pU)))
+ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso : CategoryTheory.Iso.{0, 1}
+  (CategoryTheory.Functor.obj.{0, 0, 1, 1} AlgebraicGeometry.moduleSpecΓFunctor.{0}
+    (SheafOfModules.unit.{0, 0, 0}
+      (AlgebraicGeometry.Scheme.ringCatSheaf.{0} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))))
+  (ModuleCat.of.{0, 0} Complex Complex)
+'ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso : CategoryTheory.Iso.{0, 1}
+  (CategoryTheory.Functor.obj.{0, 0, 1, 1} AlgebraicGeometry.moduleSpecΓFunctor.{0}
+    (SheafOfModules.unit.{0, 0, 0}
+      (AlgebraicGeometry.Scheme.ringCatSheaf.{0} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)))))
+  (ModuleCat.of.{0, 0} Complex Complex) :=
+CategoryTheory.Iso.trans.{0, 1}
+  (CategoryTheory.Functor.mapIso.{0, 1, 1, 0} AlgebraicGeometry.moduleSpecΓFunctor.{0}
+    (CategoryTheory.Iso.symm.{0, 1} AlgebraicGeometry.tildeSelf.{0}))
+  (CategoryTheory.Iso.symm.{0, 1}
+    (CategoryTheory.Iso.app.{0, 0, 1, 1} AlgebraicGeometry.tilde.toTildeΓNatIso.{0}
+      (ModuleCat.of.{0, 0} Complex Complex)))
+@ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates : {X : AlgebraicGeometry.Scheme.{0}} →
+  (F : AlgebraicGeometry.Scheme.Modules.{0} X) →
+    (p : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) X) →
+      (U : AlgebraicGeometry.Scheme.Opens.{0} X) →
+        (pU : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) ↑U) →
+          Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} pU (AlgebraicGeometry.Scheme.Opens.ι.{0} U)) p →
+            CategoryTheory.Iso.{0, 1}
+                (AlgebraicGeometry.Scheme.Modules.restrict.{0} F (AlgebraicGeometry.Scheme.Opens.ι.{0} U))
+                (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} ↑U)) →
+              LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex)
+                (↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre F p)) Complex
+'ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def ArithCoh.RelativeCanonical.geometricComplexPointFibreCoordinates : {X : AlgebraicGeometry.Scheme.{0}} →
+  (F : AlgebraicGeometry.Scheme.Modules.{0} X) →
+    (p : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) X) →
+      (U : AlgebraicGeometry.Scheme.Opens.{0} X) →
+        (pU : Quiver.Hom.{0, 1} (AlgebraicGeometry.Spec.{0} (CommRingCat.of.{0} Complex)) ↑U) →
+          Eq.{1} (CategoryTheory.CategoryStruct.comp.{0, 1} pU (AlgebraicGeometry.Scheme.Opens.ι.{0} U)) p →
+            CategoryTheory.Iso.{0, 1}
+                (AlgebraicGeometry.Scheme.Modules.restrict.{0} F (AlgebraicGeometry.Scheme.Opens.ι.{0} U))
+                (SheafOfModules.unit.{0, 0, 0} (AlgebraicGeometry.Scheme.ringCatSheaf.{0} ↑U)) →
+              LinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} Complex)
+                (↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre F p)) Complex :=
+fun {X} F p U pU hp e =>
+  CategoryTheory.Iso.toLinearEquiv.{0, 0}
+    (CategoryTheory.Iso.trans.{0, 1}
+      (CategoryTheory.Functor.mapIso.{0, 1, 1, 0} AlgebraicGeometry.moduleSpecΓFunctor.{0}
+        (ArithCoh.RelativeCanonical.pointPullbackFrameIso F p U pU hp e))
+      ArithCoh.RelativeCanonical.geometricComplexUnitFibreIso)

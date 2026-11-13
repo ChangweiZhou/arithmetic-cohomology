@@ -1,0 +1,146 @@
+{
+  "module": "RequestProject.TwistGeneration.InverseLineSectionMapCore",
+  "source_sha256": "0549e37dae5ede6a61b82b459b7b09983be314f0e34ef2b4bdee9cbfd54762f4",
+  "publication_path": "verification/faltings-rr-20261021/isolated/0549e37dae5e/RequestProject/TwistGeneration/InverseLineSectionMapCore.lean",
+  "source_bytes": 4338,
+  "source_bytes_reverified": true,
+  "unchanged_original_label_lines": [
+    [
+      3,
+      "/- Private source-only exact degree-application cut. Not compiled. -/"
+    ]
+  ],
+  "whole_file_success": {
+    "exit_code": 0,
+    "source_hash_key_in_receipt": "source_sha256",
+    "receipt_job_pointer": "/",
+    "original_receipt_sha256": "df90fc771089ac9b4bca444e12b1f5375264306af47c727cdc2845c7ce6992dd",
+    "original_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "portable_log": "verification/faltings-rr-20261021/isolated/0549e37dae5e/compiler.log",
+    "portable_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compiler_source_argument": "RequestProject/TwistGeneration/InverseLineSectionMapCore.lean"
+  },
+  "audit_status": "COMPLETE_WHOLE_SOURCE_EXIT_ZERO_NO_NAMED_PRINTED_OR_EMBEDDED_REJECTING_AXIOM_AUDIT",
+  "printed_axiom_audits": [],
+  "own_source_endpoint_audit_count": 0,
+  "provenance_notes": [
+    "Whole-source compilation is verified, but no dedicated printed endpoint axiom audit is claimed. Definitions or unchanged donor cuts are not reclassified as unfinished candidates."
+  ],
+  "scope": "Each recorded Lean invocation checks one complete source module, importing its dependencies; no final RR joint compilation claimed.",
+  "limited_conclusion": null,
+  "composition_status": "isolated_exact_checked_source_not_integrated",
+  "isolation_reason": "Checked compatibility/declaration-prefix owner differs from the existing branch module.",
+  "imports": [
+    "RequestProject.DRR.Divisor.PositiveTwistCocycleCore",
+    "RequestProject.TwistGeneration.ChartMapCore"
+  ],
+  "joint_final_RR_checked": false,
+  "source_path": "verification/faltings-rr-20261021/isolated/0549e37dae5e/RequestProject/TwistGeneration/InverseLineSectionMapCore.lean",
+  "historical_CHECK_sha256": "515dce41c9e5722143de6ba475fed110e68b323071968562e72b1646155a20f0",
+  "historical_CHECK_path": "verification/faltings-rr-20261021/isolated/0549e37dae5e/historical-CHECK.json",
+  "fresh_unchanged_source_recheck": {
+    "whole_source_exit_code": 0,
+    "elapsed_seconds": 3.445532986021135,
+    "receipt_sha256": "c831d05021f8397a282f3df531d34ef2b175bab9ec1740cb0428736d289ebf46",
+    "job_sha256": "4dc3eda48ffb8fb011ac486e0e97ce3988120c458defded59da5dad5507e6e2d",
+    "runner_sha256": "988dc047fa7322102ba62851182e855ec2f8833866701dee33585139e73b34e7",
+    "compiler_log_path": "verification/faltings-rr-20261021/isolated/0549e37dae5e/fresh-compiler.log",
+    "compiler_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_bytes_unchanged": true,
+    "historical_headers_preserved": true,
+    "no_artifact_emitted": true,
+    "dedicated_named_printed_axiom_audit": false,
+    "embedded_rejecting_axiom_audit": false,
+    "transitive_axiom_certification": false,
+    "compiler_success_is_not_an_axiom_audit": true,
+    "central_wrapper_accepted_field": false,
+    "wrapper_note": "The wrapper may mark accepted:false solely because it requires a printed audit. This record relies on the separately recorded actual Lean exit0 and never relabels it as an axiom-audit pass.",
+    "command": [
+      "/usr/bin/timeout",
+      "--foreground",
+      "--kill-after=1",
+      "45",
+      "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+      "-j1",
+      "-M6500",
+      "-DmaxHeartbeats=200000",
+      "-DsynthInstance.maxHeartbeats=20000",
+      "-DmaxErrors=5",
+      "RequestProject/TwistGeneration/InverseLineSectionMapCore.lean"
+    ],
+    "cwd": "<temporary-check>/faltings-actual-degree-cut-20261021/source",
+    "environment_sha256": "b45c19c71ffa5ac8b102e6acfc9a733d3aaeac4aece17cabbdd797821d310d8f",
+    "context_provenance": {
+      "original_manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/native-cancellation-first-manifest.json",
+      "original_manifest_sha256": "4ca4b3e9691c4ed1ada5d3f6f4906eaa9c4fdabb5b23c31c34289290fa2bc509",
+      "original_runner": "<checked-workspace>/rr-actual-construction01/signed-decomposition/check_degree_residue_cut.py",
+      "original_runner_sha256": "7c7af0668652e1d26ab93c6e7d259c5c1738da224749e97cc9a47b4b5bd1cf49",
+      "explanation": "Exact source appears in preserved prior manifest; original runner sets LEAN_PATH to complete_view. This uses the existing view without merge or artifact writes."
+    },
+    "direct_imports": [
+      {
+        "module": "RequestProject.DRR.Divisor.PositiveTwistCocycleCore",
+        "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean",
+        "sha256": "741898f7879f40f2e21fd6ce547f7d3253c5dc18a13a13015c3f93c1e33c407e",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/horizontal-green-norm-first-manifest.json",
+          "manifest_sha256": "4b8c2c8312b2a052f483218f335d0d9f84fa2cd3e7c361650d1dc30b78bb82ea"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.private",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.private",
+            "sha256": "ffc1fad1932fd545a3dcce4227bb7ec70d7b2411244972d6547ba8655c484e19"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.server",
+            "resolved_owner": "<temporary-check>/faltings-vertical-row-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean.server",
+            "sha256": "f42399954462e35a64b6f8749a49d33174373f2155aae348f745217808c4f0bf"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/DRR/Divisor/PositiveTwistCocycleCore.olean"
+      },
+      {
+        "module": "RequestProject.TwistGeneration.ChartMapCore",
+        "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/TwistGeneration/ChartMapCore.olean",
+        "sha256": "938ce06e4ba084a4654c3682176c46969ec7a709de5a6823d9b8f22c5cf98e2b",
+        "owner_evidence": {
+          "kind": "hash_gated_owner_manifest",
+          "manifest": "<temporary-check>/faltings-actual-degree-cut-20261021/horizontal-green-norm-first-manifest.json",
+          "manifest_sha256": "4b8c2c8312b2a052f483218f335d0d9f84fa2cd3e7c361650d1dc30b78bb82ea"
+        },
+        "companions": [
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/ChartMapCore.olean.private",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/TwistGeneration/ChartMapCore.olean.private",
+            "sha256": "f65b68f145e3eecf87873906162197afe5a2edb533a50a881e365383092273d5"
+          },
+          {
+            "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/ChartMapCore.olean.server",
+            "resolved_owner": "<checked-workspace>/normal-factor/build/RequestProject/TwistGeneration/ChartMapCore.olean.server",
+            "sha256": "7045166e5e77a424d35e739547826cda30a35f4f1df415047ed8bb7d58923174"
+          }
+        ],
+        "path": "<temporary-check>/faltings-actual-degree-cut-20261021/build/RequestProject/TwistGeneration/ChartMapCore.olean"
+      }
+    ]
+  },
+  "exact_source_completion_scan": {
+    "report_sha256": "31c179f8e363c44cceddff14faf61ac76ab478e0c16c448d0f5afa7e5f02d17f",
+    "structural_classification": "includes_proved_theorems",
+    "provenance_classification": "proved_application_or_application_cut_not_certified_as_unchanged_donor",
+    "declaration_counts": {
+      "def": 2,
+      "lemma": 4
+    },
+    "direct_source_findings": [],
+    "embedded_rejecting_axiom_check": {
+      "present": false,
+      "exact_source_findings": [],
+      "explanation": "No collectAxioms/getAxioms/axiom assertion call or # audit command occurs in this exact file. No rejecting check is inferred from imports, names, successful compilation, or source comments."
+    },
+    "scope": "Direct source syntax/provenance only. Does not certify imported axioms or prove a joint RR endpoint."
+  },
+  "publication_claim": "Exact individually checked complete source, with stale headers retained. No transitive-axiom or jointly compiled RR certification."
+}

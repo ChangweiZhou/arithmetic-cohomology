@@ -1,0 +1,2139 @@
+{
+  "status": "PASS_EXACT_SOURCE_BINDING",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "base_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+  "base_tree": "3c31d2bcd1aa2483a6d0bbdd93530d5f7a237303",
+  "remote_tree_truncated": false,
+  "old_prerequisite_sources_reuploaded": 0,
+  "existing_dependency_count": 156,
+  "existing_project_dependency_count": 155,
+  "compatibility_adapters": [
+    {
+      "module": "FaltingsRelativeCechComplexCompatibility",
+      "source_sha256": "89d2d21c79b619b4b82143cfca6825c8fea0c43b8c540ea85f053026dcea6a4b",
+      "original_remote_path": "RequestProject/PNSerreDuality/SystemComplex.lean",
+      "original_remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/PNSerreDuality/SystemComplex.lean",
+      "original_sha256": "7d12ddc4e7786b674028b0e826e84249428a63859661ec3a1962b7514694473d",
+      "original_git_blob": "371463df025b468578467279b7ad319e4c52ae23",
+      "only_import_changes": {
+        "RequestProject.PNCohomology.CechSystem": "RequestProject.PNCohomology.CechSystemCore"
+      },
+      "declaration_body_changes": false,
+      "compiled": true
+    },
+    {
+      "module": "FaltingsRelativeConcentratedTermsCompatibility",
+      "source_sha256": "15f697e0aa81bab9390ea6294772b29d6f6a0a2c89b6cda6bf5051cf07e82af9",
+      "original_remote_path": "RequestProject/PNSerreDuality/ConcentratedTerms.lean",
+      "original_remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/PNSerreDuality/ConcentratedTerms.lean",
+      "original_sha256": "2dc87024d15fbc42788865e5c12c3f8940f9140a1bb714b80a4735746c23ab46",
+      "original_git_blob": "f234c09016898ddeac214da9e40be085339ef650",
+      "only_import_changes": {
+        "RequestProject.PNSerreDuality.SystemComplex": "FaltingsRelativeCechComplexCompatibility"
+      },
+      "declaration_body_changes": false,
+      "compiled": true
+    }
+  ],
+  "dependencies": [
+    {
+      "module": "FaltingsOrderedRelativeRectangleComparison",
+      "source_sha256": "c77bdbd44e56e7519bc15263fca5480212ea37c9098ff4acdcb3a17e4fbdfc1b",
+      "source_bytes": 33946,
+      "git_blob_sha1": "d7d9ffd69344080827c758731e3f1446a0eb343b",
+      "remote_path": "verification/faltings-ordered-relative-rectangle-comparison-20261020/source/FaltingsOrderedRelativeRectangleComparison.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.ComplexOrderedQuotient",
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleNaturality",
+        "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+      ],
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/verification/faltings-ordered-relative-rectangle-comparison-20261020/source/FaltingsOrderedRelativeRectangleComparison.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineBaseChangeChartTensor",
+      "source_sha256": "a5f437f8fb6517ef7c85bc7594c971ec029a6f357f4a2c92c4e8ffd9add2dc33",
+      "source_bytes": 2952,
+      "git_blob_sha1": "c895c0142d53fe06ca4ee324f4bc363b579342e2",
+      "imports": [
+        "RequestProject.Reuse.AnthropicKaehlerModule",
+        "Mathlib.AlgebraicGeometry.Pullbacks"
+      ],
+      "remote_path": "RequestProject/Archimedean/AffineBaseChangeChartTensor.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/AffineBaseChangeChartTensor.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineComplexPoint",
+      "source_sha256": "b134b17a4f500bf033364035907535ef806a8b21fc63793cb27536c3179cc04a",
+      "source_bytes": 2574,
+      "git_blob_sha1": "a9b79b8d27055b812b03d96f7ffe10ca8bbbdcbf",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Hom",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ],
+      "remote_path": "RequestProject/Archimedean/AffineComplexPoint.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/AffineComplexPoint.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineModuleSectionComparison",
+      "source_sha256": "d49699518914f5fbcb8c2b4aed2a3ec4337a2b52d2ad23a7c1a8546ff150ca74",
+      "source_bytes": 3744,
+      "git_blob_sha1": "df19ef97d28b25a6f3dd17a7cf084ad50480e9cf",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "remote_path": "RequestProject/Archimedean/AffineModuleSectionComparison.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/AffineModuleSectionComparison.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineOpenSpecSections",
+      "source_sha256": "5554ae90b9c9f5ba8fda03a3c2d4067761a7b004dc68498da527400bfb1e0e50",
+      "source_bytes": 2571,
+      "git_blob_sha1": "3ffc8e0d057593d02090a30161dcefd34e126aee",
+      "imports": [
+        "RequestProject.Archimedean.AffineSchemePoint"
+      ],
+      "remote_path": "RequestProject/Archimedean/AffineOpenSpecSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/AffineOpenSpecSections.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineSchemePoint",
+      "source_sha256": "5f16dd865c0697dc0f2f1abfb1af33c30d9d9b49bb8fe46345bf7ed10cc5f642",
+      "source_bytes": 8927,
+      "git_blob_sha1": "93f83ade027f470fd9698cde571eceb54628cd05",
+      "imports": [
+        "RequestProject.Archimedean.AffineComplexPoint",
+        "Mathlib.AlgebraicGeometry.AffineScheme"
+      ],
+      "remote_path": "RequestProject/Archimedean/AffineSchemePoint.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/AffineSchemePoint.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.AffineTildePullbackUnitNormalization",
+      "source_sha256": "e5aa4a684cfc720b822e763aa3aae2d41b5b14787ee04c4b6dab84463a4f4b7c",
+      "source_bytes": 2322,
+      "git_blob_sha1": "75af5d5cd9d9a00f01596a579cb2679a8515f81f",
+      "imports": [
+        "RequestProject.RelativeCanonical.AffinePullback"
+      ],
+      "remote_path": "RequestProject/Archimedean/AffineTildePullbackUnitNormalization.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/AffineTildePullbackUnitNormalization.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.AlgebraicFibres",
+      "source_sha256": "afd428cbcc3efc4580de325bbcc76b8d49dcd2c5e25f01a8b709f4885a4b30c4",
+      "source_bytes": 10597,
+      "git_blob_sha1": "4cd0c1ceccffee992322afc9de2895d7b2b0ad7b",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveCurve",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "Mathlib.AlgebraicGeometry.Morphisms.Smooth",
+        "Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting",
+        "Mathlib.Data.Complex.Basic"
+      ],
+      "remote_path": "RequestProject/Archimedean/AlgebraicFibres.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/AlgebraicFibres.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreChartTensor",
+      "source_sha256": "9734491d8fcb4629704c1a0c3c526de535972b561648dc6ce16e99606b640791",
+      "source_bytes": 9209,
+      "git_blob_sha1": "7fa0866669033ec6f63a415ef89c3021e88e0bfe",
+      "imports": [
+        "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+        "RequestProject.Archimedean.AlgebraicFibres",
+        "RequestProject.Archimedean.AffineSchemePoint",
+        "Mathlib.AlgebraicGeometry.Pullbacks"
+      ],
+      "remote_path": "RequestProject/Archimedean/ComplexFibreChartTensor.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ComplexFibreChartTensor.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexFibreProjectiveEmbedding",
+      "source_sha256": "9cff07722f37478e34e5cb805ad4c3148ed116c23225418009c1c4b4c3085efa",
+      "source_bytes": 2827,
+      "git_blob_sha1": "f65c5c214ce11657c15bdcc83d71e710fbfd88dd",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreChartTensor"
+      ],
+      "remote_path": "RequestProject/Archimedean/ComplexFibreProjectiveEmbedding.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ComplexFibreProjectiveEmbedding.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientChart",
+      "source_sha256": "476992fe26b340126b58c47366b132ac032cfdab8553cfa37ef3ed6eae932238",
+      "source_bytes": 4469,
+      "git_blob_sha1": "39f23d6eddc356bcfe6c8d6cebb628758dc61ffe",
+      "imports": [
+        "RequestProject.Archimedean.ComplexFibreProjectiveEmbedding",
+        "RequestProject.Archimedean.AffineBaseChangeChartTensor",
+        "RequestProject.Archimedean.ProjectivePolynomialScalarExtension"
+      ],
+      "remote_path": "RequestProject/Archimedean/ComplexProjectiveAmbientChart.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ComplexProjectiveAmbientChart.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparison",
+      "source_sha256": "ce2ea89e40ce76c7196381dbcc3bb87b00047288b062ac91416e38183a545082",
+      "source_bytes": 11826,
+      "git_blob_sha1": "30c87c9087292f03674cda8116ddeca928022a89",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCompatibility",
+        "Mathlib.AlgebraicGeometry.Gluing"
+      ],
+      "remote_path": "verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparison.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparison.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonChartMaps",
+      "source_sha256": "32ae26026e44f791855ae216460467c53e299fe2a8f84743ef53c265e3ab3b4a",
+      "source_bytes": 6747,
+      "git_blob_sha1": "d961530b84cc402bb663ced47b9847fb8cd2f60f",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonOverlaps"
+      ],
+      "remote_path": "verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonChartMaps.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonChartMaps.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCharts",
+      "source_sha256": "a15d6ed01519dd9dbcb5dc47b10c4c5c5a8830baf34688f905be4952aae55aa1",
+      "source_bytes": 10840,
+      "git_blob_sha1": "9cd08a2f17b949bed5f2541612e3121dd0eea566",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientSections"
+      ],
+      "remote_path": "verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCharts.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCharts.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCompatibility",
+      "source_sha256": "9fe7877730eade778c4d8452381cd7b7f814e2c08bc611d2abb2d3476765dd9b",
+      "source_bytes": 9722,
+      "git_blob_sha1": "881003a89b85eada6332251a2f0ba2087dc684b4",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonMapExt"
+      ],
+      "remote_path": "verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCompatibility.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonCompatibility.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonMapExt",
+      "source_sha256": "8e54c7b35c7c625862234a0cccea2afd8020190f730b43a491aefe5bb7776615",
+      "source_bytes": 6258,
+      "git_blob_sha1": "144195d1c857331902d9cdedfdb97ba0bd257b5a",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonChartMaps"
+      ],
+      "remote_path": "verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonMapExt.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonMapExt.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonOverlaps",
+      "source_sha256": "a652102d6e306b8d2dd79afc1690de1ec1db04e152f86ce1e0ccc8e6320ba61d",
+      "source_bytes": 4782,
+      "git_blob_sha1": "c112475e738d85946f368a2d1a7e19315714f529",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientComparisonCharts",
+        "RequestProject.TwistGeneration.CoordinateBasicOpen"
+      ],
+      "remote_path": "verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonOverlaps.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/verification/faltings-complex-line-cohomology-20261020/source/RequestProject/Archimedean/ComplexProjectiveAmbientComparisonOverlaps.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientProjections",
+      "source_sha256": "350be83f3f728da8420c93edd4a7047dc3fe5daa05561d6364811445c0f67ba6",
+      "source_bytes": 3216,
+      "git_blob_sha1": "2dcf7ed1726bc6dda8c1e7331cb200bdfd6fd0a4",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientChart"
+      ],
+      "remote_path": "RequestProject/Archimedean/ComplexProjectiveAmbientProjections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ComplexProjectiveAmbientProjections.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ComplexProjectiveAmbientSections",
+      "source_sha256": "375d535355b9557d3428c898e88545a7a47f0e5832b6f3bccf873d1dbb6002c8",
+      "source_bytes": 8714,
+      "git_blob_sha1": "f65bc552de57c4db283247a6fc1344db2a15a399",
+      "imports": [
+        "RequestProject.Archimedean.ComplexProjectiveAmbientProjections",
+        "RequestProject.Archimedean.AffineOpenSpecSections"
+      ],
+      "remote_path": "RequestProject/Archimedean/ComplexProjectiveAmbientSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ComplexProjectiveAmbientSections.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineChartModuleBaseProjection",
+      "source_sha256": "2d5802d6d395943a529494fb7ef95c55dc3ee92da9fd94e47757bc7b510b6723",
+      "source_bytes": 5591,
+      "git_blob_sha1": "a0ee057560f2d68e59ff519dce7f4e732ee8607d",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModule",
+        "RequestProject.Archimedean.H1BaseChange.RingHomBasePushoutComparison"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineChartModuleBaseProjection.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineChartModuleBaseProjection.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModule",
+      "source_sha256": "8e28e93eeea9485c3cb7d0aa9457c590596754fe5c0938be9a9d20850ded6494",
+      "source_bytes": 8527,
+      "git_blob_sha1": "6249c4d43aa4e9c144a82325684c15e171c00c3c",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections",
+        "Mathlib.RingTheory.IsTensorProduct"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorModule.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineChartTensorModule.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleNaturality",
+      "source_sha256": "0d8e02ce7be7142889146a9459147e973f98fa15cc77f975ffcd6304eafc3c61",
+      "source_bytes": 6355,
+      "git_blob_sha1": "9d1623e53f92dd748e92c98c49fa5c7902469d97",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleUnit",
+        "RequestProject.Archimedean.H1BaseChange.BaseLinearSectionRestriction"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorModuleNaturality.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineChartTensorModuleNaturality.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModuleUnit",
+      "source_sha256": "0f31e6beb252f86bb6274e78976aafec1a15fac8cb550667e7d88a360898c1b9",
+      "source_bytes": 4939,
+      "git_blob_sha1": "596c82c519bd1beff5dea24c85f7340ea9c4c2de",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorModule",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnit",
+        "RequestProject.Archimedean.H1BaseChange.BaseLinearSectionRestriction",
+        "RequestProject.Archimedean.H1BaseChange.AffineChartModuleBaseProjection",
+        "RequestProject.Archimedean.H1BaseChange.RingHomBaseUnitSubstitution"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorModuleUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineChartTensorModuleUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections",
+      "source_sha256": "01cc4b1527b5397e66426625a0a80a8ccc8068f395a09b9f3703fa7af16ee439",
+      "source_bytes": 12305,
+      "git_blob_sha1": "685974520b54bfdc0dae658dd9cc81d7225a890b",
+      "imports": [
+        "RequestProject.Archimedean.AffineBaseChangeChartTensor"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineChartTensorSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineChartTensorSections.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackAffineUnitIdentification",
+      "source_sha256": "a5d8de6e7e6b590c48ea1bc872bcdb79205025eedd7a408f3c5e9695f1b87cc0",
+      "source_bytes": 899,
+      "git_blob_sha1": "9e985994c4fba6579754f80f28318c2ffece759d",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackAffineUnitIdentification.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackAffineUnitIdentification.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponentProjections",
+      "source_sha256": "a24616e76476a94987d71ca4082b8393c28d65104f6a5dc8dbce6052ecf5e78a",
+      "source_bytes": 804,
+      "git_blob_sha1": "14f5f8583467fba30d54ce5cd5a42be82b79291f",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComponentProjections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComponentProjections.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents",
+      "source_sha256": "22b6edb3d92f18248598f9a27bd844b1116242c452cbbe17687a03ab64ddeeb0",
+      "source_bytes": 1534,
+      "git_blob_sha1": "084d40973fd2065870688654c1d01054be9278eb",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackObjects"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComponents.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComponents.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComposite",
+      "source_sha256": "e2ead009d5d32d119d94f6059868fe460baddbfa87d6dfbf42a134294a47d759",
+      "source_bytes": 1327,
+      "git_blob_sha1": "c6209907715b91bd088bc48554745e856d2072a1",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComposite.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackComposite.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeApp",
+      "source_sha256": "3243884f535b78509a02dfa4297910055fbac8f888767295b5e46afe02afe85a",
+      "source_bytes": 1412,
+      "git_blob_sha1": "ec5d4dd3cf7ea75a5c3e0f2bff7190536a9a9b3e",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComposite"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackCompositeApp.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackCompositeApp.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeUnitIdentification",
+      "source_sha256": "04f2ae3488402e09ce5c0c1a9831fec19e261d35f243f7fb17ab07d6b4868f9f",
+      "source_bytes": 676,
+      "git_blob_sha1": "0a227e555e3c4bcb2ba8407056d898599f8018f6",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackCompositeUnitIdentification.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackCompositeUnitIdentification.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeProjection",
+      "source_sha256": "5d14bf57ca32680f8ff2eafd18d67e3f1671876b0076962017caf2623f6db330",
+      "source_bytes": 566,
+      "git_blob_sha1": "8c70a166b743289fd164ec81adf64d37dddaca67",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackDecomposeProjection.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackDecomposeProjection.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeUnit",
+      "source_sha256": "d64cfc8c62a87c107c2ad97bd84aad1dfe67d8d0524f01951368f7f0b07a8979",
+      "source_bytes": 1742,
+      "git_blob_sha1": "e7052ba7e7dc28f997b86008a77f1c5676e072d3",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeProjection",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackAffineUnitIdentification",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackIteratedUnitIdentification"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackDecomposeUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackDecomposeUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackIteratedUnitIdentification",
+      "source_sha256": "dc4fc81e1b3a08cee3d807fe461d18926e9585213bf211c7f0039c01919bc488",
+      "source_bytes": 908,
+      "git_blob_sha1": "57ed33fcf2f97b12715749e6ef50e598287f7266",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackIteratedUnitIdentification.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackIteratedUnitIdentification.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackObjects",
+      "source_sha256": "af6144734ff7403ae6c7002a772383dac7ec6cd43a1f014fdf4e30311e2d3bdf",
+      "source_bytes": 2195,
+      "git_blob_sha1": "1bc1c858787a6a57861e479efe0c9e2812625d49",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSections",
+        "RequestProject.Archimedean.AffineModuleSectionComparison",
+        "RequestProject.Archimedean.OriginalPullbackUnitNaturality"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackObjects.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackObjects.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictProjection",
+      "source_sha256": "9af0f6685b6eb24b8c665ba3ef2ee69c4d17fe18d41bd2c3a402d876d739110f",
+      "source_bytes": 620,
+      "git_blob_sha1": "cabcb5d776d731b8c02ce6f5849ed5e68e9dbcfa",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponents"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictProjection.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictProjection.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictUnit",
+      "source_sha256": "b9a04fec3511753b3bcf492b24e57b2c50e0a524f4f5b3aa3c435f536fad3da2",
+      "source_bytes": 1925,
+      "git_blob_sha1": "999ca547f67ac18926d4f66b0c6e0acce6b2586a",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictProjection",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackIteratedUnitIdentification",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnitIdentification"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictionUnit",
+      "source_sha256": "5a753e608ee3948a8ffc246008e11af45cf05ae344eecbd20c7b824e7b6cf938",
+      "source_bytes": 1491,
+      "git_blob_sha1": "700739b9cba90a895acc5b03f661c48dcd969fda",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnit"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictionUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackRestrictionUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitMorphism",
+      "source_sha256": "3fef6cc98c383abca1907509177475b4c6dec3fc14089b1c53e4555d19cab2e2",
+      "source_bytes": 2173,
+      "git_blob_sha1": "7bff1513aff9ccbef6d30ff02642d1d2d50dd18d",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionUnitPostcomposition",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionsProjection"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionUnitMorphism.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionUnitMorphism.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitValue",
+      "source_sha256": "5d0b0377fe9965c49306399dae20910c0b4efd7e637693c705ab60b5b6e88b30",
+      "source_bytes": 2762,
+      "git_blob_sha1": "ccb447130c369e6ce705d30ec20ca1dfb495c4fd",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitMorphism",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictionUnit",
+        "RequestProject.Archimedean.H1BaseChange.AffineSectionIsoCancellation",
+        "RequestProject.Archimedean.H1BaseChange.RestrictedModuleCompositionApply"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionUnitValue.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionUnitValue.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections",
+      "source_sha256": "38c9334e419484828462d25dcf5771e5ca2db4b16b4ea90e9a7a952ef3d34715",
+      "source_bytes": 2709,
+      "git_blob_sha1": "8e4da96ae4cd9e795fb051b074d02982da145f0a",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComposite"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSections.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionsProjection",
+      "source_sha256": "18e90e30a917840a30a5c33eaa1ae74048ce4271e0029232914cc1abb9fab0bc",
+      "source_bytes": 1065,
+      "git_blob_sha1": "78a523b2e7a3e548a4eedb2571498a154caffd91",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionsProjection.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSectionsProjection.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSourceUnit",
+      "source_sha256": "8bfe788137a450072e8a438c85c8211d9a369cf26a50635050e2a81bc2ba7b0f",
+      "source_bytes": 2647,
+      "git_blob_sha1": "bbbc92ff84251f3f0f2a4cc564244923b39cb671",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitChain"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSourceUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSourceUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareSectionProjection",
+      "source_sha256": "ee6b48904c717e530812bb988e575758f6b0e978f36969001b4b3fbd86f3419c",
+      "source_bytes": 930,
+      "git_blob_sha1": "8b2a9bb7cbb213f13b5fe5b679bf743e48ad9bf8",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponentProjections"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareSectionProjection.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareSectionProjection.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnit",
+      "source_sha256": "67b25840a8dcdde5ef029725833ace0b0f44e57d5474bde8741c97a37882c6a6",
+      "source_bytes": 968,
+      "git_blob_sha1": "f70387d102de2e2e975c6adbe87c674e419255d9",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareSectionProjection",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnitNormalization"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnitNormalization",
+      "source_sha256": "baa6a0de1a86e9521c4d57e5af20ca7780db451c1c030a6fc9d68254d05875d3",
+      "source_bytes": 1757,
+      "git_blob_sha1": "cd06aa7395d63c12ee8382247f0bb9841835ca5e",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeUnitIdentification",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackAffineUnitIdentification"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareUnitNormalization.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackSquareUnitNormalization.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackStageUnits",
+      "source_sha256": "bd97592418fa770a4524ffdd854e6dfbc55562520dbd5554011f7cee503d50ec",
+      "source_bytes": 1068,
+      "git_blob_sha1": "e3bc7a104bc240245643378ed3b4b459abccec31",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackComponentProjections",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSquareUnit",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackDecomposeUnit",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackRestrictUnit"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackStageUnits.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackStageUnits.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnit",
+      "source_sha256": "16ba97adb032ee68ca50b28e8aeef22d57bd2e4c9a3474080c6207f91667ccd8",
+      "source_bytes": 1109,
+      "git_blob_sha1": "a5de28acbfc5fbe4e8054075fb37c7185eab386b",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSourceUnit"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackTargetUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackTargetUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackTargetUnitIdentification",
+      "source_sha256": "135f98c28704d4de6c2e1d163e0808d2ee50008489f7a3785971886ec7e16e43",
+      "source_bytes": 1026,
+      "git_blob_sha1": "fc270e370f275cac8dbaf292b9ace15813e4d262",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackTargetUnitIdentification.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackTargetUnitIdentification.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnit",
+      "source_sha256": "7512e9fc4a29340029f464e47d0a74e639fbadba9d1f93504ab21db062e33694",
+      "source_bytes": 1492,
+      "git_blob_sha1": "36ecf99c79e0e8256cf518da846106b3a75c0408",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionUnitValue",
+        "RequestProject.Archimedean.H1BaseChange.ScalarExtensionUnitEvaluation"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitChain",
+      "source_sha256": "a90fa1b0a4709f18ae7570dfcb53677ae23653badc4495571eccfabab62064e0",
+      "source_bytes": 2938,
+      "git_blob_sha1": "242712c690859a1af352fd8e4262ffe2ea7a2639",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackStageUnits",
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackCompositeApp"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitChain.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitChain.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitCore",
+      "source_sha256": "f4d00ceba62fb3c69df380eaacfdd7c12acda0ad16dafec13661f805d46721de",
+      "source_bytes": 9586,
+      "git_blob_sha1": "2ee247284e5df2ea5d943a2c1091cd820c459881",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSections"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitCore.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitValues",
+      "source_sha256": "37e60f60c90032135264f4057af1886bbc1179ea0fe62d0eddb8afcf9ca303df",
+      "source_bytes": 1764,
+      "git_blob_sha1": "99fa586b5538fccb91c6e689d81b42f68f505667",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackUnitCore"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitValues.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineOpenPullbackUnitValues.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionGeneratorNaturality",
+      "source_sha256": "113bdac660aea9e1e35e7feca27747808a74447d02e2f5fe58bb1a2bbbbc0bc0",
+      "source_bytes": 1945,
+      "git_blob_sha1": "d2b52d4dc596f1038ccebadb9b14994b65df9479",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSections"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffinePullbackSectionGeneratorNaturality.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffinePullbackSectionGeneratorNaturality.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionUnitPostcomposition",
+      "source_sha256": "2017ed105eb6906508cae91e8a26e39fbf2f4c5504cb53e2611584292aebffba",
+      "source_bytes": 1304,
+      "git_blob_sha1": "4aba2a3ee94901b79073a2376ab2a633a9ae7622",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffinePullbackSectionGeneratorNaturality"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffinePullbackSectionUnitPostcomposition.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffinePullbackSectionUnitPostcomposition.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffinePullbackSections",
+      "source_sha256": "bb5b247ace6ff7b3ba61e9af8b093adbe8934cc423127c1fa3de5b3cd60e670f",
+      "source_bytes": 5525,
+      "git_blob_sha1": "845f8f79c6d97f6d86d915a0405054dfa95b9b63",
+      "imports": [
+        "RequestProject.Archimedean.AffineTildePullbackUnitNormalization",
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffinePullbackSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffinePullbackSections.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.AffineSectionIsoCancellation",
+      "source_sha256": "856a7d304a0d10f780d31147536d782145913d6942856e8cecfb2f8ec619a602",
+      "source_bytes": 1079,
+      "git_blob_sha1": "0a3a35b59b549ee025f10c0760f9ef9a22ed2993",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.ModuleSectionApplication"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/AffineSectionIsoCancellation.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/AffineSectionIsoCancellation.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.BaseLinearSectionRestriction",
+      "source_sha256": "516cc166170c1f7fb02b87951830c2c2c6fd8bdc928f6ece16f64fc8c68d92fd",
+      "source_bytes": 1996,
+      "git_blob_sha1": "0c8f45016712bb1e037631b3853f1f1f3e9044da",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineChartTensorSections"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/BaseLinearSectionRestriction.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/BaseLinearSectionRestriction.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.ModuleSectionApplication",
+      "source_sha256": "9091c3e298c377a62d86eb4f95c81dee57db26efe7a8052e0a52818edeb8ecff",
+      "source_bytes": 718,
+      "git_blob_sha1": "cfd1be01a79a75ded8ddb36c8c34ce14a4d98822",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.AffineOpenPullbackSectionsProjection"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/ModuleSectionApplication.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/ModuleSectionApplication.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.RestrictedModuleCompositionApply",
+      "source_sha256": "7fe170e48f45ceb913d730ac10d95658152e7f87cdfadedbdc738f6e0f91376e",
+      "source_bytes": 617,
+      "git_blob_sha1": "60069bd72b694cdfe438ab4111babbf1ca8c133b",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.ModuleSectionApplication"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/RestrictedModuleCompositionApply.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/RestrictedModuleCompositionApply.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.RingHomBasePushoutComparison",
+      "source_sha256": "ce64153f55a6b84cc426be41be6aa29d1dccf67f36c959512840a525a145e078",
+      "source_bytes": 2386,
+      "git_blob_sha1": "c3403dd70a1a1f6b161bbd381ec54897206169d6",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.TensorCancellationUnit"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/RingHomBasePushoutComparison.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/RingHomBasePushoutComparison.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.RingHomBaseUnitSubstitution",
+      "source_sha256": "dd8e960cf01bb79ae791e8e6c8ff3857e4615cb8d55f8674aef6d12308e5a14c",
+      "source_bytes": 1585,
+      "git_blob_sha1": "361162caa5f6374e00e5ed167affb9756ce14153",
+      "imports": [
+        "RequestProject.Archimedean.H1BaseChange.RingHomBasePushoutComparison"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/RingHomBaseUnitSubstitution.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/RingHomBaseUnitSubstitution.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.ScalarExtensionUnitEvaluation",
+      "source_sha256": "abd34237a423c4b13c8ad1a7e5edd6c708c2544129a307bffc00f8aba1365334",
+      "source_bytes": 624,
+      "git_blob_sha1": "72272c3caa4a40a312f37b2c8f8aea95a525d6ba",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.Algebra.Category.Ring.Basic"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/ScalarExtensionUnitEvaluation.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/ScalarExtensionUnitEvaluation.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.H1BaseChange.TensorCancellationUnit",
+      "source_sha256": "06d3ef84bde77ba6df198f4abd3816b21da4986a1657e2869ad83ccf14050dc4",
+      "source_bytes": 1446,
+      "git_blob_sha1": "59cb176fdaaf1a0049644b7570cbaeb3a31cfb69",
+      "imports": [
+        "Mathlib.RingTheory.IsTensorProduct",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.Algebra.Category.Ring.Basic"
+      ],
+      "remote_path": "RequestProject/Archimedean/H1BaseChange/TensorCancellationUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/H1BaseChange/TensorCancellationUnit.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.KaehlerBasisAlgEquiv",
+      "source_sha256": "3d0d611c165772ba876df1f788d8865f49e2d40ee1a2dad8288a647ff440db7f",
+      "source_bytes": 1652,
+      "git_blob_sha1": "825eeb9e5e47e395ca9c0177e78eddb0ab7e40eb",
+      "imports": [
+        "Mathlib.RingTheory.Etale.Kaehler",
+        "Mathlib.RingTheory.TensorProduct.Free"
+      ],
+      "remote_path": "RequestProject/Archimedean/KaehlerBasisAlgEquiv.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/KaehlerBasisAlgEquiv.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.AffineSupportedQuotient",
+      "source_sha256": "859c9e98755c6d42475c2141b7de6738c2538d3b6ee4ccf04a543343c4c651d8",
+      "source_bytes": 3061,
+      "git_blob_sha1": "792a728e4034ff2c2653df5fcc97b7a8e22c94c0",
+      "imports": [
+        "RequestProject.DRR.Divisor.SupportedQuotientH1"
+      ],
+      "remote_path": "RequestProject/Archimedean/OrderedFamily/AffineSupportedQuotient.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OrderedFamily/AffineSupportedQuotient.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.ComplexOrderedQuotient",
+      "source_sha256": "784108500074ad7059b99557262c098452726489465e00ab0721110a0dc11f91",
+      "source_bytes": 5038,
+      "git_blob_sha1": "49074ca7d6be4ef4644c8983d241bb106f8cbd63",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.IteratedSectionQuotient",
+        "RequestProject.Archimedean.AlgebraicFibres",
+        "RequestProject.SheafCohomology.AbelianSheafExt"
+      ],
+      "remote_path": "RequestProject/Archimedean/OrderedFamily/ComplexOrderedQuotient.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OrderedFamily/ComplexOrderedQuotient.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.IteratedSectionQuotient",
+      "source_sha256": "8c4338fca54946142243f0cc4ade2d09d4103607d0051b74f4ba4d5052af513a",
+      "source_bytes": 5366,
+      "git_blob_sha1": "90f2f6ad997eb560c711fd3e367fa9f6a57a934c",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.PushforwardInsertionFiltration",
+        "RequestProject.Archimedean.OrderedFamily.LocalRankExtension",
+        "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+        "RequestProject.Archimedean.SmoothSectionIdealFrames",
+        "RequestProject.Archimedean.OriginalClosedImmersionIdealComparison"
+      ],
+      "remote_path": "RequestProject/Archimedean/OrderedFamily/IteratedSectionQuotient.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OrderedFamily/IteratedSectionQuotient.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.LocalRankExtension",
+      "source_sha256": "977b6efb3f843c332bfe5b6440c478bed3c7993506ceb223ef929d065ae023b8",
+      "source_bytes": 12426,
+      "git_blob_sha1": "657df4def05187ca8d95bdefc28af75348b304da",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+        "RequestProject.RelativeCanonical.LocalLineFramesCore",
+        "RequestProject.ProjectiveFiniteness.ModuleSections",
+        "Mathlib.Algebra.Exact",
+        "Mathlib.LinearAlgebra.Pi"
+      ],
+      "remote_path": "RequestProject/Archimedean/OrderedFamily/LocalRankExtension.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OrderedFamily/LocalRankExtension.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OrderedFamily.PushforwardInsertionFiltration",
+      "source_sha256": "9f77415779fb20bdad04047ad68ee6c6ab4ef286655774e6d3574d8212ec8396",
+      "source_bytes": 4654,
+      "git_blob_sha1": "eea8fb9e14ccc7b512a3f356cdd73518ec075a6e",
+      "imports": [
+        "RequestProject.Archimedean.OrderedFamily.AffineSupportedQuotient",
+        "RequestProject.DRR.Divisor.DoubleInsertionCokernel",
+        "RequestProject.ProjectiveFiniteness.ModuleSections",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits"
+      ],
+      "remote_path": "RequestProject/Archimedean/OrderedFamily/PushforwardInsertionFiltration.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OrderedFamily/PushforwardInsertionFiltration.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalClosedImmersionIdealComparison",
+      "source_sha256": "185fc4e785269b38c820c815aa17fe2c464a2c4126f372e60decb8f33efcae7e",
+      "source_bytes": 5160,
+      "git_blob_sha1": "8a744a93d2d415b63cac3a8fb90725d70f5c28b8",
+      "imports": [
+        "RequestProject.Archimedean.OriginalStructureSheafComposition",
+        "RequestProject.Vasiu.IdealSheafModules",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion"
+      ],
+      "remote_path": "RequestProject/Archimedean/OriginalClosedImmersionIdealComparison.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OriginalClosedImmersionIdealComparison.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalCurveSectionGeneration",
+      "source_sha256": "39bf004c604b7667dad278d4140d149954119c4051be5cf567e67caf1cad7cb8",
+      "source_bytes": 5835,
+      "git_blob_sha1": "ed4faf9c879fbd14fdb137ba82c486748b509e06",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveSectionGeneration"
+      ],
+      "remote_path": "RequestProject/Archimedean/OriginalCurveSectionGeneration.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OriginalCurveSectionGeneration.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalPullbackUnitNaturality",
+      "source_sha256": "748700212abc17ca3c0841e94a4802fcd844c6df3a9addb8f63a881a662d0e98",
+      "source_bytes": 2898,
+      "git_blob_sha1": "0cbfc149ad3c3dcb8bf83b924b055724a1490b28",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf"
+      ],
+      "remote_path": "RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.OriginalStructureSheafComposition",
+      "source_sha256": "9e40f4f5256c69537f7b70a24a926f2a66a49341dc7b7f63359d546c0d755d04",
+      "source_bytes": 897,
+      "git_blob_sha1": "6a251bd7506f03288192b6f3e7c0ec69bccc40b8",
+      "imports": [
+        "RequestProject.RelativeCanonical.ConormalSheaf"
+      ],
+      "remote_path": "RequestProject/Archimedean/OriginalStructureSheafComposition.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/OriginalStructureSheafComposition.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis",
+      "source_sha256": "ca21ecfa6ec927dbeebe885cc699e92bdfef836cf2086234a2020993f8061fb0",
+      "source_bytes": 5290,
+      "git_blob_sha1": "6c45f860fc806686a9de64affddff7726f5536a9",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveSectionGeneration",
+        "RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis",
+        "RequestProject.Reuse.AnthropicKaehlerModule"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveChartSectionKaehlerBasis.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateBaseKaehlerBasis",
+      "source_sha256": "e1926d60b72b1a7373c4ad9e45b007fe68c2a412ceed2ca71884d8c6f2c9db83",
+      "source_bytes": 2276,
+      "git_blob_sha1": "a9d61e45fd7aa4ab9ae0b3d1424c155135e345e8",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateKaehlerBasis",
+        "RequestProject.Vasiu.KaehlerCoefficientChange"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveCoordinateBaseKaehlerBasis.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+      "source_sha256": "a5e579044272b306ec1c0b4cf0df2e98fed98df34cae151d293226c2b5370710",
+      "source_bytes": 1091,
+      "git_blob_sha1": "85d99738d164b2c9356a123149c44162830767ab",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateGeneration"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveCoordinateComplementGeneration.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+      "source_sha256": "9815badf92df1c18e05911f4dc490e817281e140c5578ecf4575d992081517fb",
+      "source_bytes": 4325,
+      "git_blob_sha1": "f8e5684fa24dc85b6b85ae472689f7d7838ce2c0",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveCoordinateGeneration.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinateKaehlerBasis",
+      "source_sha256": "53a7ec70a73011d264251124b83e232e8980c26d8962fd1bf0876a36b00fbd70",
+      "source_bytes": 1318,
+      "git_blob_sha1": "803e35992f101a58a43fb96005783f14870ee450",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv",
+        "Mathlib.RingTheory.Kaehler.Polynomial",
+        "RequestProject.Archimedean.KaehlerBasisAlgEquiv"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveCoordinateKaehlerBasis.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv",
+      "source_sha256": "6db61b6a29aaa507025709b378edf13ce3d65f13b55927028e137f1c77f9037c",
+      "source_bytes": 2769,
+      "git_blob_sha1": "c5006355323e4f35abbbc9997cea5c69e19f95de",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateComplementGeneration",
+        "RequestProject.Archimedean.ProjectiveDehomogenization"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveCoordinatePolynomialEquiv.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveDehomogenization",
+      "source_sha256": "bc42e1d587f71291367f8dfaaa85fa06cbf692b8d849e832168de67a3dc28886",
+      "source_bytes": 3078,
+      "git_blob_sha1": "7297c351b276106e9f0431f74c4141f2f104780e",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios",
+        "RequestProject.Round4E.ProjectiveCurve"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveDehomogenization.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveDehomogenization.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveOriginalScalarPolynomialEquiv",
+      "source_sha256": "df0e1eef5b3348c0dbe175766e63fd0d0bd1cd55497b00975f516a6a3ad3bd07",
+      "source_bytes": 2955,
+      "git_blob_sha1": "56ef093052d846c742f39c21498155fb317d41f9",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveChartSectionKaehlerBasis",
+        "RequestProject.Archimedean.ProjectiveCoordinatePolynomialEquiv"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveOriginalScalarPolynomialEquiv.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveOriginalScalarPolynomialEquiv.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectivePolynomialScalarExtension",
+      "source_sha256": "f89d6d3f973871b146fc1e70e69698993d2cf9ad34cc90adff1571dcb728e411",
+      "source_bytes": 1556,
+      "git_blob_sha1": "0d933f34cb0690fc58edf14eef1c5747b63215e1",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveOriginalScalarPolynomialEquiv",
+        "Mathlib.RingTheory.TensorProduct.MvPolynomial"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectivePolynomialScalarExtension.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectivePolynomialScalarExtension.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.ProjectiveSectionGeneration",
+      "source_sha256": "4b779b4c538095658b8906477982e03e00cd51f3d4398713cf68d519e5a02c88",
+      "source_bytes": 6745,
+      "git_blob_sha1": "7ac0829edbeefd9a3e362dd8b236c14e02797c77",
+      "imports": [
+        "RequestProject.Archimedean.ProjectiveCoordinateGeneration",
+        "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+        "RequestProject.Round4E.ProjectiveCurve"
+      ],
+      "remote_path": "RequestProject/Archimedean/ProjectiveSectionGeneration.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/ProjectiveSectionGeneration.lean"
+    },
+    {
+      "module": "RequestProject.Archimedean.SmoothSectionIdealFrames",
+      "source_sha256": "2bdff13eae35bbc7900ab3bd3a1ed4aad4e4a86026cde50e7de76b9c193a1e8a",
+      "source_bytes": 1951,
+      "git_blob_sha1": "e76125ed13020bcfb0084fd44e14d33f6d10d57b",
+      "imports": [
+        "RequestProject.Reuse.AnthropicSectionCartier",
+        "RequestProject.Vasiu.IdealSheafModuleFrames",
+        "RequestProject.RelativeCanonical.SectionFrameIso",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "remote_path": "RequestProject/Archimedean/SmoothSectionIdealFrames.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Archimedean/SmoothSectionIdealFrames.lean"
+    },
+    {
+      "module": "RequestProject.BaseLinear.SchemeActionCore",
+      "source_sha256": "28fa9c6f50ceb43793a9153b909357eebf76e88e83318b9f61d65d00041358a8",
+      "source_bytes": 3046,
+      "git_blob_sha1": "4f81b2a8a13b8bed9380f75b20058cb18ed6593c",
+      "imports": [
+        "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+        "RequestProject.SheafCohomology.AbelianSheafExt",
+        "RequestProject.Curves.ModuleAbSheaf",
+        "RequestProject.Geometry.TwoChartGluing"
+      ],
+      "remote_path": "RequestProject/BaseLinear/SchemeActionCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/BaseLinear/SchemeActionCore.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalization",
+      "source_sha256": "200e6bdf5db0fafa86148eb89002167b63837625d81258704b4182102e0c045b",
+      "source_bytes": 8155,
+      "git_blob_sha1": "5e968be2bbf73d7f46c3c98ab655f08b7d6904b1",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Tilde",
+        "Mathlib.Algebra.Module.LocalizedModule.Away",
+        "Mathlib.Algebra.Category.ModuleCat.Localization",
+        "Mathlib.Topology.Sets.OpenCover"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/AffineLocalization.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/AffineLocalization.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineLocalizing",
+      "source_sha256": "be3d253753308c8252b874a3a2f65fe666b3e139c96c6eb786223b993cec9efb",
+      "source_bytes": 11306,
+      "git_blob_sha1": "a2c3f8faffd90c2dbc0eed78eebf067250d47d77",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineLocalization",
+        "Mathlib.AlgebraicGeometry.Restrict"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/AffineLocalizing.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/AffineLocalizing.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePresentation",
+      "source_sha256": "9d1a996ebc6609e9bed8926ae6a45bf7b22875ccc2d13f6ca731fe3a35b54f80",
+      "source_bytes": 3378,
+      "git_blob_sha1": "e27e5ac3c587b0b531d24a1dd0d11faf211bde5c",
+      "imports": [
+        "RequestProject.ClosedImmersion.FinitePresentation"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/AffinePresentation.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/AffinePresentation.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffinePushforward",
+      "source_sha256": "868a366bd6aed182a8ccb6e9adfe093fe2711d02b0cc3b52af88122e3c94f663",
+      "source_bytes": 4156,
+      "git_blob_sha1": "bc9b0f9e33e5ba0658a1e45d5343b62c90ed11e5",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/AffinePushforward.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/AffinePushforward.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.AffineQuasicoherent",
+      "source_sha256": "2950bdfcdab7d5f64935f9f0124999d58087f83cf2559962e5ad4ffc79b9a9d2",
+      "source_bytes": 19864,
+      "git_blob_sha1": "4aced48737dd81dfc76151751842cec27a29fa23",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffinePresentation",
+        "RequestProject.ClosedImmersion.AffineLocalizing",
+        "RequestProject.ClosedImmersion.OpenRestriction",
+        "Mathlib.Data.Fintype.Order",
+        "Mathlib.Algebra.Regular.SMul"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/AffineQuasicoherent.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/AffineQuasicoherent.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.CoherenceDescent",
+      "source_sha256": "7302c4295090e3049fb3b16fc4f840ad8cd0828780ca4e1c1f02d69ad8961e41",
+      "source_bytes": 3692,
+      "git_blob_sha1": "ee07be346cd1ab0db4f5ddc481c650eac77f5859",
+      "imports": [
+        "RequestProject.ClosedImmersion.FinitePresentation",
+        "RequestProject.ClosedImmersion.OpenRestriction"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/CoherenceDescent.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/CoherenceDescent.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.ExactPushforward",
+      "source_sha256": "325db85e83f4869b66ebf446919bbbe8b033906a02d28abd29b912b024d4f1d4",
+      "source_bytes": 9453,
+      "git_blob_sha1": "489f501503296c975e12bb078544f782e4f4c521",
+      "imports": [
+        "Mathlib.Topology.Sheaves.Functors",
+        "Mathlib.Topology.Sheaves.LocallySurjective",
+        "Mathlib.CategoryTheory.Sites.EpiMono",
+        "Mathlib.CategoryTheory.Sites.Abelian",
+        "Mathlib.Algebra.Category.Grp.Abelian",
+        "Mathlib.Algebra.Category.Grp.Zero",
+        "Mathlib.Algebra.Category.Grp.EpiMono",
+        "Mathlib.Algebra.Homology.ShortComplex.ExactFunctor",
+        "Mathlib.CategoryTheory.Preadditive.Injective.Preserves",
+        "Mathlib.CategoryTheory.Abelian.Exact",
+        "Mathlib.Algebra.Category.Grp.FilteredColimits",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/ExactPushforward.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/ExactPushforward.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.FinitePresentation",
+      "source_sha256": "098723721be3162e6ff8e087d1318f29bad0e65ff8916c1e78a2a9a82b123359",
+      "source_bytes": 5741,
+      "git_blob_sha1": "620bf01aa62e5c96a2ad9bfca5505e612cfb9617",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Tilde",
+        "Mathlib.Algebra.Module.FinitePresentation"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/FinitePresentation.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/FinitePresentation.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.LocalFrameQuasicoherent",
+      "source_sha256": "0c2821bb2a0a3b57ec3d5c3bf3cc57ed7c2402514f563ba317ac16fd9e8230ae",
+      "source_bytes": 1805,
+      "git_blob_sha1": "6c7fbddb6afe6af85b387ec279975ef978bbbb0f",
+      "imports": [
+        "RequestProject.ClosedImmersion.CoherenceDescent"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/LocalFrameQuasicoherent.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/LocalFrameQuasicoherent.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.OpenRestriction",
+      "source_sha256": "68ad18be2a1d1511062ca6bb041fbba6f07e9ce002613784e4ed47947a82ff8f",
+      "source_bytes": 8984,
+      "git_blob_sha1": "9ab537377c17cf834a372bfba5842d01c92e64bc",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.AlgebraicGeometry.Restrict",
+        "Mathlib.Topology.Sheaves.Over",
+        "Mathlib.CategoryTheory.Sites.Over",
+        "Mathlib.Topology.Sheaves.SheafCondition.Sites",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/OpenRestriction.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/OpenRestriction.lean"
+    },
+    {
+      "module": "RequestProject.ClosedImmersion.PushforwardH1",
+      "source_sha256": "c1db33a890a04604a15592cfa08095a253c2b79d7973a3b6a56313d106807783",
+      "source_bytes": 2223,
+      "git_blob_sha1": "a09786897cde1fdbe4db4c24abe3a3a847650692",
+      "imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "RequestProject.Curves.H1CokerCore"
+      ],
+      "remote_path": "RequestProject/ClosedImmersion/PushforwardH1.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ClosedImmersion/PushforwardH1.lean"
+    },
+    {
+      "module": "RequestProject.Curves.H1CokerCore",
+      "source_sha256": "8b7255cf0edac6e43f135ba39611ac879f0f5e416e5d5ef1f55ac7f928919b6c",
+      "source_bytes": 3968,
+      "git_blob_sha1": "1e6f0689d7c7d70fa87d6ae5141633cce6e6eac3",
+      "imports": [
+        "RequestProject.SheafCohomology.H1CriterionCore"
+      ],
+      "remote_path": "RequestProject/Curves/H1CokerCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Curves/H1CokerCore.lean"
+    },
+    {
+      "module": "RequestProject.Curves.ModuleAbSheaf",
+      "source_sha256": "1191527fc750c657d2441fa71ea194c91d8fbf9699c23496f35e098157dc9734",
+      "source_bytes": 443,
+      "git_blob_sha1": "4b3b9955168c4ec840b183ca345ec49c75f438aa",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf"
+      ],
+      "remote_path": "RequestProject/Curves/ModuleAbSheaf.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Curves/ModuleAbSheaf.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.ClosedUnitEpi",
+      "source_sha256": "eb069a84d39187f3122892492ddf500563ba2f465665f567966bb4ec043a1a95",
+      "source_bytes": 14672,
+      "git_blob_sha1": "3a19b11881687ccfcea68e1536850ba96b7a5445",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "RequestProject.RelativeCanonical.ConormalSheaf",
+        "RequestProject.SerreLambda.PullbackUnitCoherence",
+        "RequestProject.ProjectiveFiniteness.ModuleSections"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/ClosedUnitEpi.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/ClosedUnitEpi.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.DoubleInsertionCokernel",
+      "source_sha256": "909b0cd30422b175c7b9b4ee9ae2cbbc5a923c7e6f5bba83d77832be7d4f8f1f",
+      "source_bytes": 3787,
+      "git_blob_sha1": "4820b8c42d37b6c48c8b6cc17d69a2dca1ac5005",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "Mathlib.Algebra.Homology.ShortComplex.ShortExact",
+        "Mathlib.CategoryTheory.Abelian.DiagramLemmas.KernelCokernelComp"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/DoubleInsertionCokernel.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernel",
+      "source_sha256": "0be927960a245a0b174fbaad9f5f8bce4bb39356d9109686f3d16e0e28a21ccb",
+      "source_bytes": 1315,
+      "git_blob_sha1": "5baad3b07a020dc3f0563963b173691d80d3354a",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Homology.ShortComplex.Exact"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/InsertionKernel.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/InsertionKernel.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore",
+      "source_sha256": "d219eeb7ae7806080ceff03353ee82863f16472fc648f8db27fe4e39fc42a877",
+      "source_bytes": 1982,
+      "git_blob_sha1": "58c5ccd1b7eba617ea61345f32c96564fc382aff",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionKernelRestrictionCore"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/InsertionKernelLocalFramesCore.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionKernelRestrictionCore",
+      "source_sha256": "f86970ba8e410d8e80ce7b86e636a87577531722eb0eb553af56137915a69863",
+      "source_bytes": 5200,
+      "git_blob_sha1": "4ee7db5e38ffd3896485ede9693938449b0f72bf",
+      "imports": [
+        "Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory",
+        "RequestProject.DRR.Divisor.ClosedUnitEpi",
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/InsertionKernelRestrictionCore.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+      "source_sha256": "1519d76a83c5ef7f6c290fafb7f5bf3ab2dfb1088cbfd83007c95eb749951718",
+      "source_bytes": 2232,
+      "git_blob_sha1": "e84526abcd78c01cc0dac4883a10e69a0248b34e",
+      "imports": [
+        "RequestProject.DRR.Divisor.ClosedUnitEpi",
+        "RequestProject.DRR.Divisor.InsertionKernel"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/InsertionSupportedQuotient.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/InsertionSupportedQuotient.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.SupportedQuotientH1",
+      "source_sha256": "bd604ef82350b5b70e6379c44cf2ded61da11d5bf7658014380a1c9d38ddd283",
+      "source_bytes": 3326,
+      "git_blob_sha1": "9d0cbc11f0b2cb2b4464993462502b635f92de85",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionSupportedQuotient",
+        "RequestProject.ClosedImmersion.PushforwardH1",
+        "RequestProject.ClosedImmersion.LocalFrameQuasicoherent",
+        "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+        "Mathlib.AlgebraicGeometry.Morphisms.Finite"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/SupportedQuotientH1.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/SupportedQuotientH1.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistLocalFramesCore",
+      "source_sha256": "b81ce94a9f239ab741ee4781b77005af0ed48ba77b3fc8bd8763b33509255172",
+      "source_bytes": 866,
+      "git_blob_sha1": "0219824dba6a2185087e254b864ac58c037d837d",
+      "imports": [
+        "RequestProject.DRR.Divisor.TwistUnitIdealCore",
+        "RequestProject.DRR.Divisor.InsertionKernelLocalFramesCore"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/TwistLocalFramesCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/TwistLocalFramesCore.lean"
+    },
+    {
+      "module": "RequestProject.DRR.Divisor.TwistUnitIdealCore",
+      "source_sha256": "636d7b49308dc3349a551ff468d3ca2241d2f000aa0deeaf248ba08151525be5",
+      "source_bytes": 1358,
+      "git_blob_sha1": "87a92523e9d23e92e0ccdf422803736b8f3dc621",
+      "imports": [
+        "RequestProject.DRR.Divisor.InsertionKernel",
+        "RequestProject.DRR.Divisor.ClosedUnitEpi"
+      ],
+      "remote_path": "RequestProject/DRR/Divisor/TwistUnitIdealCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/DRR/Divisor/TwistUnitIdealCore.lean"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartCharts",
+      "source_sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81",
+      "source_bytes": 13072,
+      "git_blob_sha1": "2811d49262a1d1dfe495d413adf41a58c5bc1a6f",
+      "imports": [
+        "RequestProject.Geometry.TwoChartMorphisms",
+        "Mathlib.AlgebraicGeometry.Restrict",
+        "Mathlib.Topology.Sheaves.CommRingCat"
+      ],
+      "remote_path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Geometry/TwoChartCharts.lean"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartGluing",
+      "source_sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9",
+      "source_bytes": 10478,
+      "git_blob_sha1": "1aa7668d4c798247a1f558dc3a3329f4c8a704d4",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+        "Mathlib.Tactic.Ring"
+      ],
+      "remote_path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Geometry/TwoChartGluing.lean"
+    },
+    {
+      "module": "RequestProject.Geometry.TwoChartMorphisms",
+      "source_sha256": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c",
+      "source_bytes": 6886,
+      "git_blob_sha1": "e3eff11dc780f050a0e28060069ccd988ebbfa3f",
+      "imports": [
+        "RequestProject.Geometry.TwoChartGluing"
+      ],
+      "remote_path": "RequestProject/Geometry/TwoChartMorphisms.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Geometry/TwoChartMorphisms.lean"
+    },
+    {
+      "module": "RequestProject.PNCohomology.CechSystemCore",
+      "source_sha256": "3690af695b32d5327611da2b491da7fb5effc3710b6733325c5eae2303a1ac7f",
+      "source_bytes": 6628,
+      "git_blob_sha1": "3a0b18e30a66e29909fc6ae581f6cec896bd09ee",
+      "imports": [
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "remote_path": "RequestProject/PNCohomology/CechSystemCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/PNCohomology/CechSystemCore.lean"
+    },
+    {
+      "module": "RequestProject.PNCohomology.SheafOpenSystemCore",
+      "source_sha256": "cc50eaedf2167be5ef47757ecfe5864ac71afbe9aebf6057160e1c391edf27a0",
+      "source_bytes": 1771,
+      "git_blob_sha1": "6e08c91d9ea6f74808a3ac3c6390f9cd7c3434d9",
+      "imports": [
+        "RequestProject.PNCohomology.CechSystemCore",
+        "RequestProject.SheafCohomology.CechCriterionCore"
+      ],
+      "remote_path": "RequestProject/PNCohomology/SheafOpenSystemCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/PNCohomology/SheafOpenSystemCore.lean"
+    },
+    {
+      "module": "RequestProject.PNCohomology.StandardAffineIntersectionsCore",
+      "source_sha256": "382f50b66470772c7e4859218d0e95c76fa89a50cd3f7625b39deb9454f28805",
+      "source_bytes": 2172,
+      "git_blob_sha1": "fcad83f4e0241a175c4bf3280b8bf731be6d5c97",
+      "imports": [
+        "RequestProject.PNCohomology.StandardCechCoverCore"
+      ],
+      "remote_path": "RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/PNCohomology/StandardAffineIntersectionsCore.lean"
+    },
+    {
+      "module": "RequestProject.PNCohomology.StandardCechCoverCore",
+      "source_sha256": "24945e6a07d8521f77839c94a5f3c4111eb9844cfc7960719a229f1816b1b08a",
+      "source_bytes": 2026,
+      "git_blob_sha1": "de88fb26397ccf3202b8e74d6148f17d49e6d5c5",
+      "imports": [
+        "RequestProject.PNCohomology.SheafOpenSystemCore",
+        "RequestProject.Round4E.ProjectiveCurve",
+        "RequestProject.BaseLinear.SchemeActionCore"
+      ],
+      "remote_path": "RequestProject/PNCohomology/StandardCechCoverCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/PNCohomology/StandardCechCoverCore.lean"
+    },
+    {
+      "module": "RequestProject.Projective.QcohAffineH1",
+      "source_sha256": "2991996daeb1f6df1b17bc33bd9bfde89bfc19d47b37ff9b171b30d266a3b392",
+      "source_bytes": 9452,
+      "git_blob_sha1": "08d6cf1479cc70ee89f41ce7c712b26b7599a941",
+      "imports": [
+        "RequestProject.SheafCohomology.CechCriterionCore",
+        "RequestProject.Curves.ModuleAbSheaf",
+        "RequestProject.Geometry.TwoChartGluing",
+        "Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated",
+        "Mathlib.Tactic.Abel"
+      ],
+      "remote_path": "RequestProject/Projective/QcohAffineH1.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Projective/QcohAffineH1.lean"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.AffineQuasicoherentLocalization",
+      "source_sha256": "ab9fc2fa2cccb9535e85249d6723e37b9ede8da3debfacca76c8dd4e8da57fe5",
+      "source_bytes": 1734,
+      "git_blob_sha1": "888f2afe420c5a11133a13daf8547375f39062bd",
+      "imports": [
+        "RequestProject.TwistGeneration.AffineDenominators",
+        "RequestProject.Projective.QcohAffineH1"
+      ],
+      "remote_path": "RequestProject/ProjectiveFiniteness/AffineQuasicoherentLocalization.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ProjectiveFiniteness/AffineQuasicoherentLocalization.lean"
+    },
+    {
+      "module": "RequestProject.ProjectiveFiniteness.ModuleSections",
+      "source_sha256": "50a6124d948d101e4a30bcbd83857311d5d3bfdf069952b950d93567b6770c6f",
+      "source_bytes": 8557,
+      "git_blob_sha1": "4279d98bcd05413a7c91cc16d26481dfb2599aad",
+      "imports": [
+        "RequestProject.ClosedImmersion.ExactPushforward",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Homology.ShortComplex.Abelian"
+      ],
+      "remote_path": "RequestProject/ProjectiveFiniteness/ModuleSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ProjectiveFiniteness/ModuleSections.lean"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.BasicSectionLocalization",
+      "source_sha256": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5",
+      "source_bytes": 3222,
+      "git_blob_sha1": "c7e7a2453f45aa5d7f855d772f91d8a6c0edee1e",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios",
+        "RequestProject.ProjectiveTwists.LocalizationRestriction"
+      ],
+      "remote_path": "RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ProjectiveTwists/BasicSectionLocalization.lean"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.CoordinateRatios",
+      "source_sha256": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650",
+      "source_bytes": 7922,
+      "git_blob_sha1": "b871e181b44d7a24dd70823b03bc79d0da6b73bb",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveSpaceCover",
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "remote_path": "RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ProjectiveTwists/CoordinateRatios.lean"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.FiniteChartGluing",
+      "source_sha256": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68",
+      "source_bytes": 11764,
+      "git_blob_sha1": "248ebfeda6dc5ee305dee4809e19514bfd0a1caf",
+      "imports": [
+        "RequestProject.Geometry.TwoChartCharts"
+      ],
+      "remote_path": "RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ProjectiveTwists/FiniteChartGluing.lean"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizationRestriction",
+      "source_sha256": "bb4d02283efa914ddc6eb18c7252544e401c8d23d0857f5ada3cecab195e8076",
+      "source_bytes": 5910,
+      "git_blob_sha1": "9bf525452c07438f16b6c24f17b3d1d939048327",
+      "imports": [
+        "RequestProject.ProjectiveTwists.LocalizedDegree"
+      ],
+      "remote_path": "RequestProject/ProjectiveTwists/LocalizationRestriction.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ProjectiveTwists/LocalizationRestriction.lean"
+    },
+    {
+      "module": "RequestProject.ProjectiveTwists.LocalizedDegree",
+      "source_sha256": "53573405aa1b577bd4be5167bdd525bd6c56fdcdfcaf3b9bef45871f3824ea6b",
+      "source_bytes": 5112,
+      "git_blob_sha1": "b08827ad03c16489b30e06c2d66e5aea66163a64",
+      "imports": [
+        "Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization"
+      ],
+      "remote_path": "RequestProject/ProjectiveTwists/LocalizedDegree.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/ProjectiveTwists/LocalizedDegree.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.AffinePullback",
+      "source_sha256": "2065f80c725f3f23e64fc16b6b98e6bb014f2abd930fb5c70d7b5be76ea4cc52",
+      "source_bytes": 1466,
+      "git_blob_sha1": "387062c933c12bd980617c444a9dd013deb2e675",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffinePushforward",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.CategoryTheory.Adjunction.Unique"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/AffinePullback.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/AffinePullback.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ConormalSheaf",
+      "source_sha256": "8a66fd7a23c5580e1b25c69c21e38f9d44f2204741db1becb83f79acb19e2bec",
+      "source_bytes": 1719,
+      "git_blob_sha1": "f137de5512bd657d79a3854790ecdfe55fa7d08c",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/ConormalSheaf.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/ConormalSheaf.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.FreeSheafSections",
+      "source_sha256": "e820db61bffd74e0c8af4360e380d0f760e0adabdd2b0b2b180aba203bda935a",
+      "source_bytes": 2596,
+      "git_blob_sha1": "a52814d8a2cc3366adc411bcfd0204dedd55557b",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Free",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+        "Mathlib.Algebra.Category.ModuleCat.Products",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products",
+        "Mathlib.CategoryTheory.Preadditive.Biproducts"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/FreeSheafSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/FreeSheafSections.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.LocalLineFramesCore",
+      "source_sha256": "96326951ce717d6ab7ed289a8fc05e8ef5d05a4f28b682793fc2fbc57c7c390d",
+      "source_bytes": 1755,
+      "git_blob_sha1": "f22b83516160c8d8dab8e916ae6ade4d401be3a1",
+      "imports": [
+        "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+        "RequestProject.RelativeCanonical.PullbackLocalFramesCore"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/LocalLineFramesCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/LocalLineFramesCore.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleLineCoordinatesCore",
+      "source_sha256": "0b59690bec6c241c655c66b6bd95644e4c59eb9bdfb9adeb1db8efedc2ab32b6",
+      "source_bytes": 3614,
+      "git_blob_sha1": "bf7d299795e1ce5d537b4eb7cf1b20b0a0782bb0",
+      "imports": [
+        "RequestProject.ProjectiveTwists.FiniteChartGluing"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/ModuleLineCoordinatesCore.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.ModuleRankFramesCore",
+      "source_sha256": "6eaed99d91021c9e7b638e4e54d0febd316ad963bffe7a09fb1f88cbbef2bf91",
+      "source_bytes": 3768,
+      "git_blob_sha1": "4ee00db03f68ed1dae71ae942898c184ff56a4e4",
+      "imports": [
+        "RequestProject.RelativeCanonical.FreeSheafSections",
+        "RequestProject.ClosedImmersion.OpenRestriction",
+        "RequestProject.RelativeCanonical.ModuleLineCoordinatesCore"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/ModuleRankFramesCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/ModuleRankFramesCore.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackLocalFramesCore",
+      "source_sha256": "6b0a6f8725cc811732dac6f9ab3bb86066192a33267dda19afc8309e1228ea57",
+      "source_bytes": 2256,
+      "git_blob_sha1": "c9c45b1c8f0e534fd0fd5f4850c8147c105b9831",
+      "imports": [
+        "RequestProject.RelativeCanonical.PullbackUnit",
+        "Mathlib.AlgebraicGeometry.Restrict"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/PullbackLocalFramesCore.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.PullbackUnit",
+      "source_sha256": "aac9124343908699d995e1ad471fae727e576d5e7703697c1833c08f34d54c8a",
+      "source_bytes": 1412,
+      "git_blob_sha1": "fdf56442e927983544d604d460014213dc137d5d",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/PullbackUnit.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/PullbackUnit.lean"
+    },
+    {
+      "module": "RequestProject.RelativeCanonical.SectionFrameIso",
+      "source_sha256": "115644a43bb114fbc2cdda58e23013e4a1c437ed462b3b7eff29f5348f9e9347",
+      "source_bytes": 2672,
+      "git_blob_sha1": "08ebd7d0e594ce37f0c4ef3f46330ca163a75b17",
+      "imports": [
+        "RequestProject.ClosedImmersion.OpenRestriction",
+        "RequestProject.Reuse.AnthropicModuleFrames"
+      ],
+      "remote_path": "RequestProject/RelativeCanonical/SectionFrameIso.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/RelativeCanonical/SectionFrameIso.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicAffineCompat",
+      "source_sha256": "bc4e7c7df63ac6f7ae667a20edeeda317ca86f5d37461925d4e54023fbab4699",
+      "source_bytes": 1639,
+      "git_blob_sha1": "19bea7c426eaca9b63bc11b7e5dd02b1d41a4af0",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Morphisms.Affine"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicAffineCompat.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicAffineCompat.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicAffineSectionBases",
+      "source_sha256": "b2c87311843db9d056ed5a6b6c21d979ea16183e6427e342a65421ec10a74b72",
+      "source_bytes": 6733,
+      "git_blob_sha1": "4f06a6d66c9a48a6ced0ce14c4829e6963018903",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.AlgebraicGeometry.AffineScheme",
+        "Mathlib.LinearAlgebra.Basis.Defs"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicAffineSectionBases.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicAffineSectionBases.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicKaehlerModule",
+      "source_sha256": "eecd08aae0c3b4b76a5131cd7f8901da20dfc4316a52891550c84b8768b33d50",
+      "source_bytes": 5440,
+      "git_blob_sha1": "5618604202c42bb6bcd12cd9919c6ca820b2183a",
+      "imports": [
+        "RequestProject.Reuse.AnthropicModuleExteriorPower",
+        "Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf",
+        "Mathlib.RingTheory.Kaehler.Polynomial"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicKaehlerModule.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicKaehlerModule.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicModuleExteriorPower",
+      "source_sha256": "d27d2add65eacca640b2beacea450a33c68840e8fbcefc4546047143f0b0a78b",
+      "source_bytes": 1478,
+      "git_blob_sha1": "a889e7ca4ee8d62e8340594b41b6599c1cb80c33",
+      "imports": [
+        "RequestProject.Reuse.AnthropicPresheafExteriorPower",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicModuleExteriorPower.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicModuleExteriorPower.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicModuleFrames",
+      "source_sha256": "b9b748b60bfe0684057a3d26d12781fb5967283d0c8428a47f537fbda04670af",
+      "source_bytes": 5805,
+      "git_blob_sha1": "62292f91170eacbffbbf337c05f8578aeeecf72e",
+      "imports": [
+        "RequestProject.Reuse.AnthropicAffineSectionBases",
+        "Mathlib.LinearAlgebra.Basis.Defs"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicModuleFrames.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicModuleFrames.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicPresheafExteriorPower",
+      "source_sha256": "ca7fb4f321f6051a0f421345e2ca2607158af0bd47833a9c2605b20d83143d3a",
+      "source_bytes": 9845,
+      "git_blob_sha1": "1342563c7ad0a46fc9769bdb6b1839e6bd28c270",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.Presheaf",
+        "Mathlib.LinearAlgebra.ExteriorPower.Basic"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicPresheafExteriorPower.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicPresheafExteriorPower.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicRelativeDivisor",
+      "source_sha256": "c4839b8ac8e93ea376979f955a42fec3d627961e8f27582f9249a74f1aef25a4",
+      "source_bytes": 15631,
+      "git_blob_sha1": "39e3eecae10edbd919440c8299b56261f567cf69",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Pullbacks",
+        "Mathlib.AlgebraicGeometry.IdealSheaf.Functorial",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation",
+        "RequestProject.Reuse.AnthropicSchemeFlatRank",
+        "Mathlib.AlgebraicGeometry.Morphisms.Separated"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicRelativeDivisor.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicRelativeDivisor.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicRingFlatRank",
+      "source_sha256": "931cfe5800a9121d6643f0205c0db8a30e3110f6e8c68f78c163c51e8f3709c0",
+      "source_bytes": 3987,
+      "git_blob_sha1": "15eb193e2e888d26f22d337c6fdc1ef4f99f08b0",
+      "imports": [
+        "Mathlib.RingTheory.Spectrum.Prime.FreeLocus",
+        "Mathlib.RingTheory.RingHom.Flat",
+        "Mathlib.Algebra.Category.Ring.Constructions"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicRingFlatRank.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicRingFlatRank.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicSchemeFlatRank",
+      "source_sha256": "9bf4dc10354c6431db31ea69416628a3fda5f8df2fcf3944db523dff8fa11665",
+      "source_bytes": 9420,
+      "git_blob_sha1": "20ae2298ec14e3c7e95ccdb11f6bfff692ac7b62",
+      "imports": [
+        "RequestProject.Reuse.AnthropicRingFlatRank",
+        "RequestProject.Reuse.AnthropicAffineCompat",
+        "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+        "Mathlib.AlgebraicGeometry.Morphisms.Finite",
+        "Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation",
+        "Mathlib.AlgebraicGeometry.PullbackCarrier"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicSchemeFlatRank.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicSchemeFlatRank.lean"
+    },
+    {
+      "module": "RequestProject.Reuse.AnthropicSectionCartier",
+      "source_sha256": "ffb89ef8f1d0d77afb1fab7c9c2cb3c3fe3d1f8032a5124f22dfe7992f23ba5a",
+      "source_bytes": 20077,
+      "git_blob_sha1": "9fff1e23aa673386d19faff5c9cec5ad338b6cfa",
+      "imports": [
+        "RequestProject.Reuse.AnthropicRelativeDivisor",
+        "Mathlib.AlgebraicGeometry.Morphisms.Smooth",
+        "Mathlib.RingTheory.Etale.Basic",
+        "Mathlib.RingTheory.Unramified.Finite",
+        "Mathlib.RingTheory.Smooth.Flat",
+        "Mathlib.RingTheory.Flat.TorsionFree",
+        "Mathlib.RingTheory.Polynomial.Quotient",
+        "Mathlib.Algebra.MvPolynomial.Equiv",
+        "Mathlib.Tactic.Ring"
+      ],
+      "remote_path": "RequestProject/Reuse/AnthropicSectionCartier.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Reuse/AnthropicSectionCartier.lean"
+    },
+    {
+      "module": "RequestProject.Round4E.GradedPieces",
+      "source_sha256": "ea3b9ea1bc6b26c97f46b3e41fe022e29c58e28a3fe42d80cde364864df3aea8",
+      "source_bytes": 1421,
+      "git_blob_sha1": "c649c9c3ee987d52cade4b6ac975e631fe06e7e9",
+      "imports": [
+        "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+        "Mathlib.RingTheory.Finiteness.Subalgebra"
+      ],
+      "remote_path": "RequestProject/Round4E/GradedPieces.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Round4E/GradedPieces.lean"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveCurve",
+      "source_sha256": "b363a18337d63996eb386c64923957e70ee45228d14ab2d732739deb95a6cd2e",
+      "source_bytes": 4132,
+      "git_blob_sha1": "469c47b92927df902d12029d6840804be5223320",
+      "imports": [
+        "RequestProject.Round4E.ProjectiveSpaceCover",
+        "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper",
+        "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+        "Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion",
+        "Mathlib.AlgebraicGeometry.Fiber",
+        "Mathlib.NumberTheory.NumberField.Basic",
+        "Mathlib.Topology.KrullDimension"
+      ],
+      "remote_path": "RequestProject/Round4E/ProjectiveCurve.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Round4E/ProjectiveCurve.lean"
+    },
+    {
+      "module": "RequestProject.Round4E.ProjectiveSpaceCover",
+      "source_sha256": "ee1d14fb6a785bd70b2531f6d76efc6097ad935bb1a3c843330856ee44e76b8b",
+      "source_bytes": 3342,
+      "git_blob_sha1": "9696ddfe7cb3d69ac5c094b964b275d11980ea44",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic",
+        "RequestProject.Round4E.GradedPieces"
+      ],
+      "remote_path": "RequestProject/Round4E/ProjectiveSpaceCover.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Round4E/ProjectiveSpaceCover.lean"
+    },
+    {
+      "module": "RequestProject.SerreLambda.PullbackUnitCoherence",
+      "source_sha256": "ecc3f3c46e21d59dc2e56d0d0a92ba16ac3d999d87de77f9d980359ca1f71987",
+      "source_bytes": 2967,
+      "git_blob_sha1": "9ab06ea93077270fc4a8473362cee0487b74fe63",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.CategoryTheory.Adjunction.Mates",
+        "Mathlib.CategoryTheory.Adjunction.Unique"
+      ],
+      "remote_path": "RequestProject/SerreLambda/PullbackUnitCoherence.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/SerreLambda/PullbackUnitCoherence.lean"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.AbelianSheafExt",
+      "source_sha256": "364a78ff8648c2195f7f8fa98b2172036a357e882009f34448e99f6749d195f2",
+      "source_bytes": 1811,
+      "git_blob_sha1": "2f77cb96a738bbaf0e6d763f67ad7626961a1bf1",
+      "imports": [
+        "Mathlib.Algebra.Category.ModuleCat.AB",
+        "Mathlib.Algebra.Category.ModuleCat.ChangeOfRings",
+        "Mathlib.Algebra.Category.Grp.ZModuleEquivalence",
+        "Mathlib.Algebra.Ring.ULift",
+        "Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf",
+        "Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt",
+        "Mathlib.Topology.Sheaves.Sheaf"
+      ],
+      "remote_path": "RequestProject/SheafCohomology/AbelianSheafExt.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/SheafCohomology/AbelianSheafExt.lean"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.CechCriterionCore",
+      "source_sha256": "515d7cf59af0961ba136c7a788a56c9ec26a0deb28c273cbdb8b029fd7a84211",
+      "source_bytes": 9016,
+      "git_blob_sha1": "cc0f828fa9a20b2c12e75e3a7711c1d77454a187",
+      "imports": [
+        "RequestProject.SheafCohomology.H1CriterionCore",
+        "Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing",
+        "Mathlib.CategoryTheory.Sites.EpiMono",
+        "Mathlib.Algebra.Category.Grp.FilteredColimits"
+      ],
+      "remote_path": "RequestProject/SheafCohomology/CechCriterionCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/SheafCohomology/CechCriterionCore.lean"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H0SectionsCore",
+      "source_sha256": "071f386df379deb08af96843305815f1b2915a935fcfcd45b71ebffe0d2cd6bc",
+      "source_bytes": 5416,
+      "git_blob_sha1": "276fc2cbd6ea84ffb722113eda0079fc539c1246",
+      "imports": [
+        "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic",
+        "Mathlib.CategoryTheory.Adjunction.Whiskering"
+      ],
+      "remote_path": "RequestProject/SheafCohomology/H0SectionsCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/SheafCohomology/H0SectionsCore.lean"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.H1CriterionCore",
+      "source_sha256": "b9deec3766e71e9eeb6b868d4b861c85093f468a66e9e3f5a0c54ef0ff74ea5c",
+      "source_bytes": 1993,
+      "git_blob_sha1": "c7a240398f63bd0295b50a41d6055afd05f45877",
+      "imports": [
+        "RequestProject.SheafCohomology.H0SectionsCore",
+        "Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives"
+      ],
+      "remote_path": "RequestProject/SheafCohomology/H1CriterionCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/SheafCohomology/H1CriterionCore.lean"
+    },
+    {
+      "module": "RequestProject.SheafCohomology.SheafActionCohomologyCore",
+      "source_sha256": "b5c8c46bc4a3311b7c943ac2ad3e463fedb4e43911bdf7637a0e6aafe6f70761",
+      "source_bytes": 5576,
+      "git_blob_sha1": "4cb7e324abc90e43b856aaf34097599aebdb6341",
+      "imports": [
+        "Mathlib.CategoryTheory.Sites.SheafCohomology.Basic",
+        "Mathlib.Topology.Sheaves.Sheaf",
+        "RequestProject.SheafCohomology.AbelianSheafExt"
+      ],
+      "remote_path": "RequestProject/SheafCohomology/SheafActionCohomologyCore.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/SheafCohomology/SheafActionCohomologyCore.lean"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.AffineDenominators",
+      "source_sha256": "06589db68d68ec922c4d83fe73075fcfce4d13a54f95fcd853371c4cc7a03462",
+      "source_bytes": 9139,
+      "git_blob_sha1": "9190f25bacd3ed8490c9a323162827db5ff6329d",
+      "imports": [
+        "RequestProject.ClosedImmersion.AffineQuasicoherent",
+        "RequestProject.ClosedImmersion.CoherenceDescent"
+      ],
+      "remote_path": "RequestProject/TwistGeneration/AffineDenominators.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/TwistGeneration/AffineDenominators.lean"
+    },
+    {
+      "module": "RequestProject.TwistGeneration.CoordinateBasicOpen",
+      "source_sha256": "94216096e436a5801bb583d36495efd0a7af3912966f3f8eddd4bd8e19801846",
+      "source_bytes": 4738,
+      "git_blob_sha1": "2fb5a9d5f3b18b7747a74b25878903cdb5bcd3fe",
+      "imports": [
+        "RequestProject.ProjectiveTwists.CoordinateRatios"
+      ],
+      "remote_path": "RequestProject/TwistGeneration/CoordinateBasicOpen.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/TwistGeneration/CoordinateBasicOpen.lean"
+    },
+    {
+      "module": "RequestProject.Vasiu.IdealSheafModuleFrames",
+      "source_sha256": "ea70c746611cf0cbde9baef4394b50755841f55260b65782cae925ee008dacb3",
+      "source_bytes": 6604,
+      "git_blob_sha1": "fe0c084609a9416b15cee3cbfc547663548ce481",
+      "imports": [
+        "RequestProject.Vasiu.IdealSheafModuleSections",
+        "RequestProject.Reuse.AnthropicModuleFrames",
+        "Mathlib.AlgebraicGeometry.Morphisms.Flat",
+        "Mathlib.RingTheory.Flat.TorsionFree",
+        "Mathlib.LinearAlgebra.Basis.Basic"
+      ],
+      "remote_path": "RequestProject/Vasiu/IdealSheafModuleFrames.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Vasiu/IdealSheafModuleFrames.lean"
+    },
+    {
+      "module": "RequestProject.Vasiu.IdealSheafModuleSections",
+      "source_sha256": "9dd3ddc99cdf77fb842b256135f78dec84bca0a17e7a264ecccb0f20a5f60ffe",
+      "source_bytes": 3891,
+      "git_blob_sha1": "ac668c579c6c8b8f12137a1546af5e1318747721",
+      "imports": [
+        "RequestProject.Vasiu.IdealSheafModules",
+        "Mathlib.Algebra.Category.ModuleCat.Kernels",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.Limits",
+        "Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels"
+      ],
+      "remote_path": "RequestProject/Vasiu/IdealSheafModuleSections.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Vasiu/IdealSheafModuleSections.lean"
+    },
+    {
+      "module": "RequestProject.Vasiu.IdealSheafModules",
+      "source_sha256": "4a5e8315a9e83b101a1361b1ea8598f2fd7bac12aa2554402ac99fb3ca726c17",
+      "source_bytes": 2251,
+      "git_blob_sha1": "69d538815cb61d5a814802280a5c78d86f18b289",
+      "imports": [
+        "Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme",
+        "Mathlib.AlgebraicGeometry.Modules.Sheaf",
+        "Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree"
+      ],
+      "remote_path": "RequestProject/Vasiu/IdealSheafModules.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Vasiu/IdealSheafModules.lean"
+    },
+    {
+      "module": "RequestProject.Vasiu.KaehlerCoefficientChange",
+      "source_sha256": "ddccef5a258e38de83fef6da0898c1c4734171a4bcce263a58319003b99ea3c0",
+      "source_bytes": 2243,
+      "git_blob_sha1": "919a59425c257793d08f9621daefa982f2221046",
+      "imports": [
+        "Mathlib.RingTheory.Unramified.Basic"
+      ],
+      "remote_path": "RequestProject/Vasiu/KaehlerCoefficientChange.lean",
+      "remote_commit": "db2b79a90ebc5cfb010172941a413ce642e2feff",
+      "remote_url": "https://github.com/ChangweiZhou/arithmetic-cohomology/blob/db2b79a90ebc5cfb010172941a413ce642e2feff/RequestProject/Vasiu/KaehlerCoefficientChange.lean"
+    }
+  ],
+  "method": "Rehash local accepted sources, traverse imports, compare raw Git blob SHA1 to complete remote tree at the exact base commit; compare compatibility sources to original remote bytes with import-only replacements. Prior accepted artifact owners remain qualified by context boundary records. No denied historical source or capture included."
+}

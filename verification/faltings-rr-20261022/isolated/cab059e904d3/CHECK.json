@@ -1,0 +1,76 @@
+{
+  "schema": "exact_whole_source_checked_unit_v3",
+  "module": "FaltingsOriginalSupportedQuotientRank",
+  "source_path": "verification/faltings-rr-20261022/isolated/cab059e904d3/FaltingsOriginalSupportedQuotientRank.lean",
+  "source_sha256": "cab059e904d3ef990dbfff2e7abf7947d3abc54b203b05df39852998414d71bb",
+  "source_bytes": 6767,
+  "source_bytes_unchanged": true,
+  "historical_source_comments_preserved": true,
+  "historical_compilation_comment_resolution": "Comments saying SOURCE ONLY, UNCOMPILED or not yet checked are preserved. For compilation status, the later exact whole-source exit-zero receipt supersedes them. Mathematical scope limitations in comments remain valid.",
+  "validation": "Whole exact source compiled successfully in recorded Lean4.28 import view. Named audits are limited to declarations actually printed; donor units without a named audit are identified below.",
+  "not_claimed": [
+    "joint build of isolated snapshots",
+    "finished geometric horizontal/vertical/infinite increment",
+    "final arithmetic Riemann-Roch theorem"
+  ],
+  "source_token_scan": "No sorry/admit/custom axiom declaration outside comments and strings.",
+  "checks": [
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/cab059e904d3/evidence/00-receipt.json",
+      "original_receipt_sha256": "2ba46448d20eff7375bb99affffbd557c24538b73fcb9c5bc34cab6237558af6",
+      "exit_code": 0,
+      "receipt_source_sha256": "cab059e904d3ef990dbfff2e7abf7947d3abc54b203b05df39852998414d71bb",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/cab059e904d3/evidence/00-compiler.log",
+      "original_log_sha256": "bad998d31751f902cf97d5673ff2b702c8f4d79d1d2adb4ae6a50d9506ef5239",
+      "compilation_role": "primary_unit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/cab059e904d3/FaltingsOriginalSupportedQuotientRank.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit."
+    },
+    {
+      "receipt": "verification/faltings-rr-20261022/isolated/cab059e904d3/evidence/01-receipt.json",
+      "original_receipt_sha256": "8c9ee8b0883123be1b695d17fa6fadfec3cafeb9813dd7487895070ae2701f1c",
+      "exit_code": 0,
+      "receipt_source_sha256": "e7692ec1c7baa1eb987757effeb2a9887ca4a9ca0a8608b0c65c151555bed1f2",
+      "compiler_log": "verification/faltings-rr-20261022/isolated/cab059e904d3/evidence/01-compiler.log",
+      "original_log_sha256": "8cf723f4c4318c0dadfda986ac414c83763d8fac043cf1bff4d4d80f67b5735a",
+      "compilation_role": "separate_named_audit_whole_source",
+      "compiled_source_path": "verification/faltings-rr-20261022/isolated/cab059e904d3/audits/FaltingsOriginalSupportedQuotientRankAudit.lean",
+      "compiled_source_hash_matches_receipt": true,
+      "comparison_rule": "Receipt SHA256 is compared to the exact compiled source named here, not to a different imported primary unit.",
+      "audit_of_primary_unit": {
+        "primary_source_path": "verification/faltings-rr-20261022/isolated/cab059e904d3/FaltingsOriginalSupportedQuotientRank.lean",
+        "primary_source_sha256": "cab059e904d3ef990dbfff2e7abf7947d3abc54b203b05df39852998414d71bb",
+        "printed_primary_declarations": [
+          "ArithCoh.DRR.Divisor.exists_ideal_of_invertible",
+          "ArithCoh.Faltings.RiemannRochConstruction.originalSupportedQuotientRank_eq_unit",
+          "ArithCoh.Faltings.RiemannRochConstruction.originalInsertionEulerRank_unitDegree"
+        ],
+        "other_printed_declarations": [],
+        "coverage": "Only these printed declarations are claimed audited; source/receipt/import records retain the exact checked dependency view."
+      }
+    }
+  ],
+  "audit_sources": [
+    {
+      "path": "verification/faltings-rr-20261022/isolated/cab059e904d3/audits/FaltingsOriginalSupportedQuotientRankAudit.lean",
+      "sha256": "e7692ec1c7baa1eb987757effeb2a9887ca4a9ca0a8608b0c65c151555bed1f2"
+    }
+  ],
+  "provenance": {
+    "module": "FaltingsOriginalSupportedQuotientRank",
+    "status": "whole source accepted; separate named standard-only audit accepted",
+    "result": "Actual supported quotient generic rank and original horizontal insertion Euler",
+    "key_declarations": "originalSupportedQuotientRank_eq_unit; originalInsertionEulerRank_unitDegree",
+    "compilation_scope": "isolated compatible Lean4.28 import view; no claim of full upstream branch build",
+    "source_header_stale_uncompiled": true,
+    "origin": null,
+    "frozen_job": {
+      "path": "<checked-workspace>/rr-actual-construction01/infinity-point-scaling/NATIVE_QUOTIENT_RANK_FROZEN_JOB05.json",
+      "sha256": "9470bd4f06258c06c85ad4a2d27c55c169a823db32ecf66ef1b4752e4a3ba36b",
+      "bytes": 24058
+    }
+  },
+  "source_inventory_sha256": "ba86eb1a75cc65945cb1a313d979d45b86894cf6f55e388a7c43c2468fbff1ed",
+  "historical_owner_exception": "The complete BaseChange source with SHA2562f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a remains unrecovered. Its cached artifact is recorded only as a check dependency and is not uploaded or replaced. This and same-name compatibility owners prevent a joint-build claim."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "ACCEPTED_SOURCE",
+  "module": "FaltingsRROriginalRetainedTransportCore",
+  "source": "<temporary-check>/faltings-horizontal-retained-transport-api02-uncompiled-20261023/source/FaltingsRROriginalRetainedTransportCore.lean",
+  "source_sha256": "88ddebc93a17ced90bfd0897484210ebd09d879e39b8f29f493221b7af1c874c",
+  "source_root": "<temporary-check>/faltings-horizontal-retained-transport-api02-uncompiled-20261023/source",
+  "environment": "<temporary-check>/faltings-whole-rr-source-bindings12-20261022/environment.json",
+  "environment_sha256": "e6ff1b8dafd6a50ad3d5e730f853f2a9055bb183aeafa5f8d4b2951a44435b54",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRetainedTransportCore.olean",
+  "imports": [
+    {
+      "module": "FaltingsOriginalKappaLambdaAssembly",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalKappaLambdaAssembly.olean",
+      "sha256": "62e9e55c7db4d80ac425031d3f7f0fdb4e827f234a43539f5b7d4e82676676be",
+      "source": "<temporary-check>/faltings-original-kappa-lambda-validation-repair05-20261022/source/FaltingsOriginalKappaLambdaAssembly.lean",
+      "source_sha256": "dd227bada84cdbde703225edacdb52f2d3ff9c248b92f05f8583bad7bcdc9454",
+      "receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual68_original_kappa_lambda_repair05/receipt.json",
+      "receipt_sha256": "c925651fd81ad5348a78d0d16884502b9402b31c7199c5cf53abbe630d82a9df",
+      "binding": "CURRENT_ACCEPTED_EXACT_SOURCE_RECEIPT_VERIFIED",
+      "verified_output_family": [
+        {
+          "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsOriginalKappaLambdaAssembly.olean",
+          "sha256": "62e9e55c7db4d80ac425031d3f7f0fdb4e827f234a43539f5b7d4e82676676be",
+          "bytes": 1109744
+        }
+      ]
+    }
+  ],
+  "all_direct_imports_accepted": true,
+  "pending_direct_dependencies": [],
+  "required_audits": [
+    "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedTopTransport_trans",
+    "_private.FaltingsRROriginalRetainedTransportCore.0.ArithCoh.Faltings.RiemannRochConstruction.retainedCohomologyTransport_trans",
+    "ArithCoh.Faltings.RiemannRochConstruction.arithmeticOriginalKernelPointLambdaEquiv"
+  ],
+  "audit_source": "<temporary-check>/faltings-horizontal-retained-transport-core01-uncompiled-20261023/source/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+  "required_audit_source": "<temporary-check>/faltings-horizontal-retained-transport-core01-uncompiled-20261023/source/FaltingsRRHorizontalRetainedTransportCoreAudit.lean",
+  "audit_source_sha256": "7b7ee903913228c53d5c194016c77304776935f970fad751c8f701dd98a804f0",
+  "audit_policy": "MANDATORY_FULL_TYPE_AND_FATAL_TRANSITIVE_STANDARD_ONLY; allow propext, Classical.choice, Quot.sound only",
+  "source_local_resource_overrides": [],
+  "predecessor": "<temporary-check>/faltings-horizontal-retained-transport-core01-uncompiled-20261023/source/FaltingsRROriginalRetainedTransportCore.lean",
+  "predecessor_sha256": "161a9225bfd827786ed638feac5f83f54055b3a90223711e81ddd012e3687816",
+  "reason": "Only measured716 frontend/API repairs: existing137 pointwise basis-map identity; remove dead tail after congr closes the goal; remove unavailable off-route primeNorm attributes and non-inferable section scalar instances; same sigma algebra/tower letI in actual kappa equivalence type/body as accepted657/707; parenthesize the existing S receiver. Actual kappa0/kappa1 maps and both full cohomology groups remain unchanged.",
+  "execution_gate": "SOLE_PARENT_COMPILER_AFTER_EXACT_IMPORT_BINDINGS; PRIMARY_AND_AUDIT_BOTH_REQUIRED",
+  "predecessor_job": "<temporary-check>/faltings-horizontal-retained-transport-core01-uncompiled-20261023/01-CORE_JOB.json",
+  "predecessor_job_sha256": "0a28d8023571bb831f708a8e29bfce0bbe1e98c78933d429b48b05a557472fe2",
+  "trigger_receipt": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual716_horizontal_retained_transport_core/receipt.json",
+  "trigger_receipt_sha256": "82b88fa3880141e049ef11505b9ac3f98e5b94d95e0bb904a6a3d8a431b55cfd",
+  "trigger_log": "<temporary-check>/faltings-whole-rr-source-assembly01-20261022/kernel-validation/actual716_horizontal_retained_transport_core/lean.log",
+  "trigger_log_sha256": "85c28be667832de9518c4f661efa1cf3465e6e1d1083413d4594c2e147e7ef1e",
+  "transitive_source_provenance_exceptions": [
+    {
+      "module": "FaltingsRiemannRochBaseChange",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRiemannRochBaseChange.olean",
+      "sha256": "a43203b5f92b428bc7e0121c5343d599130e6d1b974329320c83033998ce4e3e",
+      "source": null,
+      "source_sha256": "2f12c7f5f409bfd83b9f1f12a7314e6d586ee374b414b0a31e886e2a3655de4a",
+      "receipt": "<checked-workspace>/rr-actual-construction01/logs/basechange14/receipt.json",
+      "receipt_sha256": "44ec816338eb446e453c257537b09735a5ec1b0f82eab5b73b0dfe7d99e3af31",
+      "source_provenance_exception": "Historical artifact is bound to source SHA 2f12c7f5..., but matching source snapshot was not recovered by existing searches. Do not pair it with current root or isolated prefix sources. No new search was attempted.",
+      "status": "EXISTING_ACCEPTED_OPAQUE_ARTIFACT_HISTORICAL_SOURCE_UNAVAILABLE"
+    }
+  ],
+  "historical_provenance_note": "Retain accepted BaseChange14 artifact and its unavailable matching historical-source snapshot exception. No source substitution or new library family.",
+  "original_kernel_map_rhs_tokens_unchanged": true,
+  "original_two_transport_theorem_statements_unchanged": true,
+  "no_new_premises": true,
+  "no_new_imports": true,
+  "direct_source_imports_verified": [
+    "FaltingsOriginalKappaLambdaAssembly"
+  ],
+  "execution_import_binding_status": "ALL_DIRECT_ARTIFACT_HASHES_VERIFIED",
+  "preparation_metadata_role": "Frozen source-plan fields such as pending_direct_dependencies and source_only_not_kernel_acceptance describe preparation; terminal receipt status supplies actual outcome.",
+  "command": [
+    "<system-tools>/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M5000",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=8",
+    "-DstderrAsMessages=false",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRetainedTransportCore.olean",
+    "FaltingsRROriginalRetainedTransportCore.lean"
+  ],
+  "started_utc": "2026-10-23T19:50:07.264063+00:00",
+  "exit_code": 0,
+  "peak_child_rss_kib": 3194948,
+  "elapsed_seconds": 26.467,
+  "finished_utc": "2026-10-23T19:50:33.731369+00:00",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRROriginalRetainedTransportCore.olean",
+      "sha256": "520291efc04bab06dd0549dbff5b955206286be55fb160fca1c80c2b678bbc43",
+      "bytes": 822336
+    }
+  ]
+}

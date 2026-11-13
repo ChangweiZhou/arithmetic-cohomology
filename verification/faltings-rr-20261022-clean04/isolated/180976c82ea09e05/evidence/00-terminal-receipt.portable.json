@@ -1,0 +1,52 @@
+{
+  "module": "FaltingsRRActualCompatibleExtensionCohomology",
+  "source": "<temporary-check>/faltings-compatible-cohomology-closedgoal01-20261022/source/FaltingsRRActualCompatibleExtensionCohomology.lean",
+  "source_root": "<temporary-check>/faltings-compatible-cohomology-closedgoal01-20261022/source",
+  "source_sha256": "180976c82ea09e05d4750c83e551f93c86999a89a85a3dce2ae442c486e86ba9",
+  "environment": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/environment.json",
+  "artifact": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionCohomology.olean",
+  "imports": [
+    {
+      "module": "FaltingsRRActualCompatibleProductL2",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleProductL2.olean",
+      "sha256": "6eeb148a0a8bcea9ff5c38d9807b9a4073d374c3d3d34edd49c28d7fde5ced05"
+    },
+    {
+      "module": "FaltingsRRActualCompatibleExtensionFrameScalars",
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionFrameScalars.olean",
+      "sha256": "48af9a127eeace06cc93356ab47ef145c805df95a104d919adf640e1de35df26"
+    }
+  ],
+  "target": "ArithCoh.Faltings.RiemannRochConstruction.actualFaltingsRiemannRoch",
+  "reason": "Original cohomology comparison: remove only unreachable tactics after the preceding rewrite closes the goal. Mathematical expressions unchanged.",
+  "predecessor_source_sha256": "0a769b76374cb828256210d30a727ea5e4fd14df9cb34a774b06349f59894c45",
+  "command": [
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=2s",
+    "180",
+    "<checked-workspace>/runtime/lean-4.28.0-linux/bin/lean",
+    "-j1",
+    "-M6500",
+    "-DmaxHeartbeats=1000000",
+    "-DsynthInstance.maxHeartbeats=20000",
+    "-DmaxErrors=1",
+    "-o",
+    "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionCohomology.olean",
+    "FaltingsRRActualCompatibleExtensionCohomology.lean"
+  ],
+  "status": "ACCEPTED_SOURCE",
+  "started_utc": "2026-10-22T13:57:35.682479+00:00",
+  "environment_sha256": "4336278e66b099be05fb65c63243d915c423f321dc139edc4f8bff7cef56c3fc",
+  "exit_code": 0,
+  "elapsed_seconds": 87.336,
+  "finished_utc": "2026-10-22T13:59:03.018830+00:00",
+  "log_sha256": "4447abf6313c6914c274c46cd340382026c4cb28532aa7874143b09c17cf8d51",
+  "outputs": [
+    {
+      "path": "<temporary-check>/faltings-whole-rr-validation-overlay01-20261022/lib/FaltingsRRActualCompatibleExtensionCohomology.olean",
+      "sha256": "6a26dd8035f51e2722a789f1c7d4a4b83cb8b4eaf21dcaa59324b78c4e5db630",
+      "bytes": 2010456
+    }
+  ]
+}

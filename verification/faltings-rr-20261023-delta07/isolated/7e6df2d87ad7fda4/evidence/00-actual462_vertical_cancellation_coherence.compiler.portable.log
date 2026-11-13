@@ -1,0 +1,91 @@
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnitTail_arithmeticIso
+BEGIN FaltingsRRVerticalHeadCoherence.verticalComm_section
+BEGIN FaltingsRRVerticalHeadCoherence.verticalTensorUnit_commProduct
+BEGIN FaltingsRRVerticalHeadCoherence.actualRRVerticalPositiveNegativeCancellation
+BEGIN FaltingsRRVerticalHeadCoherence.actualRRVerticalNegativePositiveUnit
+BEGIN FaltingsRRVerticalHeadCoherence.actualRRVerticalPositiveNegativeCancellation_complex
+FaltingsRRVerticalHeadCoherence COMPLETE
+@ArithCoh.Faltings.RiemannRochConstruction.verticalComm_section : ∀ {X : Scheme} (F G : X.Modules)
+  (hF : LocallyRankOne F) (hG : LocallyRankOne G) (i : ↥X),
+  ∀ W ≤ (commonFrames F G hF hG).U i,
+    ∀ (x : ↑Γ(F, W)) (y : ↑Γ(G, W)),
+      (ConcreteCategory.hom (Scheme.Modules.Hom.app (tensorCommLineIso F G hF hG).hom W))
+          ((sheafTensorSection F G W) (x ⊗ₜ[↑Γ(X, W)] y)) =
+        (sheafTensorSection G F W) (y ⊗ₜ[↑Γ(X, W)] x)
+ArithCoh.Faltings.RiemannRochConstruction.verticalComm_section: [propext, Quot.sound, Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ProjectiveFlatRelativeCurve K) →
+        [inst_2 : AlgebraicGeometry.IsIntegral C.X] →
+          (hregular :
+              ∀ (y : ↥C.X),
+                ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+                  ringKrullDim ↑(C.X.presheaf.stalk y)) →
+            (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2) →
+              (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) →
+                (N : C.X.Modules) →
+                  LocallyRankOne N →
+                    (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p)
+                        (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p) N) ≅
+                      N)
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation_complex : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K)
+  [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (σ : K →+* ℂ)
+  (N : C.X.Modules) (hN : LocallyRankOne N),
+  (Scheme.Modules.pullback (complexFibreι C σ)).mapIso
+      (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation C hregular hdim p N hN) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp σ
+        (sheafTensor (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p) N) ⋯ true ≪≫
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalSignedFactorTailIso C hregular hdim p hp σ N hN false
+ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveNegativeCancellation_complex: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_arithmeticIso : ∀ {X Y : Scheme} (f : Y ⟶ X)
+  (F G H : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G) (hH : LocallyRankOne H) (a : F ≅ G)
+  (eG : (Scheme.Modules.pullback f).obj G ≅ SheafOfModules.unit Y.ringCatSheaf),
+  ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f F H hF hH
+      ((Scheme.Modules.pullback f).mapIso a ≪≫ eG) =
+    (Scheme.Modules.pullback f).mapIso (sheafTensorIso a (Iso.refl H)) ≪≫
+      ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f G H hG hH eG
+_private.FaltingsRRVerticalHeadCoherence.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail_arithmeticIso: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnit_commProduct : ∀ {X Y : Scheme} (f : Y ⟶ X)
+  (F G : X.Modules) (hF : LocallyRankOne F) (hG : LocallyRankOne G)
+  (eF : (Scheme.Modules.pullback f).obj F ≅ SheafOfModules.unit Y.ringCatSheaf)
+  (eG : (Scheme.Modules.pullback f).obj G ≅ SheafOfModules.unit Y.ringCatSheaf),
+  (Scheme.Modules.pullback f).mapIso (tensorCommLineIso F G hF hG) ≪≫
+      ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f G F hG hF eG ≪≫ eF =
+    ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail f F G hF hG eF ≪≫ eG
+_private.FaltingsRRVerticalHeadCoherence.0.ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnit_commProduct: [propext,
+ Quot.sound,
+ Classical.choice]
+@ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNegativePositiveUnit : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ProjectiveFlatRelativeCurve K) [inst_2 : AlgebraicGeometry.IsIntegral C.X]
+  (hregular :
+    ∀ (y : ↥C.X),
+      ↑(Submodule.spanFinrank (IsLocalRing.maximalIdeal ↑(C.X.presheaf.stalk y))) =
+        ringKrullDim ↑(C.X.presheaf.stalk y))
+  (hdim : ∀ (y : ↥C.X), ringKrullDim ↑(C.X.presheaf.stalk y) ≤ 2)
+  (p : ArithCoh.Faltings.RiemannRochConstruction.actualRRPrime✝ C) (hp : (C.f ↑p).asIdeal ≠ ⊥) (σ : K →+* ℂ),
+  (Scheme.Modules.pullback (complexFibreι C σ)).mapIso
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegativePositiveIso✝ C hregular hdim p) ≪≫
+      pullbackUnitIso (complexFibreι C σ) =
+    ArithCoh.Faltings.RiemannRochConstruction.verticalTensorUnitTail (complexFibreι C σ)
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimeNegative✝ C p)
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRPrimePositive✝ C hregular hdim p) ⋯ ⋯
+        (ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalComplexUnitIso✝ C p hp σ) ≪≫
+      ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalPositiveComplexUnitIso✝ C hregular hdim p hp σ
+_private.FaltingsRRVerticalHeadCoherence.0.ArithCoh.Faltings.RiemannRochConstruction.actualRRVerticalNegativePositiveUnit: [propext,
+ Quot.sound,
+ Classical.choice]
