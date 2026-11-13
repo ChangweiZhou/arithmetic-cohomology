@@ -1,0 +1,30 @@
+{
+ "slug": "dual-forms",
+ "date": "20261031",
+ "base": "cab88ae56bc0243633cae6054f9b70e2a082cd76",
+ "scope": "Route D dual forms: sign conventions checked; planar radial Poincare-dual identity; arg forms with integral periods; neck form on every plumbing fibre with periods and Poincare-dual identity (NeckDual at every level); dual basis on the base from its marking; near chord realizability; FibreDualResidual' reduced to OldDualResidual and BNewAvoidsOld.",
+ "hypotheses": "OldDualResidual (transfer of base cup products to the fibre: formWedge partition independence), BNewAvoidsOld (geometric).",
+ "audit_command": "lake env lean Verification/JorgensonDualFormsAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerDualFormsBase.lean": "546b335a7db0e9a8351ffe6c80aa1e6e634c3e43eb1b12bd06397543c0956601",
+  "RequestProject/Jorgenson/Degeneration/TowerDualFormsChordNear.lean": "d3e701fec8b9090ca857752ce90c72eb9ddec6779b64e324a487bd718973df31",
+  "RequestProject/Jorgenson/Degeneration/TowerDualFormsLog.lean": "de7da547bbbb539fe306bdc13d45e4faa25dc348c1bca71967cfd1fdfe304523",
+  "RequestProject/Jorgenson/Degeneration/TowerDualFormsNeck.lean": "1f1ed60ce46feac91073a96026080e4b8029f96f408d85a9f8c544a917648917",
+  "RequestProject/Jorgenson/Degeneration/TowerDualFormsPlanar.lean": "660677cdb825774fe7e254224701b6b335b21c06e244d90cd8041b4c5275c0dd",
+  "RequestProject/Jorgenson/Degeneration/TowerDualFormsResidual.lean": "e31e2d879e7645725a9b1245eaab57193d7dfe0bcff13e140fa5bedbd86d8b64",
+  "RequestProject/Jorgenson/Degeneration/TowerDualFormsTower.lean": "ba3585a3ef6be382fa737b7a926ec3d207946cd68b189268d09d67373b6f58d6",
+  "Verification/JorgensonDualFormsAudit.lean": "88c7ed1b1a8c715a867054ec2572a2f1ae974743379dd2e3df84e2cedae1296c"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 15,
+  "observed_count": 15,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
