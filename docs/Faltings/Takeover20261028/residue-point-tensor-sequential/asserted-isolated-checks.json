@@ -1,0 +1,48 @@
+[
+  {
+    "source": "rr/FaltingsRRActualResiduePointTensorSequential.lean",
+    "source_sha256": "2b45b1981d76f80f04411e50b44da62c9b13c4450deed5179c503b894c2bf25b",
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "faltings",
+      "--cwd",
+      "/private/tmp/faltings-green-current-source-check-20261029",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/FaltingsRRActualResiduePointTensorSequential.olean",
+      "rr/FaltingsRRActualResiduePointTensorSequential.lean"
+    ],
+    "returncode": 0,
+    "seconds": 37.8289909362793,
+    "log": "docs/Faltings/Takeover20261028/residue-point-tensor-sequential/IsolatedProducer.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "docs/Faltings/Takeover20261028/residue-point-tensor-sequential/JointAudit.lean",
+    "source_sha256": "0f5733908446767c1dc8920b62106b2986b60061efdf9ec9506d38d300561c86",
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "faltings",
+      "--cwd",
+      "/private/tmp/faltings-green-current-source-check-20261029",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "docs/Faltings/Takeover20261028/residue-point-tensor-sequential/JointAudit.lean"
+    ],
+    "returncode": 0,
+    "seconds": 25.645009994506836,
+    "log": "docs/Faltings/Takeover20261028/residue-point-tensor-sequential/IsolatedAudit.log",
+    "log_sha256": "8fed36ef17937eb4fc2ee6be3bc57f95f2b5a34f3f2ce59d1dc33fb2cbe882e3"
+  }
+]

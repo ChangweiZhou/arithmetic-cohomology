@@ -1,0 +1,61 @@
+'ArithCoh.Faltings.RiemannRochConstruction.HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift_source_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift_source_square : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (D :
+    ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i))
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hm :
+    ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) default ∈
+      (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g),
+  CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι =
+    CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp
+        (↑(ArithCoh.Faltings.RiemannRochConstruction.HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift
+            C E σ hSmooth i D g hm))
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+      (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)
+'ArithCoh.Faltings.RiemannRochConstruction.HorizontalSupportCanonicalMetric.actualHorizontalCanonical_original_named_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.HorizontalSupportCanonicalMetric.actualHorizontalCanonical_original_named_coordinate : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (D :
+    ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i))
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hm :
+    ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) default ∈
+      (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)
+  (x : ↥C.X)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (D.j, D.a, x))
+  [inst_3 :
+    Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj D.V)],
+  ArithCoh.Faltings.RiemannRochConstruction.NativeOriginalFrameCoordinate.actualOriginalSupportedPointCoordinate C E σ
+      hSmooth D g
+      (ArithCoh.Faltings.RiemannRochConstruction.HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift C
+        E σ hSmooth i D g hm)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) ⋯ x hV =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate C E (D.j, D.a, x) ⟨D.V, ⋯⟩ hV
+      σ i
+PASS ACTUAL horizontal support E→point source square produced,exact12inputs/no point-comparison premise
+PASS ACTUAL support ORIGINAL named native residue coordinate equality

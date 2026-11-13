@@ -1,0 +1,96 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPolynomialJacobian_residue_sign : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (f :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1))))
+  (g :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))))
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj
+        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1),
+  (-1) ^ ↑k.2.1 *
+        (MvPolynomial.aeval
+            ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLCIQuotientPresentation C E k
+                    ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV hj).comp
+                (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPresentation C k.2.1 f g)).val)
+          (ArithCoh.Faltings.ResidueDuality.jacobianMatrix
+              ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLCIQuotientPresentation C E k
+                      ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV
+                      hj).comp
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPresentation C k.2.1 f
+                    g)).relation
+              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipalLCIIndexEquiv C k)).det =
+      (-1) ^ C.codimension *
+          ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian C E k
+            ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV hj ⋯ *
+        (CommRingCat.Hom.hom
+            (AlgebraicGeometry.Scheme.Hom.app (CategoryTheory.CategoryStruct.comp E.ι C.embedding)
+              ↑⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPrePresentation C k.2.1 f g).jacobian ∧
+    IsUnit
+      ((CommRingCat.Hom.hom
+          (AlgebraicGeometry.Scheme.Hom.app (CategoryTheory.CategoryStruct.comp E.ι C.embedding)
+            ↑⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩))
+        (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPrePresentation C k.2.1 f g).jacobian)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPolynomialJacobian_residue_ideal : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (f :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1))))
+  (g :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))))
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj
+        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1),
+  Ideal.span
+      {(MvPolynomial.aeval
+            ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLCIQuotientPresentation C E k
+                    ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV hj).comp
+                (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPresentation C k.2.1 f g)).val)
+          (ArithCoh.Faltings.ResidueDuality.jacobianMatrix
+              ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLCIQuotientPresentation C E k
+                      ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV
+                      hj).comp
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPresentation C k.2.1 f
+                    g)).relation
+              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipalLCIIndexEquiv C k)).det} =
+    Ideal.span
+      {ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian C E k
+          ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV hj ⋯}
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNormalDifferentialRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNormalDifferentialRows_snoc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNormalDifferentialRows_det_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNormalJacobian_residue_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPolynomialJacobian_residue_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPolynomialJacobian_residue_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipal_gradientDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

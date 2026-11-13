@@ -1,0 +1,37 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalLCIPresentation : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [AlgebraicGeometry.IsIntegral E.D] →
+            (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+              (f :
+                  ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+                      (Opposite.op
+                        (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)))) →
+                (TopologicalSpace.Opens.map C.embedding.base).obj
+                      ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f) ≤
+                    ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                  (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f ≤
+                      C.regularImmersion.U k.1 →
+                    Algebra.Presentation (NumberField.RingOfIntegers K)
+                      (↑(E.D.presheaf.obj
+                          (Opposite.op
+                            ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                              ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f)))))
+                      (PEmpty.{u_2 + 1} ⊕ Unit ⊕ { j // j ≠ k.2.1 }) (Fin C.dimension ⊕ Unit ⊕ PEmpty.{u_1 + 1})
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientToDivisorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalLCIPresentation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalLCIIndexEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

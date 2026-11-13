@@ -1,0 +1,5 @@
+The live originalInverseGreenPointNorm_is_divisorGreenLimit endpoint characterizes EVERY vector of the TRUE original inverse-Cartier point fibre by the full actual divisor Green/absolute SAME arithmetic Cartier equation limit. Its positive coefficient is produced;ALL other support factors are retained. The ordinary original Green construction is reused. The only extra continuity lemma is the direct compact-cutoff attachment needed by this finite-product callsite;no inverse/PDE work is rebuilt.
+
+No supplied weight,metric comparison,Jacobian,kernel or derivative premise. Exact18inputs and literal original fibre/core/divisor Green/SAME Cartier lift are importing-guarded. Three default producer checks and eight ordinary recursive standard-only reports pass;580source/artifact pins+configs match. All existing live source owners are unchanged.
+
+Still open:principal/refinement/frame covariance and intrinsic identification;SAME-global-e tensor norm→native1798/7d6;canonical ν-induced Haar measures/SAME insertion scalar with integral H1torsion;intrinsic arithmetic-surface line-bundle RR and coherent terminal closure. This packet does not claim these endpoints.

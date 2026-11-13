@@ -1,0 +1,11 @@
+import ActualSurfaceCohomologyQuotients
+#print axioms ArithCoh.Faltings.ActualRR.actualSurfaceH0TorsionOriginal
+#print axioms ArithCoh.Faltings.ActualRR.actualSurfaceH1TorsionOriginal
+#print axioms ArithCoh.Faltings.ActualRR.actualSurfaceH0FreeOriginal
+#print axioms ArithCoh.Faltings.ActualRR.actualSurfaceH1FreeOriginal
+#print axioms ArithCoh.Faltings.ActualRR.actualSurfaceH0Torsion_card_original
+#print axioms ArithCoh.Faltings.ActualRR.actualSurfaceH1Torsion_card_original
+#check @ArithCoh.Faltings.ActualRR.actualSurfaceH0FreeOriginal
+#check @ArithCoh.Faltings.ActualRR.actualSurfaceH1FreeOriginal
+#check @ArithCoh.Faltings.ActualRR.actualSurfaceH0Torsion_card_original
+#check @ArithCoh.Faltings.ActualRR.actualSurfaceH1Torsion_card_original

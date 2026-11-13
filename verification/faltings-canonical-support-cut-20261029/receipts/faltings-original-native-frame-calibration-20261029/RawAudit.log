@@ -1,0 +1,35 @@
+Waiting for the focused check slot: faltings
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates_raw_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates_raw_generator : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates C E k).e W hW)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k W hW) =
+    1
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_symm_one_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_symm_one_tensor : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e W hW).symm 1 =
+    (ArithCoh.SerreLambda.sheafTensorSection (ArithCoh.RelativeCanonical.omegaAdj C)
+        (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯) W)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k W
+          hW ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))]
+        ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E k).e W hW).symm 1)
+PASS actual original-frame calibration literal equality, no supplied comparison map
+ACTUAL_FRAME_CALIBRATION_TYPE: ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e W
+        hW).symm
+    1 =
+  (ArithCoh.SerreLambda.sheafTensorSection (ArithCoh.RelativeCanonical.omegaAdj C)
+      (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯) W)
+    (ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k W
+        hW ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op W))]
+      ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E k).e W hW).symm 1)

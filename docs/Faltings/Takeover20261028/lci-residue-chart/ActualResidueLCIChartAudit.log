@@ -1,0 +1,43 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_exists_principalLCIChart : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (z : ↥E.D),
+  ∃ j i f,
+    C.embedding (E.ι z) ∈ (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f ∧
+      ∃ (hV :
+        (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f ≤ C.regularImmersion.U j),
+        ∃ e,
+          have ρ :=
+            CommRingCat.Hom.hom
+              ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.map
+                (CategoryTheory.homOfLE hV).op);
+          have b :=
+            ArithCoh.Faltings.Calculus.originalImmersionIdeal_nativeBasisOfLineFrame E.ι
+              ((TopologicalSpace.Opens.map C.embedding.base).obj
+                ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))
+              e;
+          ∃ h,
+            (CommRingCat.Hom.hom
+                    (AlgebraicGeometry.Scheme.Hom.app C.embedding
+                      ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f)))
+                  h =
+                ↑(b ()) ∧
+              RingTheory.Sequence.IsWeaklyRegular
+                  (↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+                      (Opposite.op
+                        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))))
+                  (List.map (⇑ρ) (C.regularImmersion.equations j) ++ [h]) ∧
+                Ideal.ofList (List.map (⇑ρ) (C.regularImmersion.equations j) ++ [h]) =
+                    RingHom.ker
+                      (CommRingCat.Hom.hom
+                        (AlgebraicGeometry.Scheme.Hom.app (CategoryTheory.CategoryStruct.comp E.ι C.embedding)
+                          ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))) ∧
+                  (List.map (⇑ρ) (C.regularImmersion.equations j) ++ [h]).length = C.dimension
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_originalLCIChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_refinedLCIChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidue_exists_principalLCIChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

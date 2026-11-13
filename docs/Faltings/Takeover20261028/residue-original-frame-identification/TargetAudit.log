@@ -1,0 +1,32 @@
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueFrame_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualResidueNormalCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_local_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.arithmeticNormalDeterminant_locallyRankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalRationalResidueJacobian_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueFrame_coordinates {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (s : ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLine C E).presheaf.obj (Opposite.op W))) :
+  ((ArithCoh.RelativeCanonical.lineCoordinatesOfRestrictionIso
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueFrame C E k)).e
+        W hW)
+      s =
+    ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueCoordinates C E k).e W hW) s

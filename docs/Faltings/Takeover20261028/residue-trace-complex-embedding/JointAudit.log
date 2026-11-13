@@ -1,0 +1,63 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceScalar_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceScalar_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalTraceScalar_embedding_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueEmbeddingMatrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueTraceScalar_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueTraceScalar_embedding_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueTraceScalar_embedding_factorization {K : Type}
+  [Field K] [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (σ : K →+* ℂ) :
+  ∃ e,
+    σ
+        (ArithCoh.SerreLambda.determinantScalar
+          (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis.map
+                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0GenericEquiv C E k V hV hj
+                  ha)).reindex
+            (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis.map
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0GenericEquiv C E k V hV hj
+                    ha)).indexEquiv
+              ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0DetData C E).basis.map
+                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0GenericEquiv C E))))
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0DetData C E).basis.map
+              (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0GenericEquiv C E)).dualBasis
+          ((Algebra.traceForm K
+                (ArithCoh.Faltings.RiemannRochConstruction.primeHorizontalGenericField C.toProjectiveFlatRelativeCurve
+                  E)).toDual
+            ⋯)) =
+      (Matrix.det fun a i =>
+          (e a)
+            (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0DetData C E).basis.map
+                (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0GenericEquiv C E))
+              i)) *
+        Matrix.det fun a j =>
+          (e a)
+            ((((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis.map
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0GenericEquiv C E k V hV hj
+                      ha)).reindex
+                (((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0DetData C E).basis.map
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0GenericEquiv C E k V hV hj
+                        ha)).indexEquiv
+                  ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0DetData C E).basis.map
+                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalUnitH0GenericEquiv C E))))
+              j)

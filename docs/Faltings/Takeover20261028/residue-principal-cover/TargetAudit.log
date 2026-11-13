@@ -1,0 +1,16 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualResiduePrincipalChart_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResiduePrincipalChart_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResiduePrincipalChart_denominators_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualResiduePrincipalChart_denominators_span {K : Type} [Field K]
+  [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [AlgebraicGeometry.IsIntegral E.D] :
+  Ideal.span (Set.range fun a => a.denominator) = ⊤

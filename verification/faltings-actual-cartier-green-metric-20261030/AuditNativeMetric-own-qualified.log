@@ -1,0 +1,100 @@
+'ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeGreenFrame_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticPointIdeal_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticGreenChart_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticGreenCoefficient_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticPointIdeal_exists : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  ↑V ≤ C.regularImmersion.U k.1 →
+    ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1 →
+      ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) default ∈
+          ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ ↑V →
+        ∃ g a,
+          ∃ (_ :
+            ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) default ∈
+              (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g),
+            (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g =
+                (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen a ∧
+              (AlgebraicGeometry.Scheme.Hom.ker
+                      ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).ideal
+                  ⟨(ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g, ⋯⟩ =
+                Ideal.span
+                  {(ArithCoh.Jorgenson.OmegaAdjKaehler.ambientToFibre C σ ↑V ⋯)
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E k V hV)}
+@ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticGreenCoefficient_exists : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  ↑V ≤ C.regularImmersion.U k.1 →
+    ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1 →
+      ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) default ∈
+          ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ ↑V →
+        ∃ g a,
+          ∃ (hm :
+            ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i) default ∈
+              (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)
+            (he :
+            (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g =
+              (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen a)
+            (hc :
+            (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+              (ArithCoh.Archimedean.complexFibreChosenChart C.toProjectiveFlatRelativeCurve σ hSmooth
+                  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)).affineOpen),
+            have r :=
+              ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeSupportLift C E σ i
+                ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hm;
+            have tA :=
+              (ArithCoh.Jorgenson.OmegaAdjKaehler.ambientToFibre C σ ↑V ⋯)
+                (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E k V hV);
+            have H :=
+              ArithCoh.Archimedean.complexFibreCartierGreenNormCoefficient C.toProjectiveFlatRelativeCurve σ hSmooth P A
+                hConnected (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)
+                ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc a he r tA 0;
+            0 < H ∧
+              Filter.Tendsto
+                (fun z =>
+                  ArithCoh.Archimedean.complexFibreCartierGreenInPrincipalChart C.toProjectiveFlatRelativeCurve σ
+                      hSmooth P A hConnected
+                      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)
+                      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc a he r z /
+                    ‖(ArithCoh.Archimedean.complexFibrePrincipalChartEvaluationAlgHom C.toProjectiveFlatRelativeCurve σ
+                          hSmooth
+                          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i)
+                          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) hc a he r
+                          z)
+                        tA‖)
+                (nhdsWithin 0 {0}ᶜ) (nhds H)
+PASS actual original Cartier lift;Prop;15inputs;no kernel/J/derivation/freeweight/metric comparison premise:ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticPointIdeal_exists
+PASS actual original Cartier lift;Prop;18inputs;no kernel/J/derivation/freeweight/metric comparison premise:ArithCoh.Faltings.RiemannRochConstruction.NativeGreenScalar.nativeArithmeticGreenCoefficient_exists

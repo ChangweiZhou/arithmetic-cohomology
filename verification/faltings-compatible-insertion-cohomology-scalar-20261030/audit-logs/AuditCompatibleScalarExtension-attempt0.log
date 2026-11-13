@@ -1,0 +1,51 @@
+Waiting for the focused check slot: faltings
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_exterior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleDifferential_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInsertion_cohomology : ∀
+  {R : Type u_1} {K : Type u_2} [inst : CommRing R] [inst_1 : Field K] [inst_2 : Algebra R K] [inst_3 : Algebra K ℂ]
+  [inst_4 : Algebra R ℂ] [inst_5 : IsScalarTower R K ℂ] [inst_6 : FaithfulSMul R K] {A0 A1 B0 B1 C0 C1 : Type u_1}
+  [inst_7 : AddCommGroup A0] [inst_8 : Module R A0] [inst_9 : AddCommGroup A1] [inst_10 : Module R A1]
+  [inst_11 : AddCommGroup B0] [inst_12 : Module R B0] [inst_13 : AddCommGroup B1] [inst_14 : Module R B1]
+  [inst_15 : AddCommGroup C0] [inst_16 : Module R C0] [inst_17 : AddCommGroup C1] [inst_18 : Module R C1]
+  {dA : A0 →ₗ[R] A1} {dB : B0 →ₗ[R] B1} {dC : C0 →ₗ[R] C1} (E : ArithCoh.DRR.InsertionMaps.ExactTwoTerm dA dB dC)
+  (M : ArithCoh.FiniteProjectiveModel R dA) [inst_19 : Module.Projective R ↥(ArithCoh.TwoTermH0 dC)]
+  (p0 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P0)
+  (p1 : ArithCoh.SerreLambda.IntegralDeterminantData R K M.P1)
+  (b0 : ArithCoh.SerreLambda.IntegralDeterminantData R K (M.P0 × ↥(ArithCoh.TwoTermH0 dC)))
+  (c0 : ArithCoh.SerreLambda.IntegralDeterminantData R K ↥(ArithCoh.TwoTermH0 dC))
+  [inst_20 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm M.P0)]
+  [inst_21 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm M.P1)]
+  [inst_22 : InnerProductSpace.Core ℂ (ArithCoh.DRR.ComplexComparison.complexTerm ↥(ArithCoh.TwoTermH0 dC))]
+  [inst_23 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm M.P0)]
+  [inst_24 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm M.P1)]
+  [inst_25 : FiniteDimensional ℂ (ArithCoh.DRR.ComplexComparison.complexTerm ↥(ArithCoh.TwoTermH0 dC))]
+  (x : TensorProduct R ℂ (TensorProduct R (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice) ↥↑c0.lattice)),
+  have d := ArithCoh.DRR.ComplexComparison.complexDifferential M.d;
+  have e :=
+    ArithCoh.DRR.ComplexComparison.complexDifferential (ArithCoh.DRR.InsertionMaps.ExtensionModel.finiteExtension E M);
+  (↑(ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction
+            (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.middleDifferential d e))).toFun
+      ((ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleMiddleExterior M p1 b0)
+        ((LinearEquiv.baseChange R ℂ
+            (TensorProduct R (ArithCoh.SerreLambda.LambdaLine p0.lattice p1.lattice) ↥↑c0.lattice)
+            (ArithCoh.SerreLambda.LambdaLine b0.lattice p1.lattice)
+            (ArithCoh.DRR.InsertionMaps.ExtensionModel.compatibleInsertion E M p0 p1 b0 c0))
+          x)) =
+    (-1) ^
+        (Module.finrank ℂ ↥(ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.U d e) *
+            Module.finrank ℂ (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.leftH1 d) +
+          Module.finrank ℂ ↥(ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.J d e)) •
+      (↑(ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.insertion d e)).toFun
+        ((↑(TensorProduct.congr
+                (ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.cohomologyContraction d)
+                (LinearEquiv.refl ℂ ↥(ArithCoh.Archimedean.ComplexPointInsertion.TopExterior ⋯)))).toFun
+          ((ArithCoh.Faltings.RiemannRochConstruction.OriginalCompatibleExtension.originalCompatibleInputExterior M p0
+              p1 c0)
+            x))

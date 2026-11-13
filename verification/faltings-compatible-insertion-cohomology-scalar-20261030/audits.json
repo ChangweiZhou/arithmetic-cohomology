@@ -1,0 +1,74 @@
+[
+  {
+    "source": "/private/tmp/faltings-chi-original-terms-20261030/AuditCompatibleCohomology.lean",
+    "source_sha256": "a7cda537095901b2f942007ad8efc03cf9eb67873fe0982ba716bd962d354f05",
+    "log": "/private/tmp/faltings-chi-original-terms-20261030/logs/AuditCompatibleCohomology-attempt0.log",
+    "log_sha256": "80075c161594084b968bfbd17ff48bf47749e9c2b6c6bcc0f0d3d79cb7206ac2",
+    "returncode": 0,
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "faltings",
+      "--cwd",
+      "/Users/pencilbard/Documents/arithmetic_mumford_consolidation",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "--root=/private/tmp/faltings-chi-original-terms-20261030",
+      "-o",
+      "/private/tmp/faltings-chi-original-terms-20261030/lib/AuditCompatibleCohomology.olean",
+      "/private/tmp/faltings-chi-original-terms-20261030/AuditCompatibleCohomology.lean"
+    ],
+    "diagnostics_clean": true,
+    "result": {
+      "gate": "listed_axiom_receipts",
+      "expected_count": 3,
+      "observed_count": 3,
+      "missing": {},
+      "unexpected": {},
+      "violations": [],
+      "lean_errors": false,
+      "passed": true,
+      "scope": "Only declarations explicitly listed in the audit source."
+    }
+  },
+  {
+    "source": "/private/tmp/faltings-chi-original-terms-20261030/AuditCompatibleScalarExtension.lean",
+    "source_sha256": "e6c4a3727713dc83e48c918014b948ae1f00e9921c2da11506fd9e19a57223e3",
+    "log": "/private/tmp/faltings-chi-original-terms-20261030/logs/AuditCompatibleScalarExtension-attempt0.log",
+    "log_sha256": "d13cb82d7c7b2e7e48ebd30de9bd008025a38397d65b5ec30bd89a7e9ecbd07e",
+    "returncode": 0,
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "faltings",
+      "--cwd",
+      "/Users/pencilbard/Documents/arithmetic_mumford_consolidation",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "--root=/private/tmp/faltings-chi-original-terms-20261030",
+      "-o",
+      "/private/tmp/faltings-chi-original-terms-20261030/lib/AuditCompatibleScalarExtension.olean",
+      "/private/tmp/faltings-chi-original-terms-20261030/AuditCompatibleScalarExtension.lean"
+    ],
+    "diagnostics_clean": true,
+    "result": {
+      "gate": "listed_axiom_receipts",
+      "expected_count": 3,
+      "observed_count": 3,
+      "missing": {},
+      "unexpected": {},
+      "violations": [],
+      "lean_errors": false,
+      "passed": true,
+      "scope": "Only declarations explicitly listed in the audit source."
+    }
+  }
+]

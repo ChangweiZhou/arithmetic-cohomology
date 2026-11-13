@@ -1,0 +1,51 @@
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueRestriction_coordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueRestriction_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueRestriction_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueFrame_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueFrame_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualResidueNormalCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_local_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.SerreLambda.pullbackUnit_comp_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.SerreLambda.pullbackUnit_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.FrameTransport.actualHorizontalResidueRestriction_coordinates_transition
+  {K : Type} [Field K] [NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (i j : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hi : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E i)
+  (hj : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E j)
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj
+        (Opposite.op ((TopologicalSpace.Opens.map E.ι.base).obj W)))) :
+  ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionCoordinates C E i).e
+        ((TopologicalSpace.Opens.map E.ι.base).obj W) ⋯)
+      s =
+    (CategoryTheory.ConcreteCategory.hom (AlgebraicGeometry.Scheme.Hom.app E.ι W))
+        (ArithCoh.RelativeCanonical.lineTransition
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueNormalCoordinates C E i)
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueNormalCoordinates C E j) W hi hj *
+            ArithCoh.RelativeCanonical.lineTransition
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientCoordinates C E i)
+              (ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientCoordinates C E j) W hi hj *
+          ArithCoh.RelativeCanonical.lineTransition
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E i)
+            (ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E j) W hi hj) *
+      ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestrictionCoordinates C E j).e
+          ((TopologicalSpace.Opens.map E.ι.base).obj W) ⋯)
+        s

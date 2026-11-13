@@ -1,0 +1,78 @@
+Waiting for the focused check slot: faltings
+'ArithCoh.Faltings.RiemannRochConstruction.NativeOriginalFrameCoordinate.actualOriginalSupportedPointCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.NativeOriginalFrameCoordinate.actualOriginalSupportedPointCoordinate : {K :
+    Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (σ : K →+* ℂ) →
+            (hSmooth :
+                AlgebraicGeometry.SmoothOfRelativeDimension 1
+                  (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+              {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+                (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) →
+                  (g :
+                      ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                          (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V)))) →
+                    (q :
+                        ArithCoh.Archimedean.AffineSchemePoint
+                          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+                          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)) →
+                      (pE : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ E.D) →
+                        CategoryTheory.CategoryStruct.comp pE E.ι =
+                            CategoryTheory.CategoryStruct.comp
+                              (CategoryTheory.CategoryStruct.comp (↑q)
+                                ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+                              (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) →
+                          (x : ↥C.X) →
+                            (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+                                ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (D.j, D.a, x) →
+                              ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                                    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E)
+                                    pE) ≃ₗ[ℂ]
+                                ℂ
+'ArithCoh.Faltings.RiemannRochConstruction.NativeOriginalFrameCoordinate.actualNativeOriginalPointCoordinate_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.NativeOriginalFrameCoordinate.actualNativeOriginalPointCoordinate_eq : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+  (pE : AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing } ⟶ E.D)
+  (hp :
+    CategoryTheory.CategoryStruct.comp pE E.ι =
+      CategoryTheory.CategoryStruct.comp
+        (CategoryTheory.CategoryStruct.comp (↑q)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+  (x : ↥C.X)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (D.j, D.a, x)),
+  ArithCoh.Faltings.RiemannRochConstruction.NativeCanonicalTensorPoint.actualSupportedResiduePointIso C E σ hSmooth D g
+        q pE hp ≪≫ₗ
+      ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q
+        x ⋯ =
+    ArithCoh.Faltings.RiemannRochConstruction.NativeOriginalFrameCoordinate.actualOriginalSupportedPointCoordinate C E σ
+      hSmooth D g q pE hp x hV
+PASS WHOLE actual native canonical/original residue coordinate equality,exact15inputs,no comparison premise
+ACTUAL_NATIVE_ORIGINAL_COORDINATE_TYPE: ArithCoh.Faltings.RiemannRochConstruction.NativeCanonicalTensorPoint.actualSupportedResiduePointIso
+      C E σ hSmooth D g q pE hp ≪≫ₗ
+    ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q x
+      ⋯ =
+  ArithCoh.Faltings.RiemannRochConstruction.NativeOriginalFrameCoordinate.actualOriginalSupportedPointCoordinate C E σ
+    hSmooth D g q pE hp x hV
+PASS literal original geometric point coordinate/original residue restriction-frame constructor

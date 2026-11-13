@@ -1,0 +1,49 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint_arithmetic : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ),
+  CategoryTheory.CategoryStruct.comp
+      (↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ i))
+      (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ) =
+    CategoryTheory.CategoryStruct.comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) E.ι
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint_generic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint_generic : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (x : ↥(AlgebraicGeometry.Spec { carrier := ℂ, commRing := Complex.commRing })),
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) x = genericPoint ↥E.D
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint_range_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint_range_open : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) (U : E.D.Opens)
+  [Nonempty ↥↑U],
+  Set.range ⇑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueDivisorPoint C E σ i) ⊆ ↑U
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+              (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) →
+                (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+                    ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                  [Nonempty
+                        ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                              ↑V)] →
+                    (σ : K →+* ℂ) →
+                      (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                        ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibre C E σ i) ≃ₗ[ℂ] ℂ

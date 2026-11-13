@@ -1,0 +1,32 @@
+RequestProject/Faltings/Calculus/ActualHorizontalSupportScalarEvaluation.lean:81:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun f => f z) (actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι)
+in the target expression
+  C.embedding ((actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι) z) ∈ D.V
+
+K : Type
+inst✝² : Field K
+inst✝¹ : NumberField K
+C : LCIProjectiveFlatRelativeCurve K
+E : RelEffCartierDivisor C.f
+inst✝ : AlgebraicGeometry.IsIntegral E.D
+σ : K →+* ℂ
+hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C.toProjectiveFlatRelativeCurve)
+i : actualHorizontalResidueSupportIndex C E σ
+D : AdjunctionChart C σ hSmooth (actualHorizontalResidueSupportPoint C E σ i)
+g : ↑Γ(complexFibre C.toProjectiveFlatRelativeCurve σ, fibreOpen C σ D.V)
+hm :
+  ↑(actualHorizontalResidueSupportPoint C E σ i) default ∈ (complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g
+r : ↑Γ(Projective.space (𝓞 K) C.dimension, D.V)
+z : ↥(Spec { carrier := ℂ, commRing := Complex.commRing })
+hp :
+  actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι =
+    (↑(HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift C E σ hSmooth i D g hm) ≫
+        ((complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι) ≫
+      complexFibreι C.toProjectiveFlatRelativeCurve σ
+hv :
+  (fun f => f z) (actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι) =
+    (fun f => f z)
+      ((↑(HorizontalSupportCanonicalMetric.actualHorizontalResidueCanonicalLift C E σ hSmooth i D g hm) ≫
+          ((complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι) ≫
+        complexFibreι C.toProjectiveFlatRelativeCurve σ)
+⊢ C.embedding ((actualHorizontalResidueDivisorPoint C E σ i ≫ E.ι) z) ∈ D.V

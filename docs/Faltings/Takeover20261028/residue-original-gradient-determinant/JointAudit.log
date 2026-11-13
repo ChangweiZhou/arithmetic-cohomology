@@ -1,0 +1,67 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipal_gradientDeterminant : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (f :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1))))
+  (g :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))))
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj
+        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1),
+  (MvPolynomial.aeval
+        (Sum.elim PEmpty.elim
+          (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPresentation C k.2.1 f g).val))
+      (ArithCoh.Faltings.ResidueDuality.jacobianMatrix
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLCIQuotientPresentation C E k
+                  ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV hj).comp
+              (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPresentation C k.2.1 f g)).relation
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipalLCIIndexEquiv C k)).det =
+    (Matrix.det fun r i =>
+        ((ArithCoh.Faltings.RiemannRochConstruction.ResidueJacobianCoordinates.ambientDifferentialBasis C ⋯ k.2.1
+                ⋯).repr
+            ((KaehlerDifferential.D (NumberField.RingOfIntegers K)
+                ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+                    (Opposite.op
+                      ↑⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩)))
+              ((List.map
+                      (⇑(CommRingCat.Hom.hom
+                          ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.map
+                            (CategoryTheory.homOfLE hj).op)))
+                      (C.regularImmersion.equations k.1) ++
+                    [ArithCoh.Faltings.RiemannRochConstruction.actualResidueAmbientEquation C E k
+                        ⟨(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g, ⋯⟩ hV]).get
+                ((finCongr ⋯) r))))
+          i) *
+      (ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipalPrePresentation C k.2.1 f g).jacobian
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipal_coordinateDifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipal_inverseGradient_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipal_inverseGradientDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipal_normalGradient_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipal_gradientDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipal_fullRelation_differential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualAmbientDoublePrincipal_inverseDifferential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

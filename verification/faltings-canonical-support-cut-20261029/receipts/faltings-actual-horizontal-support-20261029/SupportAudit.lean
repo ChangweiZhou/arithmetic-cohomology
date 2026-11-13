@@ -1,0 +1,6 @@
+import RequestProject.Faltings.Calculus.ActualHorizontalResidueSupportPoints
+import Lean
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint_arithmetic
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint_arithmetic
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportEmbedding_bijective
+#check @ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportEmbedding_bijective

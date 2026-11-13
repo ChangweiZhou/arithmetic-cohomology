@@ -1,0 +1,37 @@
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:80:15: warning: This simp argument is unused:
+  ← Complex.ofReal_pow
+
+Hint: Omit it from the simp argument list.
+  simp only [← C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵p̵o̵w̵,̵ ̵←̵ ̵Complex.ofReal_add, ← Complex.ofReal_inv, ← Complex.ofReal_mul, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ofReal_im]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:80:59: warning: This simp argument is unused:
+  ← Complex.ofReal_inv
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵n̵v̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵←̵ ̵Complex.ofReal_mul, Complex.ofReal_re,
+  ̲  ̲ ̲ ̲ ̲ ̲Complex.ofReal_im]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:81:28: warning: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, Complex.ofReal_r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RequestProject/Archimedean/ChartCauchySquareBoundary.lean:81:47: warning: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  simp only [← Complex.ofReal_pow, ← Complex.ofReal_add, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, Complex.ofReal_re,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

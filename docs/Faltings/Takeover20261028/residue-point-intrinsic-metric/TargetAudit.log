@@ -1,0 +1,279 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore_native_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueGlobalPointSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSection_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore_norm_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.geometricFibreWeightedHermitianCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.RelativeCanonical.geometricFibreWeightedHermitianCore_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint_injective : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ),
+  Function.Injective (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportPoint C E σ)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (hSmooth :
+                  AlgebraicGeometry.SmoothOfRelativeDimension 1
+                    (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+                ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+                    (SheafOfModules.unit C.X.ringCatSheaf) →
+                  ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+                      (SheafOfModules.unit C.X.ringCatSheaf) →
+                    PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) →
+                      ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ → ℝ
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct_pos : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ),
+  0 < ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct C E σ hSmooth P A hConnected i
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (hSmooth :
+                  AlgebraicGeometry.SmoothOfRelativeDimension 1
+                    (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+                ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+                    (SheafOfModules.unit C.X.ringCatSheaf) →
+                  ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+                      (SheafOfModules.unit C.X.ringCatSheaf) →
+                    PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ) →
+                      (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+                        (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) →
+                          (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+                              ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                            ↑V ≤ C.regularImmersion.U k.1 →
+                              ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1 →
+                                [Nonempty
+                                      ↥↑((TopologicalSpace.Opens.map
+                                                (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                                            ↑V)] →
+                                  (i :
+                                      ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E
+                                        σ) →
+                                    InnerProductSpace.Core ℂ
+                                      ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibre C E
+                                          σ i)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore_norm : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (v : ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibre C E σ i)),
+  ‖v‖ =
+    ‖(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibreCoordinate C E k V hV σ i) v /
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOpenPointEvaluation C E σ i
+              ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V))
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian C E k V hV hj ha)‖ *
+      ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct C E σ hSmooth P A hConnected i
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore_native_norm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (w : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0 C E),
+  ‖ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSection C E k V hV σ i
+        (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0FrameSection C E k w)‖ =
+    ‖ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0PointValue C E k V hV hj ha σ i w‖ *
+      ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueOtherGreenProduct C E σ hSmooth P A hConnected i
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueGlobalPointSection : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj
+                      (Opposite.op ⊤)) →
+                  ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibre C E σ i)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSection_global : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj (Opposite.op ⊤))),
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueLocalPointSection C E k V hV σ i
+      ((CategoryTheory.ConcreteCategory.hom
+          ((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.map
+            (CategoryTheory.homOfLE ⋯).op))
+        s) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueGlobalPointSection C E σ i s
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          [inst_2 : AlgebraicGeometry.IsIntegral E.D] →
+            (σ : K →+* ℂ) →
+              (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ) →
+                (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) →
+                  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens) →
+                    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+                        ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k →
+                      ↑V ≤ C.regularImmersion.U k.1 →
+                        ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1 →
+                          [Nonempty
+                                ↥↑((TopologicalSpace.Opens.map
+                                          (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+                                      ↑V)] →
+                            ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibre C E σ i) →ₗ[ℂ]
+                              ℂ
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear_global : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : ↑V ≤ C.regularImmersion.U k.1)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  (s :
+    ↑((ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueRestriction C E).presheaf.obj (Opposite.op ⊤))),
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear C E σ i k V hV hj ha)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueGlobalPointSection C E σ i s) =
+    (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportEmbedding C E σ i)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalGlobalJacobianResidue C E k V hV hj ha s)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear_independent : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k l : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V V' : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hk :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hl :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V' ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E l)
+  (hjk : ↑V ≤ C.regularImmersion.U k.1) (hjl : ↑V' ≤ C.regularImmersion.U l.1)
+  (hak : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  (hal : ↑V' ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension l.2.1)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  [inst_4 :
+    Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V')],
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear C E σ i k V hk hjk hak =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointTraceLinear C E σ i l V' hl hjl hal
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointGreenCore_norm_independent : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D] (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  (P :
+    ArithCoh.Archimedean.ComplexFibreFiniteFramePartition C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (A :
+    ArithCoh.Archimedean.ComplexFibreSmoothAreaDensity C.toProjectiveFlatRelativeCurve σ hSmooth
+      (SheafOfModules.unit C.X.ringCatSheaf))
+  (hConnected : PreconnectedSpace (ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ))
+  (i : ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueSupportIndex C E σ)
+  (k l : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (V V' : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hk :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hl :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V' ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E l)
+  (hjk : ↑V ≤ C.regularImmersion.U k.1) (hjl : ↑V' ≤ C.regularImmersion.U l.1)
+  (hak : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1)
+  (hal : ↑V' ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension l.2.1)
+  [inst_3 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V)]
+  [inst_4 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj ↑V')]
+  (v : ↑(ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResiduePointFibre C E σ i)), ‖v‖ = ‖v‖

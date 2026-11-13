@@ -1,0 +1,79 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι).dual ⟶
+            ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯
+'ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse_isIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse_isIso : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f),
+  CategoryTheory.IsIso (ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse C E)
+'ArithCoh.Faltings.RiemannRochConstruction.actualCartierInverseDualIso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualCartierInverseDualIso : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯ ≅
+            (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι).dual
+'ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse_evaluation : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (W : C.X.Opens)
+  (x : ↑((ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι).presheaf.obj (Opposite.op W)))
+  (f : ↑((ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι).dual.presheaf.obj (Opposite.op W))),
+  (((ArithCoh.SerreLambda.lineInverseSectionPairing (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯).app W) x)
+      ((CategoryTheory.ConcreteCategory.hom
+          (AlgebraicGeometry.Scheme.Modules.Hom.app
+            (ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse C E) W))
+        f) =
+    (AlgebraicGeometry.Scheme.Modules.localHomEval f) x
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator_isFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator_isFrame : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  AlgebraicGeometry.Scheme.Modules.IsFrameOn
+    (ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator C E k W hW) W
+'ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse_generator : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Faltings.RiemannRochConstruction.actualCartierDualToInverse C E) W))
+      (AlgebraicGeometry.Scheme.Modules.dualFrame
+        (ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator C E k W hW) ⋯) =
+    ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E k).e W hW).symm 1
+'ArithCoh.Faltings.RiemannRochConstruction.actualCartierInverseDualIso_generator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.actualCartierInverseDualIso_generator : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  (CategoryTheory.ConcreteCategory.hom
+        (AlgebraicGeometry.Scheme.Modules.Hom.app
+          (ArithCoh.Faltings.RiemannRochConstruction.actualCartierInverseDualIso C E).hom W))
+      (((ArithCoh.Faltings.RiemannRochConstruction.actualResidueInverseCoordinates C E k).e W hW).symm 1) =
+    AlgebraicGeometry.Scheme.Modules.dualFrame
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierGenerator C E k W hW) ⋯

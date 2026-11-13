@@ -1,0 +1,5 @@
+import FaltingsRRActualGreenCutoffL2
+import FaltingsRRActualResidueNativeFiniteLog
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenLogNorm_sq_locallyIntegrable
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenLogNormAt_sq_locallyIntegrable
+#print axioms ArithCoh.Faltings.RiemannRochConstruction.actualGreenLogNormAt_cutoff_memLp_two

@@ -1,0 +1,20 @@
+'ArithCoh.Jorgenson.DeligneDualLine.tensorFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.NativeGlobalOmegaFrame.actualOriginalRawCertificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.NativeGlobalOmegaFrame.actualOriginalOmegaRaw_rootFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.NativeGlobalOmegaFrame.actualOriginalOmegaCoordinate_rootFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.NativeGlobalOmegaFrame.actualOriginalOmegaCoordinate_rootFrame : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (s : ↑((ArithCoh.RelativeCanonical.omegaAdj C).presheaf.obj (Opposite.op W))),
+  ((ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C k.1 k.2.1).e W ⋯) s =
+    ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates C E k).e W hW) s
+PASS exact8actual parameters/literal SAME omegaAdjFrame/original residue raw generator/no comparison premise

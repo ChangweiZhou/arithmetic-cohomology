@@ -1,0 +1,34 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueScalarMap_global : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (P : Ideal (NumberField.RingOfIntegers K)) [inst_2 : P.IsPrime]
+  (V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens)
+  (s b : ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+  (hpre :
+    (TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj V = E.D.basicOpen s),
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueScalarMap C E P V s hpre)
+      ((CategoryTheory.ConcreteCategory.hom (E.D.presheaf.map (CategoryTheory.homOfLE ⋯).op)) b) =
+    (algebraMap
+        (TensorProduct (NumberField.RingOfIntegers K) (Localization.AtPrime P) ↑(E.D.presheaf.obj (Opposite.op ⊤)))
+        (Localization.Away (Algebra.TensorProduct.includeRight s)))
+      (1 ⊗ₜ[NumberField.RingOfIntegers K] b)
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalChartBasicSectionsEquiv_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalBasicLocalEquiv_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueScalarMap_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeLocalJacobian_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPolynomialJacobian_residue_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,76 @@
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeGeneric_scalarMap : ∀ {K : Type} [inst : Field K]
+  [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D]
+  (P : Ideal (NumberField.RingOfIntegers K)) [inst_3 : P.IsPrime]
+  (V : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).Opens)
+  (s : ↑(E.D.presheaf.obj (Opposite.op ⊤))) (hs : s ≠ 0)
+  (hpre :
+    (TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj V = E.D.basicOpen s)
+  [inst_4 : Nonempty ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj V)],
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativePrincipalToGeneric C E P s hs).comp
+      (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeResidueScalarMap C E P V s hpre) =
+    ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalOpenToGeneric C E
+      ((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj V)
+@ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeTateJacobian_generic_ne_zero : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) [inst_2 : AlgebraicGeometry.IsIntegral E.D]
+  (P : Ideal (NumberField.RingOfIntegers K)) [inst_3 : P.IsPrime]
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C)
+  (f :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op (ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension k.2.1))))
+  (g :
+    ↑((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).presheaf.obj
+        (Opposite.op ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen f))))
+  (hV :
+    (TopologicalSpace.Opens.map C.embedding.base).obj
+        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (hj : (ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g ≤ C.regularImmersion.U k.1)
+  (s : ↑(E.D.presheaf.obj (Opposite.op ⊤))) (hs : s ≠ 0)
+  (hpre :
+    (TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+        ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g) =
+      E.D.basicOpen s)
+  [Nonempty
+      ↥↑((TopologicalSpace.Opens.map (CategoryTheory.CategoryStruct.comp E.ι C.embedding).base).obj
+            ((ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).basicOpen g))],
+  (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativePrincipalToGeneric C E P s hs)
+      ((MvPolynomial.aeval
+          (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeLocalPrePresentation C E P k f g hV hj s
+              hpre).val)
+        (ArithCoh.Faltings.ResidueDuality.jacobianMatrix
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeLocalPrePresentation C E P k f g hV hj s
+                hpre).relation
+            (ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalDoublePrincipalLCIIndexEquiv C k)).det) ≠
+    0
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalLocalCoordinateMap_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativePrincipalToGeneric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativePrincipalToGeneric_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativePrincipalToGeneric_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativePrincipalToGeneric_global' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeGeneric_scalarMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeTateJacobian_generic_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalNativeLocalJacobian_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalPrincipalOrder_diagonal_uniformizer_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_isLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

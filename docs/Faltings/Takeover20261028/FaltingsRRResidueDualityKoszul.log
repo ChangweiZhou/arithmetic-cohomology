@@ -1,0 +1,20 @@
+/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRResidueDualityKoszul.lean:38:8: warning: automatically included section variable(s) unused in theorem `_private.rr.FaltingsRRResidueDualityKoszul.0.ArithCoh.Faltings.ResidueDuality.sum_ite_single`:
+  [Fintype m]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype m] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRResidueDualityKoszul.lean:43:10: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/private/tmp/arithmetic-faltings-latest/rr/FaltingsRRResidueDualityKoszul.lean:181:38: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  simp [koszulVec, optionSeq, P̵i̵.̵s̵i̵n̵g̵l̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵Ne.symm hab]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

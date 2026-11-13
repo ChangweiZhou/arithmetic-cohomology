@@ -1,0 +1,9 @@
+# Actual arithmetic-surface residue Jacobian nonvanishing
+
+Immediate final consumer: the minimal actual finite residue determinant norm in `actualRRHorizontalConstant_canonical_restriction`, then approved line-bundle `actualFaltingsRiemannRoch`.
+
+`actualHorizontalRationalResidueJacobian_ne_zero` takes only the original arithmetic LCI surface/curve C, integral original finite-flat Cartier E, nonempty actual affine divisor chart, and containment in the original regular-immersion/projective/Cartier frames. No Jacobian nonvanishing, residue duality, or trace-dual comparison is supplied. The SAME produced Cartier lift has proved composite LCI kernel, regularity and expected length. Existing original function-field, arithmetic separability, fundamental differential sequence, tensor right exactness and actual ambient basis prove nonvanishing of the signed determinant. Quotient-first Euler sign is retained. The local coefficient/J cancellation and injectivity are now unconditional.
+
+Five own sources were added/updated and checked at default Lean limits. All 141 current source owners/artifacts are bound by SHA256; existing RequestProject owners are unchanged. Thirty-eight named importing recursive reports pass in isolation and publication checkout, with only propext, Classical.choice and Quot.sound. The importing #check prints the exact no-hJ signature. Inherited upstream source settings remain inventoried separately; no limit was raised.
+
+Open: identifying the SAME actual residue lattice with the trace dual (or proving the sufficient determinant norm), the minimal finite product/norm identity and actual Archimedean residue pairing, then seven original consumers, quadratic head, connectedness from hGI and coherent line-bundle final assembly. No global standard chart, general duality, Deligne canonical isomorphism or final RR theorem is assumed by this packet.

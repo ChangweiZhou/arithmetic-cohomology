@@ -1,0 +1,38 @@
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation_PN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_PN' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierEquation_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_Cartier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueH0Image_local_traceDual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalRationalResidueJacobian_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian_Cartier {K : Type} [Field K] [NumberField K]
+  (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (j : C.regularImmersion.ι) (a : Fin (C.dimension + 1)) (x y : ↥C.X)
+  (V : ↑(ArithCoh.Projective.space (NumberField.RingOfIntegers K) C.dimension).affineOpens)
+  (hx :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (j, a, x))
+  (hy :
+    (TopologicalSpace.Opens.map C.embedding.base).obj ↑V ≤
+      ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E (j, a, y))
+  (hj : ↑V ≤ C.regularImmersion.U j)
+  (ha : ↑V ≤ ArithCoh.Projective.standardOpen (NumberField.RingOfIntegers K) C.dimension a) :
+  ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian C E (j, a, y) V hy hj ha =
+    (have this :=
+        (CategoryTheory.ConcreteCategory.hom
+            (AlgebraicGeometry.Scheme.Hom.app E.ι ((TopologicalSpace.Opens.map C.embedding.base).obj ↑V)))
+          (ArithCoh.Faltings.RiemannRochConstruction.actualResidueCartierTransition C E x y
+            ((TopologicalSpace.Opens.map C.embedding.base).obj ↑V) ⋯ ⋯);
+      this) *
+      ArithCoh.Faltings.RiemannRochConstruction.actualHorizontalResidueJacobian C E (j, a, x) V hx hj ha

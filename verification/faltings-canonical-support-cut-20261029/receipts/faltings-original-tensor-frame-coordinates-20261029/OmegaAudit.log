@@ -1,0 +1,25 @@
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalOmegaFrameCoordinate.actualOriginalOmegaRaw_rootFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalOmegaFrameCoordinate.actualOriginalOmegaRaw_rootFrame : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k),
+  ((ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C k.1 k.2.1).e W ⋯)
+      (ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaRawGenerator C E k W hW) =
+    1
+'ArithCoh.Faltings.RiemannRochConstruction.OriginalOmegaFrameCoordinate.actualOriginalOmegaCoordinate_rootFrame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.OriginalOmegaFrameCoordinate.actualOriginalOmegaCoordinate_rootFrame : ∀
+  {K : Type} [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f)
+  (k : ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameIndex C) (W : C.X.Opens)
+  (hW : W ≤ ArithCoh.Faltings.RiemannRochConstruction.actualResidueFrameOpen C E k)
+  (s : ↑((ArithCoh.RelativeCanonical.omegaAdj C).presheaf.obj (Opposite.op W))),
+  ((ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C k.1 k.2.1).e W ⋯) s =
+    ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates C E k).e W hW) s
+PASS WHOLE original/root frame coordinate equality on EVERY section,exact9inputs/no comparison premise
+ACTUAL_WHOLE_FRAME_COORDINATE_TYPE: ((ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C k.1 k.2.1).e W ⋯) s =
+  ((ArithCoh.Faltings.RiemannRochConstruction.actualResidueOmegaCoordinates C E k).e W hW) s

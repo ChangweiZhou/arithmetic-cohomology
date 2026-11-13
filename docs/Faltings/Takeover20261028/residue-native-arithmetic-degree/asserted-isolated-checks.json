@@ -1,0 +1,48 @@
+[
+  {
+    "source": "rr/FaltingsRRActualResidueNativeArithmeticDegree.lean",
+    "source_sha256": "10e6572b790ac72f59d446f9f1eb56156d814914b3055d463d8a73aef7d3667f",
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "faltings",
+      "--cwd",
+      "/private/tmp/faltings-green-current-source-check-20261029",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/FaltingsRRActualResidueNativeArithmeticDegree.olean",
+      "rr/FaltingsRRActualResidueNativeArithmeticDegree.lean"
+    ],
+    "returncode": 0,
+    "seconds": 12.340861082077026,
+    "log": "docs/Faltings/Takeover20261028/residue-native-arithmetic-degree/IsolatedProducer.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source": "docs/Faltings/Takeover20261028/residue-native-arithmetic-degree/JointAudit.lean",
+    "source_sha256": "6dac15c5ee1f38d125ac11c4bc4be584c1a1eb15a9143f7f3ab3f147f0496d6d",
+    "command": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "faltings",
+      "--cwd",
+      "/private/tmp/faltings-green-current-source-check-20261029",
+      "--",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "docs/Faltings/Takeover20261028/residue-native-arithmetic-degree/JointAudit.lean"
+    ],
+    "returncode": 0,
+    "seconds": 11.209007024765015,
+    "log": "docs/Faltings/Takeover20261028/residue-native-arithmetic-degree/IsolatedAudit.log",
+    "log_sha256": "3e40027220529325d160208ef2dd69d348ae9d00c106d8ae4b78369195de2435"
+  }
+]
