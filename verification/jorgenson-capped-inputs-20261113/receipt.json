@@ -1,0 +1,29 @@
+{
+ "slug": "capped-inputs",
+ "date": "20261031",
+ "base": "a39658a8012c7d1140d893073eda915deb3ff3a8",
+ "scope": "Capped spectral inputs Sc for unequal radii (HS Poisson, Krein inputs), Dirichlet cancellation reduced to fibre inputs and exterior isometries; cap-pair DtN identified with capDiskOp2; hX for the matched capped form given the exterior transfer.",
+ "hypotheses": "Fibre spectral inputs Sf; assembly into the gate.",
+ "audit_command": "lake env lean Verification/JorgensonCappedInputsAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CappedInputsCyl.lean": "3ad441d5fe187cbd69cb829e56950706cb3e9c9a6e2604998c8822e2bca932e2",
+  "RequestProject/Jorgenson/Gluing/CappedInputsDtN.lean": "b999014047a4097e2791255c7154f74ffe4e2d8a549d473278cd75a1d36d416f",
+  "RequestProject/Jorgenson/Gluing/CappedInputsKrein.lean": "f57dba32058aa3ded9e2fc934fff074a3e3e5f8caf86e158caaeb2f5c3a73bd1",
+  "RequestProject/Jorgenson/Gluing/CappedInputsLower.lean": "dead92dc16b7d17be0fe81127fed0719561126e15f4ae9a07db895422fd9cfed",
+  "RequestProject/Jorgenson/Gluing/CappedInputsTip.lean": "e1399c07c3caff39e700cb24e3a05a2a601c88796f4a03e0c05023bdca9507e4",
+  "RequestProject/Jorgenson/Gluing/CappedInputsUpper.lean": "6c5cc5307db5af314bfa67cf735a83c1f556e6622f70b41a2bede5df07e09723",
+  "Verification/JorgensonCappedInputsAudit.lean": "c7334fb2813aaf21ebf2a7d9350bf9d85950883892aad67c8daa959535569cee"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 26,
+  "observed_count": 26,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
