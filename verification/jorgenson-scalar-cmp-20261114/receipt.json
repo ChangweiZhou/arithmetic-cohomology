@@ -1,0 +1,29 @@
+{
+ "slug": "scalar-cmp",
+ "date": "20261031",
+ "base": "7b0937768575d8598f070345c06b3e880cfc398d",
+ "scope": "4-mode constant frame; twist-0 annulus vs half-cylinder decay on C-perp (value and derivative); K bound from C-perp coercivity; FramePerpComparison from the split and ScalarCmpData; C-perp fields of the scalar gate.",
+ "hypotheses": "ScalarCmpData: TraceIso hX, cap-side twist-0 bounds ha/hb/hN, C-perp coercivity hcf/hcc, hM.",
+ "audit_command": "lake env lean Verification/JorgensonScalarCmpAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarCmpAnnulus.lean": "2dc631056257654423095e0ffd14390a31fd546057f1530635605a41e87d50a3",
+  "RequestProject/Jorgenson/JoLu/ScalarCmpDeriv.lean": "c57ca8660a800afede739657a1f9e00ae75f62a4ff329eb453d88f111adb06c7",
+  "RequestProject/Jorgenson/JoLu/ScalarCmpFrame.lean": "3393fa3cc3479f728f0061d38df37d55f4120d859f96237c4a8050d50ee41a14",
+  "RequestProject/Jorgenson/JoLu/ScalarCmpGap.lean": "5fc387b46d551360dba4491d7b033585d84ad3ff29349602d1ab6560cb4d4076",
+  "RequestProject/Jorgenson/JoLu/ScalarCmpGate.lean": "1f6aafaa37b289125d24cbcb05500cf62cc9f2e9396bfb29746dba8d67596654",
+  "RequestProject/Jorgenson/JoLu/ScalarCmpPair.lean": "435ea07fde04c1a3b3109d84cf015fb684d16b6c095d94bb7abbabf6e41493cf",
+  "Verification/JorgensonScalarCmpAudit.lean": "45c4e6b58e7276b02c1d485092db8359b627e33db93fe4215f5344e02e7477b7"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 18,
+  "observed_count": 18,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

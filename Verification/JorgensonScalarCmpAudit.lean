@@ -1,0 +1,19 @@
+import RequestProject.Jorgenson.JoLu.ScalarCmpPair
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.constFrame_orthonormal
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.compress_modeBlockOp
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.conjL_proj_constFrame
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.proj_symm_constFrame
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.frameTrace_congr
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.scalarMode_sum_le_decay
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.traceNorm_compress_annulus_sub_halfCyl_le_decay
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.norm_perpInv_le_of_perp_coercive
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.hasDerivAt_perpAnnulus
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.compress_deriv_annulus
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.traceNorm_perp_annulusDeriv_sub_halfCyl_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.deriv_sub_conjL_of_split
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.framePerpComparison_of_split
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.ScalarCmpData.framePerpComparison
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.scalar_hX
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.ScalarCmpData.ofTraceIso
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.constFramePsi_fields
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarCmp.matched_lengths_tendsto
