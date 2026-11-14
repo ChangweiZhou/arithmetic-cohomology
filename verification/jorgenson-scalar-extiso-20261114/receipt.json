@@ -1,0 +1,28 @@
+{
+ "slug": "scalar-extiso",
+ "date": "20261031",
+ "base": "ce1cba8e1604496c68111efc9c43e47ecc67120a",
+ "scope": "Scalar exterior transfer at matched radii: KerIso and unitary TraceIso X_cap^o -> X_fib^o, constant frame preserved; hdelta with no residual for matched cut data.",
+ "hypotheses": "-",
+ "audit_command": "lake env lean Verification/JorgensonScalarExtIsoAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarExtIso.lean": "02f5a77bc89c4ce007b11e102948ac1d29097cb08ff115deaeeb1cb23eae6c17",
+  "RequestProject/Jorgenson/JoLu/ScalarExtIsoAbstract.lean": "198bb4ccfe97437d67b8a13ec0888aed14a03fc2165dd81ec334d167b23b0d6c",
+  "RequestProject/Jorgenson/JoLu/ScalarExtIsoEnergy.lean": "c0024a45e8acec6064b42be69da0124255f044dd4b2ae27b12d7ae2021415126",
+  "RequestProject/Jorgenson/JoLu/ScalarExtIsoMap.lean": "6f8ecc974a8b6057e9fcb55ca7da86d51e1f084615813e6b414d222ba7083895",
+  "RequestProject/Jorgenson/JoLu/ScalarExtIsoTrace.lean": "98573c27de2558cda9e69ae012cd045f196eb20d7346059172cefc596d7215f5",
+  "Verification/JorgensonScalarExtIsoAudit.lean": "5874d84a99df364562ea4e3c43ca4f31f0822bc208b6b4c114a10a9a46203d7a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
