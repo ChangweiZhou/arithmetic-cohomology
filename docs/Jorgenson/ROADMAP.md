@@ -836,3 +836,7 @@ The Deligne/Mumford session hosts `ArithCoh.Archimedean.XSigmaDeligneConstant g 
 C1 is cited over ℂ directly, as `AnalyticJConstant g` (requested to be hosted on codex/mumford-branch). It is the same statement for any compact connected Riemann surface given by a FiniteHolAtlas with analytic spin data. Density and continuity of J are dropped; the scoping estimate for them was 15–20k lines.
 Our side keeps: the bridge GeometricSurface → that data (J1/J2 patches: det identification and SpinData → SpinAtlas), and c2 via `c2_of_closure`.
 Scalar gate status: every field is proved except `ScalarConstNeckResidual`, which has a worker on it. The remaining step is to assemble the gate.
+
+### AnalyticJConstant landed (2026-11-14)
+`AnalyticJConstant g` (C1 over ℂ, on `AnalyticSurfaceData`) is on codex/mumford-branch @ 4264ab8b7. It is cited, not proved. 8 more vendored files were frozen (the list in VENDORED_TO_MUMFORD.txt is now 54 files; blob hashes checked identical).
+Possible source for c2 (genus 2): Wentworth's CAG addendum, Prop. 3.3, gives a(g) + c_g + 4(g+1) log 2π = 0 for all g ≥ 1, via Faltings insertion. Constancy of c_g comes from Fay's bosonization theory, not from Deligne's M_g argument. Only the addendum and *Precise constants* were read; Fay was not checked.
