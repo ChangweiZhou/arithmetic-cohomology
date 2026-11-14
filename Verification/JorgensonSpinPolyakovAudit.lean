@@ -1,0 +1,23 @@
+import RequestProject.Jorgenson.Surface.SpinPolyakovPaperJ
+
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spinPolyakov_zeta_eqOn_of_finrank_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spinPolyakov_zeta_eqOn_of_finrank_one_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spinPolyakov_logDet_eq_of_zeta_eqOn
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spinPolyakov_zetaZero_eq_of_zeta_eqOn
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.weightedHeatLineLogIntegral_lineScale
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.weightedHeatLineLogIntegral_of_spin
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.conformalArea_scaleWeight_twice
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.zetaZero_conformal
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.lineScale_half_eq_of_spin
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.SpinHodgeStar.step
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spinLocal_eq_average
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spin_polyakov
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spin_zetaZero_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spin_polyakov_paper
+#print axioms ArithCoh.Archimedean.AtlasPort.SpinPolyakov.spin_polyakov_of_noZeroModes
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfaceSpinPaperLogDet_conformal
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfaceStructureConst_conformal
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfacePaperJ_conformal
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfaceSpinZeroModeTerm_eq_zero
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfacePaperJ_metric_independent
+#print axioms ArithCoh.Archimedean.AtlasPort.PaperJ.surfacePaperJ_metric_independent_of_hodgeStar

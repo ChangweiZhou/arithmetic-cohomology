@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardDeligneQuillenMetric
+
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.deligneTorsionNorm_sq
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.deligneTorsionNorm_pos
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.deligneTorsionNorm_smul
+#print axioms ArithCoh.Jorgenson.DeligneQuillen.deligneTorsionNorm_eq_spectralNorm_mul

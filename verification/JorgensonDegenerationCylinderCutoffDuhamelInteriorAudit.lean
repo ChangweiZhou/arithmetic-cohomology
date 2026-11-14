@@ -1,0 +1,19 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatLaplacianCommutation
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCutoffDuhamelDerivative
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatCutoffTimeContinuity
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCutoffDuhamelInterior
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_resolvent_commutes
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_laplacian_commutes
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_cutoff_duhamel_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivativeReal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivativeReal_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderRadialHeatDerivativeReal_continuousAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffErrorReal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffErrorReal_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatCutoffErrorReal_continuousAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_cutoff_duhamel_interior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

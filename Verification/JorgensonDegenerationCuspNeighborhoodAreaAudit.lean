@@ -1,0 +1,15 @@
+import RequestProject.Jorgenson.Degeneration.ConformalAreaChartImage
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspRadiusArea
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspNeighborhoodArea
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_chart_image
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspRadiusArea_polar
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspRadiusArea_radial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspRadiusArea_exp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspNeighborhood
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspNeighborhood_area
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.twoCusp_area_comparison
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

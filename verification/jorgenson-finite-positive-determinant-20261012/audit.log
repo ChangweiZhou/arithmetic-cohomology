@@ -1,0 +1,10 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_det_ne_zero (g : ℕ) (A : Matrix (Fin g) (Fin g) ℝ)
+  (hpos : ∀ (v : Fin g → ℝ), v ≠ 0 → 0 < ∑ i, ∑ j, A i j * v i * v j) : A.det ≠ 0
+ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_det_pos (g : ℕ) (A : Matrix (Fin g) (Fin g) ℝ)
+  (hpos : ∀ (v : Fin g → ℝ), v ≠ 0 → 0 < ∑ i, ∑ j, A i j * v i * v j) : 0 < A.det
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_det_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

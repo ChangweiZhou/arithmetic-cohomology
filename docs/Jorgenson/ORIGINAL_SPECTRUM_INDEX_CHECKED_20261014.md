@@ -1,0 +1,11 @@
+# Original square spectrum index and normalization
+
+The narrow `ForwardSquareSpectrumIndexCore` and `ForwardSquareEpsteinOriginalSpectrumIndexCore` now pass with the original differentiated `ForwardFlatTorusFourierModes` prerequisite and seven ordinary axiom reports (only `propext`, `Classical.choice`, `Quot.sound`). Each check used the unchanged 180-second/6500-MiB limits. This supersedes the preserved historical candidate header for these exact checked declarations.
+
+The checked public endpoints are `squarePositiveIndexPairEquiv`, `squareEigenvalue_nonzero_iff_pair_nonzero`, `squarePositiveIndex_quadratic_pos`, and `squarePositiveIndex_inversePower_normalization`. They use the original `PositiveIndex squareEigenvalue`, `FlatTorusFrequency`, and `originalSquareEpsteinKernel`: the actual nonzero square Fourier modes correspond exactly to the punctured integer lattice, and each inverse-power term has the factor `(4*pi^2)^(-s)`. The prerequisite audit includes the literal differentiated plane-wave eigenvalue identity and the original zero-frequency equivalence.
+
+This atomic refactor moves 15 public declarations without changing their names, definitions or statements. Primitive proof bodies are unchanged. The index proof needs only a reserved-identifier rename and two explicit inverse-power rewrites. The seven compatibility facades retain all their original public imports and are **uncompiled**: `ForwardFlatTorusDifferentialPolynomial`, `ForwardSquareSpectralZetaDirichlet`, `ForwardHeatZetaInterface`, `ForwardSquareEpsteinOriginalRowSplit`, `ForwardFlatTorusHeatSummability`, `ForwardFlatTorusZeroMode`, and `ForwardSquareEpsteinOriginalSpectrumIndex`. There was no broad rebuild.
+
+The immediate receiver is the existing `squareSpectrum_inversePower_eq_originalEpstein`, followed by genuine lattice summability and `squareRegularizedZeta_eq_originalKroneckerRows` on the convergence domain. An index/term identity alone does not establish absolute convergence or identify a regularized spectral function. The intrinsic metric/Quillen map and the final elliptic determinant evaluation remain separate required connections.
+
+Source pin: `fe5b97af4053efa83521437c8dc3d0ca5287605d`. Final producer/audit capture: session 90195, 2026-10-14 04:51:26 UTC. Detailed source, movement, setup and artifact evidence is retained locally.

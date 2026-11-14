@@ -1,0 +1,9 @@
+'RootOmegaFrame.rawStatement_of_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootOmegaFrame.actual_omegaAdjFrame_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RootOmegaFrame.actual_omegaAdjFrame_raw : ∀ {K : Type} [inst : Field K] [inst_1 : NumberField K]
+  (C : LCIProjectiveFlatRelativeCurve K) (j : C.regularImmersion.ι) (a : Fin (C.dimension + 1)) (W : C.X.Opens)
+  (hW : W ≤ conormalCover C j ⊓ C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension a),
+  RootOmegaFrame.rawStatement (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C j a)
+    ((serreChartCoordinates (normalDeterminantCocycle (conormalCover C) (conormalCoordinates C)) j).mono ⋯)
+    ((lineCoordinatesOfRestrictionIso (serreTargetAmbientFrame C a)).mono ⋯) W hW
+PASS actual original omegaAdjFrame literal raw predicate, Prop, exact8parameters/no comparison premise

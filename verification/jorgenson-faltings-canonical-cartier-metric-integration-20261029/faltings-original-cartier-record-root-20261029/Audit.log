@@ -1,0 +1,31 @@
+'ArithCoh.DRR.Divisor.RelEffCartierDivisor.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.DRR.Divisor.RelEffCartierDivisor.isAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor : {R : Type} →
+  [inst : CommRing R] →
+    {X : AlgebraicGeometry.Scheme} → (X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }) → Type 1
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor.mk : {R : Type} →
+  [inst : CommRing R] →
+    {X : AlgebraicGeometry.Scheme} →
+      {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }} →
+        (D : AlgebraicGeometry.Scheme) →
+          (ι : D ⟶ X) →
+            [isClosedImmersion : AlgebraicGeometry.IsClosedImmersion ι] →
+              [isFinite : AlgebraicGeometry.IsFinite (CategoryTheory.CategoryStruct.comp ι p)] →
+                [flat : AlgebraicGeometry.Flat (CategoryTheory.CategoryStruct.comp ι p)] →
+                  ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.RelativeCanonical.immersionIdealSheaf ι) →
+                    ArithCoh.DRR.Divisor.RelEffCartierDivisor p
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor.isClosedImmersion : ∀ {R : Type} [inst : CommRing R]
+  {X : AlgebraicGeometry.Scheme} {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (self : ArithCoh.DRR.Divisor.RelEffCartierDivisor p), AlgebraicGeometry.IsClosedImmersion self.ι
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor.isFinite : ∀ {R : Type} [inst : CommRing R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (self : ArithCoh.DRR.Divisor.RelEffCartierDivisor p),
+  AlgebraicGeometry.IsFinite (CategoryTheory.CategoryStruct.comp self.ι p)
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor.flat : ∀ {R : Type} [inst : CommRing R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (self : ArithCoh.DRR.Divisor.RelEffCartierDivisor p),
+  AlgebraicGeometry.Flat (CategoryTheory.CategoryStruct.comp self.ι p)
+@ArithCoh.DRR.Divisor.RelEffCartierDivisor.cartier : ∀ {R : Type} [inst : CommRing R] {X : AlgebraicGeometry.Scheme}
+  {p : X ⟶ AlgebraicGeometry.Spec { carrier := R, commRing := inst }}
+  (self : ArithCoh.DRR.Divisor.RelEffCartierDivisor p),
+  ArithCoh.RelativeCanonical.LocallyRankOne (ArithCoh.RelativeCanonical.immersionIdealSheaf self.ι)

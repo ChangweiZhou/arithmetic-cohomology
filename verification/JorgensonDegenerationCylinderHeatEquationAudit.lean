@@ -1,0 +1,22 @@
+import RequestProject.Jorgenson.Degeneration.SpinHeatTimeDerivative
+import RequestProject.Jorgenson.Degeneration.SpinHeatInverseMultiplierJoint
+import RequestProject.Jorgenson.Degeneration.SpinHeatSpectralCurves
+import RequestProject.Jorgenson.Degeneration.SpinHeatSpectralDerivative
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatEquation
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatResolventMultiplier_time_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseResolventMultiplier_joint_contDiffAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatSpectralCurve
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseSpectralCurve
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatSpectralCurve_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseSpectralCurve_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatSpectralCurve_continuousAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatInverseSpectralCurve_continuousAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.heatSpectralCurve_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPositiveTime_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatPositiveTime_apply_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_original_heatEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

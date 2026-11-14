@@ -1,0 +1,26 @@
+{
+ "slug": "pair-zero",
+ "date": "20261031",
+ "base": "7da769105f5cccf58347ba39a86a6f8f9b262ba0",
+ "scope": "Satisfiability test: an actual inhabitant pairZero : GeometricPairData 0, a (2,1) pair with genus-1 base FlatTorus (flat metric, flat spin structure, Fay data torusSeeds/torusBPeriods) and genus-0 base P1 (metric flat on both marked disks), matched marked disks, common Fay parameter; member-1 Fay fields and trivial member-0 fields filled; P1Model for the base.",
+ "hypotheses": "Markings on the torus and P1 (bilinear, generation), P1 Fay seed data (N0, P0), fibre markings, characteristic correspondence; LowGenusModels.tate21B1 unsatisfiable for a FlatTorus base as TateModel is stated (needs the T1 weakening).",
+ "audit_command": "lake env lean Verification/JorgensonPairZeroAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroP1Metric.lean": "ac60cc57a1a5e7b779bac7f092899a61a33c1fd2b55726a149a6518790348569",
+  "RequestProject/Jorgenson/Degeneration/PairZeroPair.lean": "9c36f1c9d9f9dba9ab3d333ad56f53e3d4e954c8ec4cfd24c46a2ea1aab8190d",
+  "RequestProject/Jorgenson/Degeneration/PairZeroTorus.lean": "9dce54c5a3100ca46f7dc4753fee158e55657381459c9349a5ad2c66b01fddcd",
+  "Verification/JorgensonPairZeroAudit.lean": "3738dc9147bcc262156a71add74d9e6e2c86a45c5137b5105a587155653a6dcb"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 25,
+  "observed_count": 25,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,68 @@
+import RequestProject.Jorgenson.Degeneration.CompletedLinearRangeInduction
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinGraphComparisonMaps
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinLocalGraphComparison
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinCompletedGraph
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.completedLinearRange_induction
+#print axioms ArithCoh.Jorgenson.Degeneration.linear_injective_of_scaled_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSmoothLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_input_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_dbar_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison_onProfile
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison_onRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_onRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_mem_dbarDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput_mem_factorDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.completedLinearRange_induction
+#check @ArithCoh.Jorgenson.Degeneration.linear_injective_of_scaled_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSmoothLinear
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_input_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_dbar_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_bound
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison_onProfile
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison_onRange
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_onRange
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_mem_dbarDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput_mem_factorDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_norm_sq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_norm
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

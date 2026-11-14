@@ -1,0 +1,26 @@
+{
+ "slug": "cap-mode-exist",
+ "date": "20261031",
+ "base": "d2f3007264eec0f130d0e1771fbab36fa33748c2",
+ "scope": "Existence of cap mode solutions for every delta > 0, mu >= 0 and cut S: Volterra fixed point for the tip-decaying solution, potential bound, maximum-principle nonvanishing, explicit CapModeSolutions, tip boundary term and energy limit.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonCapModeExistAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CapModeExist.lean": "b467b98e20ceb148f1e1fc460df3a85ccb0779fa7db487e645cef862fb8f6e51",
+  "RequestProject/Jorgenson/Gluing/CapModeExistPotential.lean": "ebb9864375469f3e14305bc6fdcc0f376a762ec17dfdcb6e988d928e812a19e4",
+  "RequestProject/Jorgenson/Gluing/CapModeExistVolterra.lean": "5e0e7b28729d29e56a92f64cd8f7d2c4818e72e575cd902e4c25737fdacffb67",
+  "Verification/JorgensonCapModeExistAudit.lean": "c9c3f810adcb516b313871f8b8f1c39a001cd2c73a7fa4fde314cd56c6a4083a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 9,
+  "observed_count": 9,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

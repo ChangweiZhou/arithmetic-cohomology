@@ -1,0 +1,25 @@
+ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_summable (q : ℂ) (hq : ‖q‖ < 1) :
+  Summable fun n => q ^ (n + 1) / (1 - q ^ (n + 1)) / ↑(n + 1)
+ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_real_eq_negative_log_product (q : ℂ) (hq : ‖q‖ < 1) :
+  ∑' (n : ℕ), (q ^ (n + 1) / (1 - q ^ (n + 1)) / ↑(n + 1)).re = -∑' (n : ℕ), Real.log ‖1 - q ^ (n + 1)‖
+ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_eta_q_eq_nome_pow (a b : ℝ) (n : ℕ) :
+  ModularForm.eta_q n (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b) =
+    ArithCoh.Jorgenson.ForwardElliptic.originalEllipticNome a b ^ (n + 1)
+ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_lambert_real_eq_eta (a b : ℝ) (hb : 0 < b) :
+  ∑' (n : ℕ),
+      (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticNome a b ^ (n + 1) /
+            (1 - ArithCoh.Jorgenson.ForwardElliptic.originalEllipticNome a b ^ (n + 1)) /
+          ↑(n + 1)).re =
+    -Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ - Real.pi * b / 12
+'ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_real_eq_negative_log_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_eta_q_eq_nome_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_lambert_real_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

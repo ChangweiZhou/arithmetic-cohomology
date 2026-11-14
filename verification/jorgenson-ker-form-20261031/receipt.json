@@ -1,0 +1,26 @@
+{
+ "slug": "ker-form",
+ "date": "20261031",
+ "base": "441e44e30e043ffb100734f6253475b57a4866f5",
+ "scope": "Kernel-coercive forms: harmonic extension and DtN with coercivity only on ker gamma, Dirichlet principle, dense identification criterion, embedding of FormData/ClosedForm, splitting R = R_out + R_ann. Concrete annulus space Va (graph closure of C1 cylinder sections), its KerClosedForm with surjective trace, and R = 2pi * annulusDtNOp; non-vacuity: inhabitants of every structure and a model splitting of a genuine ClosedForm.",
+ "hypotheses": "Restriction rho_a from the AtlasPort form domain to Va, the outside piece, energy/mass additivity and the two glue-by-zero density statements are hypotheses of twoCircle_R_eq_add_annulus, not built.",
+ "audit_command": "lake env lean Verification/JorgensonKerFormAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/KerForm.lean": "8927b0c2e056ac86f90e173980028021ed6969e6f9fec71798be0d30faf4eff8",
+  "RequestProject/Jorgenson/Gluing/CollarDtNModeSpace.lean": "0bd0a1db1e564f7013f3c8f0bc75edba8b663205ab3d9a6c093d34e9321d1ffc",
+  "RequestProject/Jorgenson/Gluing/CollarDtNModeSpaceModel.lean": "1d2ced8cfdfd651fd5aac7431e34530658d5e9c31d2afbd6baa43ef5a69debfb",
+  "Verification/JorgensonKerFormAudit.lean": "3e4215298ee39db66707bb099af81ba0c82132f49f79928e982d7a9ce8cf21f2"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 231,
+  "observed_count": 231,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexClosed
+
+open ArithCoh.Jorgenson.ForwardFlatTorus
+
+#check flatComplexC2_span_closure
+#print axioms flatComplexC2_span_closure
+#check flatComplexClosedLaplacian_eq_diagonal
+#print axioms flatComplexClosedLaplacian_eq_diagonal
+#check flatComplexClosedLaplacian_graph
+#print axioms flatComplexClosedLaplacian_graph
+#check flatComplexClosedLaplacian_isClosed
+#print axioms flatComplexClosedLaplacian_isClosed
+#check flatComplexClosedLaplacian_dense_domain
+#print axioms flatComplexClosedLaplacian_dense_domain
+#check flatComplexClosedLaplacian_selfAdjoint
+#print axioms flatComplexClosedLaplacian_selfAdjoint

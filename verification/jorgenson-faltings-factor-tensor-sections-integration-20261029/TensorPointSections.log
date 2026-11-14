@@ -1,0 +1,103 @@
+Waiting for the focused check slot: jorgenson
+'ArithCoh.Faltings.RiemannRochConstruction.TensorPointSections.actualCartierTensorPointSectionCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.TensorPointSections.actualCartierTensorPointSectionCoordinate : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+  (x : ↥C.X)
+  (hCartier :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.SerreLambda.lineInverseCover (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯ x),
+  ArithCoh.Faltings.RiemannRochConstruction.TensorPointSections.sectionProductStatement✝
+    (ArithCoh.RelativeCanonical.omegaAdj C)
+    (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+    (CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp (↑q)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+      (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+    ((TopologicalSpace.Opens.map C.embedding.base).obj D.V)
+    (AlgebraicGeometry.IsOpenImmersion.lift ((TopologicalSpace.Opens.map C.embedding.base).obj D.V).ι
+      (CategoryTheory.CategoryStruct.comp
+        (CategoryTheory.CategoryStruct.comp (↑q)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+      ⋯)
+    ⋯ ⋯ ((ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C D.j D.a).mono ⋯)
+    ((ArithCoh.Faltings.RiemannRochConstruction.CanonicalCartierTensor.inverseCoordinates C E x).mono hCartier)
+    (ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q x
+      hCartier)
+PASS SAME actual N point coordinate + EVERY genuine tensor section + exact13parameters/no compatibility premise
+LITERAL_TENSOR_POINT_SECTION_PRODUCT: ∀
+  (s :
+    ↑((ArithCoh.RelativeCanonical.omegaAdj C).presheaf.obj
+        (Opposite.op ((TopologicalSpace.Opens.map C.embedding.base).obj D.V))))
+  (t :
+    ↑((ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯).presheaf.obj
+        (Opposite.op ((TopologicalSpace.Opens.map C.embedding.base).obj D.V)))),
+  (ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q x
+        hCartier)
+      (ArithCoh.RelativeCanonical.geometricComplexPointSection
+        (ArithCoh.RelativeCanonical.sheafTensor (ArithCoh.RelativeCanonical.omegaAdj C)
+          (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯))
+        (CategoryTheory.CategoryStruct.comp
+          (CategoryTheory.CategoryStruct.comp (↑q)
+            ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+          (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+        ((TopologicalSpace.Opens.map C.embedding.base).obj D.V) ⋯
+        ((ArithCoh.SerreLambda.sheafTensorSection (ArithCoh.RelativeCanonical.omegaAdj C)
+            (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+            ((TopologicalSpace.Opens.map C.embedding.base).obj D.V))
+          (s ⊗ₜ[↑(C.X.presheaf.obj (Opposite.op ((TopologicalSpace.Opens.map C.embedding.base).obj D.V)))] t))) =
+    (ArithCoh.Faltings.RiemannRochConstruction.CanonicalPointFibre.actualPointCoordinates✝
+          (ArithCoh.RelativeCanonical.omegaAdj C)
+          (CategoryTheory.CategoryStruct.comp
+            (CategoryTheory.CategoryStruct.comp (↑q)
+              ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+          ((TopologicalSpace.Opens.map C.embedding.base).obj D.V)
+          (AlgebraicGeometry.IsOpenImmersion.lift ((TopologicalSpace.Opens.map C.embedding.base).obj D.V).ι
+            (CategoryTheory.CategoryStruct.comp
+              (CategoryTheory.CategoryStruct.comp (↑q)
+                ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+              (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+            ⋯)
+          ⋯ ((ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C D.j D.a).mono ⋯))
+        (ArithCoh.RelativeCanonical.geometricComplexPointSection (ArithCoh.RelativeCanonical.omegaAdj C)
+          (CategoryTheory.CategoryStruct.comp
+            (CategoryTheory.CategoryStruct.comp (↑q)
+              ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+          ((TopologicalSpace.Opens.map C.embedding.base).obj D.V) ⋯ s) *
+      (ArithCoh.Faltings.RiemannRochConstruction.CanonicalPointFibre.actualPointCoordinates✝¹
+          (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+          (CategoryTheory.CategoryStruct.comp
+            (CategoryTheory.CategoryStruct.comp (↑q)
+              ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+          ((TopologicalSpace.Opens.map C.embedding.base).obj D.V)
+          (AlgebraicGeometry.IsOpenImmersion.lift ((TopologicalSpace.Opens.map C.embedding.base).obj D.V).ι
+            (CategoryTheory.CategoryStruct.comp
+              (CategoryTheory.CategoryStruct.comp (↑q)
+                ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+              (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+            ⋯)
+          ⋯ ((ArithCoh.Faltings.RiemannRochConstruction.CanonicalCartierTensor.inverseCoordinates C E x).mono hCartier))
+        (ArithCoh.RelativeCanonical.geometricComplexPointSection
+          (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+          (CategoryTheory.CategoryStruct.comp
+            (CategoryTheory.CategoryStruct.comp (↑q)
+              ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+            (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+          ((TopologicalSpace.Opens.map C.embedding.base).obj D.V) ⋯ t)

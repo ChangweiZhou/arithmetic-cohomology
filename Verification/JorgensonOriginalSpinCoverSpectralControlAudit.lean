@@ -1,0 +1,14 @@
+import RequestProject.Jorgenson.ForwardOriginalSpinCoverSpectralControlCore
+import RequestProject.Jorgenson.ForwardFlatTorusSpinOriginalHeat
+
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_summable
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverSpectralControl
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_nonneg
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_upper_bound
+#check @ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_largeTime
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_summable
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverSpectralControl
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_nonneg
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_upper_bound
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_largeTime

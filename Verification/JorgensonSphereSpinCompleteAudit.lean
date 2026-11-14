@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.ForwardSphereSpinCompleteTables
+
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.Lop_reweight
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.Lop_mem_Vk
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.wE_le_eigenspace
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.finrank_Vk
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.Vk_directSum
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.Vk_eigen_classification
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.Vk_spectrum
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.Vk_inf_eigenspace_top
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.finrank_Vk_inf_eigenspace_top
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.spinTable_eigenvalue_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.spinTable_multiplicity_eq
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.sphereSpinorModeTerm_eq_geometric
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.spinTable_Vk
+#print axioms ArithCoh.Jorgenson.ForwardSphere.SpinComplete.spinTable_Vk_top

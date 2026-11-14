@@ -1,0 +1,19 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianSmoothing
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianOperatorDomain
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_origin_translation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_toLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_deriv_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSmoothedTest_second_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOperator_original_test_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

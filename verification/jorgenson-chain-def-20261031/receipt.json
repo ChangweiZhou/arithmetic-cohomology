@@ -1,0 +1,25 @@
+{
+ "slug": "chain-def",
+ "date": "20261031",
+ "base": "44751330087e6911026c210ba8e124a4319c6d6c",
+ "scope": "ChainDeformation proved: closed chart chains can be moved off the two closed marked disks with the same periods for every holomorphic differential (subdivision, endpoint map, spiral rerouting in the annulus, primitives on the disk).",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonChainDefAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/ChainDeformation.lean": "880c888d47963fc1b835619841c20bd8c0f36abe197ff0f62bbfc973d2711703",
+  "RequestProject/Jorgenson/Degeneration/ChainDeformationPieces.lean": "0652b0742e54fcad878ebd6f384974639adc32cd9581548b908a85cff8b9e938",
+  "Verification/JorgensonChainDefAudit.lean": "8d7e37a5dc255d95da4dc8890ca9dd73ea484a6e7bd7108c35719fa7e1f6b672"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 4,
+  "observed_count": 4,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

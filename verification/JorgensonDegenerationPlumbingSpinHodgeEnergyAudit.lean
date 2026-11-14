@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinHodgeEnergy
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHodgeEnergy
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHodgeEnergy_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHodgeEnergy
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHodgeEnergy_coefficient
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

@@ -1,0 +1,6 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_exists_coercivity (g : ℕ) (A : Fin g → Fin g → ℝ)
+  (hpos : ∀ (v : Fin g → ℝ), v ≠ 0 → 0 < ∑ i, ∑ j, A i j * v i * v j) :
+  ∃ c, 0 < c ∧ ∀ (v : Fin g → ℝ), c * ∑ i, v i ^ 2 ≤ ∑ i, ∑ j, A i j * v i * v j
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finitePositiveQuadratic_exists_coercivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

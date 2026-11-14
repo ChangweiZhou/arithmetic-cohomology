@@ -1,0 +1,35 @@
+{
+ "slug": "faltings-riemann2",
+ "date": "20261031",
+ "base": "d17834dad95384ea61c5f2fa5cd759b972e49b24",
+ "scope": "Riemann theorem phase 2 for the Faltings session: theta derivative series, planar argument principle and integration by parts with cutoffs, complex Stokes on the atlas, degree theorem sum of theta pullback orders = genus on the good set, zeroDivisor with exact multiplicities.",
+ "hypotheses": "R4/R7 (AJ of the zero divisor), Jacobi inversion, Riemann's theorem, stabilizer and the final assembly remain.",
+ "audit_command": "lake env lean Verification/FaltingsSupportRiemann2Audit.lean",
+ "sources": {
+  "RequestProject/Theta/Support/RiemannBump.lean": "daee93f0b596cc95d9ea4bb339b768021efd1e36910c00ff7656c5dd3c890eb7",
+  "RequestProject/Theta/Support/RiemannDegree.lean": "1bb98c678f2488666e94b28cb5fe6090ad55ad42e639d3cd421c784a9944ceb0",
+  "RequestProject/Theta/Support/RiemannDegreeAux.lean": "9a121263c90957ba9911fd5308451c2df0ae1ae888fbbe9a9fd69d586864c8d1",
+  "RequestProject/Theta/Support/RiemannDegreeChart.lean": "293298d18fa4a48c715325decd35176f3b8d248fb57fb539f9d555afb842383f",
+  "RequestProject/Theta/Support/RiemannDegreeLocal.lean": "2826bb1a762d0d83d863aceddd71e104ee0c80b3732040e309e592de01d76eda",
+  "RequestProject/Theta/Support/RiemannLocalize.lean": "aa677e003824312ad6b66e44d2483372d71675a0e516a31cdd89fd4f8109a226",
+  "RequestProject/Theta/Support/RiemannPlanarParts.lean": "21f78addbd5425b884bf062a8a0d55744a29f3ba88300f3b8fceb69143f1b206",
+  "RequestProject/Theta/Support/RiemannPlanarResidue.lean": "b8c5e9a6117a0fe8469427bc178c64420bf3f214928d809b8b1d22a708f705c1",
+  "RequestProject/Theta/Support/RiemannStokes.lean": "580bca66fec40b75437abeb0c4a265901a365c89f9ec00d28c4e13342f902608",
+  "RequestProject/Theta/Support/RiemannThetaDeriv.lean": "d067da25c5bc2e792fdb08a015dcdf611bd36cb7a47d1437499d3be4c767b2a7",
+  "RequestProject/Theta/Support/RiemannZeroDisc.lean": "da48a5366f5db75d1c324337e449914336522b798917cdc9a640aaa7649a8b1d",
+  "RequestProject/Theta/Support/RiemannLogDeriv.lean": "faf6aa7d23521702a15e5fc77b28741e8e5a6c473ae2e3e2d80eaccad9cc6e77",
+  "Verification/FaltingsSupportRiemann2Audit.lean": "12363fe606835ca1349ba379cd0fe41e31dfc98e95d559bcd8dda3d9c0c56187"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 124,
+  "observed_count": 124,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

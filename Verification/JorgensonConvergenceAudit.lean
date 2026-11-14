@@ -1,0 +1,31 @@
+import RequestProject.Jorgenson.Gluing.ConvergenceGate
+import RequestProject.Jorgenson.Gluing.ConvergenceSplit
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.tcTrace_iStable
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.exists_oneCircleTrace_small
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.twoChart_dirichletDense
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.twoChart_kreinSpectralInputs
+#print axioms ArithCoh.Jorgenson.Gluing.SpectralInputs.matchedCapped_kreinSpectralInputs_uncond
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.trace_conjL
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.norm_inv_sub_inv_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.abs_trace_comp_sub_comp_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.abs_trace_inv_comp_sub_le
+#print axioms ArithCoh.Jorgenson.Gluing.Krein.FormData.abs_trace_dtnInv_comp_sub_le
+#print axioms ArithCoh.Jorgenson.Gluing.Krein.ClosedForm.abs_trace_dtnInv_deriv_sub_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.integrableOn_laplace_of_div
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.tendsto_setIntegral_Ioi_of_dominated
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.tendsto_of_eq_neg_half_integral
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.atlas_logDet_doubleDifference_eq_integral_kreinTrace
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.PairComparison.abs_kreinTrace_sub_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.fibreForm_isNuclear_deriv
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.cappedForm_isNuclear_deriv
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.matchedPair_hdd_of_comparison
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.traceNorm_realify_lpMul_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.traceNorm_modeBlockOp_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.modeBlockOp_sub
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.traceNorm_annulusDtNOp_sub_halfCyl_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.traceNorm_annulusDtNOp_sub_halfCyl_le_decay
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.norm_R_sub_conjL_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.traceNorm_split_sub_le
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.nsFibre_R_sub_halfCyl
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.nsFibre_R_sub_halfCyl_decay
+#print axioms ArithCoh.Jorgenson.Gluing.Convergence.nsFibre_norm_R_sub_conjL_le

@@ -1,0 +1,3 @@
+import RequestProject.Jorgenson.ForwardOriginalAllScaleContinuumGammaCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalAllScaleHalfIntegral_gammaFactor

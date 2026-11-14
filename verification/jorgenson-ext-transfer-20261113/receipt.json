@@ -1,0 +1,38 @@
+{
+ "slug": "ext-transfer",
+ "date": "20261031",
+ "base": "7f75651c66519b131f040e002414e0013f5c118a",
+ "scope": "Exterior smooth-section transfer E between fibre and matched capped base (cut radii rho2 and |tau|/rho1): energy and mass equality, trace phases, density; KerIso IX and the resolvent identity hX given capped densities.",
+ "hypotheses": "Discharge hDa/hDo (capped model and outside density) in ext_hX.",
+ "audit_command": "lake env lean Verification/JorgensonExtTransferAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/ExteriorTransfer.lean": "2650ecc065055c2dd147e8a683ad1cc52ced5dec18ed9628ea096b05c7af2823",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferCharts.lean": "c4583d2cee9e06a9a42738cf6b7266a11e44722dde982707c3fb03371016e2b2",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferCutoff.lean": "35748383f5893a61873035107693b92379704ea7f1f63ec877dbe214754c5814",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferDense.lean": "92a073b67cabd486ebc3be0776f186a78bf54e0fc4691809cec63a781fb13be5",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferDensity.lean": "48e94a81dc1d1994c4ae9a064bdfb8b54429620d702948d7526d20dedfb5febf",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferEnergy.lean": "1a41198976ebc0fd7d9ea00abf608d95d10055949d69a44028a83339b0d97d0f",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferFamily.lean": "ba36093da665a58b1edaec4617f12cc95ab9f9aaf3164dd7ff9fb81c28f9031e",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferFourier.lean": "8a1dc47491f9403c0dc8412d537b015e4222da5db0076080a4b0bd93b8344134",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferGamma.lean": "92a8c3924752f5c32d3223c8649e356172f42faec784fb36be7955de29a52bbe",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferLinear.lean": "29055f868438e070560034a36b043820c5b815d06a4f47c391d67ab570d279a4",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferMap.lean": "e41e6576554e88513755c90e0993de202ea24e85d67c70fd9a542ad0b285d7df",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferQM.lean": "23b7bab9895bb7412a23146523a3f99490c0e02468403e40698f63485d956398",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferReverse.lean": "0aeaaa337065ccc76a90644371f37bb9616839dc085156af053f71557b15275f",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferSection.lean": "cd906d205254dd4f35f7a20098de069b9e57929c09d7360ef7c57f4467731cdc",
+  "RequestProject/Jorgenson/Gluing/ExteriorTransferTrace.lean": "fa5958751c34bab98172fedb1790608d15021b158cc7b9d1a599db8bc13df778",
+  "Verification/JorgensonExtTransferAudit.lean": "97a17b34b6f62874f19b81b90955b0e8d0938f1cc7cb8f04ea33918ba889968a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 11,
+  "observed_count": 11,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

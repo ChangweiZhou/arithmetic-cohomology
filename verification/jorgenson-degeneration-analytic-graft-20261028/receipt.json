@@ -1,0 +1,228 @@
+{
+  "scope": "D1 analytic ingredients: holomorphic compatibility of the actual compact plumbing fibers; smooth positive annular graft with exact tensor transformation and matching at both ends; actual core circle in the fibers and its exact annular metric length; generic smooth conformal metric norm/speed invariance and two-piece metric gluing.",
+  "fixed_base_inputs": [
+    "A fixed compact Hausdorff complex curve with the two marked holomorphic charts; holomorphic chart membership is a hypothesis on this fixed base only.",
+    "The local graft inputs are the two fixed smooth positive background coefficients on their coordinate disks."
+  ],
+  "open_inputs": [
+    "Instantiate the generic metric gluing on the metric exterior and neck to obtain the global grafted metric on the constructed fiber.",
+    "Prove the core geodesic theorem in that global metric and transfer the exact annular length.",
+    "Connectedness/genus, holomorphic total family and nodal central fiber, Fay normalized differentials and periods.",
+    "D2-D6 spinor operator, heat kernels, relative spectral theory and OneNodeDegeneration assembly remain open."
+  ],
+  "source_pin": {
+    "base_commit": "13400dd4a7e97b7672af3e8491ad687227308cb5",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/GluingAtlas.lean": "2bd4a80b6c89df2d26895ca56a00ce65d9c8e13bd637212694b3e021d7fab794",
+      "RequestProject/Jorgenson/Degeneration/PlumbingHolomorphic.lean": "6582fd6dceb40dbe8519190acd836d3e39a06d2f6dc9917c537a1fa8ddc81c72",
+      "RequestProject/Jorgenson/Degeneration/PlumbingGraft.lean": "acc528d119a3163ae145ccc27c26efa5b23c8d06aa63c05e950e76569f419fd5",
+      "RequestProject/Jorgenson/Degeneration/PlumbingNeckMetric.lean": "ece43e1d0f1e60c88959b0803c6a64512eafa006dfffbad3391bb282e4a91747",
+      "RequestProject/Jorgenson/Degeneration/PlumbingGraftCover.lean": "ae926ccbd149ebaaa49c53eed76737c09a89f14bf9dadfc5561b4d47aa16d5ba",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCoreCircle.lean": "69cf580196b0a5568d86b79d114b0539f9c06fba3fd4782ec6dbd2385d4fddbf",
+      "RequestProject/Jorgenson/Degeneration/ConformalAtlasMetric.lean": "35f041694663e930247ab6142729d1ed8883321e2c2cc100fa586eb6099d637c",
+      "RequestProject/Jorgenson/Degeneration/ConformalMetricGluing.lean": "01899ce4f8a9d8ab5247d3599f638647a6027a5bf94140a1e58f338fa124e6e7",
+      "Verification/JorgensonDegenerationAnalyticGraftAudit.lean": "d704a309568d0a1d04d973817ad14946828b79ed16c92e16d3d8eda71e3ce13d"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 compiled artifacts. All eight new modules are freshly compiled sequentially. The unchanged local dependencies match the two earlier passing source-pinned receipts.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicit definitions, abbreviations, theorems, structures, structure constructors, and named instances in the eight new modules; generated projections/recursors not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-GluingAtlas",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/GluingAtlas.olean",
+        "RequestProject/Jorgenson/Degeneration/GluingAtlas.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:40:21.361980+00:00",
+      "completed_at_utc": "2026-10-28T16:40:32.827216+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingHolomorphic",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingHolomorphic.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingHolomorphic.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:40:32.827503+00:00",
+      "completed_at_utc": "2026-10-28T16:40:35.641029+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingGraft",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingGraft.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingGraft.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:40:35.641202+00:00",
+      "completed_at_utc": "2026-10-28T16:40:38.708829+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingNeckMetric",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingNeckMetric.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingNeckMetric.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:43:05.351285+00:00",
+      "completed_at_utc": "2026-10-28T16:43:17.179230+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingGraftCover",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingGraftCover.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingGraftCover.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:40:41.809295+00:00",
+      "completed_at_utc": "2026-10-28T16:40:44.573660+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingCoreCircle",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCoreCircle.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingCoreCircle.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:43:17.179395+00:00",
+      "completed_at_utc": "2026-10-28T16:43:19.955308+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-ConformalAtlasMetric",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ConformalAtlasMetric.olean",
+        "RequestProject/Jorgenson/Degeneration/ConformalAtlasMetric.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:40:47.461681+00:00",
+      "completed_at_utc": "2026-10-28T16:40:50.036371+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-ConformalMetricGluing",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ConformalMetricGluing.olean",
+        "RequestProject/Jorgenson/Degeneration/ConformalMetricGluing.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:40:50.036523+00:00",
+      "completed_at_utc": "2026-10-28T16:40:52.432616+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationAnalyticGraftAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T16:43:19.955411+00:00",
+      "completed_at_utc": "2026-10-28T16:43:59.740262+00:00",
+      "log_sha256": "c3c96620db4c92369ece3e18cc5a946e28f733e3e90186478fd4fd905bb4ba76",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 112,
+    "observed_count": 112,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 3582,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}

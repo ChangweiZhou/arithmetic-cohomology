@@ -1,0 +1,24 @@
+{
+ "slug": "conformal-heat-variation",
+ "date": "20261027",
+ "base": "36f15dc24fc1ea05457e9a13f6bfadb6433e0faf",
+ "scope": "Duhamel/Hellmann-Feynman for the heat trace along A_u = e^{u Phi} A on X_sigma: an abstract trace Taylor bound and spectral-trace derivative for symmetric families with Hilbert-Schmidt-small increments; theta_u(t) = sum e^{-t lambda_i(u)} is differentiable in u at every u with derivative sum t lambda_i e^{-t lambda_i} <e_i, M_Phi e_i>_u, and theta_1(t) - theta_0(t) = int_0^1 of that derivative.",
+ "open": "packaging as theta_1 - theta_0 = -t dV/dt for logDet_variation (t-differentiation under the u-integral, u-uniform Seeley expansion, zero-mode bookkeeping)",
+ "audit_command": "lake env lean Verification/JorgensonConformalHeatVariationAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonConformalHeatVariation.lean": "ca1a3259816ddcbea943aebd52e08058c48520aa666fee1277923c97bc5716f5",
+  "Verification/JorgensonConformalHeatVariationAudit.lean": "b2e7d68bf2d160c4212fa736a5ab95c4b8f2150c7003ea101b2336fe8a6d3926"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 7,
+  "observed_count": 7,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

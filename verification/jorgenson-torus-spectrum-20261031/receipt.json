@@ -1,0 +1,27 @@
+{
+ "slug": "torus-spectrum",
+ "date": "20261031",
+ "base": "418ca84b0162c401f43e60947769d1b999918716",
+ "scope": "AtlasPort spectrum of the flat torus: unitary to L2(UnitAddTorus) sending a Hilbert basis of twisted plane waves to Fourier modes, resolvent diagonalised, torus scalar and spin (all characters) spectrum identifications proved; J(flat torus) = jorgensonGenusOneA = 0 unconditionally, naive J = 4 log 2; abstract Hilbert-basis-to-spectrum-match lemmas.",
+ "hypotheses": "P1 scalar and spin spectrum identifications (need integration by parts on S2 across the chart at infinity).",
+ "audit_command": "lake env lean Verification/JorgensonTorusSpectrumAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/PaperJTorusSpectrum.lean": "9997fdf92883c8e69b9c2586b6f2cfb7ede79ba5bad04171a4484b98cc7c0306",
+  "RequestProject/Jorgenson/Surface/PaperJTorusSpectrumAbstract.lean": "951ef4aef5885bd965b786bc5e9ccdac79ea22388dafc3f170bf6b05425461bb",
+  "RequestProject/Jorgenson/Surface/PaperJTorusSpectrumModes.lean": "55f1e7c4cf8850e6e55d0cd9398c40c825da684a42dd74b0c5ef7b548cd52242",
+  "RequestProject/Jorgenson/Surface/PaperJTorusSpectrumSections.lean": "ffc5dee57034ad22c2ca8517217e3695684ad89b59f10d9448f876cf68f5c5fb",
+  "Verification/JorgensonTorusSpectrumAudit.lean": "d23f5290c04e2ca36759f961007a4f8f1f15ea63a304a0ee824b3710b4a35d67"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 16,
+  "observed_count": 16,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

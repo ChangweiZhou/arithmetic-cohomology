@@ -1,0 +1,26 @@
+{
+ "slug": "pair-zero-seed",
+ "date": "20261031",
+ "base": "cd65bc3b361219c520b4c895ac70bf50eb1b09ba",
+ "scope": "P1 Fay seed data: coordinate differentials on the P1 exterior, third-kind seed (2 pi i)^-1 dz/z, Cauchy kernels on all four charts (FixedScalarKernelData), NormalizedSeedCollection with empty index, radial crossing arc and FixedBPeriodData; FayPairDataEv reduced to a core plus the two eventual fibre markings; core built for pairZeroSync pairZeroN0.",
+ "hypotheses": "Eventual fibre markings I1 (genus-2 fibres over the torus) and I0 (genus-1 Tate fibres over P1) not built. PairZeroFay.lean takes tateBase as an autoImplicit variable (TatePlumbing not opened).",
+ "audit_command": "lake env lean Verification/JorgensonPairZeroSeedAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroP1Seed.lean": "12f03992094be0747d9c47e577485708b146e91f2efd9f9d77bb53faff9509d2",
+  "RequestProject/Jorgenson/Degeneration/PairZeroP1SeedDiff.lean": "21ac2c3b29bd6b9b62df36eb727eeae72d2a333122fe4c6738c99187e1e4cfe3",
+  "RequestProject/Jorgenson/Degeneration/PairZeroSyncFay.lean": "28341932df52226c4c8d752ecd69cd64042f50f4047501c797671c766251622c",
+  "Verification/JorgensonPairZeroSeedAudit.lean": "f854c51a46c1f2ab0090ce8a4aebe4491d5927b8b21885ee3ac229020701bfdc"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 94,
+  "observed_count": 94,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

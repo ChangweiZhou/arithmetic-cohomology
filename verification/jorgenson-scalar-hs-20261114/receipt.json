@@ -1,0 +1,27 @@
+{
+ "slug": "scalar-hs",
+ "date": "20261031",
+ "base": "624c76994136846b15ce8b0e77364f9a27e6ad0c",
+ "scope": "R3b: Poisson Hilbert-Schmidt for the four twist-0 forms via a twist-generic collar chain; ScalarKreinCore HS fields discharged.",
+ "hypotheses": "R3c hdelta; R3e split, bounds, constant block.",
+ "audit_command": "lake env lean Verification/JorgensonScalarHSAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarHS.lean": "0786ee26abdd10fb43e1b7b0096a4ebbb173cf0c6792f010881aa73868e15e1b",
+  "RequestProject/Jorgenson/JoLu/ScalarHSBounds.lean": "c3a133b8bc183dc53830e86dc56e377ac228a5a3688531b97752a874bbac61b7",
+  "RequestProject/Jorgenson/JoLu/ScalarHSChart.lean": "5091e7b1647ccd1b50fa1e310cbce0902bfaf47e414c1240f50fccebdc344012",
+  "RequestProject/Jorgenson/JoLu/ScalarHSSection.lean": "f01ae40236143ccad261d4a0a107ea4b3469401eeef2e9eca0eb72f87773f774",
+  "Verification/JorgensonScalarHSAudit.lean": "726d32f22e2a0857ddcc73fea316516d369f0361fbc7b5e42ab8442f23fb1ecf"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 9,
+  "observed_count": 9,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

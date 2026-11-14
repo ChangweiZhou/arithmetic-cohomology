@@ -1,0 +1,25 @@
+{
+ "slug": "cap-lichnerowicz",
+ "date": "20261031",
+ "base": "798c84e36cf802256497c802092aac67524f5ce5",
+ "scope": "Cap positivity b_nu >= 0 for the convex cap, every real nu and mu >= 0: cap profile phi(s) with phi'' <= 0 (K >= 0), separation of variables for the spin operator S = -(AH)^-1 d(H dbar) with H = A^-1/2, conjugation v = e^{-phi/2} u giving v'' = V v with V = (nu - phi'/2)^2 - phi''/2 + 4 mu e^{2phi} >= 0, Robin sign via the 1-D lemma, tip regularity criterion; discharges the hb hypotheses of abs_capDtN_sub_le and nsCap_sum_le.",
+ "hypotheses": "Identification of the AtlasPort operator with the pointwise formula on the cap and the frame change; Fourier mode regularity of cap solutions; existence of the regular solution and u(S) != 0.",
+ "audit_command": "lake env lean Verification/JorgensonCapLichnerowiczAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CapLichnerowiczProfile.lean": "c98d2bac9409f9731dd7b86d9c665277bfb8d1c5999bf1094d253c40fc1c448b",
+  "RequestProject/Jorgenson/Gluing/CapLichnerowiczMode.lean": "99cd965050c5a63e50f5f3f6df1c954794aada33ab9fd9c6a57aed087c4a2526",
+  "Verification/JorgensonCapLichnerowiczAudit.lean": "4f5406141a6f55c43bc5a98708be37a1cd0b2f9f14db6939c010c4ae4a26a615"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 23,
+  "observed_count": 23,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

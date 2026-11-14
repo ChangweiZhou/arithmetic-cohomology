@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+A="verification/square-zeta-derivative-zero-20261012/$1"
+R=/workspace/shared/proof-runtime-20261012T0224
+test ! -e "$R/stop-before-next-source.json"
+python3 - "$A" <<'PY'
+import json,hashlib,datetime,pathlib,sys
+r=pathlib.Path.cwd();a=pathlib.Path(sys.argv[1]);b=json.loads((a/'SOURCE_BINDING.json').read_text())
+for p,h in (b['source_sha256']|b['configs']).items():assert hashlib.sha256((r/p).read_bytes()).hexdigest()==h,p
+assert hashlib.sha256((r/b['runner']).read_bytes()).hexdigest()==b['runner_sha256']
+assert not (a/'LAUNCH.json').exists()
+(a/'LAUNCH.json').write_text(json.dumps({'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_binding_sha256':hashlib.sha256((a/'SOURCE_BINDING.json').read_bytes()).hexdigest(),'status':'one producer with genuine Lake trace; audit setup from its exact header, no prerequisite build'},indent=2)+'\n')
+PY
+set +e
+bash "$R/setup-file-no-build.sh" RequestProject/Jorgenson/ForwardSquareZetaDerivativeZero.lean > "$A/PRODUCER_SETUP.json" 2> "$A/PRODUCER_SETUP.log"
+code=$?;printf '%s\n' "$code" > "$A/producer-setup.exit"
+if [ "$code" -ne 0 ]; then cat "$A/PRODUCER_SETUP.log";exit "$code";fi
+python3 - "$A" <<'CHECK'
+import pathlib,json,hashlib,sys
+p=pathlib.Path(sys.argv[1]);b=(p/'PRODUCER_SETUP.json').read_bytes();j=json.loads(b);assert isinstance(j,dict)
+src=pathlib.Path('RequestProject/Jorgenson/ForwardSquareZetaDerivativeZero.lean');head=src.read_text().split('/-!')[0]
+(p/'PRODUCER_SETUP_BINDING.json').write_text(json.dumps({'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'header_sha256':hashlib.sha256(head.encode()).hexdigest(),'setup_sha256':hashlib.sha256(b).hexdigest()},indent=2)+'\n')
+CHECK
+code=$?;printf '%s\n' "$code" > "$A/producer-setup-validation.exit"
+if [ "$code" -ne 0 ]; then exit "$code";fi
+bash "$R/full-build.sh" RequestProject.Jorgenson.ForwardSquareZetaDerivativeZero > "$A/build.log" 2>&1
+code=$?;printf '%s\n' "$code" > "$A/build.exit";tail -90 "$A/build.log"
+if [ "$code" -ne 0 ]; then exit "$code"; fi
+bash "$R/setup-file-no-build.sh" Verification/JorgensonSquareZetaDerivativeZeroAudit.lean > "$A/AUDIT_SETUP.json" 2> "$A/AUDIT_SETUP.log"
+code=$?;printf '%s\n' "$code" > "$A/setup.exit"
+if [ "$code" -ne 0 ]; then cat "$A/AUDIT_SETUP.log";exit "$code";fi
+python3 - "$A" <<'PY'
+import pathlib,json,hashlib,sys
+p=pathlib.Path(sys.argv[1]);b=(p/'AUDIT_SETUP.json').read_bytes();j=json.loads(b);assert isinstance(j,dict)
+(p/'AUDIT_SETUP.sha256').write_text(hashlib.sha256(b).hexdigest()+'\n')
+PY
+code=$?;printf '%s\n' "$code" > "$A/setup-validation.exit"
+if [ "$code" -ne 0 ]; then exit "$code";fi
+bash "$R/check-file.sh" Verification/JorgensonSquareZetaDerivativeZeroAudit.lean --setup "$A/AUDIT_SETUP.json" > "$A/audit.log" 2>&1
+code=$?;printf '%s\n' "$code" > "$A/audit.exit";cat "$A/audit.log";exit "$code"

@@ -1,0 +1,44 @@
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin_poleSubtracted (a b s : ℝ) (hb : 0 < b) (hs : 1 < s) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneCompletedMellin a b hb ↑s - 1 / (↑s - 1) =
+    ArithCoh.Jorgenson.ForwardElliptic.originalEllipticMellinScale b ↑s *
+        (↑(ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinSeries a b s) - ↑(Real.pi / b) / (↑s - 1)) +
+      ↑(Real.pi / b) *
+        ((ArithCoh.Jorgenson.ForwardElliptic.originalEllipticMellinScale b ↑s -
+            ArithCoh.Jorgenson.ForwardElliptic.originalEllipticMellinScale b 1) /
+          (↑s - 1))
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin_poleSubtracted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin_realFinitePart (a b : ℝ) (hb : 0 < b) :
+  Filter.Tendsto (fun s => ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneCompletedMellin a b hb ↑s - 1 / (↑s - 1))
+    (nhdsWithin 1 (Set.Ioi 1))
+    (nhds
+      (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticMellinScale b 1 *
+          ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinLaurentConstant a b +
+        ↑(Real.pi / b) * (-(Complex.log ↑(Real.pi / b) + ↑Real.eulerMascheroniConstant) / ↑(Real.pi / b))))
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin_realFinitePart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart_eq_Kronecker (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart a b hb =
+    ArithCoh.Jorgenson.ForwardElliptic.originalEllipticMellinScale b 1 *
+        ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinLaurentConstant a b +
+      ↑(Real.pi / b) * (-(Complex.log ↑(Real.pi / b) + ↑Real.eulerMascheroniConstant) / ↑(Real.pi / b))
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart_eq_Kronecker' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalComplexLogPiOverB (b : ℝ) (hb : 0 < b) :
+  Complex.log ↑(Real.pi / b) = ↑(Real.log Real.pi - Real.log b)
+'ArithCoh.Jorgenson.ForwardElliptic.originalComplexLogPiOverB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalComplexLogFourPi :
+  Complex.log (4 * ↑Real.pi) = ↑(2 * Real.log 2 + Real.log Real.pi)
+'ArithCoh.Jorgenson.ForwardElliptic.originalComplexLogFourPi' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart_eq_eta (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart a b hb =
+    ↑Real.eulerMascheroniConstant - Complex.log (4 * ↑Real.pi) - ↑(Real.log b) -
+      4 * ↑(Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖)
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

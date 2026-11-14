@@ -1,0 +1,28 @@
+import RequestProject.Jorgenson.Degeneration.SurfaceSpinAnalyticAtlas
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinAnalyticData
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinDolbeault
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinLineCoeff
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinLineCoeff_of_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinLineAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinAnalyticPartition
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinAnalyticArea
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinAnalyticMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas_actual_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea_original_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric_original_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.PlumbingSpinL2
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.PlumbingSpinFormL2
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar_isClosed
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar_denseDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar_smooth_mem_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar_onSmooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

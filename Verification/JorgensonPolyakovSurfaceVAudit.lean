@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardJorgensonPolyakovSurfaceV
+
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.polyakov_surface_V
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.polyakov_surface_V_curvature
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.polyakov_surface_V_flat
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.polyakov_surface_scalar
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.weightedLaplacianIntegral_one_re_eq_zero_of_uniform
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.integral_zeroModeTrace_of_finrank_one

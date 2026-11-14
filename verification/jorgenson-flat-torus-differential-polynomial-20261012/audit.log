@@ -1,0 +1,33 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusRealLift_spec (z : UnitAddTorus (Fin 2)) (i : Fin 2) :
+  ↑(flatTorusRealLift z i) = z i
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPullback_realLift (f : UnitAddTorus (Fin 2) → ℂ)
+  (z : UnitAddTorus (Fin 2)) : flatTorusPullback f (flatTorusRealLift z 0) (flatTorusRealLift z 1) = f z
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_pullback (s : Finset FlatTorusFrequency)
+  (c : FlatTorusFrequency → ℂ) (x y : ℝ) :
+  flatTorusPullback (⇑(flatTorusPolynomial s c)) x y = flatPlanePolynomial s (fun k => ↑(k 0)) (fun k => ↑(k 1)) c x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialValue_polynomial (a b : ℝ) (s : Finset FlatTorusFrequency)
+  (c : FlatTorusFrequency → ℂ) (z : UnitAddTorus (Fin 2)) :
+  flatTorusDifferentialValue a b (⇑(flatTorusPolynomial s c)) z =
+    (flatTorusPolynomial s fun k => c k * ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1))) z
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial (a b : ℝ) (s : Finset FlatTorusFrequency)
+  (c : FlatTorusFrequency → ℂ) : C(UnitAddTorus (Fin 2), ℂ)
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial_eq (a b : ℝ) (s : Finset FlatTorusFrequency)
+  (c : FlatTorusFrequency → ℂ) :
+  flatTorusDifferentialPolynomial a b s c =
+    flatTorusPolynomial s fun k => c k * ↑(flatTorusEigenvalue a b ↑(k 0) ↑(k 1))
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusRealLift_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPullback_realLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialValue_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,79 @@
+{
+  "scope": "Jorgenson 2019 paper (SHA256 4d5994f7...), Sections 5, 6, 8 and 9 in the paper's own normalization: Theorem 5.1, Proposition 6.1, Lemma 6.2, (6.3) at g=0, (6.4), Theorem 6.3, the Additional Remark a(0) = 6c_{Delta^c,Ar}; (8.3), Theorem 8.2, (8.8)-(8.9); Theorem 9.2 (with the corrected sign of (9.1)), Theorem 9.3, Corollary 9.4 (O-part), (9.6) at g=0,1, (9.7) at g=0.",
+  "endpoint": {
+    "a0": "a(0) = 6 c_{Delta,Ar}(P1) + 4 log 2pi = -24 zeta'(-1) + 1 - 2 log 2 - 2 log 2pi = jorgensonA0",
+    "theorem_5_1": "log det Delta_{S,Ar} = c_{Delta,Ar}(P1) + log 2pi, from the sphere spectra",
+    "theorem_8_2": "a(1) = 0 in the normalization of Theorem 1.2 (theta norm with (Im tau)^{1/2})",
+    "theorem_9_2": "Riemann-Roch metric makes Deligne's isomorphism exact, given (9.1) with -2ra; printed +2ra leaves a 4ra defect",
+    "spectral_inputs": "P1 spectra n(n+1) [mult 2n+1] for Delta_O and (k+1)^2 [mult 2(k+1)] for Delta_S on the round sphere are enumerations, not yet identified with geometric operators; genus-one delta is Faltings' explicit formula (named input).",
+    "printed_text_corrections": [
+      "6 log det* Delta_{O,ca}: constant 3, not 1",
+      "(9.1): -2r a(g), not +2r a(g)",
+      "Cor 9.4 O(1)-part and the final Additional Remark formula not reproducible (normalization slips)"
+    ]
+  },
+  "source_pin": {
+    "base_commit": "0e1fc1e898b41c16528f17c69c40e61e26ea27ca",
+    "files": {
+      "RequestProject/Jorgenson/ForwardJorgensonGenusZero.lean": "fe6f1a59e35739f1d93020cb0728ea3a74e1987b02fe3e1b912c1bfeb22c15eb",
+      "RequestProject/Jorgenson/ForwardJorgensonGenusOne.lean": "28065844aa86c7f2d392bbad6a63dfb6df48db785c0699e27c091d446a6ce748",
+      "RequestProject/Jorgenson/ForwardJorgensonRiemannRochMetric.lean": "9654e1b0d56efde6b08b9f18ea27b4ec586f6c15b531d26b8b354f4d9fc1f153",
+      "Verification/JorgensonPaperSections5689Audit.lean": "fdd07112d52cc20f572f9a832b1aa2c9b6280f10f39922fd544b05d036f52ca0"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardJorgensonGenusZero",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonGenusZero:leanArts",
+      "exit_code": 0,
+      "log_sha256": "da477ddc819c6f662ce90d6580ba638c2963760400f29f26f0b3f4da72d513b3"
+    },
+    {
+      "name": "build-ForwardJorgensonGenusOne",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonGenusOne:leanArts",
+      "exit_code": 0,
+      "log_sha256": "853fb63090e084ec3c359ee5c4c82d4f9ecbad02c91cebe61f1e8e86f1a6a153"
+    },
+    {
+      "name": "build-ForwardJorgensonRiemannRochMetric",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonRiemannRochMetric:leanArts",
+      "exit_code": 0,
+      "log_sha256": "900c059883b9fe6d16492a219c54b58b25f03e9590d723da4ae46aa54f7af348"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-paper-sections-5-6-8-9-20261027/setup.json Verification/JorgensonPaperSections5689Audit.lean",
+      "exit_code": 0,
+      "log_sha256": "7fea55588e001ec84c0056f6b716fc054469509a3874c6949977b5ac01c72da1"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 26,
+    "observed_count": 26,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}

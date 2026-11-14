@@ -1,0 +1,101 @@
+import RequestProject.Jorgenson.Degeneration.GluingMap
+import RequestProject.Jorgenson.Degeneration.GluingHomeomorph
+import RequestProject.Jorgenson.Degeneration.PlumbingNodeModel
+import RequestProject.Jorgenson.Degeneration.PlumbingNodeCoordinates
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalOverlap
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalFamily
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalHausdorff
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalFiber
+
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.map_respects
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.gluedMap
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.gluedMap_left
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.gluedMap_right
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.gluedMap_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.gluedMap_unique
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.coverMap
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.coverMap_injective
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.coverMap_surjective
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.coverMap_isOpenMap
+#print axioms ArithCoh.Jorgenson.Degeneration.OpenGluing.homeomorphOfCover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeParameterDisk
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter.toNodeParameter
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeZero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeTotalDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeProjection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeProjection_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.NodeFiber
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeProduct_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.node_central_fiber_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckToNodeFiber
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeFiber_fst_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeFiberToNeck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckToNodeFiber_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeFiberToNeck_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckNodeFiberHomeomorph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeProduct_hasFDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeProduct_deriv_eq_zero_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeFirstCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeComplexModel
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeFirstCoordinate_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeSecondCoordinate
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeFirstCoordinate_projection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeSecondCoordinate_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeSecondCoordinate_projection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeSwap_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeSecondCoordinate_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeParameterDisk_nonempty
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeTotalDomain_nonempty
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFirstBranch
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSecondBranch
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFirstBranch_source
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSecondBranch_source
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFirstBranch_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSecondBranch_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_branch_sources_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFirstBranch_target_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSecondBranch_target_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_branch_targets_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFirstBranch_mem_source
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSecondBranch_mem_source
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalOverlap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalOverlap_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalOverlap_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFirstBranch_projection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSecondBranch_projection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalOverlap_projection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TotalSpace
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSpaceTopology
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalExteriorInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalNeckInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalExterior_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalNeck_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalCover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.TotalFiber
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNode
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.centralNode_projection
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFirst_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSecond_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalOverlap_graph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_first_inverse_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_second_inverse_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalOverlap_graph_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalSpaceHausdorff
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorSliceHomeomorph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorTotalFiberInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeTotalFiberInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckTotalFiberInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exteriorTotalFiber_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.nodeTotalFiber_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckTotalFiber_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFiber_overlap_relation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalFiber_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiberTotalHomeomorph
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiberTotalHomeomorph_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.fiberTotalHomeomorph_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalNonzeroFiberCompact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalNonzeroFiberConnected

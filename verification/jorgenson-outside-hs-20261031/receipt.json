@@ -1,0 +1,29 @@
+{
+ "slug": "outside-hs",
+ "date": "20261031",
+ "base": "41931a55102902adabfce4942e3e5f8ad793205c",
+ "scope": "B6-T1: outside diagonal sum finite on the NS fibre (one-sided mode lemma, collar lower bounds, explicit single-mode Dirichlet test sections); P(t) Hilbert-Schmidt and the Krein trace identity on the NS fibre unconditionally.",
+ "hypotheses": "None for T1; capped bases (T2) need their own version.",
+ "audit_command": "lake env lean Verification/JorgensonOutsideHSAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/OutsideHS.lean": "4e208c9d82f2137941de575e0473513d4ef1968e908b6d49503ee91ab77971ae",
+  "RequestProject/Jorgenson/Gluing/OutsideHSCollar.lean": "26a9821657ba0806afdc092aa08f0743022c81b64fd9b04239fd81582b8d1e64",
+  "RequestProject/Jorgenson/Gluing/OutsideHSLower.lean": "30a46ddbeeb0b9e6e1aef75301ea8161e97334e79d35deccac84be3524d2ca46",
+  "RequestProject/Jorgenson/Gluing/OutsideHSMode.lean": "2f6da1351b1b13548d0519fdd0d6649b14766646334ae624c203cbff9e2db02e",
+  "RequestProject/Jorgenson/Gluing/OutsideHSSection.lean": "86263b73057659f21d102a555dd65924afbc1d2bc3b3123529acf2d05bfdf451",
+  "RequestProject/Jorgenson/Gluing/OutsideHSUpper.lean": "4b13c7b9201ecfa3cace4b1aa565d5a542c53b944729af8ed05927fe18b523da",
+  "Verification/JorgensonOutsideHSAudit.lean": "75ce6006214acb854eef72e7f32fd849d64e82dee4f048d6196da8cbab34b543"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 79,
+  "observed_count": 79,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

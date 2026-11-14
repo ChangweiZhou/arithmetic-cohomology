@@ -1,0 +1,25 @@
+{
+ "slug": "c5",
+ "date": "20261031",
+ "base": "b2bad67d47937e9f341a89bbaf765a62764227db",
+ "scope": "C5 Riemann-vanishing fields replaced via Riemann's theorem: theta[eps](0) != 0 iff the spin half-period is off W_{g-1} + kappa; M0v3 genus law with CitedThetaEvV3 (weaker than CitedThetaEv, conversion both ways).",
+ "hypotheses": "BaseSpinPointOffW (spin point off W_{g-1}+kappa on bases) and SpinPicNoSection (off W implies h0 = 0 on fibres), i.e. spin bundle = theta characteristic point plus Abel's theorem for line cocycles; GenusEqMarkingCard, BaseSpinNoHarmonic, P1 fields unchanged.",
+ "audit_command": "lake env lean Verification/JorgensonC5Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ThetaRiemannBridge.lean": "8bb67e3d0602b9617aa8bbc654395c8377669294b5d5131f7c1978839125bceb",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v3.lean": "3f22a3208716b213bdaa03fbf5744b381bf4e7bf96dd22209f828195ef74e747",
+  "Verification/JorgensonC5Audit.lean": "d48d2c5e117515ec91d37337611219f5968ca3e477b57527282a4b1ac561e941"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 22,
+  "observed_count": 22,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

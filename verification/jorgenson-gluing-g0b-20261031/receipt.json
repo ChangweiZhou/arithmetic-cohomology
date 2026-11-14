@@ -1,0 +1,25 @@
+{
+ "slug": "gluing-g0b",
+ "date": "20261031",
+ "base": "c62b543f29510a1c0d3c3d5f32f906d3ac5202ff",
+ "scope": "Gluing G0 items 3-4: chart-supported smooth weights and bumps on LineAtlas; flat-neck density and capped base density (flat cylinder plus positively curved cap) with support lemmas and matched-pair equality; localized partitions and partition independence of the spin/scalar Polyakov local terms; chart-form Polyakov; pair equality of local terms; gate theorems Theorem312Compact (C4) and Theorem311Compact (C3) from the flat/capped double-difference limits.",
+ "hypotheses": "The double-difference limits hdd (Krein/DtN analysis B4-B6); h0 = 0 on grafted/flat fibres and capped bases; cap convexity on the transition annulus; cylinder length matching.",
+ "audit_command": "lake env lean Verification/JorgensonGluingG0bAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/FlatNeckMetric.lean": "b125c865b1b516ec5fbbd9f752bae63fc1d877b144aca10faaaf20243478656b",
+  "RequestProject/Jorgenson/Gluing/PairPolyakov.lean": "5e648e656fb06c21ee928fdfbfa06c5799be642526ce10f9a94b4f6572ee27cc",
+  "Verification/JorgensonGluingG0bAudit.lean": "9229bd57fe4d5229c4e94b7eff63f030f94972aa137e9a58bdd5d6252ef23a8e"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 42,
+  "observed_count": 42,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

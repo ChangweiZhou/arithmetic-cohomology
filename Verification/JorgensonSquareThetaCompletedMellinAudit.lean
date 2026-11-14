@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSquareThetaCompletedMellin
+
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareCompletedMellin₀_differentiable
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareCompletedMellin_hasMellin
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareCompletedMellin_functional_equation
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareCompletedMellin_residue_one
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareCompletedMellin_residue_zero
+#print axioms ArithCoh.Jorgenson.ForwardThetaGaussian.squareCompletedMellin_finite_part

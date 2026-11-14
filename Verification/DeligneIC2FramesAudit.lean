@@ -1,0 +1,34 @@
+import RequestProject.Jorgenson.ForwardDeligneIC2AnalyticCurve
+
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.bc2Trace_frame_change_eventually
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.conjTranspose_fromBlocks_mul_fromBlocks
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.bc2Trace_eq_of_change
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.bc2Trace_reindex
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.FlagGram.gramSub
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.FlagGram.smooth_Brow
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.FlagGram.chartDelta2_sub_eq_of_change
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.FlagGram.chartDelta2_bottom_eq_sub_of_change
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.gram_eq_of_isometry
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.toBlocks₂₁_eq_of_isHermitian
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.toBlocks₁₁_posDef
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.gramIn_posDef
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.MDiffAt.gramIn
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.SwapIsometryGerm
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.bc2Trace_eq_of_isometry
+#print axioms ArithCoh.Jorgenson.DeligneBottChern.bc2Trace_blk_split
+#print axioms ArithCoh.Jorgenson.DeligneIC2.RankTwoQuotient.ofChartFrames
+#print axioms ArithCoh.Jorgenson.DeligneIC2.adjacent_reduction_rankTwo_chartFrames
+#print axioms ArithCoh.Jorgenson.DeligneIC2.ExactSeq.ofChartFrames
+#print axioms ArithCoh.Jorgenson.DeligneIC2.SpecialAt
+#print axioms ArithCoh.Jorgenson.DeligneIC2.chartDelta2_special_frames
+#print axioms ArithCoh.Jorgenson.DeligneIC2.RankTwoSpecialMetricEq.ofChartFrames
+#print axioms ArithCoh.Jorgenson.DeligneIC2.rankTwo_u_eq_zero_chartFrames
+#print axioms ArithCoh.Jorgenson.DeligneIC2.CurveForm11
+#print axioms ArithCoh.Jorgenson.DeligneIC2.curveIntegral
+#print axioms ArithCoh.Jorgenson.DeligneIC2.curveIntegral_eq_chart
+#print axioms ArithCoh.Jorgenson.DeligneIC2.curveFamilyForms
+#print axioms ArithCoh.Jorgenson.DeligneIC2.CurveForm11.eq_of_charts
+#print axioms ArithCoh.Jorgenson.DeligneIC2.RankTwoQuotient.ofCurveCharts
+#print axioms ArithCoh.Jorgenson.DeligneIC2.adjacent_reduction_rankTwo_curve
+#print axioms ArithCoh.Jorgenson.DeligneIC2.RankTwoSpecialMetricEq.ofCurveCharts
+#print axioms ArithCoh.Jorgenson.DeligneIC2.rankTwo_u_eq_zero_curve

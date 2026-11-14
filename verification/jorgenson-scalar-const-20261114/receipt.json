@@ -1,0 +1,25 @@
+{
+ "slug": "scalar-const",
+ "date": "20261031",
+ "base": "4aa68b95a9f9a5db480e9859fa3c2f78df9155fc",
+ "scope": "Constant-mode frames; small-lambda asymptotics of the Schur determinant (det s/lambda -> mass/D0); SchurBlockData from ZeroModeData.",
+ "hypotheses": "ZeroModeData instances (constant section, Poincare), hinf, hlim (D0 asymptotics), integrability; frame must be 4-dim (imaginary constants).",
+ "audit_command": "lake env lean Verification/JorgensonScalarConstAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarConst.lean": "0d4a9c9151f0c054e9bbb543b3a7775a9bb65f72aa08388d0ec7a0324529d7e0",
+  "RequestProject/Jorgenson/JoLu/ScalarConstGate.lean": "d7e688f21c87d69a6acc25e46c7b7825abaec3ff7f9f0d7c7c19b47c6c0329e3",
+  "Verification/JorgensonScalarConstAudit.lean": "f0dc0b976a60b38bf36256059e4ad890f9c7ba3ff2ab33c67bd2c500c75f35f3"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 17,
+  "observed_count": 17,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

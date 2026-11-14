@@ -1,0 +1,28 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteQuadratic_perturbation_bound (g : ℕ) (A A0 : Fin g → Fin g → ℝ) (ε : ℝ)
+  (hε : 0 ≤ ε) (hentry : ∀ (i j : Fin g), |A0 i j - A i j| ≤ ε) (v : Fin g → ℝ) :
+  ∑ i, ∑ j, (A0 i j - A i j) * v i * v j ≤ ε * ↑g * ∑ i, v i ^ 2
+ArithCoh.Jorgenson.ForwardThetaGaussian.finitePeriod_eventually_coercive.{u_1} {α : Type u_1} (l : Filter α) (g : ℕ)
+  (A : α → Fin g → Fin g → ℝ) (A0 : Fin g → Fin g → ℝ) (c0 : ℝ) (hc0 : 0 < c0)
+  (h0 : ∀ (v : Fin g → ℝ), c0 * ∑ i, v i ^ 2 ≤ ∑ i, ∑ j, A0 i j * v i * v j)
+  (hlim : ∀ (i j : Fin g), Tendsto (fun t => A t i j) l (𝓝 (A0 i j))) :
+  ∀ᶠ (t : α) in l, ∀ (v : Fin g → ℝ), c0 / 2 * ∑ i, v i ^ 2 ≤ ∑ i, ∑ j, A t i j * v i * v j
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_of_convergent_schur.{u_1} {α : Type u_1} (l : Filter α)
+  (g : ℕ) (Q : α → ℤ → (Fin g → ℤ) → ℂ) (Q0 : (Fin g → ℤ) → ℂ) (A : α → Fin g → Fin g → ℝ) (A0 : Fin g → Fin g → ℝ)
+  (d : α → Fin g → ℝ) (κ : α → ℝ) (c0 : ℝ) (hc0 : 0 < c0) (hκ : Tendsto κ l atTop)
+  (hA0 : ∀ (v : Fin g → ℝ), c0 * ∑ i, v i ^ 2 ≤ ∑ i, ∑ j, A0 i j * v i * v j)
+  (hAlim : ∀ (i j : Fin g), Tendsto (fun t => A t i j) l (𝓝 (A0 i j)))
+  (hIm :
+    ∀ᶠ (t : α) in l,
+      ∀ (n : ℤ) (m : Fin g → ℤ), (Q t n m).im = fullBlockQuadratic Finset.univ (A t) (fun i => ↑(m i)) (d t) (κ t) ↑n)
+  (hzero : ∀ (m : Fin g → ℤ), Tendsto (fun t => Q t 0 m) l (𝓝 (Q0 m))) :
+  Tendsto (fun t => ∑' (p : ℤ × (Fin g → ℤ)), finiteThetaTerm g (Q t p.1) p.2) l
+    (𝓝 (∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m))
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteQuadratic_perturbation_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finitePeriod_eventually_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_of_convergent_schur' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

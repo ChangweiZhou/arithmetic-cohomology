@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspExteriorMatch
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cusp_inclusions_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.firstCusp_exterior_density
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.secondCusp_exterior_density
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.firstCusp_original_tensor_match
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.secondCusp_original_tensor_match
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

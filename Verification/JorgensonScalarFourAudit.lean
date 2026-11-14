@@ -1,0 +1,22 @@
+import RequestProject.Jorgenson.JoLu.ScalarFourGate
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.hasDerivAt_log_det
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.hasDerivAt_log_det_schurMat
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.trace_inv_mul_deriv_eq
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.kreinTrace_eq_frame
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarSchurFrames4.hsplit
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarSchurFrames4.hderiv
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarSchurFrames4.toKreinCore
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarSchurFrames4.toKreinCore_of_profile
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.frameSchurDet_mul_det_ntdMat4
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ZeroModeData4.gram_eq
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ZeroModeData4.Δ0_pos
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ZeroModeData4.constLimit4_pos
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ZeroModeData4.log_constLimit4
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ZeroModeData4.tendsto_frameSchurDet_div_sq
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.orthonormal_constVec4
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.scalarConstFrames4
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarConstZeroModes4.h₁
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarConstZeroModes4.hderiv_dd
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarConstZeroModes4.altLog_c
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarConstZeroModes4.toSchurBlockData
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarFour.ScalarConstZeroModes4.hzero

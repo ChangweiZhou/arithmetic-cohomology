@@ -1,0 +1,27 @@
+{
+ "slug": "tate-plumbing",
+ "date": "20261031",
+ "base": "c7fc63644dd11f781b166fd69f957a0b6c2098a7",
+ "scope": "Tate presentation: P1 plumbed at 0 and infinity (marked coordinates 2z, 2/z) is biholomorphic to the flat torus model torusAtlas(tateA, tateB) with tau' = (Log tau - log 4)/(2 pi i); explicit homeomorphism, biholomorphism against the finite plumbing atlas, A-cycle = first generator, explicit B-loop with lift displacement tau', and the conformal factor between the grafted and flat metrics.",
+ "hypotheses": "Transfer of J across the biholomorphism (atlas independence), spin/characteristic matching, Polyakov flat-to-grafted, B-cycle for arbitrary chart chains, pi1 identification, genus-1 bases.",
+ "audit_command": "lake env lean Verification/JorgensonTatePlumbingAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TatePlumbingBase.lean": "5555138e275c172a52831d6ba691a00f9fb40331be10636ce81a939a23e51ed0",
+  "RequestProject/Jorgenson/Degeneration/TatePlumbingCycles.lean": "2845b83585fba9cb02d8b6568e6f970cf80352a5f79a2875fd455cb8176c6b24",
+  "RequestProject/Jorgenson/Degeneration/TatePlumbingHolomorphic.lean": "77d3d71aaa14ee8ff7454079e10ef6582cc038f6192235eeb4ac561fad573454",
+  "RequestProject/Jorgenson/Degeneration/TatePlumbingTorus.lean": "824b115d5e59cd64685654ebb9efdd4912b13c83fecd2bb31471c36508d87f09",
+  "Verification/JorgensonTatePlumbingAudit.lean": "7594be7839b9e6e1c9d374747e862b3532955a29e0505a4f8f2c93fc8372deb1"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 37,
+  "observed_count": 37,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

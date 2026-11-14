@@ -1,0 +1,27 @@
+{
+ "slug": "scalar-four",
+ "date": "20261031",
+ "base": "b6451dc8b0a1b280c427b6e1c7d0f8b1bf1ba46d",
+ "scope": "General Jacobi formula; Schur trace identity for any finite frame; 4-mode frames and Krein core; small-lambda double zero det s/lambda^2 -> mass0 mass1/Delta0; SchurBlockData from ZeroModeData4.",
+ "hypotheses": "ZeroModeData4 instances, integrability of chi4, hinf, hlim.",
+ "audit_command": "lake env lean Verification/JorgensonScalarFourAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarFourConst.lean": "4ddd73d71c5b552ecbecdeaaff9696621ec9d780a9a1ef5c201e3730148dd819",
+  "RequestProject/Jorgenson/JoLu/ScalarFourFrame.lean": "53c08ab395658a9b4c3ba15395e5a2c31407e865c7a1cb6a5e761dc1cc909183",
+  "RequestProject/Jorgenson/JoLu/ScalarFourGate.lean": "31702c9adf33e938718e6c3578e3377f09cb4e2901bc567a471b6114fb1873ab",
+  "RequestProject/Jorgenson/JoLu/ScalarFourJacobi.lean": "84d99ac3129c36535edef4758b1765ab159c2a1bf3cfbfd54072e9bf41aad3ab",
+  "Verification/JorgensonScalarFourAudit.lean": "637d8ff2bae1518962df874f5e577bc3a4d8e57559bb1dd6e2cd179f33cc5217"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 21,
+  "observed_count": 21,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

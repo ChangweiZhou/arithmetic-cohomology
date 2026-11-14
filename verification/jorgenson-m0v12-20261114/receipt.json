@@ -1,0 +1,25 @@
+{
+ "slug": "m0v12",
+ "date": "20261031",
+ "base": "ca7de18d1917e40dc1408b834470a899dc0428ed",
+ "scope": "Scalar gate assembled on the refined tower; M0v12 genus law with hypotheses CitedDeligne and TowerNeckResidual only.",
+ "hypotheses": "TowerNeckResidual (worker running); CitedDeligne (shared citation).",
+ "audit_command": "lake env lean Verification/JorgensonM0v12Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarGateFinal.lean": "5868d176a89047da14cf19007fa8858395a563e0a6cf72d99e2231b9c980772c",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v12.lean": "c532f16a02264d4df0c8067c2c88b9d451d586543ad9d9f73c75a7cefcdafd76",
+  "Verification/JorgensonM0v12Audit.lean": "d098339a533546ec7027c1eb69e5d07af5858063251cbcae02b2e8267fce5a97"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

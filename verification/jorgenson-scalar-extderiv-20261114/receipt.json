@@ -1,0 +1,25 @@
+{
+ "slug": "scalar-extderiv",
+ "date": "20261031",
+ "base": "5647cd750f77ad282337eda033ff685fc3ab5c9d",
+ "scope": "Derivative theory for KerClosedForm (R' = P*P, gap on ker gamma), exterior derivative bound uniform in m via a fixed reference exterior; hM proved.",
+ "hypotheses": "-",
+ "audit_command": "lake env lean Verification/JorgensonScalarExtDerivAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarExtDeriv.lean": "7f97891124f358ed0daffb36630fc6fa340d5d65db641cfa0cfe49b848202fa2",
+  "RequestProject/Jorgenson/JoLu/ScalarExtDerivAbstract.lean": "3b4a997ebdb69fb10bf086f328c9c73fcc8b6f206de94fd90ad40053dc9ed488",
+  "Verification/JorgensonScalarExtDerivAudit.lean": "c608f4184e020af180cd2ab329ed503e46e725b8fc96be2852039154fb58bee1"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 17,
+  "observed_count": 17,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

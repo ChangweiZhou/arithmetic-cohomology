@@ -1,0 +1,26 @@
+{
+ "slug": "collar-op",
+ "date": "20261031",
+ "base": "67098b13e63daddccd6539c973cd8482a9cdabf5",
+ "scope": "Annulus DtN as a bounded self-adjoint real operator on the two-circle trace space (l2 multiplier of per-mode blocks, uniform bound), quadratic form = annulusModeQuad, continuity, lower bound for all traces and truncation limits; normalization audit: AtlasPort collar energy = cylEnergy (no 2pi^-1), so the annulus DtN is 2pi * annulusDtNOp; R = N_out + c * annulusDtNOp from the Dirichlet principle with constant c.",
+ "hypotheses": "Concrete annulus piece Fa of a ClosedSplitting and its Dirichlet principle for completed-graph elements not built; combined qt = cylEnergy lemma (sum of the two pieces, shift) not stated. twoCircle_inner_R_eq should be used with Q = 2pi * annulusModeQuad.",
+ "audit_command": "lake env lean Verification/JorgensonCollarOpAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CollarDtNOperator.lean": "aa587b12e839ec06f4a4b78862d5456c5cf1abad39856f7a7c6b5f4711d3f68e",
+  "RequestProject/Jorgenson/Gluing/CollarDtNOperatorDensity.lean": "aeaf3226e01c1fc4859c249b5c7d8b1469a9b21493ebc0bab0fae26a260f055d",
+  "RequestProject/Jorgenson/Gluing/CollarDtNOperatorNormalization.lean": "7949065879286eacb613e66730f0eb8ce32fe804b6990201c6eb47b5fc8345ad",
+  "Verification/JorgensonCollarOpAudit.lean": "7235ba0ae5200224e53342893b2ee101e6b9a3bb01da081b7b8ee8dfd93b1a82"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 76,
+  "observed_count": 76,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

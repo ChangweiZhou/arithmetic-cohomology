@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardDeligneSerreDualSpectral
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.card_fiber_positiveIndex
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.zetaDeterminant_eq_of_finrank_eq
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.zetaDeterminant_eq_of_finrank_one_eq
+#print axioms ArithCoh.Jorgenson.DeligneSerreDual.SerreDualRemaining.ofMultiplicities

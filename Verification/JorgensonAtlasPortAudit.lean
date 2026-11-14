@@ -1,0 +1,21 @@
+import RequestProject.Jorgenson.Surface.AtlasPort
+import RequestProject.Jorgenson.Surface.AtlasPort.Base
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingLineAtlas
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingArea
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingZetaDeterminant_pos
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingZetaDeterminant_eq
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingZetaDeterminant_ofReal
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingSpectralZeta_eq_tsum
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingSpectralZeta_differentiableAt_zero
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingSpectralZeta_pole_one
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingEigenvalue_nonneg
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbingHilbertBasis_laplacian
+#print axioms ArithCoh.Archimedean.AtlasPort.plumbing_heatTraceAsymptotic
+#print axioms ArithCoh.Archimedean.AtlasPort.scalarUnitLineMetric_lineLogIntegral
+#print axioms ArithCoh.Archimedean.AtlasPort.scalarLineAtlas
+#print axioms ArithCoh.Archimedean.AtlasPort.exists_scalarFramePartition
+#print axioms ArithCoh.Archimedean.AtlasPort.atlasMetricAreaDensity
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreLineAtlas
+#print axioms ArithCoh.Archimedean.AtlasPort.exists_complexFibreIntegratedHeatTraceAsymptotic
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedResolventHilbertBasis
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedZetaDeterminant_pos

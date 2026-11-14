@@ -1,0 +1,39 @@
+import RequestProject.Jorgenson.Degeneration.SpinComplementaryModes
+import RequestProject.Jorgenson.Degeneration.SpinSecondOrderModes
+import RequestProject.Jorgenson.Degeneration.SpinCollarSecondOrderModes
+import RequestProject.Jorgenson.Degeneration.SpinFermiSecondDerivative
+import RequestProject.Jorgenson.Degeneration.SpinFermiSecondOrderCoefficient
+import RequestProject.Jorgenson.Degeneration.SpinFermiSeparatedOperator
+import RequestProject.Jorgenson.Degeneration.SpinCollarRadialCore
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complementary_complexModeCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_mode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_mode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback_second_derivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.oriented_cosine
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.fermiSecondOrder_coefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_fermi
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingModeLength_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_originalRadialCore
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_mem_originalLaplacian
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.complementary_complexModeCoefficient
+#check @ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_mode
+#check @ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_mode
+#check @ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback_second_derivative
+#check @ArithCoh.Jorgenson.Degeneration.Spin.oriented_cosine
+#check @ArithCoh.Jorgenson.Degeneration.Spin.fermiSecondOrder_coefficient
+#check @ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_fermi
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingModeLength_ne_zero
+#check @ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_originalRadialCore
+#check @ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_mem_originalLaplacian
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

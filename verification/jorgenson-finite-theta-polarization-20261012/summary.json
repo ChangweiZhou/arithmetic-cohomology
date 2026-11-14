@@ -1,0 +1,42 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T06:23:33.207236+00:00",
+  "baseline_commit": "6b12a535f46554782e493a33cb132baba3e40fb2",
+  "scope": "One new producer and one standalone audit over seven unchanged accepted predecessors.",
+  "checks": 4,
+  "axiom_reports": 4,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteSchurPeriodBlock_det",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finitePeriod_det_tendsto",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finitePolarization_log_identity",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_log_polarization"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "zero_transverse_genus_determinant": "passed",
+    "one_dimensional_off_diagonal_shift_determinant": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "fixed positive coercivity constant for the limiting block",
+    "actual compact family, integral period and characteristic identification",
+    "actual Schur complement tending to infinity and zero-mode coefficient limits",
+    "actual compact-family identification, scalar/spin determinant degeneration and genuine flat-torus anchor"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

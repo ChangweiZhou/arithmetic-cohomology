@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "source_pin": "dd09ffc4d5c0828bb56d2c388382454d5a3c284b",
+  "branch": "jorgenson/branch",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "binding_sha256": "cf600afe2514311c8758d964310862cbe5a63e0df78711b8aca7a685a4e0605f",
+  "capture_sha256": "2a613d3dbe0987222c420ff970ef32b09565c424ed7b6c367946ce710dd06b94",
+  "source_sha256": {
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinZetaRowsCore.lean": "800541302a7613672a6fac10a512f59f8915c6f6da5f8a7493a11ff88e5448f3",
+    "Verification/JorgensonGeneralPeriodZetaRowsAudit.lean": "bee4d9f53d10045a7086a6f9393414c7cb48abdf6f5d0b42d6e2325bc55db9fb"
+  },
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "actual_session": 92394,
+  "source_compiler_calls": 1,
+  "audit_calls": 1,
+  "audit_reports": 3,
+  "audited_names": [
+    "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_zeroRow_eq_zeta",
+    "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_continuumRow_scale",
+    "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_continuumRows_eq_zeta"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit_log_sha256": "a987cc20c605a386f663b5e909b86d3ef79c85ab5dee991d657beec594a30b3b",
+  "terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinZetaRowsCore.lean",
+      "source_sha256": "800541302a7613672a6fac10a512f59f8915c6f6da5f8a7493a11ff88e5448f3",
+      "terminal_path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-row-zeta-identification20261015T0342-repair02-1/TERMINAL.json",
+      "terminal_sha256": "5dea57cb6b6c0e47e96be77fda49a7b6604c94145e00ba8370ce429a679c3f05",
+      "audit": false,
+      "completed": "2026-10-15T03:45:55.614585+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodZetaRowsAudit.lean",
+      "source_sha256": "bee4d9f53d10045a7086a6f9393414c7cb48abdf6f5d0b42d6e2325bc55db9fb",
+      "terminal_path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-row-zeta-identification20261015T0342-repair02-2/TERMINAL.json",
+      "terminal_sha256": "12db83887cc8045f9a39caec1c49be41f95b4d3a8656e31b4fa60f5c64ed846c",
+      "audit": true,
+      "completed": "2026-10-15T03:46:08.928226+00:00"
+    }
+  ],
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "finished": "2026-10-15T03:46:08.928226+00:00",
+  "previous_failed_attempt": {
+    "actual_session": 8341,
+    "source_sha256": "6ba904ae53b06d222f783bad24533877964e3aa4e6154dfe9f7658f60a33a004",
+    "audit_run": false,
+    "cause": "Missing explicit real-tsum type before complex coercion; source elaboration failure.",
+    "preserved_terminal_sha256": "8ebbbe57889594beecfc8cfb161d47f7f23eac48482d89defaf7a6082c01340b"
+  },
+  "proof_text_repairs": [
+    "Restore missing calc RHS coercion parenthesis.",
+    "Use goal-safe push_cast <;> ring.",
+    "Explicitly type each of three real tsums before complex coercion."
+  ],
+  "mathematical_hypotheses_unchanged": true,
+  "scope": "Positive-n half-zero row zeta(2s); exact continuum rows b^(1\u22122s)*(rowGammaFactor/2)*zeta(2s\u22121), b>0 and s>1. No eta or continuation claim. Full zero row still carries factor2.",
+  "compatibility_facade": {
+    "remote_parent": "dd09ffc4d5c0828bb56d2c388382454d5a3c284b",
+    "source": "RequestProject/Jorgenson/ForwardEllipticOriginalEpsteinFirstLimit.lean",
+    "preimage_sha256": "e706944286bceca74f8aced785fc231c6c322345938c7cd842909c0e2d3839df",
+    "facade_sha256": "b20a0b53caa9d159c01b675229cfe1af5bbad95dc80ddf15a44e39d4f0860b21",
+    "explicitly_uncompiled": true,
+    "all_original_imports_preserved": true,
+    "all_unmoved_bytes_preserved": true,
+    "moved_declarations": [
+      "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_zeroRow_eq_zeta",
+      "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_continuumRow_scale",
+      "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_continuumRows_eq_zeta"
+    ],
+    "uncompiled_remaining_declarations": [
+      "originalGeneralEpsteinSeries_eq_rowExpression",
+      "originalGeneralEpstein_firstKroneckerLimit"
+    ],
+    "new_theorem_statements_added": false
+  },
+  "whole_branch_build": false
+}

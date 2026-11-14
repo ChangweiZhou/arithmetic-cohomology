@@ -1,0 +1,32 @@
+{
+ "slug": "deligne-line-anomaly",
+ "date": "20261028",
+ "base": "0e2751177fb55399f1c842a881265fd2b53894b8",
+ "scope": "BGS torsion anomaly on X_sigma for H -> e^f H, for the spectral (Quillen) norm |.|_L2 det'^(-1/2) on det H0 (x) (det H1)^-1: Jacobi/Gram variation of the L2 metric, zero-mode traces, Seeley constants along H_u, Serre route (Polyakov on L minus Polyakov on L'), and the bgsTwelve instance; UniformSeeley discharged.",
+ "hypotheses": "LineSerreDual (Serre-dual realization of L' with determinant equalities and c1 pairing); Serre isometry on H1 Gram determinants (hH1).",
+ "audit_command": "lake env lean Verification/DeligneLineAnomalyAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyCore.lean": "a6cfbbe19df0c5c9735e9e5075003b63834cdf3d7acf4b5933f31c5ad0b7e164",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyGram.lean": "9d7eab20b91d585d3102570252b4cc6e6f90e55a0b29a7679ccbb5970a16d16c",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyFamily.lean": "00f333daa1cda42b040f0cc6660507a5412010b89a50fcbd61a956aea8163351",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyL2.lean": "482193a0caf897e4007101ae7c929bb9160a97eda4aa8b1896b94fc98a2dd144",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyZeroModes.lean": "59487d3cd68ebc8717082cf21bc241dd51448d5b8f55591f1b1df6bb1c51832d",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyActual.lean": "47089e2cd2cba646e29c9c339ae92b0139104d8a514853ee0983050d23e544db",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalySerre.lean": "7f918c2be19dda7a75de01fb6c0c7eedafbce9ad12b7cecc4fd30415e453365d",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyFinal.lean": "ee80d58f6df91e5f907e10808cf49f0b4fc0b5eadb6bedc895df72d3a8b3d399",
+  "RequestProject/Jorgenson/ForwardDeligneLineAnomalyUnconditional.lean": "1958f892e6f7f13d0b6b842587294c20cda73c12a3e3c148e257171616761667",
+  "Verification/DeligneLineAnomalyAudit.lean": "d9f57dd9ca9e72298bfef5c25da191582e96c20f220c043d7a4672eef9426da0"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 16,
+  "observed_count": 16,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

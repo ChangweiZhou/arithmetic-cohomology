@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.Degeneration.ConformalRestrictedCompatibility
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspAtlas
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspAtlasCover
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.compatible_original_restrictions
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.compatible_lifted_original_charts
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspOriginalIndex
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspChartRegion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspChartRegion_open
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricChart_original
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricChart_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspMetricChart_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

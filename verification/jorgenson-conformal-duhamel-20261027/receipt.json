@@ -1,0 +1,24 @@
+{
+ "slug": "conformal-duhamel",
+ "date": "20261027",
+ "base": "f1bd42ee881d28f67f09eca822170c71dac03a6e",
+ "scope": "Conformal family A_u = e^{u Phi} A on X_sigma: transported resolvents on the fixed completion E_A, their identification with the actual weak resolvents of A_u (conformalResolvent_eq_conj), operator-norm differentiability in u with R' = Y M' (1 - R), and the Hellmann-Feynman identity on the actual eigenbasis (lambda_i' = -lambda_i <M_Phi e_i, e_i>).",
+ "open": "eigenvalue/cluster differentiability (Kato/Riesz perturbation), uniform tail bounds to differentiate the heat trace in u",
+ "audit_command": "lake env lean Verification/JorgensonConformalDuhamelAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonConformalDuhamel.lean": "36bf4e453269ea103a18ee1de44929c893f87586897074e5e72fdc5a8c035a5f",
+  "Verification/JorgensonConformalDuhamelAudit.lean": "24051671299c19ea40dcec7d5cb3a199323d8e756b772a8aeba5792ffbb3572b"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 9,
+  "observed_count": 9,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

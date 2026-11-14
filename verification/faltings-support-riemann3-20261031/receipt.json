@@ -1,0 +1,33 @@
+{
+ "slug": "faltings-riemann3",
+ "date": "20261031",
+ "base": "efb88ff066fe54f16a55553ff9a284802206a79c",
+ "scope": "Riemann's theorem for the Faltings session: AJ of the theta zero divisor, Jacobi inversion, reduced divisors, theta stabilizer, Theta = W_{g-1} + kappa; RiemannClassical (0 < genus) and RiemannVanishingMult for every NondegChainMarking and base point, on any compact connected atlas and on X_sigma.",
+ "hypotheses": "None for the frozen targets.",
+ "audit_command": "lake env lean Verification/FaltingsSupportRiemann3Audit.lean",
+ "sources": {
+  "RequestProject/Theta/Support/RiemannAssembly.lean": "19ce0119f21860b953af2985f9a8c6d529da615d3cd28f7c756c3816ea10437a",
+  "RequestProject/Theta/Support/RiemannParamInt.lean": "c0477cda02fcb69c643cdf744a5c0f02ffa52c2f15d4c5cd2e1472e0443b5c12",
+  "RequestProject/Theta/Support/RiemannReduced.lean": "29d20eae51d3fcc2a54b4586e9cf389a71d5ec04e581f591499fec2b6aaa3808",
+  "RequestProject/Theta/Support/RiemannThetaSubW.lean": "4700f1772cbaed8ba35656bb7d269b336dbf059d326c54be98fa17f3a4ad128e",
+  "RequestProject/Theta/Support/RiemannWSubTheta.lean": "df913ec54830c83d2aaa1c3e2e45870883dd1af1c593ccdabc587580defd4b3b",
+  "RequestProject/Theta/Support/RiemannZeroSumConst.lean": "b451631c8115ff0f3d1dbb13d2e7751db3e8c2c958659f105226e4436fec56fd",
+  "RequestProject/Theta/Support/RiemannZeroSumLift.lean": "3a304dbd097e6a13b46b39c4056d694fb9d7ec3f0bdf69412e9655676f610dc4",
+  "RequestProject/Theta/Support/RiemannZeroSumMix.lean": "28b7f97bca792c3f3120da6a72a77c397af795d500d52d8445851eb7b98d1735",
+  "docs/Jorgenson/RIEMANN_THEOREM_PLAN.md": "146e8bcc40ea118464e7bee67fb050456607423a7071c64ff91d18ae4b03cd4e",
+  "docs/Jorgenson/FALTINGS_SUPPORT_SCOPE.md": "53b86b7939c78103b2c0cb3fc711bb2511c6c55652dd3a27c93da3ef284a8d57",
+  "Verification/FaltingsSupportRiemann3Audit.lean": "815141ea50d5c8c933a25597e8cc04c418110e7887bb000a765a64267b886d94"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 150,
+  "observed_count": 150,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,52 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialPotentialBounds
+import RequestProject.Jorgenson.Degeneration.SpinRadialPotentialMultiplier
+import RequestProject.Jorgenson.Degeneration.SpinRadialSuperpotentialMultiplier
+import RequestProject.Jorgenson.Degeneration.SpinRadialFactorUntwist
+import RequestProject.Jorgenson.Degeneration.SpinRadialAdjointUntwist
+import RequestProject.Jorgenson.Degeneration.SpinRadialPotentialForm
+import RequestProject.Jorgenson.Degeneration.SpinRadialLaplacianPerturbation
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_uniform_lower
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_ratio_formula
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_abs_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_contDiff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialBound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_mul_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMulLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMulLinear_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMulLinear_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier_symmetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier_opNorm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialMultiplier_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotential_abs_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotential_memLp_top
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotentialLpTop
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotentialMultiplier
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotentialMultiplier_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotentialMultiplier_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotentialMultiplier_onTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.superpotentialMultiplier_symmetric
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.factorUntwist
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.factorUntwist_testGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.factorClosedGraph_untwist
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_graph_untwist
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_domain_iff_free
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_action_free
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinAdjoint_free_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.freeAdjoint_spin_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_adjoint_domain_iff_free
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedFactor_adjoint_action_free
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian_test_split
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_form_onTests
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_form_onClosedGraphs
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotential_form_onDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinLaplacian_free_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.freeLaplacian_spin_domain_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinLaplacian_domain_iff_free
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinLaplacian_action_free
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

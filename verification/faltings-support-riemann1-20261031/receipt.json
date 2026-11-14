@@ -1,0 +1,28 @@
+{
+ "slug": "faltings-riemann1",
+ "date": "20261031",
+ "base": "15fd0714dfa03c09fed2bd4c762e098bb2d9371d",
+ "scope": "Riemann theorem phase 1 for the Faltings session: plan (layers R1-R12), local AJ lifts and lift-independent theta pullback order, finiteness of theta zeros, good set (open, dense, preconnected), theta log-derivative quasi-periodicity and the single-valued corrected log derivative; RiemannClassical is false in genus 0 (not_riemannClassical_of_genus_eq_zero).",
+ "hypotheses": "RiemannClassical fields and RiemannVanishingMult not yet proved (layers R2-R12 remain).",
+ "audit_command": "lake env lean Verification/FaltingsSupportRiemann1Audit.lean",
+ "sources": {
+  "RequestProject/Theta/Support/RiemannCorr.lean": "c212f7f302b04b8d6dbcf73c3ba7f5cd38e363f15c192b125a9ab634a1662b95",
+  "RequestProject/Theta/Support/RiemannGoodSet.lean": "28484c85937fc956706b02ca48b77f71095b2afde0e529012ff45b0312001ea5",
+  "RequestProject/Theta/Support/RiemannLift.lean": "d897ef497594d597e79355b81e2a15fb4f640cc0a5af82755c10024d3bd19cd0",
+  "RequestProject/Theta/Support/RiemannLogDeriv.lean": "6db40e651ab029e0edbcefbf23289f57d3a06b61e973edeefea8cc2da32d2bdb",
+  "docs/Jorgenson/RIEMANN_THEOREM_PLAN.md": "e45012433570397202e8e8a41b0a0ebec9a2ffc791843b89e1bfdc30b4b745be",
+  "Verification/FaltingsSupportRiemann1Audit.lean": "01f038739e14075edfe4f61b8e81f2643239b227cb4c0aeb4f2f946f64f0fab3"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 58,
+  "observed_count": 58,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,174 @@
+{
+  "scope": "Local hyperbolic-cylinder geometry, coordinate bridge to the existing collar, scalar radial divergence/conjugation, actual twisted angular functions, and Dirichlet quadratic-form bounds.",
+  "open_inputs": [
+    "Global hyperbolic uniformization and Wolpert comparison (hwolpert)",
+    "Identification with the spinor Dolbeault Laplacian and spinor heat kernels",
+    "UniformControl and pointwise heat-trace convergence for theorem_3_12",
+    "Cusp relative spectral theory and the inputs of theorem_3_11",
+    "Actual moduli families and inhabitants of OneNodeDegeneration"
+  ],
+  "source_pin": {
+    "base_commit": "a43e9edae9293ef57e771fc21148f9094bc8fe6a",
+    "files": {
+      "RequestProject/Jorgenson/ForwardJorgensonCollar.lean": "da275b4568385203571cb426e4f64ed1fa2be0a472a0c02b2547ad4e46875a93",
+      "RequestProject/Jorgenson/Degeneration/HyperbolicCylinder.lean": "4450021b40eb8b5b6091733b4027065cc8bc6e69e679e67899e4f0111310b567",
+      "RequestProject/Jorgenson/Degeneration/CylinderRadialOperator.lean": "2482e4f716b21ac3cc504cbcfb48a0f0225481aa50391f4b5f14de407873ad3a",
+      "RequestProject/Jorgenson/Degeneration/CylinderAngularModes.lean": "93166e88318c0c0c0c1b11ac4c39f3f56e7fa3c0927d8d10789c8a622576dd7d",
+      "RequestProject/Jorgenson/Degeneration/CylinderEnergy.lean": "e76ff2bbd634b7b8e5d6b07d0c3722fd95b42f0ece6cfd9aa3985e78fdbb11ef",
+      "RequestProject/Jorgenson/Degeneration/CollarFermiBridge.lean": "8322e17211d264d6b303273531e5d3b6c09d17a15ab1c6fdbc0facac8c1f7ad1",
+      "Verification/JorgensonDegenerationCylinderAudit.lean": "5b0ac45a68f8cf3d259c03ca34cb3d6493d6359a8fbe01a78dae116969c0aebb"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 compiled artifacts; the six listed project sources were freshly recompiled sequentially for this run.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardJorgensonCollar",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/ForwardJorgensonCollar.olean",
+        "RequestProject/Jorgenson/ForwardJorgensonCollar.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T14:20:32.425768+00:00",
+      "completed_at_utc": "2026-10-28T14:20:41.643210+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-HyperbolicCylinder",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/HyperbolicCylinder.olean",
+        "RequestProject/Jorgenson/Degeneration/HyperbolicCylinder.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T14:20:41.643519+00:00",
+      "completed_at_utc": "2026-10-28T14:20:46.560864+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-CylinderRadialOperator",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/CylinderRadialOperator.olean",
+        "RequestProject/Jorgenson/Degeneration/CylinderRadialOperator.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T14:20:46.561093+00:00",
+      "completed_at_utc": "2026-10-28T14:20:49.864726+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-CylinderAngularModes",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/CylinderAngularModes.olean",
+        "RequestProject/Jorgenson/Degeneration/CylinderAngularModes.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T14:20:49.864917+00:00",
+      "completed_at_utc": "2026-10-28T14:20:52.175454+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-CylinderEnergy",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/CylinderEnergy.olean",
+        "RequestProject/Jorgenson/Degeneration/CylinderEnergy.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T14:20:52.175644+00:00",
+      "completed_at_utc": "2026-10-28T14:20:54.871095+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-CollarFermiBridge",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/CollarFermiBridge.olean",
+        "RequestProject/Jorgenson/Degeneration/CollarFermiBridge.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T14:20:54.871306+00:00",
+      "completed_at_utc": "2026-10-28T14:20:57.572720+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationCylinderAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T14:20:57.572850+00:00",
+      "completed_at_utc": "2026-10-28T14:21:25.660144+00:00",
+      "log_sha256": "9eb025680e604296ec870e8a97c6c8f6f9d0622bea0c6b630242bcd153573b54",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 68,
+    "observed_count": 68,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 3569,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}

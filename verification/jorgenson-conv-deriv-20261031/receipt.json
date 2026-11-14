@@ -1,0 +1,26 @@
+{
+ "slug": "conv-deriv",
+ "date": "20261031",
+ "base": "96e4232c42784a9b8083bb8649613f7a7a90c856",
+ "scope": "b-component of the DtN comparison: differentiation of mode-block operators, explicit mu-derivatives of annulus, half-cylinder and cap entries with decay bounds, trace-norm bound on the R' difference with an integrable lambda-profile, and PairComparison from the split.",
+ "hypotheses": "Differentiability and bounds of the cap Robin data in mu (hypotheses); a-component input.",
+ "audit_command": "lake env lean Verification/JorgensonConvDerivAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/ConvergenceDerivBlock.lean": "c37eeedc2c97f81de662668176a840e25b6652d7e42167b4528bd2fc95a0c231",
+  "RequestProject/Jorgenson/Gluing/ConvergenceDerivEntries.lean": "a402ab49b3acf655e461585e91078f013fa57eb8a01544154bbcc5ca2b15bb19",
+  "RequestProject/Jorgenson/Gluing/ConvergenceDerivOps.lean": "4c50cdb950ec3e73dd9adaa0eb52a22ec34d2e06d6cdea8e41acfe0979f4b28e",
+  "Verification/JorgensonConvDerivAudit.lean": "919f8671743b5f13fbf485629e1e7611839fb50e155a2fe5c667245a5b74e49d"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 41,
+  "observed_count": 41,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

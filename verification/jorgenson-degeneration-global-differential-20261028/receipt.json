@@ -1,0 +1,214 @@
+{
+  "scope": "Restriction and open-cover gluing of actual holomorphic differentials with the shared finite surface atlas; the finite exterior-and-neck atlas on the original plumbing quotient; the actual Laurent neck covector; a global differential constructor on the actual fiber from one forward covector overlap identity; its exact exterior and neck coefficients and actual core A-period.",
+  "fixed_base_inputs": [
+    "The fixed base finite holomorphic atlas and membership of its charts and the two marked charts in the fixed maximal holomorphic atlas."
+  ],
+  "open_inputs": [
+    "The global differential constructor explicitly requires ExteriorNeckMatch, the local overlap identity. It does not discharge that identity and is not a constructed Fay normalized family by itself.",
+    "Fixed normalized third-kind kernel realization, proof of ExteriorNeckMatch from the solved coefficient equation, global A/B normalization and symplectic marking, numerical genus and period asymptotics remain open.",
+    "OneNodePeriods and D2-D6 remain open."
+  ],
+  "source_pin": {
+    "base_commit": "bf25f8629eb7c49dd1c9695c09e7f6a14bf08eb5",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/SurfaceDifferentialGluing.lean": "578edd798a0248dfdd57345ad1a802e05af58ffeabc8c087021d1ac74a8513bf",
+      "RequestProject/Jorgenson/Degeneration/SurfaceOpenDifferentials.lean": "f3c10bf963f1a315874db872d7b5bacc1c610f77f5c3c6302f53273d61e5cdc1",
+      "RequestProject/Jorgenson/Degeneration/PlumbingDifferentialAtlas.lean": "044a62a27b52cd1697fca4583e77903ece8c372fab1e57c779e759f9b256691b",
+      "RequestProject/Jorgenson/Degeneration/PlumbingGlobalDifferential.lean": "2cad1b2c83ab023e2b8261a430024aa5f9a5231879224749a6cf766197caa31a",
+      "Verification/JorgensonDegenerationGlobalDifferentialAudit.lean": "c8c47855bcbb14710aabb2cf2dcec1c9973cac763b42968e1d4242d343554b4c"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json",
+      "sha256": "d18899cc9ee6bb001263be1984efe6f481ae2a1b3c4b6e81260756f866e3e079",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-local-sewing-periods-20261028/receipt.json",
+      "sha256": "7913460188a39edfbfc3c3c7985a9a028baf5c53db8b48ecd214aad80d1e2e3d",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-shared-surface-dependencies-20261028/receipt.json",
+      "sha256": "db1057de94300bf2d93a97733515cc4fafa18270a7a727ceccece0d21e06f4b3",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-infinite-sewing-20261028/receipt.json",
+      "sha256": "36c590facb5193349aa115c22f9d0a4c0f936405da115f9554d6433e4728b278",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-exterior-sewing-20261028/receipt.json",
+      "sha256": "eb49fc7f27b799eac7f88f14551d01e5dcc4f24e82429983eb880ef428d433e3",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 artifacts. New modules freshly compiled sequentially; prior project dependencies checked against twelve passing source/config-pinned receipts.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicit definitions, abbreviations and theorems in the four new modules. Generated projections and recursors are not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-SurfaceDifferentialGluing",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SurfaceDifferentialGluing.olean",
+        "RequestProject/Jorgenson/Degeneration/SurfaceDifferentialGluing.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T19:09:00.148089+00:00",
+      "completed_at_utc": "2026-10-28T19:09:02.899729+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-SurfaceOpenDifferentials",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/SurfaceOpenDifferentials.olean",
+        "RequestProject/Jorgenson/Degeneration/SurfaceOpenDifferentials.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T19:09:02.899918+00:00",
+      "completed_at_utc": "2026-10-28T19:09:05.552941+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingDifferentialAtlas",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingDifferentialAtlas.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingDifferentialAtlas.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T19:09:05.553126+00:00",
+      "completed_at_utc": "2026-10-28T19:09:08.222291+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingGlobalDifferential",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingGlobalDifferential.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingGlobalDifferential.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T19:09:08.222469+00:00",
+      "completed_at_utc": "2026-10-28T19:09:10.935515+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationGlobalDifferentialAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T19:09:10.935627+00:00",
+      "completed_at_utc": "2026-10-28T19:09:26.089357+00:00",
+      "log_sha256": "f3b5f0e54d0e2b158bd464f64c082b52050fce565bf17c4d56cfc0f9b2b16ba6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 13,
+    "observed_count": 13,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 3672,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}

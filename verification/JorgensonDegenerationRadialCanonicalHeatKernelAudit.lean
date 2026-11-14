@@ -1,0 +1,46 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialHeatSymmetry
+import RequestProject.Jorgenson.Degeneration.SpinRadialCanonicalKernel
+import RequestProject.Jorgenson.Degeneration.SpinRadialCanonicalKernelAction
+import RequestProject.Jorgenson.Degeneration.SpinRadialCanonicalKernelSemigroup
+import RequestProject.Jorgenson.Degeneration.SpinRadialCanonicalKernelComparison
+import RequestProject.Jorgenson.Degeneration.SpinRadialCountableBasis
+import RequestProject.Jorgenson.Degeneration.SpinRadialCanonicalTraceDensity
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_isSelfAdjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_inner
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_hermitian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_diagonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_diagonal_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_sup
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_row_formula
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_row_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_column_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_half
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_row_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_row_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_mul_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatBounded_canonical_kernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_canonical_kernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_row_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_row_square_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_split
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_convolution_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_diagonal_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSchur_row_memLp_two_of_sup
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernel_eq_canonical_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialHilbertBasis_countable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialHilbertBasisIndex
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialHilbertBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGlobalKernel_eq_canonical
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_diagonal_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialOriginalHeat_diagonal_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_diagonal_integral_uniform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

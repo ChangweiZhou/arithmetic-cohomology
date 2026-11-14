@@ -1,0 +1,28 @@
+{
+ "slug": "collar-dtn",
+ "date": "20261031",
+ "base": "3c57dee0c89affa8ae72a8ee141083e294f90588",
+ "scope": "Collar DtN tools: flat-fibre metric on the collar is (|z|^2)^-1 and the spin metric is |z|; cylinder frame turns collar energies into flat-cylinder energies; two-circle cut with surjective trace; abstract Dirichlet principle and R = N_out + N_ann for a form splitting; per-mode 1D energy identities and the spin annulus block with twist term; annulus mode quadratic form; Poisson mass bound and summability.",
+ "hypotheses": "A concrete ClosedSplitting for the AtlasPort form, the annulus Fourier mode decomposition (hypotheses of twoCircle_inner_R_eq), N_ann as a bounded operator, and Hilbert-Schmidt of P(lambda) are not proved.",
+ "audit_command": "lake env lean Verification/JorgensonCollarDtNAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CollarDtNAnnulus.lean": "1887d9c9a8f7f0bd4c7efd51e990a9e54fc0b466a548a4692e0a344c87dffe80",
+  "RequestProject/Jorgenson/Gluing/CollarDtNFlatLink.lean": "f23791877a79d41a6f9f4126fa0ba12d60e9b7dde2e18cd46bbf7df2646d9c2b",
+  "RequestProject/Jorgenson/Gluing/CollarDtNGluing.lean": "70630f3ff3828920bb8b78c1f1a6501bc54ac641d61b2d980b870d10e671bceb",
+  "RequestProject/Jorgenson/Gluing/CollarDtNMode.lean": "eceddb634d01bf20dcbc2b08abcb1d13ddda6c9242fa264fe40f32a670c3e1da",
+  "RequestProject/Jorgenson/Gluing/CollarDtNTwoCircle.lean": "16ef6eac263652ee7cecc3fbba705fc4ed6b32c05f28287b449109886639406f",
+  "Verification/JorgensonCollarDtNAudit.lean": "33d33f884e634cb2d4b2c86d4fe782c6cdb8a8db12015ecfb6666d13e17dfaa0"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 48,
+  "observed_count": 48,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

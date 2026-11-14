@@ -1,0 +1,29 @@
+{
+ "slug": "collar-density",
+ "date": "20261031",
+ "base": "cec1ab6cb1922a9d8d2cef77395cbc755919393f",
+ "scope": "Annulus H1_0 density (hDa) proved: mode truncation and Parseval in the annulus space, 1-D smooth H1_0 profile approximation, uniform lift of truncated traces, smooth annulus test sections extended by zero from the neck chart; nsTwoCircle_R_eq_add_annulus' with only hDo; hDo reduced to the cutoff estimate hMod.",
+ "hypotheses": "hMod (outside cutoff/trace-lift estimate) remains a hypothesis.",
+ "audit_command": "lake env lean Verification/JorgensonCollarDensityAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensity.lean": "61e0268fb6d59f70bf32afb44d2879d87c94452ad1944ceeadf0ccbaaecdc25e",
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensityChart.lean": "8086b7ee64e3041f821528341b3bd2a55fd2421a1b6abca64d3c309273f54686",
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensityCyl.lean": "7e80e141edffce2a7bdf1c8a33d2616b735e8dc40ac5e303f5acd8578b067b0c",
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensityOutside.lean": "87fcc68826216557bc2470f5dff4750d35d0f0716f673d5ea6ae6373edf7e482",
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensityProfile.lean": "645082904f5fb93ba337ae47ee24d734e6bc3cc41459e8d05ae07818160dd22d",
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensityTrunc.lean": "a6ef2f40b0d6f68db6e3f61bbb7062c1941026f872d0c8f08e958e0a26a27f96",
+  "Verification/JorgensonCollarDensityAudit.lean": "1667610ec4f9e0f1cd5030fe1c62ec79915a1525ef1c13c84e7a5ad63c4d9f91"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 70,
+  "observed_count": 70,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

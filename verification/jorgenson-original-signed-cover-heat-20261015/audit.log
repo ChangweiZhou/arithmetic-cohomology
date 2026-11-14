@@ -1,0 +1,69 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCover_even (a b : ℝ) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCoverEigenvalue a b (2 * m) n =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b false false m n
+ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCover_odd (a b : ℝ) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCoverEigenvalue a b (2 * m + 1) n =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b true false m n
+ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCover_even (a b : ℝ) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCoverEigenvalue a b m (2 * n) =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b false false m n
+ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCover_odd (a b : ℝ) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCoverEigenvalue a b m (2 * n + 1) =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b false true m n
+ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCover_even (a b : ℝ) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCoverEigenvalue a b (2 * m) (m + n) =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b false false m n
+ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCover_odd (a b : ℝ) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCoverEigenvalue a b (2 * m + 1) (m + n + 1) =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b true true m n
+ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCoverParityEquiv : ℤ × ℤ ⊕ ℤ × ℤ ≃ ℤ × ℤ
+ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCoverParityEquiv : ℤ × ℤ ⊕ ℤ × ℤ ≃ ℤ × ℤ
+ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCoverParityEquiv : ℤ × ℤ ⊕ ℤ × ℤ ≃ ℤ × ℤ
+ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverCharacter_nontrivial
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon c = true ∨
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta c = true
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEven_mode
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (p : ℤ × ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue c a b
+      ((ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverParityEquiv c) (Sum.inl p)).1
+      ((ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverParityEquiv c) (Sum.inl p)).2 =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b false false p.1 p.2
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverOdd_mode
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (p : ℤ × ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue c a b
+      ((ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverParityEquiv c) (Sum.inr p)).1
+      ((ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverParityEquiv c) (Sum.inr p)).2 =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon c)
+      (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta c) p.1 p.2
+ArithCoh.Jorgenson.ForwardFlatTorus.pairedOriginalSpinHeat_summable (a b t : ℝ) (hb : b ≠ 0) (ht : 0 < t) (ε δ : Bool) :
+  Summable fun p => Real.exp (-t * ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b ε δ p.1 p.2)
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_eq_scalar_add_spin
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b t : ℝ) (hb : b ≠ 0) (ht : 0 < t) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat c a b t =
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat a b false false t +
+      ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat a b
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon c) (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta c)
+        t
+'ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCover_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCover_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCover_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCover_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCover_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCover_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCoverParityEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCoverParityEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCoverParityEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverCharacter_nontrivial' depends on axioms: [propext]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEven_mode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverOdd_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.pairedOriginalSpinHeat_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverHeat_eq_scalar_add_spin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

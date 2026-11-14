@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalCharts
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalHolomorphic
+import RequestProject.Jorgenson.Degeneration.PlumbingTotalProjection
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalBaseChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_chart_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalChartedSpace
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_first_branch_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_second_branch_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_overlap_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_lifted_cross_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.total_isManifold
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.projectionChartPolynomial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_in_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.projectionChartPolynomial_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_chart_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.totalProjection_holomorphic

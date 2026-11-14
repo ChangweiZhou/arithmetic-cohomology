@@ -1,0 +1,25 @@
+{
+ "slug": "collar-fourier",
+ "date": "20261031",
+ "base": "5d5cc13bb4ca013bd5823b48903a287f7399c222",
+ "scope": "Annulus Fourier mode decomposition: C1 cylinder sections with NS twist, mode profiles via fourierCoeffOn, Parseval for the spin energy, lower bound annulusModeQuad <= (2pi)^-1 energy; explicit minimizer from mode solutions for weighted-l1 boundary data, attaining the bound (cylinder Dirichlet principle, IsLeast); link of trace coordinates to mode values.",
+ "hypotheses": "Concrete annulus Hilbert space and Fa for ClosedSplitting, density/closure to the AtlasPort form domain, minimizer for general H^1/2 data, the 2pi normalization check against Fa.qt, and N_ann as a bounded operator are not done.",
+ "audit_command": "lake env lean Verification/JorgensonCollarFourierAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CollarDtNFourier.lean": "8d5d6f02403c014615281c5fc9a1e53c869391b161fde558c8337ac36acb546b",
+  "RequestProject/Jorgenson/Gluing/CollarDtNFourierAttain.lean": "8c40567278a58324c8a65cac3f1ebfb8ed3b0314f5acfb3f031972afcb1e07c2",
+  "Verification/JorgensonCollarFourierAudit.lean": "2f7535e3abed6f82672894c5585539d83e299b8647c385c638631ca0609a5d20"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 103,
+  "observed_count": 103,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

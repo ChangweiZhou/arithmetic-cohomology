@@ -1,0 +1,27 @@
+{
+ "slug": "jorgenson-a0-unconditional",
+ "date": "20261028",
+ "base": "ed209c9869ce038637c33312692dd7270b94e056",
+ "scope": "Jorgenson a(0) unconditional in its spectral inputs: intrinsic spectral zetas of the scalar Laplacian (C2 eigenfunctions on S2) and the spin Laplacian on O(-1) (polynomial sections in L2), identified with the Dirichlet series via the proved spectra and Hilbert sums; unique continuation to Re s > -1/2; Thm 5.1, Prop 6.1, Lemma 6.2, (6.3), (6.4), section 6 determinants and structure constants, Thm 6.3, a(0) = 6 c_{Delta^c,Ar}.",
+ "hypotheses": "Elliptic regularity of L2 eigenfunctions not formalized (eigenspaces are C2/polynomial and shown to exhaust L2); e^{-d} scaling of the spin operator is by definition.",
+ "audit_command": "lake env lean Verification/JorgensonA0UnconditionalAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonA0UnconditionalCore.lean": "39f47df9a9de408130b02e4d9af2755c3b06efa5fb922d19804b87b5c956c705",
+  "RequestProject/Jorgenson/ForwardJorgensonA0UnconditionalScalar.lean": "3e20f29b24b5a3b761c3ab3a531672c3502fad7c0822c20f3c036ef16a1b6ff1",
+  "RequestProject/Jorgenson/ForwardJorgensonA0UnconditionalSpin.lean": "e8ab4518c95b215f485d557c2c2f68466f55174a2ba11cbd5b06078ad8f25a28",
+  "RequestProject/Jorgenson/ForwardJorgensonA0Unconditional.lean": "fa50fa7a7d35a38cde676e2bf3c395142c663f1756732bc55556214983eb9778",
+  "Verification/JorgensonA0UnconditionalAudit.lean": "846fd8070ace698ea7ab6b3f2994d442ba22f5336b348f7b8b5fa620e569fa88"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 16,
+  "observed_count": 16,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

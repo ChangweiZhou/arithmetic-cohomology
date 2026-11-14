@@ -1,0 +1,4 @@
+import RequestProject.Archimedean.IteratedEtaleKaehler
+
+#print axioms ArithCoh.Archimedean.iteratedEtaleKaehlerEquiv
+#print axioms ArithCoh.Archimedean.iteratedEtaleKaehlerEquiv_D

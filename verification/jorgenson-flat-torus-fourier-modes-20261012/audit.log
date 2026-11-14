@@ -1,0 +1,50 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlaneWave_x (u v x y : ℝ) :
+  HasDerivAt (fun r => flatPlaneWave u v r y) (flatFrequency u * flatPlaneWave u v x y) x
+ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlaneWave_y (u v x y : ℝ) :
+  HasDerivAt (fun r => flatPlaneWave u v x r) (flatFrequency v * flatPlaneWave u v x y) y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_x (u v x y : ℝ) :
+  deriv (fun r => flatPlaneWave u v r y) x = flatFrequency u * flatPlaneWave u v x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_y (u v x y : ℝ) :
+  deriv (fun r => flatPlaneWave u v x r) y = flatFrequency v * flatPlaneWave u v x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_xx (u v x y : ℝ) :
+  deriv (fun r => deriv (fun s => flatPlaneWave u v s y) r) x = flatFrequency u ^ 2 * flatPlaneWave u v x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_yy (u v x y : ℝ) :
+  deriv (fun r => deriv (fun s => flatPlaneWave u v x s) r) y = flatFrequency v ^ 2 * flatPlaneWave u v x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_xy (u v x y : ℝ) :
+  deriv (fun r => deriv (fun s => flatPlaneWave u v r s) y) x =
+    flatFrequency v * flatFrequency u * flatPlaneWave u v x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_add_one_x (u v x y : ℝ) :
+  flatPlaneWave u v (x + 1) y = flatPlaneWave u v x y * Complex.exp (flatFrequency u)
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_add_one_y (u v x y : ℝ) :
+  flatPlaneWave u v x (y + 1) = flatPlaneWave u v x y * Complex.exp (flatFrequency v)
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_periodic_x (m n : ℤ) (y : ℝ) :
+  Function.Periodic (fun x => flatPlaneWave (↑m) (↑n) x y) 1
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_periodic_y (m n : ℤ) (x : ℝ) :
+  Function.Periodic (fun y => flatPlaneWave (↑m) (↑n) x y) 1
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusLaplacian_planeWave (a b u v x y : ℝ) :
+  flatTorusLaplacian a b (flatPlaneWave u v) x y = ↑(flatTorusEigenvalue a b u v) * flatPlaneWave u v x y
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_pos (a b u v : ℝ) (hb : b ≠ 0) (huv : u ≠ 0 ∨ v ≠ 0) :
+  0 < flatTorusEigenvalue a b u v
+'ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlaneWave_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.hasDerivAt_flatPlaneWave_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_xx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_yy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_deriv_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_add_one_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_add_one_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_periodic_x' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPlaneWave_periodic_y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusLaplacian_planeWave' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

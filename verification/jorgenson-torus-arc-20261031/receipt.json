@@ -1,0 +1,27 @@
+{
+ "slug": "torus-arc",
+ "date": "20261031",
+ "base": "2525991ca5b6f427f8fe2a7678471cf01088af6b",
+ "scope": "TorusArcResidual for all d: embedded C1 crossing arcs for the base and every reserved pair on the tower torus, periods equal to the Fay crossing chain, spin evenness of every neck closure (any reparametrization), avoidance, cut and disjointness.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonTorusArcAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerTorusArcGeom.lean": "a4dbbef89738fc5340914ad25701896f761048b5bcaa65403163523ecdbe0986",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusArcPackage.lean": "affb72b346dafba34eca0ab1e083d3ad32371e5b307b92271252797f04e882c9",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusArcPeriods.lean": "f91e3c1fa785b2ae003d994c04d0b29aee89ce21f4026e952b1c9e443743d128",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusArcSpin.lean": "34d9323c373c8492b7bb7be7f7be2319380a054595175397cf0b7a41e82c7899",
+  "Verification/JorgensonTorusArcAudit.lean": "5a2df2b70e5364285d9043c3fad5be585975365fa6dad9b05b04fc2f700004e4"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 14,
+  "observed_count": 14,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

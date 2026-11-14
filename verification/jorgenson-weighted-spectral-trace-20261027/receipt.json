@@ -1,0 +1,24 @@
+{
+ "slug": "weighted-spectral-trace",
+ "date": "20261027",
+ "base": "069280d43e320c69760c239709e5941af285ea1c",
+ "scope": "Weighted spectral heat trace on X_sigma: the multiplication operator M_Phi by a smooth surface function (bounded, symmetric), the identity sum_i e^{-T lambda_i}<e_i, M_Phi e_i> = int Phi(x) K_T(x,x) dmu, and the weighted spectral Seeley expansion (int Phi)/(pi t) + (1/12pi) int Phi K + O(sqrt t) (flat line metric); for the conformal family A_u = e^{u Phi} A: invariance of the Dirichlet form, the mass-form comparison and its first variation (Hellmann-Feynman input).",
+ "open": "u-derivative of the heat trace (common Hilbert space for the family, Duhamel/resolvent perturbation)",
+ "audit_command": "lake env lean Verification/JorgensonWeightedSpectralTraceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonWeightedSpectralTrace.lean": "ec8acd8d5c35f12ace67e1647fb17d11a548baffc0eefc97e8855dab6df75528",
+  "Verification/JorgensonWeightedSpectralTraceAudit.lean": "3542b25c29d610fed0de0f832f9a62788ba4b797313ffdec8aa5ec195b253fb2"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

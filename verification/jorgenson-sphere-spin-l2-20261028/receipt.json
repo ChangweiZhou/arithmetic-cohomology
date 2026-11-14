@@ -1,0 +1,25 @@
+{
+ "slug": "sphere-spin-l2",
+ "date": "20261028",
+ "base": "dac24c297d23a3c344aaa36c4482cc83c69917c5",
+ "scope": "Full L2 spin spectrum on P1 for the round metric: symmetry of the d-Laplacian on O(-1) polynomial sections, density of polynomial sections in L2(S) (Stone-Weierstrass on S2), Hilbert sum of eigenspaces E_k with eigenvalue (k+1)^2 and dimension 2(k+1), explicit HilbertBasis of eigen-sections.",
+ "hypotheses": "None beyond Lop_spec (analytic meaning of Lop, already proved).",
+ "audit_command": "lake env lean Verification/SphereSpinL2Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardSphereSpinL2Integrals.lean": "7a0f42e3f5d230134879d0f51ba201f7f385d07d6ab0cab4bfba4509274b1f9d",
+  "RequestProject/Jorgenson/ForwardSphereSpinL2.lean": "ac5f42f334ac08802459192b11da2e328c409a63b2d5badbf857ce4adecb310e",
+  "Verification/SphereSpinL2Audit.lean": "f312c7529ad9e087258dec923115cc85bc23b0e93f3513767cf42d64db5f8f23"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 15,
+  "observed_count": 15,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

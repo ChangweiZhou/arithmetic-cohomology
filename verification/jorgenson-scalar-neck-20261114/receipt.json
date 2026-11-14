@@ -1,0 +1,25 @@
+{
+ "slug": "scalar-neck",
+ "date": "20261031",
+ "base": "75ceaeb958852838c97c13d45b4047abd6a00b05",
+ "scope": "Neck residual comparison machinery: variational NtD bounds, Loewner monotonicity of 2x2 Gram determinants, ScalarConstNeckResidual from neck-defect form bounds at matched radii.",
+ "hypotheses": "Neck defect mode bounds hup/hlo; uniform-in-m bound on capped-base exterior resistance (htheta).",
+ "audit_command": "lake env lean Verification/JorgensonScalarNeckAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarNeck.lean": "288fb1bf4ab608d26ccab1ffa43979e1d732332f9ac7cef081ee90919c17a187",
+  "RequestProject/Jorgenson/JoLu/ScalarNeckSplit.lean": "f1623b3853d9787a13236b8499a5c59f80081afbc5a87ca96ec5c34c9b3373ad",
+  "Verification/JorgensonScalarNeckAudit.lean": "d9810c1b4fe44ed623bf1f3fe83558cf8ff79bc6524dd4144dbcfe08108723ea"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 17,
+  "observed_count": 17,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

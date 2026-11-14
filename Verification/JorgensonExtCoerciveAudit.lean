@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardJorgensonM0v8
+#print axioms ArithCoh.Jorgenson.Gluing.ExteriorGap.baseExteriorCoercive_of_noHarmonic
+#print axioms ArithCoh.Jorgenson.Gluing.ExteriorGap.extCoercive_of_split
+#print axioms ArithCoh.Jorgenson.Gluing.ExteriorGap.inner_capDiskOp₂_le_nsHalfD
+#print axioms ArithCoh.Jorgenson.Gluing.ExteriorGap.capDiskEntry_le_mu
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v8.cappedGapResiduals_of_theta
+#print axioms ArithCoh.Jorgenson.ForwardJorgensonM0v8.jorgenson_theorem_3_13_M0v8

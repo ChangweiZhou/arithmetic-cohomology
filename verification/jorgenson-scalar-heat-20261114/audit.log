@@ -1,0 +1,20 @@
+'ArithCoh.Jorgenson.JoLu.ScalarHeat.scalarHeatLeadDD_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.JoLu.ScalarHeat.scalarHeatConstDD_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.JoLu.ScalarHeat.scalarCutData_hΦ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.JoLu.ScalarHeat.areaLog_re_conformal_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.JoLu.ScalarHeat.areaLog_re_conformal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.JoLu.ScalarHeat.integral_chartLap_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Jorgenson.JoLu.ScalarHeat.scalarCutData_hΦ : ∀ {X₁ : Type} [inst : TopologicalSpace X₁] [inst_1 : T2Space X₁]
+  [inst_2 : ChartedSpace ℂ X₁] [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X₁]
+  [inst_4 : CompactSpace X₁] {X₀ : Type} [inst_5 : TopologicalSpace X₀] [inst_6 : T2Space X₀]
+  [inst_7 : ChartedSpace ℂ X₀] [inst_8 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X₀]
+  [inst_9 : CompactSpace X₀] {ι₁ ι₀ : Type} [inst_10 : Fintype ι₁] [inst_11 : DecidableEq ι₁] [inst_12 : Fintype ι₀]
+  [inst_13 : DecidableEq ι₀] {p : ArithCoh.Jorgenson.Degeneration.GeometricPair.GeometricOneNodePair X₁ X₀ ι₁ ι₀}
+  (D : ArithCoh.Jorgenson.JoLu.ScalarAssembly.ScalarCutData p),
+  ArithCoh.Jorgenson.JoLu.ScalarExtIso.MatchedRadii D →
+    ∀ [ConnectedSpace X₁] [ConnectedSpace X₀] (m : ℕ),
+      MeasureTheory.IntegrableOn (D.Φ m) (Set.Ioi 0) MeasureTheory.volume

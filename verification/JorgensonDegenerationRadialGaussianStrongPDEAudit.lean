@@ -1,0 +1,26 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialL2Filter
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianParameter
+import RequestProject.Jorgenson.Degeneration.SpinRadialL2Derivative
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianParameterDerivative
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianStrongPDE
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialL2_filter_tendsto_of_dominated
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussian_class_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussianL2
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussian_norm_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussianL2_continuousAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialL2_hasDerivAt_of_dominated_slope
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussian_parameter_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPolynomialGaussianL2_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumnCurve
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumnCurve_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumnCurve_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumnVelocity
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumnCurve_derivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumnVelocity_eq_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianColumn_original_heatEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

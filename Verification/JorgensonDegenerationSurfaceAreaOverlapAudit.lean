@@ -1,0 +1,11 @@
+import RequestProject.Jorgenson.Degeneration.ConformalSurfaceAreaOverlap
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.chartRegion
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.chartRegion_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.chartArea_region
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.transition_image_chartRegion
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.chartArea_overlap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

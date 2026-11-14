@@ -1,0 +1,120 @@
+{
+  "status": "passed",
+  "source_pin": "03b518df4cc2b4c3b6e2caace69f0d6e2afb4537",
+  "branch": "jorgenson/branch",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "binding_sha256": "b4ffe2fa0c5b705a58edab0fe68f6228329f48d5919e4a34676a688ffc64163d",
+  "capture_sha256": "105aecbb894ab7be840a58a1a93ff2b626db06a5fd4c2616acae231b14efa97a",
+  "source_sha256": {
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinRowExpressionCore.lean": "0e63abbe5e71e8234133dfdbd06f3de122c82009f7833426a8e043c70a81b28d",
+    "Verification/JorgensonGeneralPeriodRowExpressionAudit.lean": "51f8697bc6a0c0620e4b17f879060fd10484817f4cc81efa85790a63ac662a90"
+  },
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "actual_session": 52658,
+  "source_compiler_calls": 1,
+  "audit_calls": 1,
+  "audit_reports": 1,
+  "audited_names": [
+    "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpsteinSeries_eq_rowExpression"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audit_log_sha256": "506f17b60a4919b723b59ea4bb1d0cd03aafeb8ec4880fea851074f6ff29c500",
+  "terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinRowExpressionCore.lean",
+      "source_sha256": "0e63abbe5e71e8234133dfdbd06f3de122c82009f7833426a8e043c70a81b28d",
+      "terminal_path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-row-expression20261015T0408-repair01-1/TERMINAL.json",
+      "terminal_sha256": "c84c6a447e7adcbb81623795e452996c6c919483c6f5f46505466c81837e289c",
+      "audit": false,
+      "completed": "2026-10-15T04:13:36.325879+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodRowExpressionAudit.lean",
+      "source_sha256": "51f8697bc6a0c0620e4b17f879060fd10484817f4cc81efa85790a63ac662a90",
+      "terminal_path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-row-expression20261015T0408-repair01-2/TERMINAL.json",
+      "terminal_sha256": "ab36a1a9ac143f47897d10e9192e6b257cdd7bf8f7e18f07dd90236bd974888e",
+      "audit": true,
+      "completed": "2026-10-15T04:13:45.657463+00:00"
+    }
+  ],
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "finished": "2026-10-15T04:13:45.657463+00:00",
+  "previous_failed_attempt": {
+    "actual_session": 47857,
+    "source_sha256": "c94593094a98a93ecec6797fdb17b1462f7582c9c6a69217f4dcdc90e4812d48",
+    "audit_run": false,
+    "preserved_capture_sha256": "ed44a246fb120fa4606137d986b23b604ea2535f9420c3cf94a35e273bf3c498"
+  },
+  "proof_repairs": [
+    "Unfold originalPositiveFrequencyScale and normalize Nat casts in the original hrow ring step.",
+    "Use only ofReal_add/mul/ofNat before the accepted zeta rewrites, retaining real-tsum casts."
+  ],
+  "three_definition_blocks_byte_exact": true,
+  "theorem_statement_byte_exact": true,
+  "new_hypotheses": false,
+  "scope": "For every real a, b>0 and s>1, the independently defined actual Z\u00b2 Epstein series equals its actual row expression. Full zero-row factor2 and all b factors retained; no eta, further analytic continuation, auxiliary derivative or determinant claimed.",
+  "compatibility_facades": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticScaledGammaPole.lean",
+      "preimage_sha256": "f0a329a6b23ec2ecfd556bd2eca2f5a154826e74a7538891696d354e4d142d39",
+      "facade_sha256": "27ec6d3a3d72ac598fbf94d9471503b58aa79e9d847faa2bb0b351943130d655",
+      "moved_declaration": "originalScaledKroneckerPoleTerm",
+      "removed_original_block_sha256": "693cde42d15b32ca0fc9cbc9d2d13befd33e501a6c934852dcb4e792dd6a74ca",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "added_text": "New checked-core import and explicit uncompiled-facade status comment only.",
+      "explicitly_uncompiled": true,
+      "diff_sha256": "8ad2c6590790467bee7e05beaaaec2b1bc8dcc93c1b9c9bbcb122284b4a1c249"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticOriginalIntegerShift.lean",
+      "preimage_sha256": "241c3538767c4e9dda79bb5d856de6b5d339ff13bd42357c16ce7c44a99392c7",
+      "facade_sha256": "83d7335f23d9bed1fc4f37e14a3f90fe8553bf29bdbe2692ab1d0dbfb83cde4f",
+      "moved_declaration": "originalIntegerSpectralRemainder",
+      "removed_original_block_sha256": "2fbde585ad28024640e296c644c2f93c0730b9c541013201be45ce4e0501fb36",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "added_text": "New checked-core import and explicit uncompiled-facade status comment only.",
+      "explicitly_uncompiled": true,
+      "diff_sha256": "6649b547b5b0e7b75f93557fc39a467f458848db48890f72076ed95bff43d5d0"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticGeneralRowFinitePart.lean",
+      "preimage_sha256": "cca73a3158fff03d41fddac84b0ae93f16aa942a700d18886e549527a0093259",
+      "facade_sha256": "e62bbaf34931b2524e41c9590bd4b5011c7b125f41631522bb6d55e18c31af9c",
+      "moved_declaration": "originalGeneralEllipticKroneckerRowExpression",
+      "removed_original_block_sha256": "53451e1e50f04128edde1df61c5d3e0e345590cad9785e20f1d0706deff40795",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "added_text": "New checked-core import and explicit uncompiled-facade status comment only.",
+      "explicitly_uncompiled": true,
+      "diff_sha256": "4d8aef87d4141bc17cb98234df8395a06b9f545dedfc982fec3830b7575c0c3f"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticOriginalEpsteinFirstLimit.lean",
+      "preimage_sha256": "b20a0b53caa9d159c01b675229cfe1af5bbad95dc80ddf15a44e39d4f0860b21",
+      "facade_sha256": "916446841e334c9e89d79dff95c6586e8752510d462e13ed85700e26f6b05a4a",
+      "moved_declaration": "originalGeneralEpsteinSeries_eq_rowExpression",
+      "removed_original_block_sha256": "c1c5d3a41ef65b69bebaa8a97ec6a2feaf1908075b4df956b3a5ce4c12bcecc2",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "added_text": "New checked-core import and explicit uncompiled-facade status comment only.",
+      "explicitly_uncompiled": true,
+      "diff_sha256": "eb46c099257fa8039dc1b1f609d6a20a21910e8123f560b0cb592cd55d597e52"
+    }
+  ],
+  "whole_branch_build": false
+}

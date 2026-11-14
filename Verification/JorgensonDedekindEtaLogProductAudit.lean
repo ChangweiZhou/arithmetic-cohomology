@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardDedekindEtaLogProduct
+
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.eta_log_norm_terms_summable
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.eta_norm_eq_exp_log_product
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.eta_log_norm_eq_log_product

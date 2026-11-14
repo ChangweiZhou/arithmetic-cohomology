@@ -1,0 +1,28 @@
+{
+ "slug": "collar-restr",
+ "date": "20261031",
+ "base": "5a4ea4390f7ad692a3b9f3e1a3b77fa29708ec74",
+ "scope": "NS two-circle splitting of the flat-fibre surface form: localized region energy identities (no partition hypothesis), restriction rho_a to the annulus space (bounded, extended to the completed graph, trace-compatible), outside piece as a KerClosedForm with exact energy/mass split, closed-range glue lemmas; R = R_out + 2pi * annulusDtNOp.",
+ "hypotheses": "Two H1_0 density statements hDa (annulus) and hDo (outside) remain hypotheses.",
+ "audit_command": "lake env lean Verification/JorgensonCollarRestrAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CollarDtNRestrictionEnergy.lean": "6bd5a18501184df37b3c607f504f517e47bc33aecd75e1361910f390f6ff5215",
+  "RequestProject/Jorgenson/Gluing/CollarDtNRestrictionMap.lean": "a9a6890b0548c26fe87801850df91d00570a17c01c84986de36fca62d2c841bd",
+  "RequestProject/Jorgenson/Gluing/CollarDtNRestrictionOutside.lean": "1a858b030a0ef2cc01546b499c83e1952af8337a6a141d8af46cef196410f174",
+  "RequestProject/Jorgenson/Gluing/CollarDtNRestrictionRegion.lean": "ae3205b70e86fc1c1b5d545a9560c454f1dfaf441cf69c38044d500f4f63b387",
+  "RequestProject/Jorgenson/Gluing/CollarDtNRestrictionSplit.lean": "040b69955b5d4e554ac33153f1d72235d2d55423618b3f5d9c7ce46fb9157dae",
+  "Verification/JorgensonCollarRestrAudit.lean": "87908b017ff19383878b15d39744e896d9a78d725393088af40c92dd897a1c88"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 147,
+  "observed_count": 147,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

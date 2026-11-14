@@ -1,0 +1,54 @@
+[
+  {
+    "name": "build-PlumbingCuspAreaMeasure",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCuspAreaMeasure.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCuspAreaMeasure.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:43:59.558583+00:00",
+    "completed_at_utc": "2026-10-29T01:44:02.244617+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationCuspAreaMeasureAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:44:02.245019+00:00",
+    "completed_at_utc": "2026-10-29T01:44:13.187550+00:00",
+    "log_sha256": "db30eeb7aaabc52b7610be7f76ea64c402b019b56057c339f717b2d47060d68b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

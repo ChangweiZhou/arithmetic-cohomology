@@ -1,0 +1,13 @@
+import RequestProject.Jorgenson.Degeneration.LiftCompletion
+
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.liftCompletion_of_residuals
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.extendsRegular
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.normalizeFamily
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.normalizeFamily_seed_inl
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.firstKindOfExpansion
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.fibre_expansion
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.scalarKernel_chain_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedScalarKernelData.correct
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedScalarKernelData.correct_scalarKernelAt
+#print axioms ArithCoh.Jorgenson.Degeneration.PairTower.seedLift_of_sewing_completion
+#print axioms ArithCoh.Jorgenson.Degeneration.LiftCompletion.seedLift_of_residuals

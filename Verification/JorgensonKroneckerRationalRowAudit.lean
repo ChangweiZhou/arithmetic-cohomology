@@ -1,0 +1,3 @@
+import RequestProject.Jorgenson.ForwardKroneckerRationalRow
+
+#print axioms ArithCoh.Jorgenson.ForwardKronecker.quadraticRow_hasSum

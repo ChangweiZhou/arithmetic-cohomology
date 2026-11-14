@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingPuncturedNormalization
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts.puncturedNormalization
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cusp_coordinate_target
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.inverse_cusp_ne_center
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.inverse_cusp_ne_other
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.firstCuspInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.secondCuspInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspExteriorInclusion
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.puncturedNormalization_cover
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.inverseCusp_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.firstCusp_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.secondCusp_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspExterior_openEmbedding
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

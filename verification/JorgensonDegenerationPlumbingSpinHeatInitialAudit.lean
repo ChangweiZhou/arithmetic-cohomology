@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.Degeneration.OriginalHeatInitial
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinHeatInitial
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.originalHeat_resolvent_error_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.originalHeat_resolvent_error
+#print axioms ArithCoh.Jorgenson.Degeneration.originalHeat_tendsto_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinResolvent_denseRange
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_tendsto_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.originalHeat_resolvent_error_norm
+#check @ArithCoh.Jorgenson.Degeneration.originalHeat_resolvent_error
+#check @ArithCoh.Jorgenson.Degeneration.originalHeat_tendsto_initial
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinResolvent_denseRange
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinHeat_tendsto_initial
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

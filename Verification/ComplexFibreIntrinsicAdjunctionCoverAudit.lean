@@ -1,0 +1,8 @@
+import RequestProject.Archimedean.ComplexFibreIntrinsicAdjunctionCover
+import RequestProject.Archimedean.ComplexFibrePrincipalKaehlerComparisonD
+
+#print axioms ArithCoh.Archimedean.complexFibrePrincipalKaehlerComparison_D
+#print axioms ArithCoh.Archimedean.complexFibreLocalAdjunctionChart_isOpenImmersion
+#print axioms ArithCoh.Archimedean.complexFibreLocalAdjunctionChart_mem_range
+#print axioms ArithCoh.Archimedean.complexFibreCurveChartOpen_exists
+#print axioms ArithCoh.Archimedean.complexFibre_exists_intrinsicAdjunctionChart

@@ -1,0 +1,28 @@
+{
+ "slug": "pair-zero-i0",
+ "date": "20261031",
+ "base": "30771111f57f8572b51e794198dcb2801e4800c7",
+ "scope": "Genus-1 fibre marking for the (2,1) pair: reduction of I0 to a new B-loop with four single-pair conditions; characteristic identity iff q(bNew) = 0; an embedded C1 B-loop across the neck (Hermite reparametrisation) with periods equal to the crossing arc's; its spin quadratic value (if tateDelta then 0 else 1); I0 from the three analytic fields and tateDelta eventually true. Scoping fix in PairZeroFay (tateBase qualified, autoImplicit off).",
+ "hypotheses": "HoloAlt1, InnerEq1, Generates1 on the Tate fibre atlas not proved; tateDelta depends on the unspecified neckSpinRoot (Classical.choose), so I0 is undecidable as stated until the neck root is fixed explicitly.",
+ "audit_command": "lake env lean Verification/JorgensonPairZeroI0Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0.lean": "35cf524daca16344da8bd5c48998091963f5a131e6e1f33e1818ef16f2a73b69",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0Assembly.lean": "13cc33e99788d57b6dae00181765041f7db5edc5f780d65f104d889c6319ee78",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0Loop.lean": "676dd22ecff3fdc2a648076c37567b3f8452f8a632934ffb23d8419cc062dc89",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking0Spin.lean": "046444e96293a9e96921af1ef8cb7212cdf6dd277e730555d6438d8d2c2404a4",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFay.lean": "7c6fd5a767d21e11a67bb86be917bc5c85710b52808efc5c966e4159f910cee9",
+  "Verification/JorgensonPairZeroI0Audit.lean": "17274f93d120319cc84c0b5a0abcae43a853b9391f1978b152428e589eb69ba3"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 128,
+  "observed_count": 128,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

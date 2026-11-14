@@ -1,0 +1,29 @@
+{
+ "slug": "tower-torus",
+ "date": "20261031",
+ "base": "ca099fc7468e149c692d3aa50f7ec0defddc15c8",
+ "scope": "Torus base case of the tower: TorusBaseResidual d for all d (Fay seeds, B-period data, first-kind basis for the base and every reserved pair on torusAtlasR, pushed marking with spin characteristic 0 and period matrix ib); TowerFay (torusLevel d).",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonTowerTorusAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerTorusBase.lean": "bbd8f69a2a94a97bdf929a8111a689dd445df5c2ad40cee53492426dbb4aad80",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusBaseBasis.lean": "ea28a36fe77b5157e450f90f542704bc5744c13002b14ea7aa900ec18fa16b80",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusBaseData.lean": "c2950a66890ac90fa835c472e142dfb6312718b31b7b0eb091519d4fe478f128",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusBaseFlat.lean": "25da0192d54eb3be8cc02f4dbad56572a54a6cf0d16c278b5ed9e7fefccb63ee",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusBaseKernels.lean": "c479763cf088ab8a763d329e1389ea9d902e284b056ac2319548153097651a40",
+  "RequestProject/Jorgenson/Degeneration/TowerTorusBaseSeeds.lean": "4ddaaace6ebb1ae9eaddde6884358a3bc4858b4dc327ecaa8fa072ed5e8f8652",
+  "Verification/JorgensonTowerTorusAudit.lean": "2bc3a42e51f62d458fd0c2ae31b283b69a0e4245d9506bc6c8a05556485a3660"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 11,
+  "observed_count": 11,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

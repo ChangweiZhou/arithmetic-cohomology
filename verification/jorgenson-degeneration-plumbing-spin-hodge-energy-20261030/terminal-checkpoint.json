@@ -1,0 +1,54 @@
+[
+  {
+    "name": "build-PlumbingSpinHodgeEnergy",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingSpinHodgeEnergy.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingSpinHodgeEnergy.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T03:42:54.641396+00:00",
+    "completed_at_utc": "2026-10-30T03:43:07.828714+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationPlumbingSpinHodgeEnergyAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-30T03:43:07.829154+00:00",
+    "completed_at_utc": "2026-10-30T03:43:21.035527+00:00",
+    "log_sha256": "8906376a46d5a0d870ce8022f31e550118186e99a74d8234d8c2cfff6e667431",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

@@ -1,0 +1,26 @@
+{
+ "slug": "pair-one",
+ "date": "20261031",
+ "base": "82addbcbbebf8e84432a70ea5f16c0a1b2a8aad2",
+ "scope": "Pair 1 (genus (3,2)... members genus 2 base = fixed plumbed torus fibre with reserved charts, genus 1 base = flat torus): GeometricPairData 1 complete; member-0 Fay data from pair 0; tate32B0 genus-one clause; Fay data reduced to the genus-2 base's own Fay seeds and the genus-3 fibre markings.",
+ "hypotheses": "PairOneGenusTwoFay (Fay seeds, B-period data, marking and spin characteristic on the plumbed genus-2 base), I1 genus-3 fibre markings, PZ1AreaBasis/PZ1LatticePeriods, genus of the new base atlas.",
+ "audit_command": "lake env lean Verification/JorgensonPairOneAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairOneFay.lean": "3cd737915c2c80fca59a21f4f969e80abffa6e0bac684482d5b310f99e159c3f",
+  "RequestProject/Jorgenson/Degeneration/PairOnePair.lean": "5f785c587fe0ba00b5c740355a0f8e7b08e865102ad2a01ff9709a280418d9f0",
+  "RequestProject/Jorgenson/Degeneration/PairOneTorusAtlas.lean": "6c95da9be6d142f46b9915da0906623a9f0707d676abdc266d7dcb885c49a551",
+  "Verification/JorgensonPairOneAudit.lean": "0d16f81ba85448aaf9ea4d8c035e05d8167c62054505c64f51a415afd31a378a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 92,
+  "observed_count": 92,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

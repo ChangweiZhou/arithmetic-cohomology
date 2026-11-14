@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.Degeneration.TowerDualFormsResidual
+import RequestProject.Jorgenson.Degeneration.TowerDualFormsBase
+
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.integral_cw_radial
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.NonvanishingFn.argForm_chainPeriod_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.neckForm_pd
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.neckForm_newLoop
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.neckForm_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.neckForm_chainPeriod_mem
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.neckDualOfCloses
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.neckDual_of_closes
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.eventually_neckDual
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.dualBasisOfMarking
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.im_formInner_eq_marking
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.chordRealizable_near
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.chordSupportDual_of_disjoint
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.fibreDualResidual'_of
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerDualForms.levelAnalytic3_of_reduced

@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSpinCoverDeckGeometricFourier
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverFourier_halfPeriod
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCover_mFourier_add_argument
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckSign_eq_halfPeriod
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeck_mFourier_eigen
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckTorusL2_mFourier
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverDeckGeometricL2_fourier

@@ -1,0 +1,33 @@
+{
+ "slug": "atlas-polyakov",
+ "date": "20261028",
+ "base": "749a0fcb96d3f80b2eac50e99ddcd1660067f510",
+ "scope": "Polyakov layer ported to any LineAtlas (UniformSeeley, curvature-form Polyakov, Lemma 6.2) with weak-to-smooth regularity; scalar Polyakov on any connected scalar atlas; on Codex's plumbing fibres with the grafted metric: plumbing_polyakov_scalar, plumbing_polyakov_curvature, plumbing_lemma_6_2.",
+ "hypotheses": "PreconnectedSpace of the base curve; ported constants not identified with the original X_sigma ones; tau-dependence not addressed.",
+ "audit_command": "lake env lean Verification/JorgensonAtlasPolyakovAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/AtlasPort.lean": "52f31a6f1e829417ff0a334e1b75fb9fa7b8f115eceb6a28e10fe2e36aa8e497",
+  "RequestProject/Jorgenson/Surface/AtlasPlumbingPolyakov.lean": "833267149fccfd0ee87304e0371b56a37634c4c65c9c6c3023cb4afbd8897208",
+  "RequestProject/Jorgenson/Surface/AtlasPort/AdjointMetricRecovery.lean": "7505541fd7e1a41cf349e8ee2fe2e8f81a3216336df365ab8b75d5169e4843de",
+  "RequestProject/Jorgenson/Surface/AtlasPort/FormAdjointCutoff.lean": "a680f5bcda363e95d4aa4e457382fb1219bd8af66f8d29865a3a30368abe3d93",
+  "RequestProject/Jorgenson/Surface/AtlasPort/FormCutoffBound.lean": "00f2c7b5071b7fa0a3126ae8b3b8449d14a1842c39ceae53e552bdc081abc23d",
+  "RequestProject/Jorgenson/Surface/AtlasPort/IntegratedDbarSmoothRegularity.lean": "c5a380224b52cf56bd0b9e42e89003b98a929dd5ff7631664dd0c1f2bbe2dcb3",
+  "RequestProject/Jorgenson/Surface/AtlasPort/LineDescentSheaves.lean": "e9cefa5e9c8862d88815c82f56b3c7b82230a91809b4a9942f4db6ad822f6b4d",
+  "RequestProject/Jorgenson/Surface/AtlasPort/LineL2OverlapCompatibility.lean": "defe977ccb9b2950b96ed3405826b9a678de346c4402b779baa9dc7c38fb984c",
+  "RequestProject/Jorgenson/Surface/AtlasPort/LineL2SmoothReconstruction.lean": "ec9b02105af951890b203ffb5252c161142a8b91caa989e45e5059731c53915e",
+  "RequestProject/Jorgenson/Surface/AtlasScalarPolyakov.lean": "9191fb8c1e138e66002b2c7a4a428bdb1500da44cedc6b7e1899020aabba9f83",
+  "Verification/JorgensonAtlasPolyakovAudit.lean": "b1a24d758e49703b5f15a2e8d5652f975211ce045af3bd552707cc67ae74faaa"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 9,
+  "observed_count": 9,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

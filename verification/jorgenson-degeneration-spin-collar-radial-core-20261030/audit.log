@@ -1,0 +1,192 @@
+'ArithCoh.Jorgenson.Degeneration.Spin.complementary_complexModeCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_mode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback_second_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.oriented_cosine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.fermiSecondOrder_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_fermi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.plumbingModeLength_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_originalRadialCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_mem_originalLaplacian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.Degeneration.Spin.complementary_complexModeCoefficient : ∀ (n : ℤ) (v : ℝ → ℂ) (w v' : ℂ),
+  HasDerivAt v v' w.re →
+    ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient
+        (ArithCoh.Jorgenson.Degeneration.Spin.complexModeCoefficient n v) w =
+      (v' + ↑(↑n + 1 / 2) * v w.re) / 2 *
+        ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode n (1 / 2) (w.im / (2 * Real.pi))
+ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_mode : ∀ (n : ℤ) (A H v : ℝ → ℂ) (w : ℂ),
+  (∀ (s : ℝ), DifferentiableAt ℝ v s) →
+    ∀ (H' v'' : ℂ),
+      HasDerivAt H H' w.re →
+        HasDerivAt (deriv v) v'' w.re →
+          ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrderCoefficient (fun z => A z.re) (fun z => H z.re)
+              (ArithCoh.Jorgenson.Degeneration.Spin.complexModeCoefficient n v) w =
+            -(A w.re * H w.re)⁻¹ *
+                (H w.re * (v'' - (↑↑n + 1 / 2) ^ 2 * v w.re) + H' * (deriv v w.re - (↑↑n + 1 / 2) * v w.re)) *
+              ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode n (1 / 2) (w.im / (2 * Real.pi))
+ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_mode : ∀ (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (n : ℤ) (v : ℝ → ℂ) (w : ℂ),
+  (∀ (s : ℝ), DifferentiableAt ℝ v s) →
+    ∀ (v'' : ℂ),
+      HasDerivAt (deriv v) v'' w.re →
+        ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrderCoefficient
+            (fun z => ↑(ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity τ z.re))
+            (fun z => ↑(ArithCoh.Jorgenson.Degeneration.Spin.logFrameMetric (Real.pi / τ.logLength) z.re))
+            (ArithCoh.Jorgenson.Degeneration.Spin.complexModeCoefficient n v) w =
+          -(↑(ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity τ w.re) *
+                    ↑(ArithCoh.Jorgenson.Degeneration.Spin.logFrameMetric (Real.pi / τ.logLength) w.re))⁻¹ *
+              (↑(ArithCoh.Jorgenson.Degeneration.Spin.logFrameMetric (Real.pi / τ.logLength) w.re) *
+                  (v'' - (↑↑n + 1 / 2) ^ 2 * v w.re) -
+                ↑(Real.cos (-(Real.pi / τ.logLength) * w.re)) * (deriv v w.re - (↑↑n + 1 / 2) * v w.re)) *
+            ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode n (1 / 2) (w.im / (2 * Real.pi))
+@ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback_second_derivative : ∀ {a : ℝ},
+  a ≠ 0 →
+    ∀ (v v₁ v₂ : ℝ → ℂ),
+      (∀ (s : ℝ), HasDerivAt v (v₁ s) s) →
+        (∀ (s : ℝ), HasDerivAt v₁ (v₂ s) s) →
+          ∀ (r : ℝ),
+            HasDerivAt (deriv (ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback a v))
+              ((1 / (↑a * ↑(Real.cosh r))) ^ 2 * v₂ (ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate a r) -
+                ↑(Real.sinh r / (a * Real.cosh r ^ 2)) *
+                  v₁ (ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate a r))
+              r
+@ArithCoh.Jorgenson.Degeneration.Spin.oriented_cosine : ∀ {a : ℝ},
+  a ≠ 0 →
+    ∀ (r : ℝ), Real.cos (-a * ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate a r) = Real.sinh r / Real.cosh r
+@ArithCoh.Jorgenson.Degeneration.Spin.fermiSecondOrder_coefficient : ∀ {a : ℝ},
+  a ≠ 0 →
+    ∀ (n : ℤ) (r : ℝ) (v v₁ v₂ : ℂ),
+      -(↑(ArithCoh.Jorgenson.Collar.lam a (ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate a r) ^ 2) *
+                ↑(ArithCoh.Jorgenson.Degeneration.Spin.logFrameMetric a
+                    (ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate a r)))⁻¹ *
+          (↑(ArithCoh.Jorgenson.Degeneration.Spin.logFrameMetric a
+                  (ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate a r)) *
+              (v₂ - (↑↑n + 1 / 2) ^ 2 * v) -
+            ↑(Real.cos (-a * ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate a r)) * (v₁ - (↑↑n + 1 / 2) * v)) =
+        -((1 / (↑a * ↑(Real.cosh r))) ^ 2 * v₂ - ↑(Real.sinh r / (a * Real.cosh r ^ 2)) * v₁) +
+          ↑(ArithCoh.Jorgenson.Degeneration.Spin.radialPotential (2 * Real.pi * a)
+                (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) r) *
+            v
+ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_fermi : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) (n : ℤ) (v v₁ v₂ : ℝ → ℂ),
+  (∀ (s : ℝ), HasDerivAt v (v₁ s) s) →
+    (∀ (s : ℝ), HasDerivAt v₁ (v₂ s) s) →
+      ∀ (r φ : ℝ),
+        ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrderCoefficient
+            (fun z => ↑(ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity τ z.re))
+            (fun z => ↑(ArithCoh.Jorgenson.Degeneration.Spin.logFrameMetric (Real.pi / τ.logLength) z.re))
+            (ArithCoh.Jorgenson.Degeneration.Spin.complexModeCoefficient n v)
+            (↑(ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate (Real.pi / τ.logLength) r) + ↑φ * Complex.I) =
+          (-deriv (deriv (ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback (Real.pi / τ.logLength) v)) r +
+              ↑(ArithCoh.Jorgenson.Degeneration.Spin.radialPotential (2 * Real.pi * (Real.pi / τ.logLength))
+                    (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) r) *
+                ArithCoh.Jorgenson.Degeneration.Spin.complexRadialPullback (Real.pi / τ.logLength) v r) *
+            ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode n (1 / 2) (φ / (2 * Real.pi))
+ArithCoh.Jorgenson.Degeneration.Spin.plumbingModeLength_ne_zero : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter), 2 * Real.pi * (Real.pi / τ.logLength) ≠ 0
+ArithCoh.Jorgenson.Degeneration.Spin.collarSecondOrder_originalRadialCore : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) (n : ℤ)
+  (v : TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.annulusLogStrip τ) ℂ ⊤) (r φ : ℝ),
+  ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrderCoefficient
+      (fun z => ↑(ArithCoh.Jorgenson.Degeneration.Plumbing.modelDensity τ z.re))
+      (fun z => ↑(ArithCoh.Jorgenson.Degeneration.Spin.logFrameMetric (Real.pi / τ.logLength) z.re))
+      (ArithCoh.Jorgenson.Degeneration.Spin.complexModeCoefficient n ⇑v)
+      (↑(ArithCoh.Jorgenson.Degeneration.Spin.orientedCoordinate (Real.pi / τ.logLength) r) + ↑φ * Complex.I) =
+    ((ArithCoh.Jorgenson.Degeneration.Spin.testAdjoint (2 * Real.pi * (Real.pi / τ.logLength))
+            (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+          ((ArithCoh.Jorgenson.Degeneration.Spin.testFactor (2 * Real.pi * (Real.pi / τ.logLength))
+              (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+            (ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest τ v)))
+        r *
+      ArithCoh.Jorgenson.Degeneration.Cylinder.angularMode n (1 / 2) (φ / (2 * Real.pi))
+ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest_mem_originalLaplacian : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) (n : ℤ)
+  (v : TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.annulusLogStrip τ) ℂ ⊤),
+  ArithCoh.Jorgenson.Degeneration.Spin.testL2 (ArithCoh.Jorgenson.Degeneration.Spin.plumbingRadialTest τ v) ∈
+    (ArithCoh.Jorgenson.Degeneration.Spin.closedRadialLaplacian (2 * Real.pi * (Real.pi / τ.logLength))
+        (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯).domain
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (i : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseMetricIndex X) (z : ℂ),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric B τ hfirst hsecond A).weight (Sum.inl i) z = A.weight i z
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (z : ℂ),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric B τ hfirst hsecond A).weight (Sum.inr ()) z =
+    ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity τ (A.weight ⟨B.first, hfirst⟩) (A.weight ⟨B.second, hsecond⟩) z
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart),
+  ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength B τ hfirst hsecond A =
+    2 * Real.pi * (Real.pi / τ.logLength)
+def ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest : (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+  ℤ → TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.annulusLogStrip τ) ℂ ⊤ → TestFunction τ.neck ℂ ⊤ :=
+fun τ n v =>
+  { toFun := ArithCoh.Jorgenson.Degeneration.Spin.regularAnnulusMode n ⇑v, contDiff' := ⋯, hasCompactSupport' := ⋯,
+    tsupport_subset' := ⋯ }
+def ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S →
+                    (e₁ e₂ : S.ι) →
+                      S.chart e₁ = B.first →
+                        S.chart e₂ = B.second →
+                          (∀ (i : S.ι),
+                              S.chart i ∈
+                                StructureGroupoid.maximalAtlas X
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            ℤ → TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.annulusLogStrip τ) ℂ ⊤ → ℂ → ℂ :=
+fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace ℂ X]
+    [IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [CompactSpace X] B τ S P e₁ e₂ he₁ he₂
+    hcharts n v z =>
+  (↑((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleCore B τ S P e₁ e₂ he₁ he₂).localTriv (Sum.inr ()))
+      { proj := ↑(ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S (Sum.inr ())).symm z,
+        snd :=
+          ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleSection B τ S P e₁ e₂ he₁ he₂ hcharts
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeSection B τ S P e₁ e₂ he₁ he₂ hcharts n v)
+            (↑(ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S (Sum.inr ())).symm z) }).2

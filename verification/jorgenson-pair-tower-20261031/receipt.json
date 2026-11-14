@@ -1,0 +1,26 @@
+{
+ "slug": "pair-tower",
+ "date": "20261031",
+ "base": "1cb26a42e1d3ce2cf60a5462710862ba2098e3aa",
+ "scope": "Plumbing tower: bundled TowerLevel with reserved chart pairs, plumbing step and iteration, pair of a level; GeometricPairData n for every n (pairN, pairN 0 = pairZero) and towerSupply : SupplyOfPairs. Each pairN (n+1) on its own tower over a torus with n+1 reserved pairs.",
+ "hypotheses": "FayBaseDataEv towerSupply (Fay seeds, B-period data, markings, spin characteristics and fibre markings at every level), with a synchronized parameter.",
+ "audit_command": "lake env lean Verification/JorgensonPairTowerAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairTower.lean": "dccd24ca2b5d09315266fd4b3d3fd72e1c15ec49d8bc88c40418ea53fea77b1f",
+  "RequestProject/Jorgenson/Degeneration/PairTowerStep.lean": "4390a5cdef626519631cc42276fea5bb13b9b5fcff85150b1056c76a3fb6a807",
+  "RequestProject/Jorgenson/Degeneration/PairTowerTorus.lean": "68c38f1837005b4a04862d745095f1fe78ce2a6ec388945882b01414ccc02244",
+  "Verification/JorgensonPairTowerAudit.lean": "6a8500eb2e4d3d8a374b19bf7dffb179536b0325da8a975e738c436c413e2ac8"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 89,
+  "observed_count": 89,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

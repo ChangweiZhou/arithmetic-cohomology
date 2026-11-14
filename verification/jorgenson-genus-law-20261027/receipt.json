@@ -1,0 +1,58 @@
+{
+  "scope": "Jorgenson Section 3: the proof of Theorem 3.13 from its inputs. The OneNodeDegeneration record holds exactly the hypotheses the paper's proof uses (Theorem 1.2 along families and on normalizations, Theorems 3.11, 3.12, 2.4, Lemma 3.6). The cancellation of the divergent theta terms in (3.5) is proved from Lemma 3.6, not assumed.",
+  "endpoint": {
+    "adjacent_difference": "a(g1) - a(g0) = a(g1-1) - a(g0-1) for one-node degenerations at the same rate",
+    "theorem_3_13": "existence of (g, g-1) one-node degenerations for g >= 2 and a(1) = 0 imply a(g) = (1-g) a(0)",
+    "open_inputs": "constructing OneNodeDegeneration data: Theorems 1.2, 2.4, 3.11, 3.12 and Lemma 3.6 for actual families"
+  },
+  "source_pin": {
+    "base_commit": "b3c43563e75f3c353ee7eb4306ab2ffd01684190",
+    "files": {
+      "RequestProject/Jorgenson/ForwardJorgensonGenusLaw.lean": "fb4d48639f1fd0cc302c3974fe75b80d008514cbdabb9afd44cb6290e81b2245",
+      "Verification/JorgensonGenusLawAudit.lean": "4eb835065edddaa367a06857c77963d0a7d1a72c0200f0f31fac596d78524655"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardJorgensonGenusLaw",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonGenusLaw:leanArts",
+      "exit_code": 0,
+      "log_sha256": "5500bb6b813b851883b72f28dd663f32709ce73b4c5c2c8f4f3356745e986d2b"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-genus-law-20261027/setup.json Verification/JorgensonGenusLawAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "a06e40aa58289bf667127caf9466563b4d570e3343a1cfec6da0fef48ba0a529"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 5,
+    "observed_count": 5,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}

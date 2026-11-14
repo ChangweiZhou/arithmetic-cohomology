@@ -1,0 +1,24 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph_symm_vec (a b : ℝ) (hb : b ≠ 0) (x y : ℝ) :
+  (flatComplexQuotientHomeomorph a b hb).symm ![↑x, ↑y] = flatComplexCoverPoint a b hb x y
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph_symm_vec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.FlatComplexC2Derivatives.toTorus {a b : ℝ} {hb : b ≠ 0}
+  {f : C(ℂ ⧸ flatComplexPeriodLattice a b hb, ℂ)} (D : FlatComplexC2Derivatives a b hb f) :
+  FlatTorusC2Derivatives (flatComplexContinuousToTorus a b hb f)
+'ArithCoh.Jorgenson.ForwardFlatTorus.FlatComplexC2Derivatives.toTorus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_toTorus {a b : ℝ} {hb : b ≠ 0}
+  {f : C(ℂ ⧸ flatComplexPeriodLattice a b hb, ℂ)} (D : FlatComplexC2Derivatives a b hb f) :
+  flatComplexContinuousToTorus a b hb (flatComplexC2Laplacian D) = flatTorusC2Laplacian a b D.toTorus
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_toTorus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_cover {a b : ℝ} {hb : b ≠ 0}
+  {f : C(ℂ ⧸ flatComplexPeriodLattice a b hb, ℂ)} (D : FlatComplexC2Derivatives a b hb f) (x y : ℝ) :
+  flatTorusLaplacian a b (fun s t => f (flatComplexCoverPoint a b hb s t)) x y =
+    (flatComplexC2Laplacian D) (flatComplexCoverPoint a b hb x y)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

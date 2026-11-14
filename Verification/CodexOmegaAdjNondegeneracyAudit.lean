@@ -1,0 +1,21 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.ActualAdjunctionNondegeneracy
+import RequestProject.Jorgenson.OmegaAdjKaehler.CoordinateDifferentialBasis
+open ArithCoh.Jorgenson.OmegaAdjKaehler
+#print axioms pushoutDerivation
+#print axioms localizationDerivation
+#print axioms quotientDerivation
+#print axioms complexFibreAffine_isPushout
+#print axioms exists_isAdjunctionDerivation
+#print axioms derivation_ext_fibre
+#print axioms curvePointAlgebra_arithmeticTower
+#print axioms extendCurvePointDerivation
+#print axioms restrictCurvePointDerivation
+#print axioms ambientPointEvaluation
+#print axioms extendAmbientPointDerivation
+#print axioms restrictAmbientPointDerivation
+#print axioms ambientPointEvaluation_apply
+#print axioms coordinateDifferentialBasis
+#print axioms coordinateDifferentialBasis_apply
+#print axioms exists_ambient_coordinate_derivative_ne_zero
+#print axioms exists_actual_jacobian_minor_ne_zero
+#print axioms actual_adjunction_coordinate_ne_zero

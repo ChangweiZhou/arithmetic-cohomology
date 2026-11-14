@@ -1,0 +1,25 @@
+{
+ "slug": "theta-char-degeneration",
+ "date": "20261031",
+ "base": "2ccac086a0396fe559eb5a04ca477e448e373cf6",
+ "scope": "Theta with characteristics along one-node degenerations: theta[alpha,beta](0, Omega_t) converges to the restricted characteristic theta when the node A-part is 0 (any node B-part), tends to 0 when the node A-part is 1/2; eventual nonvanishing uniformly in characteristics; characteristic Thm 2.4 and actual Fay versions; h0(S) = 0 on fibres and the C4 gate for general fibre characteristics (NS along the vanishing cycle).",
+ "hypotheses": "Fibre characteristic shape (NS along A_{g+1}, agreement with base) from spinQuadratic of the plumbed spin structure; markings and period identifications; SpinThetaVanishing; rewiring GeometricPairOneNode to characteristic Thm 2.4.",
+ "audit_command": "lake env lean Verification/JorgensonThetaCharDegenerationAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/ThetaCharDegeneration.lean": "93509197352fb665b6947d9272a5b6084c4a185e432026ddbeaf0feac01b71a5",
+  "RequestProject/Jorgenson/Degeneration/ThetaCharDegenerationFibre.lean": "57bae9c9269ea181e20e90a994d04ef84b516c1e22f6c645c6e739b44bec49d4",
+  "Verification/JorgensonThetaCharDegenerationAudit.lean": "9f375289f2eedfac7958cd64c37108944d19863235fb28363d5a370f3e41d7db"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 21,
+  "observed_count": 21,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

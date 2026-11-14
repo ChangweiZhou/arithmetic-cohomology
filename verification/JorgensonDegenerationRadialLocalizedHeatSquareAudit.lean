@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialLocalizedOperator
+import RequestProject.Jorgenson.Degeneration.SpinRadialLocalizedSquareSum
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSchurReceivingRestriction
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialSchurReceivingRestriction_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedSchur
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedSchur_kernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedSchur_original_heat
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedHeat_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedHeat_squareSum_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialLocalizedHeat_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialOriginalHeat_local_energy_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

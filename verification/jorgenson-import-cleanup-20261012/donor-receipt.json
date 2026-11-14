@@ -1,0 +1,683 @@
+{
+  "schema": "faltings-narrow-import-repair-v1",
+  "repository": "ChangweiZhou/arithmetic-cohomology",
+  "branch": "codex/faltings-branch",
+  "expected_parent": "5cccc448d6965884886c65fcc18c29833690318f",
+  "created_utc": "2026-10-12T04:35:00.500425+00:00",
+  "scope": "Two import-only replacements preserve every original mathematical line; 19 affected-source checks pass across captured attempts27682 and35057",
+  "changed_sources": [
+    {
+      "path": "RequestProject/Geometry/TwoChartGluing.lean",
+      "sha256": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9"
+    },
+    {
+      "path": "RequestProject/Geometry/TwoChartCharts.lean",
+      "sha256": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81"
+    }
+  ],
+  "source_checks": [
+    {
+      "started_at_utc": "2026-10-12T04:16:45.399979+00:00",
+      "finished_at_utc": "2026-10-12T04:17:03.505810+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Geometry/TwoChartGluing.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Geometry/TwoChartGluing.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Geometry/TwoChartGluing.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Geometry/TwoChartGluing.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Geometry/TwoChartGluing.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Geometry/TwoChartGluing.lean": "62e7bdadd4b3d4736d4228beaea9b8ee0dafbfdf6251f28ace71fc11349c5fa9"
+      },
+      "source_unchanged": true,
+      "seconds": 18.105,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4434128,
+        "VmSize": 4369644,
+        "VmHWM": 1660668,
+        "VmRSS": 1660668
+      },
+      "peak_child_rss_kb": 1660068
+    },
+    {
+      "started_at_utc": "2026-10-12T04:17:03.728246+00:00",
+      "finished_at_utc": "2026-10-12T04:17:13.894159+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Geometry/TwoChartMorphisms.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Geometry/TwoChartMorphisms.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Geometry/TwoChartMorphisms.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Geometry/TwoChartMorphisms.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Geometry/TwoChartMorphisms.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Geometry/TwoChartMorphisms.lean": "13cc7b1e862862de44b5d6528975e6e0ca4852ec85c80b67efd1425b68740c6c"
+      },
+      "source_unchanged": true,
+      "seconds": 10.166,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4434452,
+        "VmSize": 4369980,
+        "VmHWM": 1656840,
+        "VmRSS": 1656840
+      },
+      "peak_child_rss_kb": 1656216
+    },
+    {
+      "started_at_utc": "2026-10-12T04:31:39.862683+00:00",
+      "finished_at_utc": "2026-10-12T04:32:10.967620+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Geometry/TwoChartCharts.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Geometry/TwoChartCharts.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Geometry/TwoChartCharts.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Geometry/TwoChartCharts.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Geometry/TwoChartCharts.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Geometry/TwoChartCharts.lean": "beb8909e7682e85f3193868a8c1958c21ebe70e08055b90b5c0576e16b7afd81"
+      },
+      "source_unchanged": true,
+      "seconds": 31.105,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4473132,
+        "VmSize": 4408648,
+        "VmHWM": 1798860,
+        "VmRSS": 1798860
+      },
+      "peak_child_rss_kb": 1798012
+    },
+    {
+      "started_at_utc": "2026-10-12T04:32:11.304691+00:00",
+      "finished_at_utc": "2026-10-12T04:32:37.849003+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/FiniteChartGluing.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/FiniteChartGluing.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/FiniteChartGluing.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/FiniteChartGluing.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/FiniteChartGluing.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/FiniteChartGluing.lean": "97e44e5f44ce34abbfdd7d0c67429a33d937c4b96cfeed36938078e8ff34bd68"
+      },
+      "source_unchanged": true,
+      "seconds": 26.545,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 5459684,
+        "VmSize": 5459684,
+        "VmHWM": 2753892,
+        "VmRSS": 2753892
+      },
+      "peak_child_rss_kb": 2753312
+    },
+    {
+      "started_at_utc": "2026-10-12T04:32:38.036745+00:00",
+      "finished_at_utc": "2026-10-12T04:32:42.976630+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/FiniteChartTrivial.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/FiniteChartTrivial.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/FiniteChartTrivial.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/FiniteChartTrivial.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/FiniteChartTrivial.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/FiniteChartTrivial.lean": "377e6c28c439c785e7172389ad4bdbe8a8e48e6c266fb5b753c3e03a77075be6"
+      },
+      "source_unchanged": true,
+      "seconds": 4.94,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4409556,
+        "VmSize": 4409556,
+        "VmHWM": 1665732,
+        "VmRSS": 1665732
+      },
+      "peak_child_rss_kb": 1665136
+    },
+    {
+      "started_at_utc": "2026-10-12T04:32:43.096805+00:00",
+      "finished_at_utc": "2026-10-12T04:32:47.544911+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/CoordinateRatios.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateRatios.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateRatios.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/CoordinateRatios.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/CoordinateRatios.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/CoordinateRatios.lean": "bbb5f7abaa9ac61b4a32869824d6d77d0225a98cd5e3aa5752da52502c31a650"
+      },
+      "source_unchanged": true,
+      "seconds": 4.448,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4425320,
+        "VmSize": 4425320,
+        "VmHWM": 1714584,
+        "VmRSS": 1714584
+      },
+      "peak_child_rss_kb": 1714052
+    },
+    {
+      "started_at_utc": "2026-10-12T04:32:47.650795+00:00",
+      "finished_at_utc": "2026-10-12T04:32:51.590170+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/BasicSectionLocalization.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/BasicSectionLocalization.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/BasicSectionLocalization.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/BasicSectionLocalization.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/BasicSectionLocalization.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/BasicSectionLocalization.lean": "1ff8a432f6ebf81b6e71a328fa33cad5f32bbecbec73319bf69009d16349d1e5"
+      },
+      "source_unchanged": true,
+      "seconds": 3.939,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4424840,
+        "VmSize": 4424840,
+        "VmHWM": 1683184,
+        "VmRSS": 1683184
+      },
+      "peak_child_rss_kb": 1690992
+    },
+    {
+      "started_at_utc": "2026-10-12T04:32:51.702609+00:00",
+      "finished_at_utc": "2026-10-12T04:32:57.188926+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/CoordinateOverlap.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateOverlap.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/CoordinateOverlap.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/CoordinateOverlap.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/CoordinateOverlap.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/CoordinateOverlap.lean": "ce8bd2c3e44b095b1bda96f8113a04a74b1e5afa86aeb79f114c86b459ca3747"
+      },
+      "source_unchanged": true,
+      "seconds": 5.486,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4426288,
+        "VmSize": 4426288,
+        "VmHWM": 1706716,
+        "VmRSS": 1706716
+      },
+      "peak_child_rss_kb": 1706368
+    },
+    {
+      "started_at_utc": "2026-10-12T04:32:57.297815+00:00",
+      "finished_at_utc": "2026-10-12T04:33:00.625852+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/PNTwist.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/PNTwist.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/ProjectiveTwists/PNTwist.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/PNTwist.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/ProjectiveTwists/PNTwist.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/ProjectiveTwists/PNTwist.lean": "1dca2630ec3483dae564720a04dfa65d0638a1a9149efdaf20151cf0815d3540"
+      },
+      "source_unchanged": true,
+      "seconds": 3.328,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4426664,
+        "VmSize": 4426664,
+        "VmHWM": 1683664,
+        "VmRSS": 1683664
+      },
+      "peak_child_rss_kb": 1682928
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:00.761851+00:00",
+      "finished_at_utc": "2026-10-12T04:33:03.388668+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/PullbackLocalFrames.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackLocalFrames.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/RelativeCanonical/PullbackLocalFrames.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/PullbackLocalFrames.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/RelativeCanonical/PullbackLocalFrames.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/RelativeCanonical/PullbackLocalFrames.lean": "b71d05cc59d20fec0036b59805fa9f0f68540671ca493787f25d2de31a80c599"
+      },
+      "source_unchanged": true,
+      "seconds": 2.627,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4418148,
+        "VmSize": 4353664,
+        "VmHWM": 1673548,
+        "VmRSS": 1673548
+      },
+      "peak_child_rss_kb": 1673292
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:03.717191+00:00",
+      "finished_at_utc": "2026-10-12T04:33:07.004670+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/AlgebraicFibres.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/AlgebraicFibres.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/AlgebraicFibres.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/AlgebraicFibres.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/AlgebraicFibres.lean": "a3601bd8d99487b21b4b3758501fc0ff972badf4248404a1cfceb87125d7582a"
+      },
+      "source_unchanged": true,
+      "seconds": 3.287,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4536468,
+        "VmSize": 4536468,
+        "VmHWM": 1799416,
+        "VmRSS": 1799416
+      },
+      "peak_child_rss_kb": 1799088
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:07.217078+00:00",
+      "finished_at_utc": "2026-10-12T04:33:09.991799+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreAffinePoints.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePoints.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreAffinePoints.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreAffinePoints.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreAffinePoints.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreAffinePoints.lean": "2d28ffd13c017bc64697fbb177faebd2e85b0d1a59d4154da1959317b28843b3"
+      },
+      "source_unchanged": true,
+      "seconds": 2.774,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4640064,
+        "VmSize": 4574540,
+        "VmHWM": 1828880,
+        "VmRSS": 1828344
+      },
+      "peak_child_rss_kb": 1834524
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:10.104649+00:00",
+      "finished_at_utc": "2026-10-12T04:33:12.679699+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreSmoothPresentation.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreSmoothPresentation.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreSmoothPresentation.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreSmoothPresentation.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreSmoothPresentation.lean": "2143c902b890fc2a15c6817b5800ec9795eeeaf764173b7cca11b2b3de469490"
+      },
+      "source_unchanged": true,
+      "seconds": 2.575,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4574744,
+        "VmSize": 4574744,
+        "VmHWM": 1828320,
+        "VmRSS": 1827496
+      },
+      "peak_child_rss_kb": 1833820
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:12.963996+00:00",
+      "finished_at_utc": "2026-10-12T04:33:16.243443+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreLocalChart.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreLocalChart.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreLocalChart.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreLocalChart.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreLocalChart.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreLocalChart.lean": "1d288a0bb328782859450b42cc4c94d6b8e0478484b216ddc6e852f8e7a2a2b9"
+      },
+      "source_unchanged": true,
+      "seconds": 3.279,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4711076,
+        "VmSize": 4645552,
+        "VmHWM": 1912780,
+        "VmRSS": 1912308
+      },
+      "peak_child_rss_kb": 1921040
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:16.371544+00:00",
+      "finished_at_utc": "2026-10-12T04:33:19.700960+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreRegularChart.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreRegularChart.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreRegularChart.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreRegularChart.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreRegularChart.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreRegularChart.lean": "a4b3e1ff4b1a97986f4966930999ed714f78262bff9909a7f285b9db73ecf2a2"
+      },
+      "source_unchanged": true,
+      "seconds": 3.329,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4711228,
+        "VmSize": 4645704,
+        "VmHWM": 1913456,
+        "VmRSS": 1910072
+      },
+      "peak_child_rss_kb": 1918992
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:19.816951+00:00",
+      "finished_at_utc": "2026-10-12T04:33:22.842951+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreChosenChart.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChosenChart.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChosenChart.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreChosenChart.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreChosenChart.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreChosenChart.lean": "480bc64a27d952df077c9fe41c2225572f89bbde3291741043aa2b1803a69e0b"
+      },
+      "source_unchanged": true,
+      "seconds": 3.026,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4646812,
+        "VmSize": 4646812,
+        "VmHWM": 1924912,
+        "VmRSS": 1924912
+      },
+      "peak_child_rss_kb": 1924452
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:22.956239+00:00",
+      "finished_at_utc": "2026-10-12T04:33:28.500711+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreChartKaehlerEvaluation.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartKaehlerEvaluation.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibreChartKaehlerEvaluation.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreChartKaehlerEvaluation.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibreChartKaehlerEvaluation.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibreChartKaehlerEvaluation.lean": "5de4be7ff5271445858b38322d04f2523ad6053039b8dca26683b3d57f9200ed"
+      },
+      "source_unchanged": true,
+      "seconds": 5.544,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4637780,
+        "VmSize": 4573296,
+        "VmHWM": 1938328,
+        "VmRSS": 1938328
+      },
+      "peak_child_rss_kb": 1937692
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:28.666277+00:00",
+      "finished_at_utc": "2026-10-12T04:33:33.416674+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibrePrincipalChartKaehlerEvaluation.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibrePrincipalChartKaehlerEvaluation.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibrePrincipalChartKaehlerEvaluation.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibrePrincipalChartKaehlerEvaluation.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibrePrincipalChartKaehlerEvaluation.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibrePrincipalChartKaehlerEvaluation.lean": "c4e639b4a12332eb007998af6bb811675d5b9a7ad42069d5ee5ebf24606c8b73"
+      },
+      "source_unchanged": true,
+      "seconds": 4.75,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 4712056,
+        "VmSize": 4647572,
+        "VmHWM": 1951544,
+        "VmRSS": 1951544
+      },
+      "peak_child_rss_kb": 1950836
+    },
+    {
+      "started_at_utc": "2026-10-12T04:33:33.736942+00:00",
+      "finished_at_utc": "2026-10-12T04:33:42.180730+00:00",
+      "cwd": "/workspace/shared/faltings-full-build-20261012T0226",
+      "command": [
+        "/workspace/shared/proof-runtime-20261012T0224/lean-4.28.0-linux/bin/lean",
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.lean",
+        "-o",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.olean",
+        "-i",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/lib/lean/RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.ilean",
+        "-c",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.c",
+        "--setup",
+        "/workspace/shared/faltings-full-build-20261012T0226/.lake/build/ir/RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.setup.json",
+        "--json"
+      ],
+      "source_sha256": {
+        "/workspace/shared/faltings-full-build-20261012T0226/RequestProject/Archimedean/ComplexFibrePrincipalKaehlerBasis.lean": "5b2c37a99b18ead4f7d8f99cb290b7256271cc27d43cbaeb82427b8f2cb3fb0a"
+      },
+      "source_unchanged": true,
+      "seconds": 8.444,
+      "exit_code": 0,
+      "timeout": false,
+      "memory_mb": 6500,
+      "threads": 1,
+      "sampled_memory_kb": {
+        "VmPeak": 6258960,
+        "VmSize": 6258960,
+        "VmHWM": 3780136,
+        "VmRSS": 3780136
+      },
+      "peak_child_rss_kb": 3779524
+    }
+  ],
+  "full_branch_build_passed": false,
+  "bounded_limits": {
+    "seconds_per_file": 180,
+    "address_space_mib": 6500,
+    "compiler_threads": 1
+  },
+  "narrow_target": "RequestProject.Archimedean.ComplexFibrePrincipalKaehlerBasis",
+  "project_closure_size": 51,
+  "closure_remote_comparison": "closure-remote-comparison.json",
+  "source_binding": "narrow-source-binding.json",
+  "logs": {
+    "principal-kaehler-narrowed-20261012T0357.log": "b848349440be195a29e9676ae343b668631bcbac4e3f3295309986629fa5fd74",
+    "principal-kaehler-narrowed-20261012T0418.log": "5bd44f5b83dde8ef11b274cdae7b23d14f311ac3ed3ef2929a6504828860b451"
+  },
+  "audit_claim": "Kernel-checked unchanged mathematical declarations; no new recursive axiom audit is claimed for this import-only tranche.",
+  "diagnostic_history": "The earlier27682 attempt exposed two missing explicit official imports in TwoChartCharts; its successful Gluing and Morphisms checks are reused. Final35057 returned zero with the remaining17 checks.",
+  "excluded": "Unvalidated geometric point-fibre and frame/norm candidates; broad full-build and all excluded project paths."
+}

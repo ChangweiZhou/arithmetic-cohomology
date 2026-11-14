@@ -1,0 +1,27 @@
+{
+ "slug": "tower-glue",
+ "date": "20261031",
+ "base": "b09af60aaf4ad82db09bb4401f0ef527ac9dc12d",
+ "scope": "Route D gluing lemma: annulus Poincare lemma, neck cutoffs, descent of fibre forms to the base, b_new period fixes the gluing constants; (S1) on the plumbed fibre from (S1) on the base (s1_fibre_of_s1_base), in tower form.",
+ "hypotheses": "Instantiating hS1 from T.mB via OldLoops (bookkeeping).",
+ "audit_command": "lake env lean Verification/JorgensonTowerGlueAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerGlueAnnulus.lean": "762edea8406f464ea03494b8b8af5d46e8436f9eb25990c13535cf5524e0c554",
+  "RequestProject/Jorgenson/Degeneration/TowerGlueCutoff.lean": "5ada88a082e41744f150dead53bf616593e182bf1d8bc3a4986c56dfa6ff14c9",
+  "RequestProject/Jorgenson/Degeneration/TowerGlueFibre.lean": "332474cc853940a49f0d4be03f1b70c47867144eeff196a5cf2da95d80c333e6",
+  "RequestProject/Jorgenson/Degeneration/TowerGlueTower.lean": "25fee33c3ed44203ffca5ca835d2c258c93c9f933fff1d75995fb561b29bf7a2",
+  "Verification/JorgensonTowerGlueAudit.lean": "29b8bedbaadd286dfe80e933edb42f1bcfb6be03103746d12ec9dacf981983fd"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 13,
+  "observed_count": 13,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

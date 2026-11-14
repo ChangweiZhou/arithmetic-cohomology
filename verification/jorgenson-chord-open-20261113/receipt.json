@@ -1,0 +1,29 @@
+{
+ "slug": "chord-open",
+ "date": "20261031",
+ "base": "6a4ec13e8119c0e7400f759e3a2b248f92638233",
+ "scope": "Route D section 5: open chord paths, regularized third-kind forms, seed extension, exact B-period coupling; LiftBilinearMarkedR proved; towerFayBaseDataEv_uncond; M0v7 genus law with inputs hD, Jo, T, hG (gate reducible to GateResiduals).",
+ "hypotheses": "GateResiduals (four uniform estimates per surface), Jo (scalar gate), T (C5).",
+ "audit_command": "lake env lean Verification/JorgensonChordOpenAudit.lean",
+ "sources": {
+  "RequestProject/Theta/Surface/ChordOpen.lean": "fad5a2a428f4b783d8481853d35de7588d0cf69e0de8a643acf8812a104df75c",
+  "RequestProject/Jorgenson/Degeneration/TowerChordOpenFinal.lean": "78f2c0cdfa6b91df7a0cbe6145c394cd6ce8787a03d00cf43f9f60c767c3c0d0",
+  "RequestProject/Jorgenson/Degeneration/TowerChordOpenRealize.lean": "ba3483faf4c413faa960a62fcc4a95d6842679ed7902ba52d645a2123098a56b",
+  "RequestProject/Jorgenson/Degeneration/TowerChordOpenRecip.lean": "aedbc59eab8dc86585501ee520677732e70f83cb449630ec8997da698a1270c6",
+  "RequestProject/Jorgenson/Degeneration/TowerChordOpenSeed.lean": "309bb294de9514c4a4fb2f8ed20825658e8850e633c4a6b62480bc145218c9f1",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v7.lean": "6681f5fc6546c6a43fdadc1f3c30b10e1388801a03a605ad42d1440f8e9fb1ae",
+  "Verification/JorgensonChordOpenAudit.lean": "dcb43279c03247da48851bcdecc96fc6a5b2e672c645dda95d1d2d57a6ab1979"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 23,
+  "observed_count": 23,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

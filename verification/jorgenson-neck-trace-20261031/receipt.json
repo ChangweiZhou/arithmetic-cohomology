@@ -1,0 +1,28 @@
+{
+ "slug": "neck-trace",
+ "date": "20261031",
+ "base": "de2fac5b2f0078f35f55c52162c064976b6ae883",
+ "scope": "Trace map onto a circle in a chart annulus on the actual AtlasPort form domain: circle Fourier coefficients bounded by the chart energy (cylinder change of variables, per-mode trace inequality, Parseval), localization to chart energies, traceGraph bounded on the completed graph by density, surjective onto CircleTraceSpace via convergent extension series; neckClosedForm instantiating atlasClosedForm; concrete NS spin and scalar neck instances on plumbing fibres.",
+ "hypotheses": "Flat-metric specializations for explicit DtN/Poisson; bounded right inverse; ker gamma as Dirichlet domain; two-circle cuts.",
+ "audit_command": "lake env lean Verification/JorgensonNeckTraceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/NeckTraceFourier.lean": "b74dd1263bf100bed759d3c22b1650e7d145c034d3dada3f56974cf8a78cea52",
+  "RequestProject/Jorgenson/Gluing/NeckTraceLocalize.lean": "0bbd62b205456cefadba4d8fa22805e6088921fa8568c49a21a244b58b72a3ce",
+  "RequestProject/Jorgenson/Gluing/NeckTraceMap.lean": "b39e6d2ee61a705df3a09650eb458bd12ab1933f8334658a958de27d4404534b",
+  "RequestProject/Jorgenson/Gluing/NeckTracePlumbing.lean": "053f6add3e64771874e47aaaf4c8979318e2153399010b630c3a74b818b8920f",
+  "RequestProject/Jorgenson/Gluing/NeckTraceSurj.lean": "1c5493e0014f908d902aa3a5100b2a3d5ea31def5d1f50395f661cd381d8a3fd",
+  "Verification/JorgensonNeckTraceAudit.lean": "0856c2df67e152f146fe61d28684f3fa24e310f704ddb82055cba56f00253029"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 44,
+  "observed_count": 44,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

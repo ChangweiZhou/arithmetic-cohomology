@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardJorgensonPolyakovSurfaceFinal
+
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.polyakov_scalar
+#print axioms ArithCoh.Archimedean.complexFibreZeroModeSpace_scalar
+#print axioms ArithCoh.Archimedean.complexFibreZeroModeSpace_scalar_finrank
+#print axioms ArithCoh.Archimedean.complexFibreCanonicalUnitMetric_flat
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.uniformSeeley_of_uniform_remainder
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.transport_scalarOne_norm_sq

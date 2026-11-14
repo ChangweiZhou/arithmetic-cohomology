@@ -1,0 +1,55 @@
+import RequestProject.Jorgenson.Degeneration.ChartCompactSmoothLocalization
+import RequestProject.Jorgenson.Degeneration.SurfaceSmoothChartCoefficient
+import RequestProject.Jorgenson.Degeneration.SurfaceSmoothAdjointDomain
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartAdjointPairing
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartLaplacian
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization
+#print axioms ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization_eq_nhds
+#print axioms ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization_dbar
+#print axioms ArithCoh.Jorgenson.Degeneration.chartCompact_adjoint_pairing
+#print axioms ArithCoh.Jorgenson.Degeneration.chartLocalizedAdjoint_support
+#print axioms ArithCoh.Jorgenson.Degeneration.chartSmooth_adjoint_pairing
+#print axioms ArithCoh.Jorgenson.Degeneration.chartSmooth_adjoint_setPairing
+#print axioms ArithCoh.Jorgenson.Degeneration.originalLineCoefficient_contDiffOn
+#print axioms ArithCoh.Jorgenson.Degeneration.originalLineCoefficient_dbar
+#print axioms ArithCoh.Jorgenson.Degeneration.originalSmoothPairing_closedDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.originalSmoothPairing_mem_adjointDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.originalSmoothPairing_adjoint_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartAdjointTest
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChart_smooth_adjoint_pairing
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChart_dbar_mem_adjointDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChart_adjoint_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_mem_formLaplacianDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_formLaplacian_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization
+#check @ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization_eq_nhds
+#check @ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization_eq
+#check @ArithCoh.Jorgenson.Degeneration.chartCompactSmoothLocalization_dbar
+#check @ArithCoh.Jorgenson.Degeneration.chartCompact_adjoint_pairing
+#check @ArithCoh.Jorgenson.Degeneration.chartLocalizedAdjoint_support
+#check @ArithCoh.Jorgenson.Degeneration.chartSmooth_adjoint_pairing
+#check @ArithCoh.Jorgenson.Degeneration.chartSmooth_adjoint_setPairing
+#check @ArithCoh.Jorgenson.Degeneration.originalLineCoefficient_contDiffOn
+#check @ArithCoh.Jorgenson.Degeneration.originalLineCoefficient_dbar
+#check @ArithCoh.Jorgenson.Degeneration.originalSmoothPairing_closedDomain
+#check @ArithCoh.Jorgenson.Degeneration.originalSmoothPairing_mem_adjointDomain
+#check @ArithCoh.Jorgenson.Degeneration.originalSmoothPairing_adjoint_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartAdjointTest
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChart_smooth_adjoint_pairing
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChart_dbar_mem_adjointDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChart_adjoint_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_mem_formLaplacianDomain
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartSection_formLaplacian_action
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

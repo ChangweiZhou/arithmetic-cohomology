@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingLaurentDifferential
+import RequestProject.Jorgenson.Degeneration.ComplexDiskPeriods
+import RequestProject.Jorgenson.Degeneration.PlumbingCorePeriods
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.sewnDifferential
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.sewnDifferential_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.sewnDifferential_holomorphic
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regular_disk_period_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedCore
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedCore_smooth
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedCore_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.corePoint_mem_unit
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedCore_mem_unit
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflectedCore_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.sewnDifferential_core_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.sewnDifferential_core_period
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.sewnDifferential_core_normalized

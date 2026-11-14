@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardSpinEllipticIndexTwoCovers
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCover_even
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.xSpinCover_odd
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCover_even
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.ySpinCover_odd
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCover_even
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.diagonalSpinCover_odd
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinCover_integer_det_two
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverModulus_im_pos

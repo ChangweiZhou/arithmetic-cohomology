@@ -1,0 +1,14 @@
+import RequestProject.Jorgenson.ForwardSpinEllipticSpectralControlCore
+
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_eigenvalue
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.zeroIndex_finite
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_heat_summable
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.trace_eq_zeroModes_add_positive
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.BoundedIndex
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.boundedIndex_finite
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.exists_positive_gap
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.positive_heat_decay
+#print axioms ArithCoh.Jorgenson.ForwardHeatZeta.SpectralControl.trace_continuousOn
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinSpectralControl
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalUntwistedZeroIndex_card_one

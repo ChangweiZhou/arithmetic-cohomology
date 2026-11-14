@@ -1,0 +1,55 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T05:27:34.573138+00:00",
+  "baseline_commit": "7ae4c7b5f85c3a1f833def840909405e42d8b8cf",
+  "scope": "Six project modules and one standalone audit; arbitrary-genus analytic theta limit, not an actual geometric family or a full paper proof.",
+  "project_modules": 6,
+  "checks": 13,
+  "axiom_reports": 13,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeProduct_hasSum",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.fullBlockQuadratic_complete_square",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finite_centered_shift_square_lower",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_summable",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_tsum_uniform",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteThetaTerm_summable",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_tendsto",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_norm_tsum_uniform",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_all_modes_summable",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_all_modes_fubini",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_tendsto",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_of_schur",
+    "ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_log_norm"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "genus_zero_lattice_sum": "passed",
+    "old_centered_inequality_counterexample": "passed",
+    "arbitrary_genus_Schur_endpoint": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_unchanged_during_selected_invocations": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build under the latest user instruction",
+  "missing_original_object_producers": [
+    "actual compact plumbing family and integral homology/characteristic transport",
+    "identification of geometric period coefficients, Schur bounds and their limits",
+    "arbitrary-genus actual polarization determinant factor in the normalized metric",
+    "matched scalar/spin determinant degeneration",
+    "genuine flat-torus/Kronecker genus-one anchor",
+    "sphere spectral evaluation and original composite metrized Deligne map"
+  ],
+  "preserved_diagnostic_attempts": "Local verification/finite-theta-one-node-20261012/attempt01 through attempt09; no failed source is presented as accepted."
+}

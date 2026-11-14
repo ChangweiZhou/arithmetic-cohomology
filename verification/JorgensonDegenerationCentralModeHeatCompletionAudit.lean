@@ -1,0 +1,22 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialHeatFreeGraph
+import RequestProject.Jorgenson.Degeneration.SpinCentralModeHeatCompletion
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeGraph
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeGraph_input
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion_input
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeGraph
+#check @ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatFreeGraph_input
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion
+#check @ArithCoh.Jorgenson.Degeneration.Spin.centralModeHeatCompletion_input
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

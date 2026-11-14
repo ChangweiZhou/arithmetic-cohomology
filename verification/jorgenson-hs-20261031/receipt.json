@@ -1,0 +1,26 @@
+{
+ "slug": "hs",
+ "date": "20261031",
+ "base": "122fbc8b8839dec2ddd7f872d2b82b9a6a8b6706",
+ "scope": "Hilbert-Schmidt criteria for the Poisson operator P(t) of a closed form (variational mass bound, lambda-independence, splitting into pieces); annulus Poisson operator HS with explicit bound; on the NS fibre P(t) HS and the Krein trace identity reduced to the outside diagonal sum.",
+ "hypotheses": "Outside diagonal sum (T1), capped bases (T2), trace-norm library (T3), spectral inputs (T4), Dirichlet cancellation (T5), convergence (T6), assembly (T7).",
+ "audit_command": "lake env lean Verification/JorgensonHSAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/HilbertSchmidtAnnulus.lean": "1415b70b686c99a68d510e876e9006b5ef880fc7dcd769b197bc208b2d49ab8c",
+  "RequestProject/Jorgenson/Gluing/HilbertSchmidtCriteria.lean": "ec54a89ab02a382cc0117d96f238b882c081c83d4f27dd6058b2a4cd629ebe98",
+  "RequestProject/Jorgenson/Gluing/HilbertSchmidtNS.lean": "01475d734fb735dc7fc645cd60ecb401fb0625f0f8606ad92dbd1a2c9414e876",
+  "Verification/JorgensonHSAudit.lean": "138255ada6f498f9c72826a3c3278c99744b661e7dac694c9aa348080fd2beb6"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 57,
+  "observed_count": 57,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

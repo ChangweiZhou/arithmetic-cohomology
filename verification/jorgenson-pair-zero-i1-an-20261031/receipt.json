@@ -1,0 +1,25 @@
+{
+ "slug": "pair-zero-i1-an",
+ "date": "20261031",
+ "base": "4d38334b50801fc643cb2b3c1843d8089fe375f6",
+ "scope": "Normalized first-kind basis on the flat torus base (Liouville on the punctured torus extending across the disks); Fay forms span the genus-2 fibre forms; genus-2 analytic marking conditions equivalent to Fay period symmetry, the area identity on the Fay basis, and lattice periods; I1 from these three.",
+ "hypotheses": "PZ1PeriodSymm, PZ1AreaBasis, PZ1LatticePeriods (Riemann bilinear relations and H1 of the plumbed fibre) remain hypotheses.",
+ "audit_command": "lake env lean Verification/JorgensonPairZeroI1AnAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AnalyticBasis.lean": "4aa218f227fed906446a5f891790f50d708f3dd050e3554b32c0dd8106bfbc77",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AnalyticReduction.lean": "cf53dda98b7714b351490ca44405c3473cc2ba4edc13047a158bbda4e266d938",
+  "Verification/JorgensonPairZeroI1AnAudit.lean": "c03f3a3f104565f713b3066469c98f5766867de393e43ce33e2c7d9350edf8f5"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 62,
+  "observed_count": 62,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

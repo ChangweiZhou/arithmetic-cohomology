@@ -1,0 +1,24 @@
+{
+ "slug": "geometric-pair-char",
+ "date": "20261031",
+ "base": "09d801e5435a533e9b5ff8a6c7c5903e1cc19b20",
+ "scope": "D6 producer with characteristics: CharacteristicMatchingNS (node A-part 0, node B-sign free) replaces CharacteristicMatching and ZeroBaseCharacteristic; Thm 2.4 on fibres from the characteristic Fay limit; toOneNodePairChar and toThetaOneNodePairChar with rfl audit lemmas; the original producers recovered by rfl at zero characteristic.",
+ "hypotheses": "C3, C4, zeta(0) bridges, fixed-base Fay data, hpos, parameter matching; formal link between the plumbed spin atlas and the fibre characteristic.",
+ "audit_command": "lake env lean Verification/JorgensonGeometricPairCharAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/GeometricPairCharOneNode.lean": "10858d493a4a93622cb1d6c6cacda01118044b9ecbec3e880731dda9f5bf9c46",
+  "Verification/JorgensonGeometricPairCharAudit.lean": "a8875ff20bf40ae0b0a813b054e48133afae9dea6242e8c01f5bcfed2c3de251"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 38,
+  "observed_count": 38,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

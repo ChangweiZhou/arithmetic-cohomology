@@ -1,0 +1,29 @@
+{
+ "slug": "capped-density",
+ "date": "20261031",
+ "base": "139e7039402e6fa6c953d063d44a173c5988f9fb",
+ "scope": "Cap local density for any continuous nonnegative weights, outside density for every CapCut, matched capped splitting without density hypotheses, hdelta (Dirichlet cancellation) needing only spectral inputs and the exterior isometries.",
+ "hypotheses": "Capped spectral inputs Sc and exterior isometries IX as inputs to hdelta.",
+ "audit_command": "lake env lean Verification/JorgensonCappedDensityAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CappedDensityChart.lean": "c671b98ad1e3e111e5584d3b6bdd498f0a7592709fd2213ccc04bee6e6b66664",
+  "RequestProject/Jorgenson/Gluing/CappedDensityCollar.lean": "c6f13c5f4687bb9d4544c0ffc0b39c96056f0ed404c84f97603ccb284d52b5d5",
+  "RequestProject/Jorgenson/Gluing/CappedDensityLocal.lean": "db27c2ef78da9067afba15e3bbc83f55c995b020ec71401e38e4c0b7e9383887",
+  "RequestProject/Jorgenson/Gluing/CappedDensityOutside.lean": "39d83dec8a79118e3f109c2c4d82be9a47de55a9838dde1b02a556a9b162a48d",
+  "RequestProject/Jorgenson/Gluing/CappedDensitySplit.lean": "83177a5ebb086c4d549a89141dfa3080553521c4dddeca439872e023b60674f4",
+  "RequestProject/Jorgenson/Gluing/CappedDensityVa.lean": "eeff9d4828f0b379702fcdbc9c22730a1b3725b78eca4d9378ca3ba57a4c2b5d",
+  "Verification/JorgensonCappedDensityAudit.lean": "9f59f26acf0fc5fcabc57e11afff25cae9f45802d37b06c26223860ce68292ea"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 10,
+  "observed_count": 10,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

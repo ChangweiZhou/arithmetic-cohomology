@@ -1,0 +1,24 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverHeatRemainder_eq_scalar_add_spin
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b t : ℝ) (hb : 0 < b) (ht : 0 < t) :
+  ArithCoh.Jorgenson.ForwardHeatZeta.twoTermHeatRemainder
+      (ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverIndexEigenvalue c a b)
+      (ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverTwoTermExpansion c a b hb) 1 t =
+    ArithCoh.Jorgenson.ForwardHeatZeta.twoTermHeatRemainder
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b false false)
+        (ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinTwoTermExpansion a b hb false false) 1 t +
+      ArithCoh.Jorgenson.ForwardHeatZeta.twoTermHeatRemainder
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon c)
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta c))
+        (ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinTwoTermExpansion a b hb
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon c)
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta c))
+        1 t
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverHeatRemainder_eq_scalar_add_spin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.originalUntwistedZeroIndex_card_one (a b : ℝ) (hb : 0 < b) :
+  Nat.card
+      (ArithCoh.Jorgenson.ForwardHeatZeta.ZeroIndex
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b false false)) =
+    1

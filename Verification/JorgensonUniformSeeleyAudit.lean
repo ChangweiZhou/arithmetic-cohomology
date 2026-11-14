@@ -1,0 +1,4 @@
+import RequestProject.Jorgenson.UniformHeat.Polyakov
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.uniformSeeley
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.polyakov_surface_curvature_unconditional
+#print axioms ArithCoh.Archimedean.ComplexFibreSmoothWeight.polyakov_scalar_unconditional

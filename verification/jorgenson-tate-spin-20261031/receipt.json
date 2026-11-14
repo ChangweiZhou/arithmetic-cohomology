@@ -1,0 +1,27 @@
+{
+ "slug": "tate-spin",
+ "date": "20261031",
+ "base": "361367b897510676ddf98105567754b2b3c9ab96",
+ "scope": "Codex's spin line on the Tate-plumbed P1 is torusSpin true (tateDelta tau) on a combined atlas (NS around A forced; B-sign an explicit datum from Codex's chosen root); kind .x or .diagonal (even, never .y), characteristic recorded, theorem_8_2 gives a(1) = 0; spin metric = e^{-phi} times the flat spin metric on the neck.",
+ "hypotheses": "Transport along the homeomorphism and CommonAtlasData on the combined spin atlas; grafted-vs-flat on exterior charts; Codex's root choice remains a datum.",
+ "audit_command": "lake env lean Verification/JorgensonTateSpinAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TateSpinBase.lean": "ba650f2dcebe26fa8e3064f5209b23f2c1c3e9321c28f494815b4fda09b4bfcf",
+  "RequestProject/Jorgenson/Degeneration/TateSpinFiber.lean": "46e4c2a58e415716a9e732ce5327ffc1eb356ca750249cd5039cd97806576995",
+  "RequestProject/Jorgenson/Degeneration/TateSpinFrame.lean": "d2a5941df42b0929ffd12908143b178fb88e10dba79441b84d34b05bcae8b103",
+  "RequestProject/Jorgenson/Degeneration/TateSpinIdentification.lean": "58d2d59746e29a4dbaa692f9c40483ef10d0957ef0eb079932e8090b0bf696bf",
+  "Verification/JorgensonTateSpinAudit.lean": "072bda4585bd5ec51739fef796ca7e69a243ec73e3acbc9fb49353afb251992b"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 41,
+  "observed_count": 41,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,36 @@
+RequestProject/Faltings/Calculus/ActualCartierTensorPointNormProduct.lean:328:2: error: Type mismatch
+  tensor_norm_product_of_raw (complexFibreι C.toProjectiveFlatRelativeCurve σ) (arithmeticNormalDeterminant C)
+    (arithmeticAmbientCanonical C) (lineInverse (immersionIdealSheaf E.ι) E.cartier)
+    (arithmeticNormalDeterminant_locallyRankOne C) (arithmeticAmbientCanonical_locallyRankOne C)
+    (lineInverse_locallyRankOne (immersionIdealSheaf E.ι) E.cartier) (omegaAdjFrame C D.j D.a) AN AP rfl W hW U hU
+    (LE.le.trans hD (AdjunctionChart.dom_le_omega D)) p (↑q) rfl hrU pW hpW hrW B
+    (FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q x hCartier) rfl cF cG
+    (CanonicalRawPoint.actualOmegaAdjRawPointCoordinate C σ hSmooth D g hD q W hW hU)
+    (ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualFactorUnitWeight_pos✝ C E σ hSmooth D g hD
+      hc q x hCartier hJ rho otherG hG)
+    (FactorTensorPointMetric.actualFactorTensorPointCore C E σ hSmooth D g hD hc q x hCartier hJ rho otherG hG) rfl
+has type
+  ∀ (s : ↑Γ(sheafTensor (arithmeticNormalDeterminant C) (arithmeticAmbientCanonical C), W))
+    (t : ↑Γ(lineInverse (immersionIdealSheaf E.ι) ⋯, W)),
+    ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.pointNorm✝
+        (FactorTensorPointMetric.actualFactorTensorPointCore C E σ hSmooth D g hD hc q x hCartier hJ rho otherG hG)
+        (geometricComplexPointSection
+          (sheafTensor (sheafTensor (arithmeticNormalDeterminant C) (arithmeticAmbientCanonical C))
+            (lineInverse (immersionIdealSheaf E.ι) ⋯))
+          (p ≫ complexFibreι C.toProjectiveFlatRelativeCurve σ) W hrW
+          ((sheafTensorSection (sheafTensor (arithmeticNormalDeterminant C) (arithmeticAmbientCanonical C))
+              (lineInverse (immersionIdealSheaf E.ι) ⋯) W)
+            (s ⊗ₜ[↑Γ(C.X, W)] t))) =
+      ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.pointNorm✝¹ cF
+          (geometricComplexPointSection
+            ((Scheme.Modules.pullback (complexFibreι C.toProjectiveFlatRelativeCurve σ)).obj
+              (sheafTensor (arithmeticNormalDeterminant C) (arithmeticAmbientCanonical C)))
+            p U hrU
+            ((pulledSection (complexFibreι C.toProjectiveFlatRelativeCurve σ)
+                (sheafTensor (arithmeticNormalDeterminant C) (arithmeticAmbientCanonical C)) W U hU)
+              s)) *
+        ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.pointNorm✝² cG
+          (geometricComplexPointSection (lineInverse (immersionIdealSheaf E.ι) ⋯)
+            (p ≫ complexFibreι C.toProjectiveFlatRelativeCurve σ) W hrW t)
+but is expected to have type
+  ?m.183

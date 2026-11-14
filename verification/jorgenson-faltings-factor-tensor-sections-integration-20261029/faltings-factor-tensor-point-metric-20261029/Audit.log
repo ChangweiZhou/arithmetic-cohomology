@@ -1,0 +1,158 @@
+Waiting for the focused check slot: faltings
+'ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (σ : K →+* ℂ) →
+            (hSmooth :
+                AlgebraicGeometry.SmoothOfRelativeDimension 1
+                  (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+              {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+                (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) →
+                  (g :
+                      ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                          (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V)))) →
+                    (q :
+                        ArithCoh.Archimedean.AffineSchemePoint
+                          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+                          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)) →
+                      (x : ↥C.X) →
+                        (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+                            ArithCoh.SerreLambda.lineInverseCover (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯
+                              x →
+                          ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                                (ArithCoh.SerreLambda.arithmeticSerreTarget C
+                                  (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+                                (CategoryTheory.CategoryStruct.comp
+                                  (CategoryTheory.CategoryStruct.comp (↑q)
+                                    ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen
+                                        g).ι)
+                                  (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))) ≃ₗ[ℂ]
+                            ℂ
+'ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualFactorTensorPointCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualFactorTensorPointCore : {K : Type} →
+  [inst : Field K] →
+    [inst_1 : NumberField K] →
+      (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K) →
+        (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) →
+          (σ : K →+* ℂ) →
+            (hSmooth :
+                AlgebraicGeometry.SmoothOfRelativeDimension 1
+                  (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve)) →
+              {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ} →
+                (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c) →
+                  (g :
+                      ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+                          (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V)))) →
+                    (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom) →
+                      (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+                          ArithCoh.Jorgenson.DeligneDualLine.cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth
+                            c →
+                        (q :
+                            ArithCoh.Archimedean.AffineSchemePoint
+                              (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+                              ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g)) →
+                          (x : ↥C.X) →
+                            (hCartier :
+                                (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+                                  ArithCoh.SerreLambda.lineInverseCover
+                                    (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯ x) →
+                              (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+                                      (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+                                      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen
+                                        g)
+                                      q)
+                                    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian
+                                      C σ hSmooth D g hD
+                                      (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift
+                                        C E σ hSmooth D x hCartier)) ≠
+                                  0 →
+                                ℝ →
+                                  (otherG : ℝ) →
+                                    0 < otherG →
+                                      InnerProductSpace.Core ℂ
+                                        ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+                                            (ArithCoh.SerreLambda.arithmeticSerreTarget C
+                                              (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+                                            (CategoryTheory.CategoryStruct.comp
+                                              (CategoryTheory.CategoryStruct.comp (↑q)
+                                                ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve
+                                                        σ).basicOpen
+                                                    g).ι)
+                                              (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)))
+'ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualFactorTensorPointCore_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualFactorTensorPointCore_norm : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (hD : (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤ D.dom)
+  (hc :
+    (ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g ≤
+      ArithCoh.Jorgenson.DeligneDualLine.cotangentFrameDom C.toProjectiveFlatRelativeCurve σ hSmooth c)
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+  (x : ↥C.X)
+  (hCartier :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.SerreLambda.lineInverseCover (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯ x)
+  (hJ :
+    (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+          (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+        (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+          (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift C E σ
+            hSmooth D x hCartier)) ≠
+      0)
+  (rho otherG : ℝ) (hG : 0 < otherG)
+  (v :
+    ↑(ArithCoh.RelativeCanonical.GeometricComplexPointFibre
+        (ArithCoh.SerreLambda.arithmeticSerreTarget C (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+        (CategoryTheory.CategoryStruct.comp
+          (CategoryTheory.CategoryStruct.comp (↑q)
+            ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+          (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ)))),
+  ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.pointNorm✝
+      (ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualFactorTensorPointCore C E σ hSmooth D g
+        hD hc q x hCartier hJ rho otherG hG)
+      v =
+    ‖(ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q
+              x hCartier)
+            v /
+          (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+              (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+              ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+            (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+              (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift C E σ
+                hSmooth D x hCartier))‖ *
+      otherG
+PASS actual Npoint core defined by independent factor norms;whole actual coefficient/J Green norm equality
+LITERAL_WHOLE_NPOINT_NORM: ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.pointNorm✝
+    (ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualFactorTensorPointCore C E σ hSmooth D g hD
+      hc q x hCartier hJ rho otherG hG)
+    v =
+  ‖(ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q x
+            hCartier)
+          v /
+        (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalPointEvaluation
+            (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+            ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g) q)
+          (ArithCoh.Jorgenson.Degeneration.FaltingsOriginalPointOmegaAdjKaehler.originalJacobian C σ hSmooth D g hD
+            (ArithCoh.Faltings.RiemannRochConstruction.CanonicalTensorPoleMetric.actualCartierFrameAmbientLift C E σ
+              hSmooth D x hCartier))‖ *
+    otherG

@@ -1,0 +1,68 @@
+{
+  "scope": "Round-sphere spectral identification for Jorgenson Sections 5-6: symmetry of the spherical Laplacian and classification of C^2 eigenfunctions (spectrum exactly n(n+1), eigenspaces H_n of dimension 2n+1); stereographic identification with the P^1 Laplacian of mu_d = e^d mu_ah (metrics ah, ca, Ar, volumes); and the model spin operator K = sigma.L + 1 on C^2-valued spherical harmonics with K^2 eigenvalues (k+1)^2 of multiplicity 2(k+1), matching the existing spin tables.",
+  "open": "L^2/distributional eigenfunctions (elliptic regularity); identification of K with the spin-connection Dirac operator of the round sphere and of its chiral square with the d-Laplacian on O(-1)",
+  "source_pin": {
+    "base_commit": "9db3725c520826b7af7a6d7d298679920dd3d451",
+    "files": {
+      "RequestProject/Jorgenson/ForwardSphereSpectrumComplete.lean": "e9fc3568ec89bc2472ded9ed1e4ffd3e43d76f8b839369493e04079b7fcba0dc",
+      "RequestProject/Jorgenson/ForwardSphereStereographic.lean": "3354b5a36365921af852e073994523600f035411409a97e54a3a2460c79ef537",
+      "RequestProject/Jorgenson/ForwardSphereSpinSpectrum.lean": "f89bafdfa1f809dfafaf1397db1417292c8230123b6151869f5b39eaa28c4690",
+      "Verification/JorgensonSphereSpectrum2Audit.lean": "ac70795b72dd03a28eb7c3faf213d8c449f2e24fbfb1f63ad0d14a1388aff00f"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardSphereSpectrumComplete",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereSpectrumComplete:leanArts",
+      "exit_code": 0,
+      "log_sha256": "5e52d22805e40b53c00b348813a9f2109102a41f8625adc7790aa600b45611d4"
+    },
+    {
+      "name": "build-ForwardSphereStereographic",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereStereographic:leanArts",
+      "exit_code": 0,
+      "log_sha256": "e9b0c5adbe10c6e18354d7f5a5f93f8abdd745269c6b969076ed8fe6749e6baf"
+    },
+    {
+      "name": "build-ForwardSphereSpinSpectrum",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereSpinSpectrum:leanArts",
+      "exit_code": 0,
+      "log_sha256": "bbd62eb997a77dcb742b8f82e5d440cfeaa7e2638d93718c838bf9669b56e736"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-sphere-spectrum-2-20261027/setup.json Verification/JorgensonSphereSpectrum2Audit.lean",
+      "exit_code": 0,
+      "log_sha256": "c9fc8cc1f3a7a1ad22c027243a003bfd53c36d2bed310bf50642947e8e1a391b"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 15,
+    "observed_count": 15,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}

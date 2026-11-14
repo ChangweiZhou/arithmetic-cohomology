@@ -1,0 +1,29 @@
+{
+ "slug": "uniform-gap",
+ "date": "20261031",
+ "base": "d63fe5e0b3de35f901b4588ce54731196d482f74",
+ "scope": "m-uniform constants: abstract uniform PairComparison, IMS pointwise identity and localization gap lemma, NS cylinder Poincare inequality (constant 1/16 independent of length), neck gap 1/16 on every fibre, closedness constant 1 and uniform trace bounds on fibre and capped forms; fibre gap and fibre HS bound reduced.",
+ "hypotheses": "IMS cutoffs on the graph space, exterior gap transplanted from the base, uniform outside HS constant, capped gap and capped HS bound.",
+ "audit_command": "lake env lean Verification/JorgensonUniformGapAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/UniformGapAbstract.lean": "870a5328bc88cf51801b99d91d39fea5ffa6bd805d109a66f6db53c65f6d36a9",
+  "RequestProject/Jorgenson/Gluing/UniformGapFibre.lean": "97a09757802ef38b7cd63edf20ca4238f6234f83085a8ee6cb4734a70b0a150d",
+  "RequestProject/Jorgenson/Gluing/UniformGapHS.lean": "08a9fe338b5996aa01b5b120c390a67835341e8059fcbd6e61410cf6cf8030ef",
+  "RequestProject/Jorgenson/Gluing/UniformGapMode.lean": "404dc431a38cbd4485d01f4b7a74ee9fccb804a5b6a9cde4e00bf8fd09fc23d7",
+  "RequestProject/Jorgenson/Gluing/UniformGapNeck.lean": "cab982a7b3311f52bbcb354c0906f29d04c327fbea20297db01860e04b440351",
+  "RequestProject/Jorgenson/Gluing/UniformGapTrace.lean": "7078b70afe8868df5602263927c4295b4a84b1732d663fe851717826650facb4",
+  "Verification/JorgensonUniformGapAudit.lean": "dc416a5d03cdd854cef78799bec282ea323b014edb213ff74f4525bcc812c335"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 17,
+  "observed_count": 17,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

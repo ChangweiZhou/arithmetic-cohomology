@@ -1,0 +1,26 @@
+{
+ "slug": "cap-dtn",
+ "date": "20261031",
+ "base": "6b12904672dae2c70d0f0fb2910f4e10c2178aa1",
+ "scope": "Cap inner DtN as a mode-block operator (cylinder + convex cap mode DtN with Robin data), fibre/cap identification with mode reflection, exponential trace-norm estimate against the half-cylinder uniformly in lambda, and the a-input for matchedPair_hdd_of_comparison.",
+ "hypotheses": "hX (capped-base splitting identifying R_cap - capDiskOp with nsOutside under U); existence of CapModeSolutions.",
+ "audit_command": "lake env lean Verification/JorgensonCapDtNAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CapDtNMode.lean": "176cfcfde72559ae4bedae94f2f1cef736d1627312bae906f0953e6964ac04c0",
+  "RequestProject/Jorgenson/Gluing/CapDtNOperator.lean": "cc9996a728089ae9dea6c8cc7642e6569c4cf9ebafbed08d2dd0b67ae9dd0bc6",
+  "RequestProject/Jorgenson/Gluing/CapDtNPair.lean": "1838799c90c97889451c3eaf5e7c3d433128e33c73d006e143d22a16c51d93e8",
+  "Verification/JorgensonCapDtNAudit.lean": "ad2ff1616e82e5a6b8251b6d43e72d4c9e154f0299183d1da08d3fceeb6991ae"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 23,
+  "observed_count": 23,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

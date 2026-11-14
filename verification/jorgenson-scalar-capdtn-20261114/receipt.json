@@ -1,0 +1,26 @@
+{
+ "slug": "scalar-capdtn",
+ "date": "20261031",
+ "base": "042e8d5090c9230c6d331a17934f0bcacfe3ad00",
+ "scope": "ScalarCapPairDtNIdentity proved: the scalar cap-pair DtN equals the explicit twist-0 mode operator (Parseval, per-mode Dirichlet principle, tip-cutoff attainment, retrace).",
+ "hypotheses": "-",
+ "audit_command": "lake env lean Verification/JorgensonScalarCapDtNAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarCapDtN.lean": "d76b39eb9892ff5e4f2c7b7069cf3f1516c29402fcd7b8438666c5826d159e88",
+  "RequestProject/Jorgenson/JoLu/ScalarCapDtNChart.lean": "5bf9864af0023dd70cae001a6e403ab62bfbb923276274ad991cf28a0dc9a7fa",
+  "RequestProject/Jorgenson/JoLu/ScalarCapDtNMode.lean": "1bec1a20ea2be49444ac37c7a270c5e892610c21c889ddc0e7f8ebfc3a77ccc2",
+  "Verification/JorgensonScalarCapDtNAudit.lean": "bb1a4d157240216495f2ea5a4f1498301e51cd76c9e87bea8f8e52dca323aae6"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 1,
+  "observed_count": 1,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

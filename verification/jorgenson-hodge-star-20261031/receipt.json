@@ -1,0 +1,34 @@
+{
+ "slug": "hodge-star",
+ "date": "20261031",
+ "base": "8778ce7c3996a7cb6ef6094565a1e71814d62e96",
+ "scope": "Hodge star alpha -> H conj alpha on line atlases with S (x) S = K: antiunitary, integration by parts on full domains, closed ranges, smoothness of harmonic forms (ported regularity), abstract graph lemma giving equal finranks of the degree-one and degree-zero eigenspaces for every r; SpinHodgeStep and SpinHodgeStar proved for spin lines; spin Polyakov and metric independence of J with the step discharged.",
+ "hypotheses": "Connectedness and h0(S) = 0 for metric independence of J; two-atlas version for the X_sigma Serre-dual fields hconf/hline.",
+ "audit_command": "lake env lean Verification/JorgensonHodgeStarAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/HodgeStarAbstract.lean": "d0b8e877401166e2a12ae15fa00eea15e2eb2641303bb09d49a8414cc3f6b31e",
+  "RequestProject/Jorgenson/Surface/HodgeStarAdjointCutoffCancellation.lean": "dbecab598adf3f7fca3015e8d28121a57f1aaa19e426984a18930650d3a835bb",
+  "RequestProject/Jorgenson/Surface/HodgeStarConjExtension.lean": "5c50a6041697e9bd9261ad79dad55392925cf6b7cdff8d6530d1636f597a3e8d",
+  "RequestProject/Jorgenson/Surface/HodgeStarFormL2OverlapCompatibility.lean": "c6808bf2358898904cf7efd529a523f3d663888cefa80936190d5bbcb769095c",
+  "RequestProject/Jorgenson/Surface/HodgeStarFormL2SmoothReconstruction.lean": "1fb58b1db8c1bd5e361c46930ceddee7caea3de6156b98aae6cf7ffbae015d21",
+  "RequestProject/Jorgenson/Surface/HodgeStarIBP.lean": "44c10ebed2604110ff556fd64eedeaadbf887bad16e6800fbb25bc22905982fe",
+  "RequestProject/Jorgenson/Surface/HodgeStarKernelRegularity.lean": "338403cead6f4d8b704732bb5f0b748668ecf2cd9737da5569b127254ce3fd1d",
+  "RequestProject/Jorgenson/Surface/HodgeStarLineOneFromFrame.lean": "9d5d8b478f11d7e1bc9da33c9d5cdf49819292fc985e527d281f654229f979b9",
+  "RequestProject/Jorgenson/Surface/HodgeStarMaps.lean": "276cf62e63fe07a632a94839dadb18ad3d2a61e76d48ebf318ec17735d5536ca",
+  "RequestProject/Jorgenson/Surface/HodgeStarPairing.lean": "8ffb69af56d75f4d0fa4f38c19c7f3864785542e40b14bf07c2ba41ed2ae6941",
+  "RequestProject/Jorgenson/Surface/HodgeStarStep.lean": "a464419dea4ed86ea6a719d35b07da8792fa0bc401f58a3cef492092819a337f",
+  "Verification/JorgensonHodgeStarAudit.lean": "50fa611179bcf7e81700f530446f9391956d8a144037382188ca7622e940487e"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 17,
+  "observed_count": 17,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

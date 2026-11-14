@@ -1,0 +1,92 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_zero_graph_iff : ∀ (a b : ℝ),
+  b ≠ 0 →
+    ∀ (f : ↥ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusL2),
+      (f, 0) ∈ (ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian a b).graph ↔
+        ∃ c, f = c • UnitAddTorus.mFourierLp 2 0
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta : ℝ → (b : ℝ) → 0 < b → (ε δ : Bool) → ε = true ∨ δ = true → ℂ → ℂ
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_zero : ∀ (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true), ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta a b hb ε δ htwist 0 = 0
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_deriv_zero : ∀ (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true),
+  deriv (ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta a b hb ε δ htwist) 0 =
+    ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinMellinRemainder a b hb ε δ 0 - ↑(b / (4 * Real.pi))
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant_eq_heatMellin : ∀ (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true),
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant a b hb ε δ htwist =
+    Complex.exp (-ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinMellinRemainder a b hb ε δ 0 + ↑(b / (4 * Real.pi)))
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPositiveMellin_eq_regularized : ∀ (a b : ℝ) (hb : 0 < b) (ε δ : Bool),
+  ε = true ∨ δ = true →
+    ∀ {s : ℂ},
+      1 < s.re →
+        mellin
+            (ArithCoh.Jorgenson.ForwardHeatZeta.positiveHeatFunction
+              (ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b ε δ))
+            s =
+          ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinMellinRemainder a b hb ε δ s + ↑(b / (4 * Real.pi)) / (s - 1)
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_eq_positiveDirichlet : ∀ (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true) {s : ℂ},
+  1 < s.re →
+    ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta a b hb ε δ htwist s =
+      ∑' (k :
+        ArithCoh.Jorgenson.ForwardHeatZeta.PositiveIndex
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b ε δ)),
+        ↑(ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b ε δ ↑k) ^ (-s)
+ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind →
+  ℝ → (b : ℝ) → 0 < b → ℂ → ℂ
+ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind →
+  ℝ → (b : ℝ) → 0 < b → ℂ → ℂ
+ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta_zero : ∀ (a b : ℝ) (hb : 0 < b),
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta a b hb 0 = -1
+ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta_zero : ∀
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b),
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta c a b hb 0 = -1
+ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_differentiableAt : ∀
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) {s : ℂ},
+  -1 < s.re → DifferentiableAt ℂ (ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder c a b hb) s
+ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_eq_scalar_add_spin : ∀
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) {s : ℂ},
+  -1 < s.re →
+    ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder c a b hb s =
+      ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinMellinRemainder a b hb false false s +
+        ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinMellinRemainder a b hb
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon c)
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta c) s
+ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverZeta_eq_scalar_add_spin : ∀
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : 0 < b) {s : ℂ},
+  -1 < s.re →
+    ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta c a b hb s =
+      ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta a b hb s +
+        ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta a b hb
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverEpsilon c)
+          (ArithCoh.Jorgenson.ForwardFlatTorus.spinCoverDelta c) ⋯ s
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_zero_graph_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_deriv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZetaDeterminant_eq_heatMellin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPositiveMellin_eq_regularized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeta_eq_positiveDirichlet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticScalarZeta_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalEllipticCoverZeta_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_differentiableAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverMellinRemainder_eq_scalar_add_spin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverZeta_eq_scalar_add_spin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

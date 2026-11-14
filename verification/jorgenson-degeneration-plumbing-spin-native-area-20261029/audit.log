@@ -1,0 +1,290 @@
+'ArithCoh.Jorgenson.Degeneration.Conformal.enlargement_holomorphic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_weight_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_weight_new' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_chartArea_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_chartArea_new' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_area' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.rechart_area' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_restrict_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_lintegral_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_integral_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_integral_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeArea' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeArea_eq_graftedArea' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_spin_lintegral_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_spin_integral_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_spin_integral_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Jorgenson.Degeneration.Conformal.enlargement_holomorphic : ∀ {M : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  [inst : TopologicalSpace M] {c : ι → OpenPartialHomeomorph M ℂ} (d : κ → OpenPartialHomeomorph M ℂ),
+  (∀ (i j : ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+    ∀ (i j : ι ⊕ ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c (Sum.elim c d)) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged : {M : Type u_1} →
+  {ι : Type u_2} →
+    {κ : Type u_3} →
+      [inst : TopologicalSpace M] →
+        {c : ι → OpenPartialHomeomorph M ℂ} →
+          ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c →
+            (d : κ → OpenPartialHomeomorph M ℂ) →
+              (∀ (i j : ι ⊕ κ),
+                  ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+                    ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric (Sum.elim c d)
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_weight_old : ∀ {M : Type u_1} {ι : Type u_2}
+  {κ : Type u_3} [inst : TopologicalSpace M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) (d : κ → OpenPartialHomeomorph M ℂ)
+  (hhol :
+    ∀ (i j : ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (i : ι) {z : ℂ}, z ∈ (c i).target → (A.enlarged d hhol).weight (Sum.inl i) z = A.weight i z
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_weight_new : ∀ {M : Type u_1} {ι : Type u_2}
+  {κ : Type u_3} [inst : TopologicalSpace M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) (d : κ → OpenPartialHomeomorph M ℂ)
+  (hhol :
+    ∀ (i j : ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (i : κ) (z : ℂ), (A.enlarged d hhol).weight (Sum.inr i) z = A.readWeight d i z
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_chartArea_old : ∀ {M : Type u_1} {ι : Type u_2}
+  {κ : Type u_3} [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M]
+  {c : ι → OpenPartialHomeomorph M ℂ} (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c)
+  (d : κ → OpenPartialHomeomorph M ℂ)
+  (hhol :
+    ∀ (i j : ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (i : ι), (A.enlarged d hhol).chartArea (Sum.inl i) = A.chartArea i
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_chartArea_new : ∀ {M : Type u_1} {ι : Type u_2}
+  {κ : Type u_3} [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M]
+  {c : ι → OpenPartialHomeomorph M ℂ} (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c)
+  (d : κ → OpenPartialHomeomorph M ℂ)
+  (hhol :
+    ∀ (i j : ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hcover : ∀ (p : M), ∃ i, p ∈ (d i).source) (i : κ),
+  (A.enlarged d hhol).chartArea (Sum.inr i) = (A.rechart d hhol hcover).chartArea i
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.enlarged_area : ∀ {M : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) (d : κ → OpenPartialHomeomorph M ℂ)
+  (hhol :
+    ∀ (i j : ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  [inst_3 : SecondCountableTopology M] [inst_4 : Nonempty M], (A.enlarged d hhol).area = A.area
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.rechart_area : ∀ {M : Type u_1} {ι : Type u_2} {κ : Type u_3}
+  [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) (d : κ → OpenPartialHomeomorph M ℂ)
+  (hhol :
+    ∀ (i j : ι ⊕ κ),
+      ArithCoh.Jorgenson.Degeneration.Conformal.transition (Sum.elim c d) i j ∈
+        ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  [inst_3 : SecondCountableTopology M] [inst_4 : Nonempty M] (hcover : ∀ (p : M), ∃ i, p ∈ (d i).source),
+  (A.rechart d hhol hcover).area = A.area
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_restrict_chart : ∀ {M : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M] [inst_3 : SecondCountableTopology M]
+  [inst_4 : Nonempty M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) (i : ι), A.area.restrict (c i).source = A.chartArea i
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_lintegral_chart : ∀ {M : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M] [inst_3 : SecondCountableTopology M]
+  [inst_4 : Nonempty M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) (i : ι) (f : M → ENNReal),
+  Measurable f →
+    ∫⁻ (p : M) in (c i).source, f p ∂A.area =
+      ∫⁻ (z : ℂ) in (c i).target, ENNReal.ofReal (A.weight i z) * f (↑(c i).symm z)
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_integral_chart : ∀ {M : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M] [inst_3 : SecondCountableTopology M]
+  [inst_4 : Nonempty M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) {F : Type u_3} [inst_5 : NormedAddCommGroup F]
+  [inst_6 : NormedSpace ℝ F] (i : ι) (f : M → F),
+  MeasureTheory.StronglyMeasurable f →
+    ∫ (p : M) in (c i).source, f p ∂A.area = ∫ (z : ℂ) in (c i).target, A.weight i z • f (↑(c i).symm z)
+@ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_integral_supported : ∀ {M : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace M] [inst_1 : MeasurableSpace M] [BorelSpace M] [inst_3 : SecondCountableTopology M]
+  [inst_4 : Nonempty M] {c : ι → OpenPartialHomeomorph M ℂ}
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric c) {F : Type u_3} [inst_5 : NormedAddCommGroup F]
+  [inst_6 : NormedSpace ℝ F] (i : ι) (f : M → F),
+  MeasureTheory.StronglyMeasurable f →
+    Function.support f ⊆ (c i).source →
+      ∫ (p : M), f p ∂A.area = ∫ (z : ℂ) in (c i).target, A.weight i z • f (↑(c i).symm z)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeArea : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [CompactSpace X] →
+        [inst_3 : ChartedSpace ℂ X] →
+          [IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (∀ (i : S.ι),
+                      S.chart i ∈
+                        StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                    B.first ∈
+                        StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid →
+                      B.second ∈
+                          StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid →
+                        ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+                            ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart →
+                          MeasureTheory.Measure (ArithCoh.Jorgenson.Degeneration.Plumbing.Fiber B τ)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeArea_eq_graftedArea : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : CompactSpace X] [inst_3 : ChartedSpace ℂ X]
+  [inst_4 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart),
+  ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeArea B τ S hcharts hfirst hsecond A =
+    ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea B τ hfirst hsecond A
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_spin_lintegral_chart : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : CompactSpace X] [inst_3 : ChartedSpace ℂ X]
+  [inst_4 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (i : S.ι ⊕ Unit) (f : ArithCoh.Jorgenson.Degeneration.Plumbing.Fiber B τ → ENNReal),
+  Measurable f →
+    ∫⁻ (p : ArithCoh.Jorgenson.Degeneration.Plumbing.Fiber B τ) in
+        (ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).source,
+        f p ∂ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea B τ hfirst hsecond A =
+      ∫⁻ (z : ℂ) in (ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).target,
+        ENNReal.ofReal
+            ((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlasMetric B τ S hcharts hfirst hsecond A).weight i
+              z) *
+          f (↑(ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).symm z)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_spin_integral_chart : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : CompactSpace X] [inst_3 : ChartedSpace ℂ X]
+  [inst_4 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  {F : Type u_2} [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F] (i : S.ι ⊕ Unit)
+  (f : ArithCoh.Jorgenson.Degeneration.Plumbing.Fiber B τ → F),
+  MeasureTheory.StronglyMeasurable f →
+    ∫ (p : ArithCoh.Jorgenson.Degeneration.Plumbing.Fiber B τ) in
+        (ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).source,
+        f p ∂ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea B τ hfirst hsecond A =
+      ∫ (z : ℂ) in (ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).target,
+        (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlasMetric B τ S hcharts hfirst hsecond A).weight i z •
+          f (↑(ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).symm z)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_spin_integral_supported : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : CompactSpace X] [inst_3 : ChartedSpace ℂ X]
+  [inst_4 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  {F : Type u_2} [inst_5 : NormedAddCommGroup F] [inst_6 : NormedSpace ℝ F] (i : S.ι ⊕ Unit)
+  (f : ArithCoh.Jorgenson.Degeneration.Plumbing.Fiber B τ → F),
+  MeasureTheory.StronglyMeasurable f →
+    Function.support f ⊆ (ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).source →
+      ∫ (p : ArithCoh.Jorgenson.Degeneration.Plumbing.Fiber B τ),
+          f p ∂ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea B τ hfirst hsecond A =
+        ∫ (z : ℂ) in (ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).target,
+          (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlasMetric B τ S hcharts hfirst hsecond A).weight i z •
+            f (↑(ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S i).symm z)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (i : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseMetricIndex X) (z : ℂ),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric B τ hfirst hsecond A).weight (Sum.inl i) z = A.weight i z
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (z : ℂ),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric B τ hfirst hsecond A).weight (Sum.inr ()) z =
+    ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity τ (A.weight ⟨B.first, hfirst⟩) (A.weight ⟨B.second, hsecond⟩) z
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart),
+  ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength B τ hfirst hsecond A =
+    2 * Real.pi * (Real.pi / τ.logLength)
+def ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNativeArea.{u_1} : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [CompactSpace X] →
+        [inst_3 : ChartedSpace ℂ X] →
+          [IsManifold complexModel ∞ X] →
+            (B : BaseCharts X) →
+              (τ : Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X complexGroupoid) →
+                    B.first ∈ StructureGroupoid.maximalAtlas X complexGroupoid →
+                      B.second ∈ StructureGroupoid.maximalAtlas X complexGroupoid →
+                        AtlasMetric baseMetricChart → MeasureTheory.Measure (Fiber B τ) :=
+fun {X} [TopologicalSpace X] [T2Space X] [CompactSpace X] [ChartedSpace ℂ X] [IsManifold complexModel ∞ X] B τ S hcharts
+    hfirst hsecond A =>
+  (plumbingSpinAtlasMetric B τ S hcharts hfirst hsecond A).area

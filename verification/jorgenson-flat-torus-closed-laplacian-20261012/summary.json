@@ -1,0 +1,49 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T08:38:56.100020+00:00",
+  "baseline_commit": "a17dcce496658e9b2f5ea4f293d1cb1839087cb7",
+  "scope": "One independently checked new producer and its exact standalone audit; accepted predecessors unchanged.",
+  "checks": 11,
+  "axiom_reports": 11,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusPolynomial_L2",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPolynomial_L2",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialPair_eq",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_eq",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusDifferentialCore_closure",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_eq_diagonal",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_graph",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_mem_graph",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_isClosed",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_dense_domain",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusClosedLaplacian_selfAdjoint"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "square_torus_self_adjoint": "passed",
+    "square_torus_closed": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "full smooth-domain geometric Laplacian comparison",
+    "complex-period geometric metric and measure normalization",
+    "actual heat trace asymptotic and Kronecker determinant evaluation",
+    "elliptic anchor and paper-level metric comparison"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

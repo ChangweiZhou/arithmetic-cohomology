@@ -1,0 +1,24 @@
+{
+ "slug": "polyakov-surface",
+ "date": "20261027",
+ "base": "5b10b3a42c986ee4ab5eb6d3c9673dce0fa3fc8e",
+ "scope": "Polyakov's formula on X_sigma for the actual zeta determinants of A and e^Phi A: log det_1 - log det_0 = V_inf - v0 with v0 the u-integrated curvature coefficient; zero-mode count invariance along the conformal family, cutoff matching of the finite-part value with the actual determinant, invariance of the constant heat coefficient, and the conformal curvature law.",
+ "open": "hypotheses on V: differentiation under the u-integral (hderiv), u-uniform Seeley remainder (hzero), large-time limit V_inf = log vol_1 - log vol_0 (hinf)",
+ "audit_command": "lake env lean Verification/JorgensonPolyakovSurfaceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonPolyakovSurface.lean": "634509da6760140b8993fc6d18bcaf5da0dc2eaa985a3a2cc011312af86cfc75",
+  "Verification/JorgensonPolyakovSurfaceAudit.lean": "83f5201754e228fc5620319f683f9b1b921733fee7eb387207c654c3036f3eb5"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 9,
+  "observed_count": 9,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

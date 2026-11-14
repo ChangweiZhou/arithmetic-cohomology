@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingPrintedCutoffObstruction
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoffTestParameter₁
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoffTestParameter₂
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoffTestParameter₁_length
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoffTestParameter₂_length
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoff_test_log_radius
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoff_model_first
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoff_model_second
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cutoff_models_ne
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.printed_cutoff_overlap_point
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.no_parameter_constant_model_on_printed_overlap
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

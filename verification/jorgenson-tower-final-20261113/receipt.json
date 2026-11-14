@@ -1,0 +1,26 @@
+{
+ "slug": "tower-final",
+ "date": "20261031",
+ "base": "e6c45a5dd14f3dcf528293366e5e8f6e52a893d9",
+ "scope": "Tower Fay data FayBaseDataEv for a synchronized supply from the corrected residual LiftBilinearMarkedR (radial avoidance + Hodge); eventual fibre markings unconditional; M0v5 genus law with two low-genus models proved.",
+ "hypotheses": "LiftBilinearMarkedR (route D section 5: open chord paths, omega3 extension, smooth bilinear relation, final matching); tate21F0, tate32B0.",
+ "audit_command": "lake env lean Verification/JorgensonTowerFinalAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerFayFinalAssembly.lean": "63f910b87b5412bde294d50ae1a6cb2a3110fe98c4574872c25b617ba50c4958",
+  "RequestProject/Jorgenson/Degeneration/TowerFayFinalStep.lean": "525646bdadd897a2df74566457985103522c1771c8122c033cd9e5189d1cfa89",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v5.lean": "5c425f5801d29dc7d3cf34da6ff84c8a823d4fa1ecf87a7021d3ca7495e5ff07",
+  "Verification/JorgensonTowerFinalAudit.lean": "1d5b07910d53231007d4093fd3399a4cfcc33437b302c83497e9d6b127f4b63e"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 14,
+  "observed_count": 14,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,22 @@
+import RequestProject.Jorgenson.Degeneration.TowerFay2Analytic
+
+#print axioms ArithCoh.Theta.BilinearAbstract.coordMap_bijective
+#print axioms ArithCoh.Theta.BilinearAbstract.genus_eq_card_of_spanning
+#print axioms ArithCoh.Theta.SymplecticMarking.thirdKindReciprocity_of_genus
+#print axioms ArithCoh.Theta.SymplecticMarking.secondKindReciprocity_of_genus
+#print axioms ArithCoh.Theta.ChainMarking.ofTransform
+#print axioms ArithCoh.Theta.NondegChainMarking.ofTransform
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.fayA_w
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.fayB_w
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.fib_genus
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.analytic_of_periodMarking
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.periodMarkingOf
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.analytic_iff_periodMarking
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.analytic_of_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.nondeg
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.thirdKindReciprocity
+#print axioms ArithCoh.Jorgenson.Degeneration.FibreMarking.FibreMarkingInput.secondKindReciprocity
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.stepFib_genus
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.levelAnalytic_iff
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.levelAnalytic_of_transform
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerFay2Analytic.liftBilinearMarked_reciprocity

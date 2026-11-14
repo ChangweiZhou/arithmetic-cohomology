@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardOriginalEllipticRawAuxiliaryScalingCore
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalScalarZeta_eq_areaOneCompleted
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_eq_completed
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRawAreaPowerScaling
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.originalScalarZeta_eq_areaOneZeta_onDirichlet

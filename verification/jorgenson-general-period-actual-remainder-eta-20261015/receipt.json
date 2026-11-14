@@ -1,0 +1,1552 @@
+{
+  "status": "passed",
+  "source_pin": "d8d315282a2f72254549a61aab60135f84ba1a63",
+  "branch": "jorgenson/branch",
+  "lean_toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_revision": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "accepted_sessions": [
+    4858,
+    85004,
+    16210,
+    32778,
+    67090,
+    54510,
+    1891
+  ],
+  "captures": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0705/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "05cbc3c090d159cc72f478777424f32a0d71904b2c3f525db6f08cbd4b10b4a4",
+      "actual_session": 4858,
+      "gate_exit": 1
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0713-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "7ffb8ad3bc77bf938c0c87bd06994cd645e612fb7dc7754ee0e8f45d3ac3bd66",
+      "actual_session": 85004,
+      "gate_exit": 1
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "7ac6fecee73d2486e372fbc9cfd079441d2d23d4a7b1381930fda6d24b2029ee",
+      "actual_session": 16210,
+      "gate_exit": 0
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "7804d9739cce7e5a872d5a415019573d985264e513a6ed580a86b02e01313edf",
+      "actual_session": 32778,
+      "gate_exit": 0
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "bf7c3bdbdb4b65ca3c7c7ff5dbaa1b257039d7157145be6c390ce600c9773f80",
+      "actual_session": 67090,
+      "gate_exit": 0
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "bf226b5da47f2c24f32e1084e8bc59a2271674d10713b001842b8e4e001aa8aa",
+      "actual_session": 54510,
+      "gate_exit": 0
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "f726400300203a5669383d8550c62c70c2367b6f3667d9c10b6bede51f17bae4",
+      "actual_session": 1891,
+      "gate_exit": 0
+    }
+  ],
+  "acceptance_scope": "Twelve successful terminals, retaining the period and cotangent-nome producer passes from the two failed phase prefixes; every selected later producer and audit passed. Failed attempts remain preserved locally and are not relabeled as successful.",
+  "bindings": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-signed-nome20261015T0705.json",
+      "sha256": "37817b0d520e8324f4cf178b195d548b7159326c5b07908b3ca845d5ae6865f5"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-signed-nome20261015T0713-repair01.json",
+      "sha256": "837156e1ac8ca3a10bba331d9329bf5c833eff5eba05b4cda4aa0466080a6920"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-signed-nome20261015T0721-repair02.json",
+      "sha256": "7cc06887f71bf3d607fd4bb20d8220af33786fafa29c930ae9f945956cae5d5d"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-actual-residual-lambert20261015T0739-repair01.json",
+      "sha256": "8e680db776be9c4cf8f37f27897994a3c410ca8b4f1d1a20a0a0443c5c8fa10c"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-complex-lambert-fubini20261015T0749-repair01.json",
+      "sha256": "8ec37f1670ed4984d3b1840e234270f9cbe2b19172c861260139b0f328c30a21"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-complex-lambert-eta20261015T0822-repair01.json",
+      "sha256": "ccdd76ba8ffee70dc964afb843e72d7a239d5440387d338a6bf15636a0b36a84"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-actual-remainder-eta20261015T0827.json",
+      "sha256": "e02c0ea5abc9f79d0aca8cc5b7719c8cc8698334bb92ae49c3246b005d8c4c88"
+    }
+  ],
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticPeriodCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0705-1/TERMINAL.json",
+      "sha256": "27bb9886fa0840ff489bdd512712d53b154aff53fc9547202bcc6cdfc3a18c30",
+      "passed": true,
+      "source_sha256": "ab62ac078114c2fa8d4406ce7bf0068fe663a71ee771c6498a87bb905970ec63",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardEllipticPeriodCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.8832965529873036,
+          "terminal": "2026-10-15T07:09:20.739512+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0705-1/setup.log",
+          "log_sha256": "369be7a4c85e557ce3a1bbc67827c3cbe0c37b5ef1b009cb7bc93717e3745230",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0705-1/setup.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardEllipticPeriodCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 2.2705834879889153,
+          "terminal": "2026-10-15T07:09:23.385831+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0705-1/compiler.log",
+          "log_sha256": "a0cc88f3b816e31a4d124c2e33cabb4c6543685af418e89ad40b6140abe55bc3",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0705-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T07:09:23.390514+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticCotangentNomeCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0713-repair01-1/TERMINAL.json",
+      "sha256": "ff7952df3e7b7fb9da2656cd49e5d61017430b633ea9698652360d82ed4c629f",
+      "passed": true,
+      "source_sha256": "4562b40452d777e25179f40681f7941b57371a48916a5d73da685807b29cab57",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticCotangentNomeCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.393061741022393,
+          "terminal": "2026-10-15T07:18:35.197033+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0713-repair01-1/setup.log",
+          "log_sha256": "9aea00113e700303cc1cc4ddb2a0f6f39a3a5ad43b04b5bffaf67ffe56b3a3b4",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0713-repair01-1/setup.stderr",
+          "stderr_sha256": "69ced81ded209ec6e455bb3c074e875d5ea16addc7e5a493d79387e4c839cec0"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticCotangentNomeCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.695558162027737,
+          "terminal": "2026-10-15T07:18:42.037225+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0713-repair01-1/compiler.log",
+          "log_sha256": "946f9c4b13b759b1798ac4ba614acd53aaf1671f299b66e348145bdc2bb4a2ef",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0713-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T07:18:42.044589+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticSignedNomeRowsCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-1/TERMINAL.json",
+      "sha256": "8c65a3d2ec52b1372044f1828067f30c7e494c42605ffa37c412ee01e02932ea",
+      "passed": true,
+      "source_sha256": "9420e367d74c17c1b8560cec3fd32d7478da950f9c6c41f7a9785daecddc92f3",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticSignedNomeRowsCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.3476164849998895,
+          "terminal": "2026-10-15T07:26:21.086973+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-1/setup.log",
+          "log_sha256": "0627448555b9d3f3c3bddf9a3a39c998c0321b87fe6af8e3e6f8c70b17758a07",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-1/setup.stderr",
+          "stderr_sha256": "692924868da44785b6b9da366f5f05158d8ec1fb63878817a4942db8e710e55e"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticSignedNomeRowsCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.515539635991445,
+          "terminal": "2026-10-15T07:26:27.727708+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-1/compiler.log",
+          "log_sha256": "ffb6e6a5429122177b32d212b98848ac3784781153a7b528c36db98cd9caa74a",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T07:26:27.734608+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodSignedNomeRowsAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-2/TERMINAL.json",
+      "sha256": "04ce754cd59869a1a0d540bbdfe60ac2e70a595ec7f11c8bee9c6cc387bd360f",
+      "passed": true,
+      "source_sha256": "de41b3a1257b20554431001b04278f932e08031618e8bdb19303752886d74a10",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodSignedNomeRowsAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6457775429880712,
+          "terminal": "2026-10-15T07:26:29.448651+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-2/setup.log",
+          "log_sha256": "0bd3db9f32ecfe7a09ead65163cbbb78870e5dd017b879e835c1f92f615aca84",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-2/setup.stderr",
+          "stderr_sha256": "13f82c1de4f92df25b5a986286a947862e0ad17d2d44d290e1ede861a507db32"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-2/setup.log",
+            "Verification/JorgensonGeneralPeriodSignedNomeRowsAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 9.632884763996117,
+          "terminal": "2026-10-15T07:26:41.294866+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-2/compiler.log",
+          "log_sha256": "4bb454ec4c047e7c8be6a0c71d7aa24dc90b1a787b711907b7987e1600c55835",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome20261015T0721-repair02-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T07:26:41.296757+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticResidualLambertCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-1/TERMINAL.json",
+      "sha256": "880e92e7e2b68cfd48f8194032284c912155e9f36d038919f72fbb06982feb4b",
+      "passed": true,
+      "source_sha256": "a9f0502ba80a4a1025f2ab6d2feb3aa658dd02b8e56e089df1af0f55ac801870",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticResidualLambertCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.484900089999428,
+          "terminal": "2026-10-15T07:59:24.550419+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-1/setup.log",
+          "log_sha256": "ea72c2d373f80ff65365f18faa8cbd49a0525d0f54e0f18520eee2fb3121eb24",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-1/setup.stderr",
+          "stderr_sha256": "efe390aae4cf59aaa3d108b1653ab6c2eb14e0bde03998172b532502ef3f76c5"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticResidualLambertCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.39990847199806,
+          "terminal": "2026-10-15T07:59:31.210169+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-1/compiler.log",
+          "log_sha256": "2c0c0485af8d2caec42b976c155bbb2e600e179f320c99fa27e770eeda861509",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T07:59:31.219610+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodActualResidualLambertAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-2/TERMINAL.json",
+      "sha256": "9d2eb6f77c9a65481c64add53b34191506f1d514477da7cc111903edca9c66ac",
+      "passed": true,
+      "source_sha256": "cc5bfb08704dcc8410f55315b5d745b6fd73a5873d8788ad791f569a7f89b0bd",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodActualResidualLambertAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4555461250129156,
+          "terminal": "2026-10-15T07:59:32.792414+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-2/setup.log",
+          "log_sha256": "1107a3b386af8bbc8a9dc369f30b19ae4074d9e730eebafeb80653d4259c65e3",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-2/setup.stderr",
+          "stderr_sha256": "bddd174e3daa4eb348edc4f2e9c02b90b00b07bd815df15528795534372082b0"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-2/setup.log",
+            "Verification/JorgensonGeneralPeriodActualResidualLambertAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 7.106961115990998,
+          "terminal": "2026-10-15T07:59:42.222392+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-2/compiler.log",
+          "log_sha256": "e554aa02a57204f6127a5aff154f04cc6a421696f4568a73922ccd5cfb2081aa",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert20261015T0739-repair01-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T07:59:42.224057+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-1/TERMINAL.json",
+      "sha256": "97bf80f1f9d8b410d2d3b28c4bbbe51bebe04a0d6dea1887edb4c1acbd763054",
+      "passed": true,
+      "source_sha256": "b433daa7f370742f055931af236ea9c6a7383d4c74f0dbe05dd7a6d30b22a381",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4232388219970744,
+          "terminal": "2026-10-15T08:06:45.388513+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-1/setup.log",
+          "log_sha256": "b5fb1e63396af4c72b28c547adcee02e29635ce20141033058f6dceea254c3c5",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-1/setup.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.727768582000863,
+          "terminal": "2026-10-15T08:06:52.275955+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-1/compiler.log",
+          "log_sha256": "353c11a2dd9eb0481d84c667532be1f252602ded0293cde88ba66822c7c8363b",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:06:52.283351+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodComplexLambertFubiniAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-2/TERMINAL.json",
+      "sha256": "d0d0b0cea2a10daf4b9848f8d1b0451a02b76401efaf0f537491b50b8d735e42",
+      "passed": true,
+      "source_sha256": "52f4355705b78b9439a78d7fd573b948d47f1306c6f2e36bec0a0d9793b4e89e",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodComplexLambertFubiniAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4358557850064244,
+          "terminal": "2026-10-15T08:06:53.784481+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-2/setup.log",
+          "log_sha256": "4f8554d8191e685bda398d3be9fd09c2eab8adb474a12feeef21e4218bf30029",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-2/setup.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-2/setup.log",
+            "Verification/JorgensonGeneralPeriodComplexLambertFubiniAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 4.767634663003264,
+          "terminal": "2026-10-15T08:07:00.664782+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-2/compiler.log",
+          "log_sha256": "6b79fdabdb170b76e3d0b0994b022b4918673522b14919231bba9b46d6e39315",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini20261015T0749-repair01-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:07:00.666196+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertEtaCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-1/TERMINAL.json",
+      "sha256": "213eeb164d34a3c773d1c08c36c72675b236eb9d6af6a5b79eaa53424e0cb31f",
+      "passed": true,
+      "source_sha256": "dca8b9445090d0be26483fc502f065a72db316bc1d84e9dd24e021906770467d",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertEtaCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6011489700176753,
+          "terminal": "2026-10-15T08:26:38.839940+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-1/setup.log",
+          "log_sha256": "374bbeec866699ec247d559ad436bd18c7897b742c9bd954aa74a239ae431ecb",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-1/setup.stderr",
+          "stderr_sha256": "86e20d89432eaa8ea6b764528d577da194da2602276e9f342875061de1c54ba0"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertEtaCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.231765336997341,
+          "terminal": "2026-10-15T08:26:46.434657+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-1/compiler.log",
+          "log_sha256": "fb1c310bb297bd9d2598e99d0dd41774dcb914767dc9afccb74af31b6e8d6138",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:26:46.442378+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodComplexLambertEtaAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-2/TERMINAL.json",
+      "sha256": "b3dfda3026d5e3badc10be0295b3bd12fd9fca0e4dc3776aba8ed78edff3442b",
+      "passed": true,
+      "source_sha256": "f62ef81bb306e2000ddce2d172ede149bf724428abfd45503dd488eff3ebba89",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodComplexLambertEtaAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.4700912639964372,
+          "terminal": "2026-10-15T08:26:47.994165+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-2/setup.log",
+          "log_sha256": "426d71ae2b13e9c352502dd741d6c66bc4156816431e1b662ae20281c728eeba",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-2/setup.stderr",
+          "stderr_sha256": "6db2b4ef82ccda8766d62e6d56195bab71ffc26819aba101bee89ff3213a4efe"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-2/setup.log",
+            "Verification/JorgensonGeneralPeriodComplexLambertEtaAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 6.804905392986257,
+          "terminal": "2026-10-15T08:26:57.534183+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-2/compiler.log",
+          "log_sha256": "8dd5c1df059835d138875d017c43974407d7f70a4306d0246d00739eb3c2618e",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta20261015T0822-repair01-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:26:57.535745+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalEllipticRemainderEtaCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-1/TERMINAL.json",
+      "sha256": "a2318ce5fdccf194389900bb74886d28fef54946da88e3ead6cccec26b0d3774",
+      "passed": true,
+      "source_sha256": "40dcd090b8ae502a1a62716724d7e0bbccad5f4369d11720f289cb983da7e121",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalEllipticRemainderEtaCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6972907220188063,
+          "terminal": "2026-10-15T08:35:44.323125+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-1/setup.log",
+          "log_sha256": "34907884f95c2d7d0630c3e0f2a75a453e209248f6b955f8427bb66f08f83db6",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-1/setup.stderr",
+          "stderr_sha256": "1f841aa93eab299ddc0eb07c2d16f912b9aa8325b8a409c3fe4b53726603de4e"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalEllipticRemainderEtaCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 15.631216656998731,
+          "terminal": "2026-10-15T08:36:01.319492+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-1/compiler.log",
+          "log_sha256": "c9cb874d41a698ad629646308107921cd14b9c031b2783c88fee72143ce38d84",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:36:01.328617+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodActualRemainderEtaAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-2/TERMINAL.json",
+      "sha256": "447adcc920cd784596462812b9d3bd6101a031e54629fcfd1634d0c466bfa1e1",
+      "passed": true,
+      "source_sha256": "38e3915d24930c3408a196d302ea1464e8b0c1ef98b6b5755a765671f953bbda",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodActualRemainderEtaAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.561001626017969,
+          "terminal": "2026-10-15T08:36:03.106285+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-2/setup.log",
+          "log_sha256": "686c8c02b23fdaf13a8cb95a125fbb0c3ee570263c74a730a6d6312d415db5d1",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-2/setup.stderr",
+          "stderr_sha256": "dc24f6d3af78105ace48ecc7ba4fbc4ea31aeb97f20db66c65a7b4cf63eab7dc"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-2/setup.log",
+            "Verification/JorgensonGeneralPeriodActualRemainderEtaAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 11.687018830998568,
+          "terminal": "2026-10-15T08:36:17.408271+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-2/compiler.log",
+          "log_sha256": "3d82619d52051cf8b81878f0796df079c1a689d4e540e03c4da3aac980f659b2",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-remainder-eta20261015T0827-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:36:17.410797+00:00"
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_nome",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.actualShiftedRow_residual_eq_nome",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome_scale_nat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.rowNome_eq_conj_originalNome",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveMode_nome",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveRow_residual_eq_nome",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_eq_lambert",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_one_eq_ellipticRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.ellipticLogDoubleTerm_summable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.ellipticLambert_eq_negativeLogProduct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_summable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.elliptic_lambert_real_eq_negative_log_product",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_eta_q_eq_nome_pow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalElliptic_lambert_real_eq_eta",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_summable",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTwoSidedRowResidual_eq_eta",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_one_eq_eta",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_eta",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "statements": [
+    {
+      "name": "actualEllipticNome",
+      "original_statement_sha256": "08ccc33809208c57f4a18b35776cc74050319c5b5167657abe6a1f27d10448bb",
+      "checked_statement_sha256": "08ccc33809208c57f4a18b35776cc74050319c5b5167657abe6a1f27d10448bb",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "actualEllipticNome_norm_lt_one",
+      "original_statement_sha256": "82d2ad405682ab18e8b24712471ad3ba24ab9f7cb4e207ee27c0aba9de712a22",
+      "checked_statement_sha256": "82d2ad405682ab18e8b24712471ad3ba24ab9f7cb4e207ee27c0aba9de712a22",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "actualEllipticNome_ne_one",
+      "original_statement_sha256": "fe6cc134b0851989b8e55dcd183e3a0d8b6c7e88905780f7dee50ee139013e08",
+      "checked_statement_sha256": "fe6cc134b0851989b8e55dcd183e3a0d8b6c7e88905780f7dee50ee139013e08",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "lowerShift_eq_conj_upperShift",
+      "original_statement_sha256": "4cebcfe2d45d02f6295d48e97f971711e7bd388091f4394b5add6d20c1a8e817",
+      "checked_statement_sha256": "0fdae3e683085071742af9df3946063bbf5eb70c675f8ab38cab98ddd21a0288",
+      "byte_exact_statement": false,
+      "canonical_conjugation_spelling_only": true,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "ellipticUpperCot_eq_nomeRatio",
+      "original_statement_sha256": "cebea054bc600b8a494fa05548dd5c8718e30b938a4d18476fc3c2a384367bce",
+      "checked_statement_sha256": "cebea054bc600b8a494fa05548dd5c8718e30b938a4d18476fc3c2a384367bce",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "nomeRatio_real_eq_one_add",
+      "original_statement_sha256": "8813562923ccf435ab053008ed20ac94d193502d44a944cebe849b8d98c064f5",
+      "checked_statement_sha256": "8813562923ccf435ab053008ed20ac94d193502d44a944cebe849b8d98c064f5",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "actualShiftedPairedRow_eq_nome",
+      "original_statement_sha256": "aebee3097ab257ccbc776c7d9b81bbcc081cec88c53765d8be57f914a4567d67",
+      "checked_statement_sha256": "aebee3097ab257ccbc776c7d9b81bbcc081cec88c53765d8be57f914a4567d67",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "actualShiftedRow_residual_eq_nome",
+      "original_statement_sha256": "6156fc202f53bc9118d9a462396c365db87336f30fb0d5729612d259d89aedb8",
+      "checked_statement_sha256": "6156fc202f53bc9118d9a462396c365db87336f30fb0d5729612d259d89aedb8",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "actualEllipticNome_scale_nat",
+      "original_statement_sha256": "8eb6a1704458d7cee527510d97c43269aacdff19ad0e11effab8ae6393fcb222",
+      "checked_statement_sha256": "8eb6a1704458d7cee527510d97c43269aacdff19ad0e11effab8ae6393fcb222",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticCotangentNomeCore"
+    },
+    {
+      "name": "originalEllipticNome",
+      "original_statement_sha256": "cca418355a470238ee53e8f98d062e1f3652fe81049431f9341e5229d3e43ac6",
+      "checked_statement_sha256": "cca418355a470238ee53e8f98d062e1f3652fe81049431f9341e5229d3e43ac6",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticSignedNomeRowsCore"
+    },
+    {
+      "name": "originalEllipticNome_norm_lt_one",
+      "original_statement_sha256": "440a654e01ed73bd54017368eb089de93b679db8eed715caf89a9b7c2b392c52",
+      "checked_statement_sha256": "440a654e01ed73bd54017368eb089de93b679db8eed715caf89a9b7c2b392c52",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticSignedNomeRowsCore"
+    },
+    {
+      "name": "rowNome_eq_conj_originalNome",
+      "original_statement_sha256": "4fc1662a9cadd52241520a8e87ad0963910474099b3bdeb8e487e129b6a14033",
+      "checked_statement_sha256": "e5dc72a69d39d3a9fd8ee2b3f43ab1c795ee5faa25b1e9be95822c55fc7f77cd",
+      "byte_exact_statement": false,
+      "canonical_conjugation_spelling_only": true,
+      "checked_core": "ForwardOriginalEllipticSignedNomeRowsCore"
+    },
+    {
+      "name": "originalEllipticPositiveMode_nome",
+      "original_statement_sha256": "b1ae76a63f1d84ce260d3ec5e498f7c676fd68d93f677b545b9ca1d2e44c6df3",
+      "checked_statement_sha256": "80277a221934e307c947449bc924186017169fc6a064907817413d1bcacbd526",
+      "byte_exact_statement": false,
+      "canonical_conjugation_spelling_only": true,
+      "checked_core": "ForwardOriginalEllipticSignedNomeRowsCore"
+    },
+    {
+      "name": "originalEllipticPositiveRow",
+      "original_statement_sha256": "80b98e863328000342e7fa308c10fee246c1b19493a024fe287f565f8c7be8b1",
+      "checked_statement_sha256": "80b98e863328000342e7fa308c10fee246c1b19493a024fe287f565f8c7be8b1",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticSignedNomeRowsCore"
+    },
+    {
+      "name": "originalEllipticPositiveRow_residual_eq_nome",
+      "original_statement_sha256": "e2252de42283918857b425ad4342ac783e466730fabde8b7423fde649bb02fe3",
+      "checked_statement_sha256": "e2252de42283918857b425ad4342ac783e466730fabde8b7423fde649bb02fe3",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticSignedNomeRowsCore"
+    },
+    {
+      "name": "originalEllipticRowResidual",
+      "original_statement_sha256": "47796e21eaeeb626b9619a29131ffcb31d72cbae67dcdab5b069e0692d80ef32",
+      "checked_statement_sha256": "47796e21eaeeb626b9619a29131ffcb31d72cbae67dcdab5b069e0692d80ef32",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticResidualLambertCore"
+    },
+    {
+      "name": "originalEllipticRowResidual_eq_lambert",
+      "original_statement_sha256": "d89839412e128f71d741bde826b7298498462e6c36d26640b0350da7074082d1",
+      "checked_statement_sha256": "d89839412e128f71d741bde826b7298498462e6c36d26640b0350da7074082d1",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticResidualLambertCore"
+    },
+    {
+      "name": "originalEllipticRowResidual_summable",
+      "original_statement_sha256": "2f8c9ae239b13cb19a3af43e91ee3f46faddfb426314a29a2e634937e88dc69f",
+      "checked_statement_sha256": "2f8c9ae239b13cb19a3af43e91ee3f46faddfb426314a29a2e634937e88dc69f",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticRemainderEtaCore"
+    },
+    {
+      "name": "originalEllipticTwoSidedRowResidual_eq_eta",
+      "original_statement_sha256": "2d924b442634416abe1af09ba0b9e90453764d4c0219b64494fde6bc7527004c",
+      "checked_statement_sha256": "2d924b442634416abe1af09ba0b9e90453764d4c0219b64494fde6bc7527004c",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticRemainderEtaCore"
+    },
+    {
+      "name": "originalIntegerSpectralRowResidual_one_eq_ellipticRow",
+      "original_statement_sha256": "a8ca995b15b768caf86b7e246c5025def58615463ead61917faaa19c44301a7d",
+      "checked_statement_sha256": "a8ca995b15b768caf86b7e246c5025def58615463ead61917faaa19c44301a7d",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticResidualLambertCore"
+    },
+    {
+      "name": "originalIntegerSpectralRemainder_one_eq_eta",
+      "original_statement_sha256": "257e619f0f892eedc25ab2a1a2499700d6f4280f494321ffe607eb63f6820fd4",
+      "checked_statement_sha256": "257e619f0f892eedc25ab2a1a2499700d6f4280f494321ffe607eb63f6820fd4",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticRemainderEtaCore"
+    },
+    {
+      "name": "originalIntegerSpectralRemainder_tendsto_eta",
+      "original_statement_sha256": "cc8924a3bee61aaafda41fd2c21fdb15db6bb56fb4e80a94b235da2e958cc3ea",
+      "checked_statement_sha256": "cc8924a3bee61aaafda41fd2c21fdb15db6bb56fb4e80a94b235da2e958cc3ea",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticRemainderEtaCore"
+    },
+    {
+      "name": "ellipticLogDoubleTerm",
+      "original_statement_sha256": "a8b707f502b41dfff645b2a14bd92ee91c19cc21130da964f4a611efbd95fe12",
+      "checked_statement_sha256": "a8b707f502b41dfff645b2a14bd92ee91c19cc21130da964f4a611efbd95fe12",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertCore"
+    },
+    {
+      "name": "ellipticLogDoubleTerm_norm_le",
+      "original_statement_sha256": "dacfb5e6549d57e2d8c5a8e6e04dd94d98b4b04293951df19d00cc9e953190d1",
+      "checked_statement_sha256": "dacfb5e6549d57e2d8c5a8e6e04dd94d98b4b04293951df19d00cc9e953190d1",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertCore"
+    },
+    {
+      "name": "ellipticLogDoubleTerm_summable",
+      "original_statement_sha256": "f5018a2d54510c68dc2542db4f54c1bc2a832c7a5a47cce9880f45fe5e36feaf",
+      "checked_statement_sha256": "f5018a2d54510c68dc2542db4f54c1bc2a832c7a5a47cce9880f45fe5e36feaf",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertCore"
+    },
+    {
+      "name": "ellipticLogRow_eq_neg_log",
+      "original_statement_sha256": "0789552e6852b03118b5a9ec985910906ef170d8b62c026ad553dcf08634f275",
+      "checked_statement_sha256": "0789552e6852b03118b5a9ec985910906ef170d8b62c026ad553dcf08634f275",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertCore"
+    },
+    {
+      "name": "ellipticLogColumn_eq_lambert",
+      "original_statement_sha256": "cc40c11b106afb3028772dc67ba5258f14fcb46d4d95a14d571a7ff52e86fd4c",
+      "checked_statement_sha256": "cc40c11b106afb3028772dc67ba5258f14fcb46d4d95a14d571a7ff52e86fd4c",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertCore"
+    },
+    {
+      "name": "ellipticLambert_eq_negativeLogProduct",
+      "original_statement_sha256": "48597a161a2f9009de029509f51ed8f59c20a36c99da8d5e73097cdc910844cd",
+      "checked_statement_sha256": "48597a161a2f9009de029509f51ed8f59c20a36c99da8d5e73097cdc910844cd",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertCore"
+    },
+    {
+      "name": "elliptic_nome_denominator_lower",
+      "original_statement_sha256": "ee43cae952790fbe92a80f053dbdf0d40473553b8563d15df7feb64a8aeb29bc",
+      "checked_statement_sha256": "ee43cae952790fbe92a80f053dbdf0d40473553b8563d15df7feb64a8aeb29bc",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertEtaCore"
+    },
+    {
+      "name": "elliptic_lambert_term_norm_le",
+      "original_statement_sha256": "6987ab9f49453750a831c5c8421b33ab094ca2ded0677d7e5bcfc6dc4746ab48",
+      "checked_statement_sha256": "6987ab9f49453750a831c5c8421b33ab094ca2ded0677d7e5bcfc6dc4746ab48",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertEtaCore"
+    },
+    {
+      "name": "elliptic_lambert_summable",
+      "original_statement_sha256": "c3697a1cbf1481fb5167ab154d20869f7460d6d3906e2b106f3cc3873b97c954",
+      "checked_statement_sha256": "c3697a1cbf1481fb5167ab154d20869f7460d6d3906e2b106f3cc3873b97c954",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertEtaCore"
+    },
+    {
+      "name": "elliptic_lambert_real_eq_negative_log_product",
+      "original_statement_sha256": "c13e74117d5b13ec5dc56ed2cffc2be6fadafc0b947a65ef73e11b500dd26d41",
+      "checked_statement_sha256": "c13e74117d5b13ec5dc56ed2cffc2be6fadafc0b947a65ef73e11b500dd26d41",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertEtaCore"
+    },
+    {
+      "name": "originalEllipticUpperPeriod",
+      "original_statement_sha256": "e0e1fe0f5b856c3d38e2a4ecb29abff9b12c1047ff2b9278e430d84246cb4409",
+      "checked_statement_sha256": "e0e1fe0f5b856c3d38e2a4ecb29abff9b12c1047ff2b9278e430d84246cb4409",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertEtaCore"
+    },
+    {
+      "name": "originalElliptic_eta_q_eq_nome_pow",
+      "original_statement_sha256": "b98364abe8b8e067c9708e60b881c67af5ac2efc22d33843114846d3b49fab38",
+      "checked_statement_sha256": "b98364abe8b8e067c9708e60b881c67af5ac2efc22d33843114846d3b49fab38",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertEtaCore"
+    },
+    {
+      "name": "originalElliptic_lambert_real_eq_eta",
+      "original_statement_sha256": "ad4b945e6ee051a2d1a58fb19558a45db7066e6b62221fae924b6703f4e6eb32",
+      "checked_statement_sha256": "ad4b945e6ee051a2d1a58fb19558a45db7066e6b62221fae924b6703f4e6eb32",
+      "byte_exact_statement": true,
+      "canonical_conjugation_spelling_only": false,
+      "checked_core": "ForwardOriginalEllipticComplexLambertEtaCore"
+    }
+  ],
+  "reviewed_original_provenance_and_repairs": [
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/actual-eta-connection-preflight-20261015T0615/phase-cut-candidates01/PHASE_SENSITIVE_SOURCE_PROPOSAL02.json",
+      "sha256": "ecc1646fd094f6afb2621e2e88169c9f58c768a5416e8c72177ee46f6e729689"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome-repair01-20261015T0712/SOURCE_REPAIR01.json",
+      "sha256": "a45040584b1122c3efc87a3a7752b49b026226f8907e3bf806bdc6a0df1fdcb1"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-signed-nome-repair02-20261015T0720/SOURCE_REPAIR02.json",
+      "sha256": "0c1ff05c7229abccd15b40fbc532ace715eb5e10a0a9b033a1ffcbb7cf6c4aa5"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/actual-residual-lambert-preflight-20261015T0704/ACTUAL_RESIDUAL_LAMBERT_SOURCE_PROPOSAL03.json",
+      "sha256": "ee3de9b27890f83ac9407509164ff871b19221176f6109d658184e8490d66660"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-actual-residual-lambert-repair01-20261015T0737/SOURCE_REPAIR01.json",
+      "sha256": "4a2aa2b660eb2f6e0ff6974873a294a2a2d78ef0955a2f526417d55167d86e1d"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/complex-lambert-eta-preflight-20261015T0718/COMPLEX_LAMBERT_ETA_LOG_SOURCE_PROPOSAL02.json",
+      "sha256": "96b24ffb6f65962a99e2ce5fb433c521d645a58c658a957893b946671755a6b7"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-fubini-repair01-20261015T0748/SOURCE_REPAIR01.json",
+      "sha256": "66c3c275afc8ed7c594b2092f13cf9048ace3f30e3f1693521a70981515a1796"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/complex-lambert-eta-preflight-20261015T0718/ETA_LOG_PREFLIGHT_REPAIR03.json",
+      "sha256": "ca82e4519bd4a118c6ff69cd61aaf79c30d633bdb4de80fe2376d3e0ac5216c1"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-complex-lambert-eta-repair01-20261015T0820/SOURCE_REPAIR01.json",
+      "sha256": "c521325f284fe0ab68720e4668898d4210f5c5bf3d08eee9680ed9a4ea6b9dba"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/actual-remainder-eta-preflight-20261015T0734/ACTUAL_REMAINDER_ETA_SOURCE_PROPOSAL02.json",
+      "sha256": "20c2ea9c2ff4f61f8b19c2487657b2624c708af0abe4128ed09b08c3d1c379e7"
+    },
+    {
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/launcher-release-evidence-20261015T0835/CHANGE_RECEIPT.json",
+      "sha256": "d960a5d46b0697dcccdaa511ad115ea37c032548159e59dd59178ffc0294dc00"
+    }
+  ],
+  "compatibility_facades": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticCotangentNome.lean",
+      "preimage_sha256": "ce776569036f69f95fa05ad250c295acba3d2b5a5b30368e30529709814eaa82",
+      "facade_sha256": "2673cf1f5f8f635248d1c65a15ce7ed89087828431ca43c6761e417875bfc177",
+      "moved_names": [
+        "actualEllipticNome",
+        "actualEllipticNome_norm_lt_one",
+        "actualEllipticNome_ne_one",
+        "lowerShift_eq_conj_upperShift",
+        "ellipticUpperCot_eq_nomeRatio",
+        "nomeRatio_real_eq_one_add",
+        "actualShiftedPairedRow_eq_nome",
+        "actualShiftedRow_residual_eq_nome",
+        "actualEllipticNome_scale_nat"
+      ],
+      "remaining_original_declarations": [],
+      "removed_original_block_sha256": "7d4da083e3f17322ac62a6c5306d7b22dfea93162cc7095fcd0ed5b15c2c99aa",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "cb31dfbf5f353abca1b3c6906253a42970cd3d5f6c0b84b2d2195a80b0246dc5"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticGeneralKroneckerRows.lean",
+      "preimage_sha256": "b4d58a1eab0d0ecdb0c5ecf645ded7eb991c6f41b3d9a86fb46ed49e5d57b3f6",
+      "facade_sha256": "137dd25d4f25e174fd54d95abc3b197741eba96573b5a57f4c124fbfbbe9c0df",
+      "moved_names": [
+        "originalEllipticNome",
+        "originalEllipticNome_norm_lt_one",
+        "rowNome_eq_conj_originalNome",
+        "originalEllipticPositiveMode_nome",
+        "originalEllipticPositiveRow",
+        "originalEllipticPositiveRow_residual_eq_nome"
+      ],
+      "remaining_original_declarations": [],
+      "removed_original_block_sha256": "41df9beecada1d205f9aae7f3b72b53e7429277028bb33ec10a4b23e2f8c7fd3",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "2c78796923bfb276051560e43b1b508a08089e88a63edc99374ce44ba03e8c2a"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticOriginalRowEta.lean",
+      "preimage_sha256": "088720835500751a90db255af29e421781f3f433f3e46170bf335da3528bf663",
+      "facade_sha256": "d105dffa9b7f731bcdbfe286d569b1acb82b0488c790ef8acf146ac02c11fad2",
+      "moved_names": [
+        "originalEllipticRowResidual",
+        "originalEllipticRowResidual_eq_lambert",
+        "originalEllipticRowResidual_summable",
+        "originalEllipticTwoSidedRowResidual_eq_eta"
+      ],
+      "remaining_original_declarations": [],
+      "removed_original_block_sha256": "e7c6d667da781d9839faee236071b0856328f4db03b02c1b90df7b6d09810422",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "3fd38cc40b2b39786032ce03b3a3e8f71bf3fdebb42e3f16ed88fad24498b01b"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticOriginalRowEtaLimit.lean",
+      "preimage_sha256": "4e4be2f57efbe033a52f3102dab1694d415e81102bb781340aa665362f648580",
+      "facade_sha256": "7a7ba88988d233b087d279a6644fcef8f17f8d75e309b6ab370667880953bcbb",
+      "moved_names": [
+        "originalIntegerSpectralRowResidual_one_eq_ellipticRow",
+        "originalIntegerSpectralRemainder_one_eq_eta",
+        "originalIntegerSpectralRemainder_tendsto_eta"
+      ],
+      "remaining_original_declarations": [],
+      "removed_original_block_sha256": "7f799486999ef03ac0f07c98bb0c05e83c302ddb92bbdb6e9c19f14262064714",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "49e51a57fdaf64128f1879e8ec5253726ce507f650cc6a902dd3e99092763f3d"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticComplexLambert.lean",
+      "preimage_sha256": "60510a6524c536e16c1b6093b1ddff40d13adf9ee8b15adb72856c2e5ec2ff18",
+      "facade_sha256": "3ba41cc89a08b75463bde25a0879081213d9df3cc27452b2fb557c9f93f6d979",
+      "moved_names": [
+        "ellipticLogDoubleTerm",
+        "ellipticLogDoubleTerm_norm_le",
+        "ellipticLogDoubleTerm_summable",
+        "ellipticLogRow_eq_neg_log",
+        "ellipticLogColumn_eq_lambert",
+        "ellipticLambert_eq_negativeLogProduct"
+      ],
+      "remaining_original_declarations": [],
+      "removed_original_block_sha256": "43deadf410cf0b0fdcfe814fb6a8aa5ca2f03fe86522fcbbd4a151b12868d18d",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "2f747291d071fe64fb13cd92c345505b469a5db0d2c6a00e37df7a7fa8b5a9af"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardEllipticComplexLambertEta.lean",
+      "preimage_sha256": "bdf3ef55705909af31b47c8ef1d7f97077a1a30463918a8cf0d63e2e53d89a81",
+      "facade_sha256": "a0cc86e841daefe2198144902cc1063a5eaabbfa3cf2129efe09dfeab594b6dc",
+      "moved_names": [
+        "elliptic_nome_denominator_lower",
+        "elliptic_lambert_term_norm_le",
+        "elliptic_lambert_summable",
+        "elliptic_lambert_real_eq_negative_log_product",
+        "originalEllipticUpperPeriod",
+        "originalElliptic_eta_q_eq_nome_pow",
+        "originalElliptic_lambert_real_eq_eta"
+      ],
+      "remaining_original_declarations": [
+        "elliptic_nome_powers_summable"
+      ],
+      "removed_original_block_sha256": "82bee4f1eda6c940fa1738990cf803c365ac6418e0218f24af386226114fb356",
+      "all_original_imports_preserved": true,
+      "all_unmoved_bytes_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "61d914affd1a5207924aa54c19c404cc5227f977818cea73e9e0fbb99ed1be67"
+    }
+  ],
+  "source_closure": {
+    "RequestProject/Jorgenson/ForwardOriginalEllipticRemainderEtaCore.lean": "40dcd090b8ae502a1a62716724d7e0bbccad5f4369d11720f289cb983da7e121",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticResidualLambertCore.lean": "a9f0502ba80a4a1025f2ab6d2feb3aa658dd02b8e56e089df1af0f55ac801870",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticSignedNomeRowsCore.lean": "9420e367d74c17c1b8560cec3fd32d7478da950f9c6c41f7a9785daecddc92f3",
+    "RequestProject/Jorgenson/ForwardEllipticPeriodCore.lean": "ab62ac078114c2fa8d4406ce7bf0068fe663a71ee771c6498a87bb905970ec63",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticCotangentNomeCore.lean": "4562b40452d777e25179f40681f7941b57371a48916a5d73da685807b29cab57",
+    "RequestProject/Jorgenson/ForwardOriginalShiftedCotangentRowCore.lean": "4c9906941ecce869f6ff2d93b962277144300685afbd58b2f6218d125d4ec398",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowAtOneCore.lean": "2697b877cfce75818fbfc62657e10dbbf4e1e18be1d8d382fa0cf99d990004b0",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerShiftRowSummabilityCore.lean": "a94456f62126a36a0a20f5bb9e80119f4869a164c74a88fcd2a5cb5889b90e2c",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleHalfRowsCore.lean": "6bc976ed984bc811b7c57fd8916cca3460161681125634885c25217c786a09f5",
+    "RequestProject/Jorgenson/ForwardKroneckerGeneralContinuumScaling.lean": "3307cfd3a50bfa0f202a717eb821a59892acadcb6dd3db5f277cd6be47012f28",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRowDomination.lean": "7d089044cd674dbad7eaec9c3ee7fe1c7590be2259aa1a91e35a726cc67a40b5",
+    "RequestProject/Jorgenson/ForwardKroneckerRowIntegral.lean": "967a303bfa11948e5a46b983557e029b225c958e49fe9a1094537a754618cac2",
+    "RequestProject/Jorgenson/ForwardKroneckerRowKernel.lean": "0a3ade9a468bd9b38d2c951e3c58a47dfe7d1964b4e718bdc92127ac51ac6fa4",
+    "RequestProject/Jorgenson/ForwardKroneckerGammaFactor.lean": "8b5925f2cf73a116b895f3c56d79273f29b1df03b5bf8d102247545cd3eaa51e",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerShiftRowDefinitionCore.lean": "da7e1130ce570bb8bc6b0f26c163da84bde24d64b4cb125b2eef3bb67951f892",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRowAtOne.lean": "715236f9dd350e7060bb12268b3909799d7eeee695707fbb933ba885eaf701e2",
+    "RequestProject/Jorgenson/ForwardKroneckerRowSeriesDomination.lean": "04b9c3a5e5040d88ed9646583cb1fdd86bbb6b40ef71301409e2c6e127d24f81",
+    "RequestProject/Jorgenson/ForwardKroneckerRowRemainder.lean": "9a70e006bfc2e1a00ae6c07ce7c40e425d65c90c8e89d20c247103c64d5f70db",
+    "RequestProject/Jorgenson/ForwardKroneckerRationalRow.lean": "1af00c85035b40e6136ee018bd1295f4635a32cbf5a587a9c8668cbe1e08c356",
+    "RequestProject/Jorgenson/ForwardOriginalOuterRowMajorantsCore.lean": "a8c09b0c2b19e91cfbd625996166e9cf48864b0db478cf0401831e1052cc28b1",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowResidualBoundCore.lean": "b95accb03208f0e4df9c373c41c0588ad52e44ee38adf6620ec280a161f45f98",
+    "RequestProject/Jorgenson/ForwardOriginalFractionalRowResidualBoundCore.lean": "e52df4afffdda1b4883e39fccfcf546d432bd5cd61e9c80f2fcd7fe91e372386",
+    "RequestProject/Jorgenson/ForwardOriginalFractionalRowSandwichCore.lean": "e43941839e3f51cdfc70bb284bc4b920689f758048705777717b868de48ff8ce",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleContinuumGammaCore.lean": "2db656581d709d196a0d5016af7b90511c365d62e8e87f022b28f497291bde2f",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertEtaCore.lean": "dca8b9445090d0be26483fc502f065a72db316bc1d84e9dd24e021906770467d",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertCore.lean": "b433daa7f370742f055931af236ea9c6a7383d4c74f0dbe05dd7a6d30b22a381",
+    "RequestProject/Jorgenson/ForwardDedekindEtaLogProduct.lean": "8776a7eb307f790de6818ea7319d6fcf7a624ed2d270b4bc6764aad997f531c4",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowTanneryCore.lean": "75b74521964d0b709e03d1e2db495dadf4343d0b99151d522075fd5d0d0ad417",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleRowContinuityCore.lean": "dddf27d2f4d454a9d05140601596ca1b1e169bb4a65da0aa6f867c5aadbcd3c6",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinRowExpressionCore.lean": "0e63abbe5e71e8234133dfdbd06f3de122c82009f7833426a8e043c70a81b28d",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinSummabilityCore.lean": "8184aba6a1922748f73fcec6decdcf86e2c47d6e56b69533ef37af686d5ab6a8",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinAllRowsCore.lean": "943253525a13dc11c3349acca17a840f30ab9414eb5bcf164256620f039a7e96",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinSplitCore.lean": "a85a29cbf907ff2f286ab306d158447573ad8ccea231019ef203152a2f4fa209",
+    "RequestProject/Jorgenson/ForwardEllipticOriginalSpectrumQuadraticCore.lean": "b5e0443b13dfa40b95d91dcc53b24e9bf11b79d385e8e69e863c2eb0b5b25d0e",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexSpectrum.lean": "aaf60a95ee22dcbb4959df50eb9087874dc60ff9c805cc0db6c2f64572981b04",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexGraph.lean": "e38b053db7b06db4b9ae27b175a64155fc4a6c7bccc4ed2791506566cc0067cb",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexL2Continuous.lean": "4da8cdecf9adbd4532691fc7e2691c301165d54747f67c85b708c15d1c63b2ac",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexL2.lean": "4706c2b9238cd3fc0f30e94cda7f5f2ad04364d9f061c9a234f2a17d1b45652c",
+    "RequestProject/Jorgenson/ForwardFlatTorusPeriodCell.lean": "05d23915fd77e153189840bdfc3a22afeb4494c3380bcd37ffe04757be55c18e",
+    "RequestProject/Jorgenson/ForwardFlatTorusAreaCoordinates.lean": "4fa563b475e5a678b4a15f00de8c267736fa4a2dd63ddd27ddb19d3e5d513ea0",
+    "RequestProject/Jorgenson/ForwardFlatTorusMetricCoordinates.lean": "432366774d417c423a45ed3ed63ef09cab4c151c445ccb19ece7e00e3a43594a",
+    "RequestProject/Jorgenson/ForwardFlatTorusCellMeasure.lean": "104c561ebc112974648f5b3d63c55e812fbf9494a86a7ae2b5c6b7042a3daf52",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexHomeomorph.lean": "c6612505a78c01f479ef14ea23b064bff232231514cc38bc87c893b475da85ad",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexQuotient.lean": "130c8c65f05a2fe28e787a02610598714342db3b787c1e93f2488ff275e1e6f2",
+    "RequestProject/Jorgenson/ForwardFlatTorusClosedLaplacian.lean": "32a374c9cb33cf2859c22a3236018955d04f56b10838cb76281ab9c464a2d4ea",
+    "RequestProject/Jorgenson/ForwardFlatTorusDifferentialPolynomial.lean": "8563d07e4a47471561947851747aea8cd652f741d563240f37004daa316aca86",
+    "RequestProject/Jorgenson/ForwardSquareSpectrumIndexCore.lean": "5b29df351f2c977cf625ebfe134ba19fe4f6899080a96a023ba0cf6dac2e6be4",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean": "25977205df43ead274acb363fae8678d475dd9f00ca3e134534515952d8a001d",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierBasis.lean": "e145de55b2157bb681b0f4e920ffc623979929122e849206617d0a643c4ce22f",
+    "RequestProject/Jorgenson/ForwardFlatTorusTrigPolynomial.lean": "1d941d68aaa01f299782415e267570f00ca3823684da2e68a2c981b186001a76",
+    "RequestProject/Jorgenson/ForwardHilbertDiagonalSelfAdjoint.lean": "12faa2743f91410fffeb8c3a885e7029b2f139c6ee157c7e9d6b70d248eee810",
+    "RequestProject/Jorgenson/ForwardHilbertDiagonalGraph.lean": "f961a16c3a064ba4b858bba911b5a88a1550ae46a5eddff8ceb8a6bb752a0989",
+    "RequestProject/Jorgenson/ForwardLpMeasureEquiv.lean": "5d681442a8fd465c4df3df58392e780d3f5fda56bb27433b522db1f4d4f64803",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexC2.lean": "9fce3629340407a1ae0eaa9958c7245286631d084387c24487aba8ad314d222e",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothGraph.lean": "a003038a16230864fd4c179b4303f2e1a801c908a5958af0bac33e93142b37fc",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierDerivatives.lean": "c636e81fa90703ecffa7e86ba1fbd6c20883e13107b1d5992b14961bb25f1148",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.lean": "8b32511ba7897c518f0175196a1199b8de92ee1bf53c2a40c1fc6fff7352be4d",
+    "RequestProject/Jorgenson/ForwardCircleFourierDerivative.lean": "9393ba1b691df9a42a51910dd02f7a7c3d8124af254d1d86d469bb511b58b097",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexC2Inverse.lean": "27318dda56b282625e879cdfe3e53f9d38a79d59bf3c8a71e7d2be89c7d3049a",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothClosure.lean": "045e776789390b32a040e450eab2734e0b909241667b66a3f78f9c74a849402e",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothPolynomial.lean": "a21c79a784e4530786f4535c0c231e170707c69cd8b801f94842de4521faadf1",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinLatticeEvenSplit.lean": "82926d124fea5c09164b681374bf662cae697fe5c43e5679e2796211e90a96fe",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinLatticeSummable.lean": "ec8073cd11f764c686c1a3061bd5d03ece8752069974ff07ab03c5e657e48fc6",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinOriginalRowSplit.lean": "7657c0c5b4249d9584eb71bef7ce2ed820545adf54f343b3f2ad63c4c405d436",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinZetaRowsCore.lean": "800541302a7613672a6fac10a512f59f8915c6f6da5f8a7493a11ff88e5448f3",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinZetaRowIdentification.lean": "48117305f424cf8d7a23a2ed6cd8e9cb8346d10105b5e6118d0e547117ce597b",
+    "RequestProject/Jorgenson/ForwardKroneckerRowExpressionCore.lean": "d46e9ab79232cd7d957ba19f0da210de0cd79722881b0d01a2a32427a2cd0d27",
+    "Verification/JorgensonGeneralPeriodActualRemainderEtaAudit.lean": "38e3915d24930c3408a196d302ea1464e8b0c1ef98b6b5755a765671f953bbda"
+  },
+  "exact_remote_closure_check_sha256": "3984620bde1d6a3175cecc482ed9692659c084701d0e0264806fbf371471342d",
+  "retained_family_receipts": [
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticResidualLambertCore.json",
+      "sha256": "6d0ae380581c2eac3aefcb1eaabf6584497154933f1e7e0a383e045c83073f12"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticSignedNomeRowsCore.json",
+      "sha256": "54ba387f947140057f17cd1e13cff27b22e288237f8d6a2eea4b5fb2ac979227"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticPeriodCore.json",
+      "sha256": "3883e0b71653312422bb7d0e238de32f8c5db87f83e4cfed891d084b0b6f93ed"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticCotangentNomeCore.json",
+      "sha256": "4855ffc314537c6cb54e97c153bf86a06cf9f8aac285a69051e5d7600a0ff7e4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalShiftedCotangentRowCore.json",
+      "sha256": "aaa3fa832dea73f278df4322d91d6647e2d39580948cd2f79d13d29cc815ec32"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowAtOneCore.json",
+      "sha256": "424c37e918d2c85e9a03369d539a71217604e2cc3932d8a9b57e07585b486513"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowSummabilityCore.json",
+      "sha256": "e91bf4fe1a160a9f3ede1e64e2500e31df1e01ffee8ff75fe807b7e0f4ccd514"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore.json",
+      "sha256": "624cc124a4cd31c179b2b3c267a638e84b904ac745ad486f210394a04db89277"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerGeneralContinuumScaling.json",
+      "sha256": "689c47873b72ef40002227ebe85cb324ff8fb36d2b875ffe20f37faf71080ad3"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRowDomination.json",
+      "sha256": "888173e4954f471bbfebea917a214c198288f2d72f19c76e31be967dd5148e01"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowIntegral.json",
+      "sha256": "8f76cbb7616d6f23b7ee06a4922817113992cef787ffc1d19bec0d45f8367c10"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowKernel.json",
+      "sha256": "20686f181aa18210ebe33ac08225a65fb3650b74531ccd0d921b4f1558f06751"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerGammaFactor.json",
+      "sha256": "38a6f1a1240dcc8b2736b551f15e4ab695ae7d7ffa6a1b61343020e7417c50cb"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowDefinitionCore.json",
+      "sha256": "4fe6fe6f13b671a400812914c1931ba26cd68d855feafddb7328ac1a46d8651c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRowAtOne.json",
+      "sha256": "ed45b84baf60bb3d802325930aa36cb822ee59540ae05e6bb3a72b83ef188210"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowSeriesDomination.json",
+      "sha256": "ceada21facf4029f4384fcc0507de19c6a55ff34b316d067118353ea65a564f0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowRemainder.json",
+      "sha256": "0d851d653f599822183686a9ec2026088ed04909766208bd81d139fb5df0aa9c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRationalRow.json",
+      "sha256": "f5dee8f93259c32681eef3746efa3f8f4bac5ac9b1f6814088ff1cd1612e1bec"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalOuterRowMajorantsCore.json",
+      "sha256": "8084f4eaefcb1b1f42cba0aea8b8a1c325ae78e82303054bc748192b545ff24a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore.json",
+      "sha256": "616decec6b216d5bc08096cafbda9db321854fa30e6434e238ccfa5bf01bc86d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalFractionalRowResidualBoundCore.json",
+      "sha256": "7b152e7f3a30a9d0ddae7bd8ecd7b5fa8fe95b2319ff88148e948750cfedbe0b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalFractionalRowSandwichCore.json",
+      "sha256": "57e2d32052ce25472feda604212c0b3bdb6fa9cad6968b2550303278fc47f5b5"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleContinuumGammaCore.json",
+      "sha256": "66004a5cd3ff391bf3f309d574b315b82b290c17494c1cdccb306a0845d6bb13"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertEtaCore.json",
+      "sha256": "a1bc93ee820da45357e87049c62d02ebd8aa05a7b050ccd8e48833ff96aaf1bd"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertCore.json",
+      "sha256": "55f5c1ff678bfcfba6fcfe988f10608dfc10d5087bbff83e378353e5940c6519"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardDedekindEtaLogProduct.json",
+      "sha256": "840e9175daac5a2864096edeebec970b73e9591d13cc5ecb6accfeffbd12f000"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowTanneryCore.json",
+      "sha256": "66a6b85207da4fd562cf5b0fd4ded7a52afabbba2f7850895f0d0dcf36816d1b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleRowContinuityCore.json",
+      "sha256": "eebbb41c33240259a0acd0958930ed0931c890ef0dfca36ec50686c0cc6b18d8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore.json",
+      "sha256": "e635275c7598d319459991c11470d6b5e7793185bb1848275fc009e09f3e25dd"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSummabilityCore.json",
+      "sha256": "6aec164606849bdd5984f531b11549ab866b3a24d3e18d825ad1794df4ae4c3b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinAllRowsCore.json",
+      "sha256": "cad5588db8e93287ed48ab03f2d06de95d98a2da74a17fe8a960b650a980d988"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSplitCore.json",
+      "sha256": "afe5301465295aa9127bf723df050aebfb380c907a2794bc180a1f36d12956cc"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticOriginalSpectrumQuadraticCore.json",
+      "sha256": "8039e04905824d2d4ecb1100b3ef672e2e3e414912774ec1ca14cc7cc11afb2b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexSpectrum.json",
+      "sha256": "5e63366103423a2817e147dc9bd46e23527c0dce0f12ae23f206fc0513bfd07a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexGraph.json",
+      "sha256": "e4294938bdc95352418e7a3082ae2cfc20ad1854abeeaedc488ced5b01dc2362"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexL2Continuous.json",
+      "sha256": "24407f5462537d7087fa266605782bb82c00e68b0874d543f941c8040b66fcf9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexL2.json",
+      "sha256": "986fe3468ec9c8ef2f64cd070c2ad08e0c2cafcfb56e9b92806f481dcfb8b2e6"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusPeriodCell.json",
+      "sha256": "ec1a6d8579b71e8f84c8a2ac94afde9f0678b6f15359c71c090fb01a5b5b22b8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusAreaCoordinates.json",
+      "sha256": "e78172f5c7571378571dff33917f267bb4db1e6c0a43ee388c1e0321e5c39cf0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusMetricCoordinates.json",
+      "sha256": "475df51217bfc92e5e7afd67e4af88f20b916e1645783ad9484362248a8ef00f"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusCellMeasure.json",
+      "sha256": "a9003b1658fa3915595026ade3eea60be890f6c805d546dcd862811581e608ab"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexHomeomorph.json",
+      "sha256": "07773154772bbac4f4f840d661787ac48b46e27f1768e66e889fd126ddac85a8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexQuotient.json",
+      "sha256": "25fa9dc03a9b6a5a831ba83fa9dadf8053e46c5cad1e47fe903e80b987e8aba1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusClosedLaplacian.json",
+      "sha256": "8190bf5a24a28a289cb6d075648b84bc31a316c2701f89822e695180de47d982"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusDifferentialPolynomial.json",
+      "sha256": "c3290f04082116cab043380bc32c6836c8831fcb6c4e5c99c8d25156688c3368"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore.json",
+      "sha256": "c4655082b3c19a2efddd20a163077465b85ce0b9559cfb0cb86d31a83f8eddda"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierModes.json",
+      "sha256": "442358971047e51888ac8225172571356838ba8a2fb92464a592d3406e960c18"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierBasis.json",
+      "sha256": "4c3628864ec4275d4a40c92fc328b20b087a528cba23a8d23704b2e8ee8a7459"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusTrigPolynomial.json",
+      "sha256": "65491d9af1c37e7a92743ed0ae8ea3c0396c4c71c30f742c6d222388b586b806"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHilbertDiagonalSelfAdjoint.json",
+      "sha256": "1274adb52c8cdf9cddfee0c9ed74b46285b9e6090632b3b99e2c2ae033a00756"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHilbertDiagonalGraph.json",
+      "sha256": "2bd80ec2e44745bd81901c8a8cdf67fe4a51c22f3e1c663173266fbdb4a4c273"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardLpMeasureEquiv.json",
+      "sha256": "adc06f3b72d8f19c868b932cf5c39279fd31886ed55d626e8be6cef6a7ec0a9c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexC2.json",
+      "sha256": "011bba79969a6d9bfac769107a0dfd6c11ac3ed569f6a418fa2e708e2286cf6c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothGraph.json",
+      "sha256": "e89416d7d929884efd3158a7daa0d0ffe8ba942a1dba0bc31fe344b554e4a913"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierDerivatives.json",
+      "sha256": "5f8532957f828b959ff41eb6677c256c17aa3e29540616307074bbbb4c26b2ae"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierFubini.json",
+      "sha256": "d52b8eb7a536fb1adaf2c8ed3a84322eda2c9e2d44d66b6a7df8802d1cd581b2"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardCircleFourierDerivative.json",
+      "sha256": "d823d67105bf3591e9a514b09a7c3ca30fa5f3074e1af5964ec667889b54519d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexC2Inverse.json",
+      "sha256": "3f2f89a37340638ed4a722313e73d242f69477504f2c3e70690183aa8b7ac209"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothClosure.json",
+      "sha256": "d8648aa32873654746b8efe7e2b9cdcec254edbb8dc3d34d0027ab0dd77dc6ac"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothPolynomial.json",
+      "sha256": "93a3e35cce87dd08e9004ca6e92deb78f1ecfb61be8b8df65c03c16a9084a403"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinLatticeEvenSplit.json",
+      "sha256": "5b79265e8c992f81096a4645845f30c7e9badb7078cbb1986d9059fa19d3caf4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinLatticeSummable.json",
+      "sha256": "ffccb295c03382828bc5b1a797d036b1715b95862439f13f939157a3c20f9276"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinOriginalRowSplit.json",
+      "sha256": "433af626e16631ee12e379a3046f314bd9386188946c969c4e63378b54a85e39"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinZetaRowsCore.json",
+      "sha256": "ee6a0ff8cefe5d530235c2fc6a2e32066f045bda51f2606e0589e16c905d4cdc"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinZetaRowIdentification.json",
+      "sha256": "ae6a3f5af5e5bcb6c31f7ab82abd925a77f8dcc1a93c2da85b5a339782454b3c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowExpressionCore.json",
+      "sha256": "408e7188fc9c15ef7d2cd94cddc86935e9561d8d3e0ab47f6937bf0924112d13"
+    }
+  ],
+  "scope": "Actual original integer spectral remainder at exponent one and its all-positive-scale limit equal -(4*pi/b)*log(norm(eta(a+i*b)))-pi^2/3, from genuine signed rows, their own continuum subtraction, complex-phase absolute Fubini and actual eta product.",
+  "eta_value_supplied_as_premise": false,
+  "first_kronecker_finite_part_claimed": false,
+  "new_analytic_continuation_claimed": false,
+  "derivative_or_raw_determinant_claimed": false,
+  "prior_near_zero_identity_preserved": "originalScalarZeta_eventuallyEq_scaledAreaAtZero",
+  "whole_branch_build": false
+}

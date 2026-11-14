@@ -1,0 +1,25 @@
+{
+ "slug": "deligne-ic2-frames",
+ "date": "20261028",
+ "base": "25ba21fb0c5bf815ccd2921dd04c21066f73394a",
+ "scope": "Deligne 10.5-10.6 with explicit frame changes: Bott-Chern density invariance under block upper-triangular holomorphic frame changes, RankTwoQuotient/ExactSeq constructors from frame-change matrices, 10.6 near D in honest frames of E via swap-isometry germs, and gluing of chart (1,1)-densities into an honest integral over X_sigma via the finite frame partition (curveFamilyForms).",
+ "hypotheses": "Frame-change matrices supplied as inputs; CurveForm11 membership of chart delta2 forms (transition rule) assumed; chart Gram hypotheses global on C; single-point base; 10.6 algebraic symmetry hswap and pairing integral-plus-point-terms split.",
+ "audit_command": "lake env lean Verification/DeligneIC2FramesAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneIC2Frames.lean": "a57ed4d2ecc01e12f77c28f8da19acd02737fc0aae30a7eacc48d6607fb0a8db",
+  "RequestProject/Jorgenson/ForwardDeligneIC2AnalyticCurve.lean": "bbea7acdd696106b180af968f26322760965248226d60539c7fc16ec1d3a2478",
+  "Verification/DeligneIC2FramesAudit.lean": "e6b90755a92dd446efb327d2d00ed26fc8c1cca8377aa8086b50d494e7336412"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 32,
+  "observed_count": 32,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

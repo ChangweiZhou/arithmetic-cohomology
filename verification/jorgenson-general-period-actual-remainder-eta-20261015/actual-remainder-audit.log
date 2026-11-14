@@ -1,0 +1,30 @@
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_summable : ∀ (a b : ℝ),
+  0 < b → Summable (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual a b)
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTwoSidedRowResidual_eq_eta : ∀ (a b : ℝ),
+  0 < b →
+    2 * ∑' (n : ℕ), ArithCoh.Jorgenson.ForwardElliptic.originalEllipticRowResidual a b n =
+      -(4 * Real.pi / b) * Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ -
+        Real.pi ^ 2 / 3
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTwoSidedRowResidual_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_one_eq_eta : ∀ (a b : ℝ),
+  0 < b →
+    ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder a b 1 =
+      -(4 * Real.pi / b) * Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ -
+        Real.pi ^ 2 / 3
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_one_eq_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_eta : ∀ (a b : ℝ),
+  0 < b →
+    Filter.Tendsto (ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder a b) (nhds 1)
+      (nhds
+        (-(4 * Real.pi / b) * Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖ -
+          Real.pi ^ 2 / 3))
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

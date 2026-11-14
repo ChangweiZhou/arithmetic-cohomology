@@ -1,0 +1,30 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialWindowCutoff
+import RequestProject.Jorgenson.Degeneration.SpinRadialWindowKernelBound
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatKernelSeries
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowCutoff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowCutoff_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowCutoff_real
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowCutoff_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowCutoff_one
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowCutoff_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowCutoff_deriv_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_window_point_decay
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowPointCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowPointCoefficient_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeAngularBarrier_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_window_point_all_modes
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_window_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialWindowKernelCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_window_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.summable_half_frequency_inv_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelMode
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelMode_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelMode_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelMode_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

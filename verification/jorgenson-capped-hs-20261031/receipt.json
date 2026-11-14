@@ -1,0 +1,31 @@
+{
+ "slug": "capped-hs",
+ "date": "20261031",
+ "base": "1a6ebc00a66658cfc0aa2c530d6ac0342e355fea",
+ "scope": "B6-T2: P(t) Hilbert-Schmidt and the Krein trace identity on the matched capped base (two-sided flat collars, two-sided free-end lower and smooth-profile upper bounds); generic flat-collar layer for any surface.",
+ "hypotheses": "Cap-piece splitting of R (needed by T5) not built.",
+ "audit_command": "lake env lean Verification/JorgensonCappedHSAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CappedHS.lean": "3c1030f74d8a5b57fed2fe8a5bf2ff800cb46b861a544663004fab6dae9f89a0",
+  "RequestProject/Jorgenson/Gluing/CappedHSChart.lean": "d2e74e49a6457d1292a9d16c93ae3f93884bb514f88bf2c3520ea5fbece1730c",
+  "RequestProject/Jorgenson/Gluing/CappedHSCut.lean": "78fd5244ab69d8f7a69502e9c37536c3469ae9e86384bc351b902e78c8538086",
+  "RequestProject/Jorgenson/Gluing/CappedHSDiag.lean": "2b715e61e314ac681dd176262cbd77dc604a0c9f53dd01364323c92af1f2a667",
+  "RequestProject/Jorgenson/Gluing/CappedHSLower.lean": "4ccc5e18cbf065175243be0c0c24499da15d80fcfda0e9d4e36be3cd99084a7e",
+  "RequestProject/Jorgenson/Gluing/CappedHSProfile.lean": "f2f522215a44ad6fb76aa1baa8ad88aa98e997fde780ff01933d532e793ed5a7",
+  "RequestProject/Jorgenson/Gluing/CappedHSSection.lean": "6339250ba800cf8663e88384f125d77cfffc9a2b8e5b673acc36a07557e820dd",
+  "RequestProject/Jorgenson/Gluing/CappedHSUpper.lean": "19d06d5d44f7301f020417a7e915464e4ae6c11ee47a04ecc605db2e209ec803",
+  "Verification/JorgensonCappedHSAudit.lean": "5f81034466c55b8b632d93c36d2538589218bcab4e70545ca6d495aec630d21b"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

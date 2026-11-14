@@ -1,0 +1,26 @@
+{
+ "slug": "scalar-conj",
+ "date": "20261031",
+ "base": "5647cd750f77ad282337eda033ff685fc3ab5c9d",
+ "scope": "Complex conjugation on the scalar fibre and capped forms (Stokes on atlases",
+ "hypotheses": " dbar-energy of conjugate equals dbar-energy), FormConj constructed.:-",
+ "audit_command": "lake env lean Verification/JorgensonScalarConjAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarConjForm.lean": "7dcecb0c00de968c5e6edbcf23bd19b0d0d787d2c6a990b7c88e91983b8cbf35",
+  "RequestProject/Jorgenson/JoLu/ScalarConjLocal.lean": "f5e0e5d365f6df4da4c94bb74281c71aeb431d54f694855ce60ff2d473f27e27",
+  "RequestProject/Jorgenson/JoLu/ScalarConjSection.lean": "63ed3f91134588e20d72a54c5df6f3832bfd0d6a6ebf930123ea078afba3c1d4",
+  "Verification/JorgensonScalarConjAudit.lean": "26f9955e696fa442fc5a8d44838e9a4e0569209c6cdd25020efdf29680e39d46"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

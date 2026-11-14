@@ -1,0 +1,43 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialCenteredCutoff
+import RequestProject.Jorgenson.Degeneration.SpinRadialMovingCollarConstants
+import RequestProject.Jorgenson.Degeneration.SpinRadialMovingPointEstimate
+import RequestProject.Jorgenson.Degeneration.SpinRadialMovingKernelEstimate
+import RequestProject.Jorgenson.Degeneration.SpinCylinderMovingGaussianBound
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSeparatedGaussian
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_real
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_one
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_center
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_support
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_deriv
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_deriv_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_centered_point_decay
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cosh_moving_window
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.warp_moving_window_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialMovingHeatConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialMovingPointConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_heat_constant_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialCenteredCutoff_point_constant_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialMovingPointConstant_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialMovingPointCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialMovingPointCoefficient_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeat_centered_all_modes
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_centered_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialMovingRieszCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialMovingRieszCoefficient_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialModeHeatPointRiesz_moving_norm_sq
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_moving_frequency_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderMovingGaussianConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderMovingGaussianConstant_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_bounded_warp_frequency
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCanonicalKernel_bounded_warp_interpolation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_moving_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeatKernel_moving_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeatKernelSeries_separated_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeatKernel_separated_gaussian
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

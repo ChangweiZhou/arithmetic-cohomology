@@ -1,0 +1,29 @@
+{
+ "slug": "uniform-ims",
+ "date": "20261031",
+ "base": "312f917636d64bc8fa133ca028ae81fc0017520b",
+ "scope": "IMS localization on the NS fibre: dbar-Leibniz for cutoffs, IMS mass and energy identities on the completed graph, explicit log cutoffs with error O(1/l^2), FibreIMS from an exterior gap, uniform fibre bounds; uniform outside HS constant (R3); exterior gap reduced to a transplant into a form with uniform gap.",
+ "hypotheses": "Exterior gap: transplant of exterior sections into a receiving form with a gap uniform in the degeneration (capped base uniform in cap length).",
+ "audit_command": "lake env lean Verification/JorgensonUniformIMSAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/UniformGapIMSCutoff.lean": "d6122ffed3b9964cedac37fb50ad201fc8ba431f285936524dd9e3fcc0855458",
+  "RequestProject/Jorgenson/Gluing/UniformGapIMSExterior.lean": "e998d8a76be09c53b494bac8a12ef537f3c21d88c3a9f4716ebde22ca9decb89",
+  "RequestProject/Jorgenson/Gluing/UniformGapIMSFibre.lean": "86f784226542c5d262ee116d4bcd32d672932ef2ef128a95ae944c625a0ad2b9",
+  "RequestProject/Jorgenson/Gluing/UniformGapIMSGraph.lean": "0d377afa9a6af1e5c9824324dc96e83c6c09ad0aafb9dc542cc3e8f4f306db74",
+  "RequestProject/Jorgenson/Gluing/UniformGapIMSLocal.lean": "b2ecc0096fa51a96624763aa067ad9792944ed533e06d3084d988bd10f945433",
+  "RequestProject/Jorgenson/Gluing/UniformGapIMSOutsideUpper.lean": "233a066789d3f0b2d292835f294fa44b2e9dd1d6d878dc96b81db3e89c99c46e",
+  "Verification/JorgensonUniformIMSAudit.lean": "0fcf109df1a9a5bc7ea632d37fe54b3884ce94a713119192c328d71db6d8ea7b"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 18,
+  "observed_count": 18,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

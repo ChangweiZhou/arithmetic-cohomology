@@ -1,0 +1,568 @@
+'ArithCoh.Jorgenson.Degeneration.completedLinearRange_induction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.linear_injective_of_scaled_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSmoothLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_input_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_dbar_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison_onProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison_onRange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_onRange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_mem_dbarDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput_mem_factorDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Jorgenson.Degeneration.completedLinearRange_induction : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : AddCommGroup E] [inst_1 : Module ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F]
+  (g : E →ₗ[ℂ] F) (p : UniformSpace.Completion ↥g.range → Prop),
+  IsClosed {u | p u} → (∀ (v : E), p ↑⟨g v, ⋯⟩) → ∀ (u : UniformSpace.Completion ↥g.range), p u
+@ArithCoh.Jorgenson.Degeneration.linear_injective_of_scaled_norm_sq : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup F] [inst_2 : NormedAddCommGroup G] [inst_3 : Module ℂ E]
+  [inst_4 : Module ℂ F] [inst_5 : Module ℂ G] (f : E →ₗ[ℂ] F) (g : E →ₗ[ℂ] G) (c : ℝ),
+  c ≠ 0 → Function.Injective ⇑g → (∀ (u : E), ‖f u‖ ^ 2 = c * ‖g u‖ ^ 2) → Function.Injective ⇑f
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSmoothLinear : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [inst_4 : CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S) →
+                    (e₁ e₂ : S.ι) →
+                      (he₁ : S.chart e₁ = B.first) →
+                        (he₂ : S.chart e₂ = B.second) →
+                          (hcharts :
+                              ∀ (i : S.ι),
+                                S.chart i ∈
+                                  StructureGroupoid.maximalAtlas X
+                                    ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            (A :
+                                ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart) →
+                              ℤ →
+                                TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤ →ₗ[ℂ]
+                                  ArithCoh.Archimedean.AtlasPort.ComplexFibreLineEnergySection
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁
+                                      he₂ hcharts)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁
+                                      e₂ he₁ he₂ hcharts)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea B τ S P e₁ e₂ he₁
+                                      he₂ hcharts A)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂
+                                      he₁ he₂ hcharts A)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [inst_4 : CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S) →
+                    (e₁ e₂ : S.ι) →
+                      (he₁ : S.chart e₁ = B.first) →
+                        (he₂ : S.chart e₂ = B.second) →
+                          (hcharts :
+                              ∀ (i : S.ι),
+                                S.chart i ∈
+                                  StructureGroupoid.maximalAtlas X
+                                    ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            (A :
+                                ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart) →
+                              ℤ →
+                                TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤ →ₗ[ℂ]
+                                  ↥(ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedGlobalGraph
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁
+                                        he₂ hcharts)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁
+                                        e₂ he₁ he₂ hcharts)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea B τ S P e₁ e₂
+                                        he₁ he₂ hcharts A)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂
+                                        he₁ he₂ hcharts A))
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear : (τ :
+    ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+  (n : ℤ) →
+    TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤ →ₗ[ℂ]
+      ↥(ArithCoh.Jorgenson.Degeneration.Spin.factorHilbertGraph (2 * Real.pi * (Real.pi / τ.logLength))
+          (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_norm_sq : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ) (v : TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤),
+  ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear B τ S P e₁ e₂ he₁ he₂ hcharts A n)
+          v‖ ^
+      2 =
+    2 * Real.pi *
+        ‖(ArithCoh.Jorgenson.Degeneration.Spin.graphInput (2 * Real.pi * (Real.pi / τ.logLength))
+                (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+              ((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n) v)‖ ^
+          2 +
+      Real.pi / 2 *
+        ‖(ArithCoh.Jorgenson.Degeneration.Spin.graphDerivative (2 * Real.pi * (Real.pi / τ.logLength))
+                (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+              ((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n) v)‖ ^
+          2
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_input_norm_sq : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ) (v : TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤),
+  ‖(ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedGlobalGraphInput
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁ he₂ hcharts)
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁ e₂ he₁ he₂ hcharts)
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea B τ S P e₁ e₂ he₁ he₂ hcharts A)
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂ he₁ he₂ hcharts A))
+          ((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear B τ S P e₁ e₂ he₁ he₂ hcharts
+              A n)
+            v)‖ ^
+      2 =
+    2 * Real.pi *
+      ‖(ArithCoh.Jorgenson.Degeneration.Spin.graphInput (2 * Real.pi * (Real.pi / τ.logLength))
+              (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+            ((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n) v)‖ ^
+        2
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_dbar_norm_sq : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ) (v : TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤),
+  ‖(ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedGlobalGraphDerivative
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁ he₂ hcharts)
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁ e₂ he₁ he₂ hcharts)
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea B τ S P e₁ e₂ he₁ he₂ hcharts A)
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂ he₁ he₂ hcharts A))
+          ((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear B τ S P e₁ e₂ he₁ he₂ hcharts
+              A n)
+            v)‖ ^
+      2 =
+    Real.pi / 2 *
+      ‖(ArithCoh.Jorgenson.Degeneration.Spin.graphDerivative (2 * Real.pi * (Real.pi / τ.logLength))
+              (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+            ((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n) v)‖ ^
+        2
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralGraph_bound : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ) (v : TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤),
+  ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear B τ S P e₁ e₂ he₁ he₂ hcharts A n)
+        v‖ ≤
+    √(2 * Real.pi) * ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n) v‖
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [inst_4 : CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S) →
+                    (e₁ e₂ : S.ι) →
+                      (he₁ : S.chart e₁ = B.first) →
+                        (he₂ : S.chart e₂ = B.second) →
+                          (hcharts :
+                              ∀ (i : S.ι),
+                                S.chart i ∈
+                                  StructureGroupoid.maximalAtlas X
+                                    ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            (A :
+                                ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart) →
+                              (n : ℤ) →
+                                ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ
+                                        n).range →L[ℂ]
+                                  ↥(ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedGlobalGraph
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁
+                                        he₂ hcharts)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁
+                                        e₂ he₁ he₂ hcharts)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea B τ S P e₁ e₂
+                                        he₁ he₂ hcharts A)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂
+                                        he₁ he₂ hcharts A))
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison_onProfile : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ) (v : TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.centralLogStrip τ) ℂ ⊤),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison B τ S P e₁ e₂ he₁ he₂ hcharts A n)
+      ⟨(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n) v, ⋯⟩ =
+    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralSurfaceGraphLinear B τ S P e₁ e₂ he₁ he₂ hcharts A n) v
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [inst_4 : CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S) →
+                    (e₁ e₂ : S.ι) →
+                      (he₁ : S.chart e₁ = B.first) →
+                        (he₂ : S.chart e₂ = B.second) →
+                          (hcharts :
+                              ∀ (i : S.ι),
+                                S.chart i ∈
+                                  StructureGroupoid.maximalAtlas X
+                                    ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            (A :
+                                ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart) →
+                              (n : ℤ) →
+                                UniformSpace.Completion
+                                    ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ
+                                          n).range →L[ℂ]
+                                  ↥(ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedGlobalGraph
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁
+                                        he₂ hcharts)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁
+                                        e₂ he₁ he₂ hcharts)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea B τ S P e₁ e₂
+                                        he₁ he₂ hcharts A)
+                                      (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂
+                                        he₁ he₂ hcharts A))
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph : (τ :
+    ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+  (n : ℤ) →
+    UniformSpace.Completion
+        ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range →L[ℂ]
+      ↥(ArithCoh.Jorgenson.Degeneration.Spin.factorHilbertGraph (2 * Real.pi * (Real.pi / τ.logLength))
+          (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison_onRange : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ) (v : ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphComparison B τ S P e₁ e₂ he₁ he₂ hcharts A n) ↑v =
+    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLocalGraphComparison B τ S P e₁ e₂ he₁ he₂ hcharts A n) v
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_onRange : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) (n : ℤ)
+  (v : ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph τ n) ↑v = ↑v
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [inst_4 : CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S) →
+                    (e₁ e₂ : S.ι) →
+                      (he₁ : S.chart e₁ = B.first) →
+                        (he₂ : S.chart e₂ = B.second) →
+                          (hcharts :
+                              ∀ (i : S.ι),
+                                S.chart i ∈
+                                  StructureGroupoid.maximalAtlas X
+                                    ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            (A :
+                                ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart) →
+                              (n : ℤ) →
+                                UniformSpace.Completion
+                                    ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ
+                                          n).range →L[ℂ]
+                                  ArithCoh.Archimedean.AtlasPort.ComplexFibreLineL2
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁
+                                      he₂ hcharts)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁
+                                      e₂ he₁ he₂ hcharts)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticArea B τ S P e₁ e₂ he₁
+                                      he₂ hcharts A)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂
+                                      he₁ he₂ hcharts A)
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [inst_4 : CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S) →
+                    (e₁ e₂ : S.ι) →
+                      (he₁ : S.chart e₁ = B.first) →
+                        (he₂ : S.chart e₂ = B.second) →
+                          (hcharts :
+                              ∀ (i : S.ι),
+                                S.chart i ∈
+                                  StructureGroupoid.maximalAtlas X
+                                    ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            (A :
+                                ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart) →
+                              (n : ℤ) →
+                                UniformSpace.Completion
+                                    ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ
+                                          n).range →L[ℂ]
+                                  ArithCoh.Archimedean.AtlasPort.ComplexFibreFormL2
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinLineAtlas B τ S P e₁ e₂ he₁
+                                      he₂ hcharts)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticPartition B τ S P e₁
+                                      e₂ he₁ he₂ hcharts)
+                                    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAnalyticMetric B τ S P e₁ e₂
+                                      he₁ he₂ hcharts A)
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput : (τ :
+    ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+  (n : ℤ) →
+    UniformSpace.Completion
+        ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range →L[ℂ]
+      ↥ArithCoh.Jorgenson.Degeneration.Spin.RadialL2
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor : (τ :
+    ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+  (n : ℤ) →
+    UniformSpace.Completion
+        ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range →L[ℂ]
+      ↥ArithCoh.Jorgenson.Degeneration.Spin.RadialL2
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_mem_dbarDomain : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ)
+  (u :
+    UniformSpace.Completion ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput B τ S P e₁ e₂ he₁ he₂ hcharts A n) u ∈
+    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar B τ S P e₁ e₂ he₁ he₂ hcharts A).domain
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_action : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ)
+  (u :
+    UniformSpace.Completion ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  ↑(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbar B τ S P e₁ e₂ he₁ he₂ hcharts A)
+      ⟨(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput B τ S P e₁ e₂ he₁ he₂ hcharts A n) u,
+        ⋯⟩ =
+    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar B τ S P e₁ e₂ he₁ he₂ hcharts A n) u
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput_mem_factorDomain : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) (n : ℤ)
+  (u :
+    UniformSpace.Completion ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput τ n) u ∈
+    (ArithCoh.Jorgenson.Degeneration.Spin.closedFactor (2 * Real.pi * (Real.pi / τ.logLength))
+        (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯).domain
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor_action : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) (n : ℤ)
+  (u :
+    UniformSpace.Completion ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  ↑(ArithCoh.Jorgenson.Degeneration.Spin.closedFactor (2 * Real.pi * (Real.pi / τ.logLength))
+          (ArithCoh.Jorgenson.Degeneration.Cylinder.frequency n (1 / 2)) ⋯)
+      ⟨(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput τ n) u, ⋯⟩ =
+    (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor τ n) u
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput_norm_sq : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ)
+  (u :
+    UniformSpace.Completion ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphInput B τ S P e₁ e₂ he₁ he₂ hcharts A n) u‖ ^ 2 =
+    2 * Real.pi * ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialInput τ n) u‖ ^ 2
+@ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar_norm_sq : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [inst_4 : CompactSpace X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) (P : ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S)
+  (e₁ e₂ : S.ι) (he₁ : S.chart e₁ = B.first) (he₂ : S.chart e₂ = B.second)
+  (hcharts :
+    ∀ (i : S.ι), S.chart i ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (n : ℤ)
+  (u :
+    UniformSpace.Completion ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedGraphDbar B τ S P e₁ e₂ he₁ he₂ hcharts A n) u‖ ^ 2 =
+    Real.pi / 2 * ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialFactor τ n) u‖ ^ 2
+ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph_norm : ∀
+  (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) (n : ℤ)
+  (u :
+    UniformSpace.Completion ↥(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCentralRadialGraphLinear τ n).range),
+  ‖(ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinCompletedRadialGraph τ n) u‖ = ‖u‖
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (i : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseMetricIndex X) (z : ℂ),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric B τ hfirst hsecond A).weight (Sum.inl i) z = A.weight i z
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart)
+  (z : ℂ),
+  (ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric B τ hfirst hsecond A).weight (Sum.inr ()) z =
+    ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity τ (A.weight ⟨B.first, hfirst⟩) (A.weight ⟨B.second, hsecond⟩) z
+@ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace ℂ X]
+  [inst_3 : IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X]
+  (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter)
+  (hfirst : B.first ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (hsecond : B.second ∈ StructureGroupoid.maximalAtlas X ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid)
+  (A : ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric ArithCoh.Jorgenson.Degeneration.Plumbing.baseMetricChart),
+  ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength B τ hfirst hsecond A =
+    2 * Real.pi * (Real.pi / τ.logLength)
+def ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest : (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+  ℤ → TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.annulusLogStrip τ) ℂ ⊤ → TestFunction τ.neck ℂ ⊤ :=
+fun τ n v =>
+  { toFun := ArithCoh.Jorgenson.Degeneration.Spin.regularAnnulusMode n ⇑v, contDiff' := ⋯, hasCompactSupport' := ⋯,
+    tsupport_subset' := ⋯ }
+def ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [T2Space X] →
+      [inst_2 : ChartedSpace ℂ X] →
+        [IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] →
+          [CompactSpace X] →
+            (B : ArithCoh.Jorgenson.Degeneration.Plumbing.BaseCharts X) →
+              (τ : ArithCoh.Jorgenson.Degeneration.Plumbing.Parameter) →
+                (S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas X) →
+                  ArithCoh.Jorgenson.Degeneration.SpinGeometry.SpinAtlas S →
+                    (e₁ e₂ : S.ι) →
+                      S.chart e₁ = B.first →
+                        S.chart e₂ = B.second →
+                          (∀ (i : S.ι),
+                              S.chart i ∈
+                                StructureGroupoid.maximalAtlas X
+                                  ArithCoh.Jorgenson.Degeneration.Plumbing.complexGroupoid) →
+                            ℤ → TestFunction (ArithCoh.Jorgenson.Degeneration.Spin.annulusLogStrip τ) ℂ ⊤ → ℂ → ℂ :=
+fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace ℂ X]
+    [IsManifold ArithCoh.Jorgenson.Degeneration.Plumbing.complexModel (↑⊤) X] [CompactSpace X] B τ S P e₁ e₂ he₁ he₂
+    hcharts n v z =>
+  (↑((ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleCore B τ S P e₁ e₂ he₁ he₂).localTriv (Sum.inr ()))
+      { proj := ↑(ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S (Sum.inr ())).symm z,
+        snd :=
+          ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleSection B τ S P e₁ e₂ he₁ he₂ hcharts
+            (ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeSection B τ S P e₁ e₂ he₁ he₂ hcharts n v)
+            (↑(ArithCoh.Jorgenson.Degeneration.Plumbing.differentialChart B τ S (Sum.inr ())).symm z) }).2

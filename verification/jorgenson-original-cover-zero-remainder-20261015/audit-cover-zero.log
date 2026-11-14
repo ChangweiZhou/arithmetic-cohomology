@@ -1,0 +1,15 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue_zero_iff
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : b ≠ 0) (p : ℤ × ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue c a b p.1 p.2 = 0 ↔ p = (0, 0)
+ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverZeroIndex_card_one
+  (c : ArithCoh.Jorgenson.ForwardFlatTorus.SpinDoubleCoverKind) (a b : ℝ) (hb : b ≠ 0) :
+  Nat.card
+      (ArithCoh.Jorgenson.ForwardHeatZeta.ZeroIndex
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverIndexEigenvalue c a b)) =
+    1
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverEigenvalue_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinDoubleCoverZeroIndex_card_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

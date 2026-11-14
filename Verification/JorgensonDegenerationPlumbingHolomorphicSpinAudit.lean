@@ -1,0 +1,32 @@
+import RequestProject.Jorgenson.Degeneration.ContinuousSpinSquareHolomorphic
+import RequestProject.Jorgenson.Degeneration.SurfaceSpinContinuousSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinReadSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinScalar
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingHolomorphicSpin
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.differentiableAt_of_continuous_square
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.differentiableOn_of_continuous_square
+#print axioms ArithCoh.Jorgenson.Degeneration.SpinGeometry.spinAtlasOfContinuousSquare
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinReadTransition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinRead_first_eventually
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinRead_second_eventually
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.spinRead_clutching_square_inverse
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundleCore_baseSet
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_self
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_comp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_continuousOn
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_exterior
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_cross_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChange_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlas
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinAtlas_actual_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundle_holomorphic_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinBundle_actual_square
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

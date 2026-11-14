@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardLpMeasureEquiv
+
+open ArithCoh.Jorgenson.ForwardLpMeasureEquiv
+
+#check compMeasureEquiv_L2_surjective
+#print axioms compMeasureEquiv_L2_surjective
+#check measureEquivL2_coeFn
+#print axioms measureEquivL2_coeFn

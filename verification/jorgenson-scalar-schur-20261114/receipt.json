@@ -1,0 +1,25 @@
+{
+ "slug": "scalar-schur",
+ "date": "20261031",
+ "base": "9042904f8ccf4b68a02e8e9926912890c025f1ed",
+ "scope": "Infinite-dimensional Schur block trace identity Tr(R^-1 R') = Tr(R_perp^-1 R_perp') + d log det s; wiring into kreinTrace; Psi, chi, hsplit, hderiv supplied.",
+ "hypotheses": "Constant-mode frames, integrability, non-constant bounds, constant-block asymptotics, hdelta.",
+ "audit_command": "lake env lean Verification/JorgensonScalarSchurAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarSchurOp.lean": "ef7d0a624f1a8e12989b14ed128937eaa0760d562958c8af1141ddee48b2e135",
+  "RequestProject/Jorgenson/JoLu/ScalarSchurOpGate.lean": "ce40571d75e1d9aac188e386d6ad8247b97b45bfd8556ae6bada35d32cd77c36",
+  "Verification/JorgensonScalarSchurAudit.lean": "982ec418840618fc852960111ef1b5a0d27669705faf18f157e07b873dd88b01"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 19,
+  "observed_count": 19,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

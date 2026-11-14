@@ -1,0 +1,31 @@
+{
+ "slug": "dual-old",
+ "date": "20261031",
+ "base": "b2d011f29cb1ab275e6ecc923fd6c9974c8de038",
+ "scope": "Route D completed for the analytic level residual: bNew avoids the old loops; genus of every tower level equals the marking size; old dual forms cut off near the disks and transferred to the fibre with integral periods; partition independence of formWedge; cup products preserved; FibreDualResidual' and LevelAnalytic3 proved.",
+ "hypotheses": "LiftBilinearMarked; threading LevelAnalytic3 through StepResiduals.",
+ "audit_command": "lake env lean Verification/JorgensonDualOldAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldAvoid.lean": "9bf5efb03b4924c8f40c7e0b94dc39063f3a707025d9782e9634d1ae49cbd452",
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldCut.lean": "47db733c24c32e36a7fdf157e5d3c178f6fe964ce2e472e9d159985f7d89cb98",
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldFibre.lean": "bd49d2e3c322d2797b239e93c70fdb649467bb55a5ecc62d74c6a3878d525dab",
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldFibreCup.lean": "53185c9f5cfc113b4b8f657f27120fdb3b563ace05ec3a1da400588152bd090f",
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldGenus.lean": "27a13824071915ae8c11fe4aa9f88d501c5f7b7c8406baa8d80f39aa03d773e2",
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldPotential.lean": "21ba791bbcd13f80b5af434f3fe02159fe5e8b1029b3dc2a753c678afb2e3bd4",
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldResidual.lean": "ae1e4379b363a29a781e9c075045c930a15f1e9393258fce13933fdd296270a6",
+  "RequestProject/Jorgenson/Degeneration/TowerDualOldWedge.lean": "c249c013b84d5589a91ae6dfc193edbadd537d5a20dbaddf69269954f9988288",
+  "Verification/JorgensonDualOldAudit.lean": "08446748e38b97ca3cd2672dc693f6cd66fdb22525aaf20dcc2d6e8640511266"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 10,
+  "observed_count": 10,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

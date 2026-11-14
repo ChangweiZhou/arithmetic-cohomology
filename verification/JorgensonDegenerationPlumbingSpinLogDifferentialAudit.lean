@@ -1,0 +1,52 @@
+import RequestProject.Jorgenson.Degeneration.SpinComplementaryPullback
+import RequestProject.Jorgenson.Degeneration.SpinLogWeightedCoefficient
+import RequestProject.Jorgenson.Degeneration.SpinLogNeckWeights
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinChartDifferential
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_comp
+#print axioms ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_of_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_exp
+#print axioms ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_star
+#print axioms ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_conjugate_exp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logHalfFrame_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_complementary
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weightedLogDerivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetricCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logAreaCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetric_dbar
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetric_weighted_derivative
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrderCoefficient
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_log_covariance
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_test
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetric_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.logArea_neck
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_differential
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_comp
+#check @ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_of_hasDerivAt
+#check @ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_exp
+#check @ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_star
+#check @ArithCoh.Jorgenson.Degeneration.chartComplementaryCoefficient_conjugate_exp
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logHalfFrame_hasDerivAt
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logCoefficient_complementary
+#check @ArithCoh.Jorgenson.Degeneration.Spin.weightedLogDerivative
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetricCoefficient
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logAreaCoefficient
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetric_dbar
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetric_weighted_derivative
+#check @ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrderCoefficient
+#check @ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_log_covariance
+#check @ArithCoh.Jorgenson.Degeneration.Spin.weightedSecondOrder_test
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logSpinMetric_neck
+#check @ArithCoh.Jorgenson.Degeneration.Spin.logArea_neck
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinChartLaplacianSection_differential
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

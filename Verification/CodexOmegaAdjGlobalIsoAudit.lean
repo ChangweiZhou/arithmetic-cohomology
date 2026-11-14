@@ -1,0 +1,15 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.GlobalIso
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.ArithmeticOverlapNeighborhood.mk
+#check @ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.iSup_eq_top_of_algebraPoints
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.derivativeFrameAtlas_cover
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.derivativeFrameAtlas_cotangent_cover
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis_repr
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.coordinateDifferentialBasis_transition
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.normalizedFrame_transition_eq_cotangent
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.ArithmeticOverlapNeighborhood.mk
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.nonempty_arithmeticOverlapNeighborhood
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.normalizedFrame_transition_eq_cotangent_on_open
+#print axioms ArithCoh.RelativeCanonical.lineFrameCocycle
+#print axioms ArithCoh.RelativeCanonical.lineFrameIso
+#print axioms ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjKaehlerIso

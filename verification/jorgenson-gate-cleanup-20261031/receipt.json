@@ -1,0 +1,26 @@
+{
+ "slug": "gate-cleanup",
+ "date": "20261031",
+ "base": "26c87fa4db732db8b8811c64fb0650a967d25e77",
+ "scope": "Gate cleanup: flat-neck and capped h0 hypotheses derived from metric independence of zero modes; the original cap profile is not convex, so a replacement cap profile with nonnegative curvature on the whole capped region (round cap, transition, flat cylinder) is built with support/matching lemmas and new C3/C4 gates; 1-D Robin sign lemma for the cap DtN parameter.",
+ "hypotheses": "h0(S) = 0 persisting under plumbing for small tau (FibreSpinNoHarmonic); b_nu >= 0 for the actual spin cap (separation of variables + Lichnerowicz).",
+ "audit_command": "lake env lean Verification/JorgensonGateCleanupAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/GateCleanupCapProfile.lean": "a1580167a56c84c73d1177792cf84b23c86886625a2e7cfc7619d9fda350b395",
+  "RequestProject/Jorgenson/Gluing/GateCleanupConvexCapGate.lean": "aab9cd8c2fa3763112c9341bf90830a22803c18adfe6edd9f8d9e0f809a1b701",
+  "RequestProject/Jorgenson/Gluing/GateCleanupZeroModes.lean": "4f382ba54fee5f15cda876a8a054905ff563f9704dc83bd67ee6887d25d9f59b",
+  "Verification/JorgensonGateCleanupAudit.lean": "f1145a5a505c2f9825b9f856ce80fab1e7c1353bb8b8ba6b2498d3752dc72a40"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 35,
+  "observed_count": 35,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

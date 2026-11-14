@@ -1,0 +1,23 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.zeroShiftGaussian_poisson (s : ℝ) (hs : 0 < s) :
+  ∑' (m : ℤ), Real.exp (-Real.pi * (↑m + 0) ^ 2 * s) = 1 / √s * ∑' (m : ℤ), Real.exp (-Real.pi * (↑m + 0) ^ 2 * (1 / s))
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_two_poisson (s : ℝ) (hs : 0 < s) :
+  ∑' (m : Fin 2 → ℤ), finiteLatticeGaussian 2 (fun x => 0) s m =
+    1 / s * ∑' (m : Fin 2 → ℤ), finiteLatticeGaussian 2 (fun x => 0) (1 / s) m
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_zero_antitone (g : ℕ) {s t : ℝ} (hs : 0 < s)
+  (hst : s ≤ t) :
+  ∑' (m : Fin g → ℤ), finiteLatticeGaussian g (fun x => 0) t m ≤
+    ∑' (m : Fin g → ℤ), finiteLatticeGaussian g (fun x => 0) s m
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_two_smallTime (s : ℝ) (hs : 0 < s) (hs1 : s ≤ 1) :
+  ∑' (m : Fin 2 → ℤ), finiteLatticeGaussian 2 (fun x => 0) s m ≤ (2 / (1 - Real.exp (-Real.pi))) ^ 2 / s
+'ArithCoh.Jorgenson.ForwardThetaGaussian.zeroShiftGaussian_poisson' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_two_poisson' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_zero_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteLatticeGaussian_two_smallTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

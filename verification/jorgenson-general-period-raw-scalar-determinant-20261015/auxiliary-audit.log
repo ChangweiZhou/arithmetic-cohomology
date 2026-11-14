@@ -1,0 +1,59 @@
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_zero (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta a b hb 0 = -1
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin₀_zero_eq_one (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneCompletedMellin₀ a b hb 0 =
+    ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneCompletedMellin₀ a b hb 1
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin₀_zero_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin₀_zero_eq_finitePart (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneCompletedMellin₀ a b hb 0 =
+    ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart a b hb + 1
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedMellin₀_zero_eq_finitePart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator_zero (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator a b hb 0 = -1
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor_zero :
+  ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor 0 = 1
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_eq_factorized (a b : ℝ) (hb : 0 < b) (s : ℂ) :
+  ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta a b hb s =
+    ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor s *
+      ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator a b hb s
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_eq_factorized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator_hasDerivAt_zero (a b : ℝ) (hb : 0 < b) :
+  HasDerivAt (ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator a b hb)
+    (ArithCoh.Jorgenson.ForwardFlatTorus.originalAreaOneCompletedMellin₀ a b hb 0 - 1) 0
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaNumerator_hasDerivAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor_hasDerivAt_zero :
+  HasDerivAt ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor
+    (-Complex.log (4 * ↑Real.pi) - deriv Complex.Gamma 1) 0
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneZetaPrefactor_hasDerivAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_deriv_zero (a b : ℝ) (hb : 0 < b) :
+  deriv (ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta a b hb) 0 =
+    ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneCompletedFinitePart a b hb + Complex.log (4 * ↑Real.pi) +
+      deriv Complex.Gamma 1
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_deriv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_deriv_zero_eta (a b : ℝ) (hb : 0 < b) :
+  deriv (ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta a b hb) 0 =
+    -↑(Real.log b) - 4 * ↑(Real.log ‖ModularForm.eta (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticTau a b)‖)
+'ArithCoh.Jorgenson.ForwardElliptic.originalAreaOneRegularizedZeta_deriv_zero_eta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

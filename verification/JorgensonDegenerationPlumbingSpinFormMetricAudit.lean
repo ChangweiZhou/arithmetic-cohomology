@@ -1,0 +1,42 @@
+import RequestProject.Jorgenson.Degeneration.ConformalAntiholomorphicFormMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinFormMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+import RequestProject.Jorgenson.Degeneration.PlumbingSpinNeckModes
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.unitReal
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.unitImag
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.unitReal_normSq
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.unitImag_normSq
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.unitReal_unitImag_orthogonal
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.unitFrame_expansion
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.formMetricNormSq
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.form01_metricNormSq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_eq
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_chart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.unitReal
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.unitImag
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.unitReal_normSq
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.unitImag_normSq
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.unitReal_unitImag_orthogonal
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.unitFrame_expansion
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.formMetricNormSq
+#check @ArithCoh.Jorgenson.Degeneration.Conformal.form01_metricNormSq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_eq
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_chart
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_continuous
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_integrable
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinDbarPointFormNormSq_integral
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#check @ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
+#print ArithCoh.Jorgenson.Degeneration.Spin.annulusModeTest
+#print ArithCoh.Jorgenson.Degeneration.Plumbing.plumbingSpinNeckModeNativeCoordinate

@@ -1,0 +1,27 @@
+{
+ "slug": "theta-c5b",
+ "date": "20261031",
+ "base": "ad1c8adea420c85d37177317f1ce088dc6efeea2",
+ "scope": "Torus h0 = 0 by Liouville; fibre h0 = 0 eventually from base h0 = 0 via the uniform spin gap; hRF fields; TowerThetaResidual2; M0v10.",
+ "hypotheses": "Theta-nulls and base h0 at tower levels >= 1 (refined step index).",
+ "audit_command": "lake env lean Verification/JorgensonThetaC5bAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ThetaC5/Torus.lean": "d8cae9d64b56388964891f8b9604c0f8046b07298484786c3cf927b9ecbbc0a7",
+  "RequestProject/Jorgenson/ThetaC5/Fibre.lean": "411a229919db18cf8b8dca97311f42f0beaa2d98637a871652fb826d67c07cd2",
+  "RequestProject/Jorgenson/ThetaC5/FibreResidual.lean": "c8c974e5b1936fceb262fc8163aa12c6a7b6bfce233a42fb0c5071a33dc569aa",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v10.lean": "1cf9e7a03f0742b01a221198cb3557e3160d7a2cf4ba61e5b08f3a79cca7e27d",
+  "Verification/JorgensonThetaC5bAudit.lean": "74184c930cfd19b53ce51053cc8a7113156b20bced84bc9fa3210bdf76c94cb2"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 12,
+  "observed_count": 12,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

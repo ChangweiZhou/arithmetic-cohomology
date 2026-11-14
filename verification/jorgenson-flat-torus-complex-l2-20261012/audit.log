@@ -1,0 +1,17 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph_measurePreserving (a b : ℝ) (hb : b ≠ 0) :
+  MeasureTheory.MeasurePreserving (⇑(flatComplexQuotientHomeomorph a b hb)) (flatComplexQuotientArea a b hb)
+    MeasureTheory.volume
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph_measurePreserving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientL2Equiv_coeFn (a b : ℝ) (hb : b ≠ 0) (f : ↥FlatTorusL2) :
+  ↑↑((flatComplexQuotientL2Equiv a b hb) f) =ᵐ[flatComplexQuotientArea a b hb]
+    ↑↑f ∘ ⇑(flatComplexQuotientHomeomorph a b hb)
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientL2Equiv_coeFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientL2Equiv_norm (a b : ℝ) (hb : b ≠ 0) (f : ↥FlatTorusL2) :
+  ‖(flatComplexQuotientL2Equiv a b hb) f‖ = ‖f‖
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientL2Equiv_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

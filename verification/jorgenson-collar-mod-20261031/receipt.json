@@ -1,0 +1,25 @@
+{
+ "slug": "collar-mod",
+ "date": "20261031",
+ "base": "0505362d2b44c1647605af804fe7ce682abad297",
+ "scope": "Outside density hMod with a uniform constant (collar cutoff, bounded trace right inverse, annulus density on the collars, exact collar energy split); NS two-circle splitting R = R_out + 2pi * annulusDtNOp with no density hypotheses (nsTwoCircle_R_eq_add_annulus'').",
+ "hypotheses": "None for the splitting.",
+ "audit_command": "lake env lean Verification/JorgensonCollarModAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensityMod.lean": "ad4f4213e07ce34a2b9d59f4e27e956d1327dd6c7aca6f4233a04fbee76a19ad",
+  "RequestProject/Jorgenson/Gluing/CollarDtNDensityModCut.lean": "3e66c231ca902c513f18bc070dc707cf4c552e5f25cfb6395add00032c38d6d3",
+  "Verification/JorgensonCollarModAudit.lean": "e8d922d64ee3d7eccf96a9347306b6b33a8ec6631c359ddb24a30d71bb3c588b"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 29,
+  "observed_count": 29,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

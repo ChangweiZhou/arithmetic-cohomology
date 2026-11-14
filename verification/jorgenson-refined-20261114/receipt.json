@@ -1,0 +1,28 @@
+{
+ "slug": "refined",
+ "date": "20261031",
+ "base": "da46eaeef76530f9df5f3728776530d0e715c7b0",
+ "scope": "Refined tower with step index chosen where fibre theta-null and h0 hold; C5 fully proved for it; M0v11 genus law with inputs hD (cited) and the scalar gate Gs only.",
+ "hypotheses": "Gs (scalar gate) for towerSupplyR.",
+ "audit_command": "lake env lean Verification/JorgensonRefinedAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ThetaC5/RefinedTorus.lean": "8251e60a4d3e026257d985b5d1cf0c4cfb798e24b9092ecb0bccfac3861048be",
+  "RequestProject/Jorgenson/ThetaC5/Refined.lean": "2154a4bbdd68f7528bc6f73a1dc83c2562902f1d275ad8465dfbcac4436ff3e7",
+  "RequestProject/Jorgenson/Degeneration/TowerRefinedAssembly.lean": "66fe045cadfd88bc89cf75d79c618bc6b76e796ac07ce77693d15640750744fe",
+  "RequestProject/Jorgenson/Degeneration/TowerRefinedStep.lean": "b0d1016030479f5042fc914f3df3fcdf150a1fd49167a5c7f49a48b27b8d1988",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v11.lean": "5d3f4feafd2f9db4143d36ea8999bdf3a3fcddc0dedc39a9e771db36d2a6285e",
+  "Verification/JorgensonRefinedAudit.lean": "66c76615f51d6720c349b376ddcea2ccf0feae261e0e6f3331935e90cff70062"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 9,
+  "observed_count": 9,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

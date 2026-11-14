@@ -1,0 +1,23 @@
+{
+ "slug": "surface-interface",
+ "date": "20261028",
+ "base": "3cc5341399863496c8170ba6345320aeb7b804f0",
+ "scope": "Common interface for compact Riemann surfaces: FiniteHolAtlas (finite holomorphic chart cover, Codex's Conformal.transition/complexGroupoid); every compact complex 1-manifold has one; instances for X_sigma (complexFibre_isManifold) and Codex's plumbing fibres (fiber_isManifold).",
+ "audit_command": "lake env lean Verification/JorgensonSurfaceInterfaceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Surface/HolAtlasSurface.lean": "f1339b3ff48d692bbb0c4f99dd3fde8b3d46f36cfe6e009e5b012608d521efd3",
+  "Verification/JorgensonSurfaceInterfaceAudit.lean": "29db5f800fe81fa7d0c0a96620263f1c38f2c8b2fd05ba3dc104e38b9b1b51b5"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 3,
+  "observed_count": 3,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

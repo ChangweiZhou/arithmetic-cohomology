@@ -1,0 +1,26 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCountableBasis
+import RequestProject.Jorgenson.Degeneration.SpinCylinderIndicatorProjection
+import RequestProject.Jorgenson.Degeneration.SpinCylinderLocalizedHeatBlock
+import RequestProject.Jorgenson.Degeneration.SpinCylinderLocalizedBasisSquare
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHilbertBasis_countable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHilbertBasisIndex
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHilbertBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderIndicatorLinear
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderIndicatorLinear_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderIndicatorLinear_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderIndicatorProjection
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderIndicatorProjection_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderIndicatorProjection_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatBlock
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatKernel_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatBlock_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatKernel_separated_memLp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderLocalizedHeatBlock_basis_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedHeatBlock_basis_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSeparatedHeatBlock_basis_square_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

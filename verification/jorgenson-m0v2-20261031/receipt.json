@@ -1,0 +1,26 @@
+{
+ "slug": "m0v2",
+ "date": "20261031",
+ "base": "76ff9eb291ca6f811d6bbb3de2ed4ed1d3f98987",
+ "scope": "M0v2: genus law X.J = (1-g) a0 on M0ClassV2 (admissible genus>=2, admissible genus 1 Tate or marked flat torus, or P1) with no P1Normalization; models stated on chart targets (accept off-target metric changes); genus-1 vanishing proved for Tate fibres and flat tori; C3 restricted to supplied pairs; fibre markings eventual; Tate spin A-part regression lemma; pairZero low-genus clauses for its bases.",
+ "hypotheses": "Cited: C1 (Deligne 11.3, bundles invariance conventions), C2 (genus-2 constancy), C3 on pairs (Jorgenson-Lundelius), C5 theta facts in eventual universal form; C4 or the gluing gate hdd is the target. Not yet inhabited: FayBaseDataEv, LowGenusModelsOnTargets for a whole supply; TateSpinBPart stated only; pairZero fibre theta-norm clause conditional.",
+ "audit_command": "lake env lean Verification/JorgensonM0v2Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonM0v2.lean": "b4f0ac532eb573eee7b16152b5d86f91c48da1cc4f005960e51ac4317a0df4b5",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v2PairZero.lean": "4a7dc133d091109b170ca8c5deec6dfca698b1fb6e12a8f13fa9a1137e1e1345",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v2Torus.lean": "18d24db6f1e857bf5433d54500e9cf92012bf6cb9bf7f57078b8f2938288c087",
+  "Verification/JorgensonM0v2Audit.lean": "59eed489967921682f17612836b298cae0bdf8e08c451c901149efe7d0966deb"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 40,
+  "observed_count": 40,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

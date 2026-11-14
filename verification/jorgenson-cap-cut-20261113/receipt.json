@@ -1,0 +1,25 @@
+{
+ "slug": "cap-cut",
+ "date": "20261031",
+ "base": "9dc38c875cf2634d658bc66d311abbbdb85f14de",
+ "scope": "CapCutResidual: capD (cap DtN >= half NS DtN), uniform trace extension, L-independence of exterior coercivity via the exterior transfer; fibre uniform gap and capped uniform gap from BaseExteriorCoercive.",
+ "hypotheses": "BaseExteriorCoercive (quantitative h0=0 on the fixed exterior: compactness argument).",
+ "audit_command": "lake env lean Verification/JorgensonCapCutAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CapCutResidual.lean": "1ad7d08522549e6c9d1390761258c5747ce784e45c68c7bea722927c8101bd72",
+  "RequestProject/Jorgenson/Gluing/CapCutResidualIso.lean": "3f3f4e4c711dfbcfcec7521775829b6803703a1c9c0f889d204ece3cb2a944b7",
+  "Verification/JorgensonCapCutAudit.lean": "fe49e0b9843a8ebf7063c3c00d710ce469b6e11869729367314e3b7eb769cff5"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 8,
+  "observed_count": 8,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

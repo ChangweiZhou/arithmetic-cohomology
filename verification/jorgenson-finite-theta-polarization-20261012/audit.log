@@ -1,0 +1,36 @@
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteSchurPeriodBlock_det (g : ℕ) (A : Matrix (Fin g) (Fin g) ℝ)
+  (d : Fin g → ℝ) (κ : ℝ) : (finiteSchurPeriodBlock g A d κ).det = A.det * κ
+ArithCoh.Jorgenson.ForwardThetaGaussian.finitePeriod_det_tendsto.{u_1} {α : Type u_1} (l : Filter α) (g : ℕ)
+  (A : α → Matrix (Fin g) (Fin g) ℝ) (A0 : Matrix (Fin g) (Fin g) ℝ)
+  (hA : ∀ (i j : Fin g), Tendsto (fun t => A t i j) l (𝓝 (A0 i j))) : Tendsto (fun t => (A t).det) l (𝓝 A0.det)
+ArithCoh.Jorgenson.ForwardThetaGaussian.finitePolarization_log_identity (a κ r : ℝ) (ha : 0 < a) (hκ : 0 < κ)
+  (hr : 0 < r) : Real.log (√(a * κ) * r) - Real.log κ / 2 = Real.log (√a * r)
+ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_log_polarization.{u_1} {α : Type u_1} (l : Filter α)
+  (g : ℕ) (Q : α → ℤ → (Fin g → ℤ) → ℂ) (Q0 : (Fin g → ℤ) → ℂ) (A : α → Matrix (Fin g) (Fin g) ℝ)
+  (A0 : Matrix (Fin g) (Fin g) ℝ) (d : α → Fin g → ℝ) (κ : α → ℝ) (c0 : ℝ) (hc0 : 0 < c0) (hκ : Tendsto κ l atTop)
+  (hA0 : ∀ (v : Fin g → ℝ), c0 * ∑ i, v i ^ 2 ≤ ∑ i, ∑ j, A0 i j * v i * v j)
+  (hAlim : ∀ (i j : Fin g), Tendsto (fun t => A t i j) l (𝓝 (A0 i j))) (hdet0 : 0 < A0.det)
+  (hIm :
+    ∀ᶠ (t : α) in l,
+      ∀ (n : ℤ) (m : Fin g → ℤ), (Q t n m).im = fullBlockQuadratic Finset.univ (A t) (fun i => ↑(m i)) (d t) (κ t) ↑n)
+  (hzero : ∀ (m : Fin g → ℤ), Tendsto (fun t => Q t 0 m) l (𝓝 (Q0 m)))
+  (hne : ∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m ≠ 0) :
+  Tendsto
+    (fun t =>
+      Real.log
+          (√(finiteSchurPeriodBlock g (A t) (d t) (κ t)).det *
+            ‖∑' (p : ℤ × (Fin g → ℤ)), finiteThetaTerm g (Q t p.1) p.2‖ ^ 2) -
+        Real.log (κ t) / 2)
+    l (𝓝 (Real.log (√A0.det * ‖∑' (m : Fin g → ℤ), finiteThetaTerm g Q0 m‖ ^ 2)))
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteSchurPeriodBlock_det' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finitePeriod_det_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finitePolarization_log_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardThetaGaussian.finiteTheta_one_node_log_polarization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

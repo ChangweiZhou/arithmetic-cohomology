@@ -1,0 +1,26 @@
+{
+ "slug": "scalar-hdelta",
+ "date": "20261031",
+ "base": "add024dc08c18b5f70419655adcd01927f0ee3d0",
+ "scope": "R3c: scalar fibre and capped splittings, cap-pair isometry; hdelta for any ScalarCutData from ScalarExteriorIsos.",
+ "hypotheses": "ScalarExteriorIsos (needs matched radii in ScalarCutData; port of the exterior transfer to twist 0).",
+ "audit_command": "lake env lean Verification/JorgensonScalarHdeltaAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarCutCapped.lean": "005adfcefa19133e97761789951c97ffb68dbccdd30b0443491d4d988ace3737",
+  "RequestProject/Jorgenson/JoLu/ScalarCutFibre.lean": "5eed173a61783f8d599303fd44bb252dc0969506837ff44a0ece756081bc38fd",
+  "RequestProject/Jorgenson/JoLu/ScalarCutHdelta.lean": "0a0683a2a29c8b5a00e654d5fb7d0b181300984e9fcfc82717820387613d2fcc",
+  "Verification/JorgensonScalarHdeltaAudit.lean": "038613277c16322f6631b79f31acbba5a56f2ff54add3a7efc7be9cf1800ea9d"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 10,
+  "observed_count": 10,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "name": "build-PlumbingCuspExteriorMatch",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCuspExteriorMatch.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCuspExteriorMatch.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T02:20:12.133657+00:00",
+    "completed_at_utc": "2026-10-29T02:20:14.610830+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationCuspExteriorMatchAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T02:20:14.611106+00:00",
+    "completed_at_utc": "2026-10-29T02:20:25.236583+00:00",
+    "log_sha256": "507decf048002d88750ec25e2aa8ac766e74eed53fe5d0b2645c85fab7aeb224",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

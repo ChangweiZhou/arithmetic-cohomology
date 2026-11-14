@@ -1,0 +1,635 @@
+{
+  "status": "passed",
+  "branch": "jorgenson/branch",
+  "parent": "f9a5a1348185ec4db3393d7bcd8b3986433fba49",
+  "actual_session": 1176,
+  "capture": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847/PROOF_TERMINAL_CAPTURE.json",
+    "sha256": "73125e5ab17bc4886eef03e23cc7b9b1282f3f010eb4646c6e1f71e01c0285e8"
+  },
+  "binding": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/bindings/general-period-first-kronecker20261015T0847.json",
+    "sha256": "103182d071dd86570ed5da31c48223d36ad3283e0c5503f1d4e0d7de8368a921"
+  },
+  "terminals": [
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalGeneralRowFinitePartCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-1/TERMINAL.json",
+      "sha256": "5dce64a73575baacf8a0618c0dc2f149056b3ffab341fe63b5f5ae35c7d624f2",
+      "passed": true,
+      "source_sha256": "81188f64d52a0a29a09d5819b43fe66e9b071a304c2cba42705c16985db11eb7",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalGeneralRowFinitePartCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.721514027012745,
+          "terminal": "2026-10-15T08:49:58.375739+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-1/setup.log",
+          "log_sha256": "26c7b9acca5919079ef7a5cdfa94864420ebe400a0a1e8e772d5f41f29efde4f",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-1/setup.stderr",
+          "stderr_sha256": "c6f50bc029aee54900fff94bb0b4cdd3152db144bf6d4d598bf6ef07c5e2e7ae"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalGeneralRowFinitePartCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.703611261007609,
+          "terminal": "2026-10-15T08:50:05.609635+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-1/compiler.log",
+          "log_sha256": "300c1a5eb57370f87ec774917b72334d685e0eae94ce8e32cde9d88f196e2c36",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-1/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:50:05.619125+00:00"
+    },
+    {
+      "source": "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinFirstLimitCore.lean",
+      "audit": false,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-2/TERMINAL.json",
+      "sha256": "692200aaf1d44a4c519ea18967826afe81429f577c6e12ee812c9aff58f23861",
+      "passed": true,
+      "source_sha256": "30988efc4ac6fb849e09cd5bd1d5d840a712228ab6bf0457319dbc13eec29d86",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinFirstLimitCore.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.6014692219905555,
+          "terminal": "2026-10-15T08:50:07.443576+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-2/setup.log",
+          "log_sha256": "92180b5080da8b599b4c5d2dbb98fc56df78436905d907bbe138b64b97d0de31",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-2/setup.stderr",
+          "stderr_sha256": "a113003d7a32932a74758d2cc71463d73de934633e29948c382111a9ef44fbed"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-cache",
+            "-v",
+            "build",
+            "+RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinFirstLimitCore:leanArts"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.458743007999146,
+          "terminal": "2026-10-15T08:50:14.268851+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-2/compiler.log",
+          "log_sha256": "5059681da8dca8e795e90bac226e0d37db377a3a7db1b71b163670d0ef2d0fe3",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-2/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:50:14.278391+00:00"
+    },
+    {
+      "source": "Verification/JorgensonGeneralPeriodFirstKroneckerAudit.lean",
+      "audit": true,
+      "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-3/TERMINAL.json",
+      "sha256": "cb2076d1a5ddbcd11ac9e5672cfd2adf53c9f64869ee7f4906dd1bd66da8c8e4",
+      "passed": true,
+      "source_sha256": "e03fdbb63a159ffc8d5060c16ed66d82cdff84385fe2268c037cb5b3acc78d49",
+      "calls": [
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "--no-build",
+            "setup-file",
+            "Verification/JorgensonGeneralPeriodFirstKroneckerAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.5791268080065493,
+          "terminal": "2026-10-15T08:50:16.074220+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-3/setup.log",
+          "log_sha256": "af790295d1f2ae7c51250045faa7affb08f5e04c4ddf669f16f75cf80ca10c3f",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-3/setup.stderr",
+          "stderr_sha256": "7af91b6dc2547a9739bdf3b9cd259efb4a38937078339b015543e89b372d75dc"
+        },
+        {
+          "command": [
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lake",
+            "env",
+            "/workspace/shared/proof-runtime-20261013T1924/lean-4.28.0-linux/bin/lean",
+            "-j1",
+            "--setup",
+            "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-3/setup.log",
+            "Verification/JorgensonGeneralPeriodFirstKroneckerAudit.lean"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 8.243094798002858,
+          "terminal": "2026-10-15T08:50:26.799483+00:00",
+          "log": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-3/compiler.log",
+          "log_sha256": "1539536033db6047b396411cec75e815991011713f1b2b63daa861c08460f33a",
+          "stderr": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847-3/compiler.stderr",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "completed": "2026-10-15T08:50:26.802928+00:00"
+    }
+  ],
+  "audit_reports": [
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEllipticKroneckerRowExpression_finitePart",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "ArithCoh.Jorgenson.ForwardElliptic.originalGeneralEpstein_firstKroneckerLimit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "configs": {
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028",
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb"
+  },
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1
+  },
+  "source_closure": {
+    "RequestProject/Jorgenson/ForwardOriginalGeneralRowFinitePartCore.lean": "81188f64d52a0a29a09d5819b43fe66e9b071a304c2cba42705c16985db11eb7",
+    "RequestProject/Jorgenson/ForwardOriginalScaledKroneckerPoleFinitePartCore.lean": "7ac9bc13cbc4919c245cbdc663dce01180a9f1447fdab80785d6327a6d672317",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinRowExpressionCore.lean": "0e63abbe5e71e8234133dfdbd06f3de122c82009f7833426a8e043c70a81b28d",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinSummabilityCore.lean": "8184aba6a1922748f73fcec6decdcf86e2c47d6e56b69533ef37af686d5ab6a8",
+    "RequestProject/Jorgenson/ForwardOriginalOuterRowMajorantsCore.lean": "a8c09b0c2b19e91cfbd625996166e9cf48864b0db478cf0401831e1052cc28b1",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowResidualBoundCore.lean": "b95accb03208f0e4df9c373c41c0588ad52e44ee38adf6620ec280a161f45f98",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerShiftRowDefinitionCore.lean": "da7e1130ce570bb8bc6b0f26c163da84bde24d64b4cb125b2eef3bb67951f892",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRowDomination.lean": "7d089044cd674dbad7eaec9c3ee7fe1c7590be2259aa1a91e35a726cc67a40b5",
+    "RequestProject/Jorgenson/ForwardKroneckerRowIntegral.lean": "967a303bfa11948e5a46b983557e029b225c958e49fe9a1094537a754618cac2",
+    "RequestProject/Jorgenson/ForwardKroneckerRowKernel.lean": "0a3ade9a468bd9b38d2c951e3c58a47dfe7d1964b4e718bdc92127ac51ac6fa4",
+    "RequestProject/Jorgenson/ForwardOriginalFractionalRowResidualBoundCore.lean": "e52df4afffdda1b4883e39fccfcf546d432bd5cd61e9c80f2fcd7fe91e372386",
+    "RequestProject/Jorgenson/ForwardOriginalFractionalRowSandwichCore.lean": "e43941839e3f51cdfc70bb284bc4b920689f758048705777717b868de48ff8ce",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleHalfRowsCore.lean": "6bc976ed984bc811b7c57fd8916cca3460161681125634885c25217c786a09f5",
+    "RequestProject/Jorgenson/ForwardKroneckerGeneralContinuumScaling.lean": "3307cfd3a50bfa0f202a717eb821a59892acadcb6dd3db5f277cd6be47012f28",
+    "RequestProject/Jorgenson/ForwardKroneckerGammaFactor.lean": "8b5925f2cf73a116b895f3c56d79273f29b1df03b5bf8d102247545cd3eaa51e",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleContinuumGammaCore.lean": "2db656581d709d196a0d5016af7b90511c365d62e8e87f022b28f497291bde2f",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinAllRowsCore.lean": "943253525a13dc11c3349acca17a840f30ab9414eb5bcf164256620f039a7e96",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinSplitCore.lean": "a85a29cbf907ff2f286ab306d158447573ad8ccea231019ef203152a2f4fa209",
+    "RequestProject/Jorgenson/ForwardEllipticOriginalSpectrumQuadraticCore.lean": "b5e0443b13dfa40b95d91dcc53b24e9bf11b79d385e8e69e863c2eb0b5b25d0e",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexSpectrum.lean": "aaf60a95ee22dcbb4959df50eb9087874dc60ff9c805cc0db6c2f64572981b04",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexGraph.lean": "e38b053db7b06db4b9ae27b175a64155fc4a6c7bccc4ed2791506566cc0067cb",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexL2Continuous.lean": "4da8cdecf9adbd4532691fc7e2691c301165d54747f67c85b708c15d1c63b2ac",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexL2.lean": "4706c2b9238cd3fc0f30e94cda7f5f2ad04364d9f061c9a234f2a17d1b45652c",
+    "RequestProject/Jorgenson/ForwardFlatTorusPeriodCell.lean": "05d23915fd77e153189840bdfc3a22afeb4494c3380bcd37ffe04757be55c18e",
+    "RequestProject/Jorgenson/ForwardFlatTorusAreaCoordinates.lean": "4fa563b475e5a678b4a15f00de8c267736fa4a2dd63ddd27ddb19d3e5d513ea0",
+    "RequestProject/Jorgenson/ForwardFlatTorusMetricCoordinates.lean": "432366774d417c423a45ed3ed63ef09cab4c151c445ccb19ece7e00e3a43594a",
+    "RequestProject/Jorgenson/ForwardFlatTorusCellMeasure.lean": "104c561ebc112974648f5b3d63c55e812fbf9494a86a7ae2b5c6b7042a3daf52",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexHomeomorph.lean": "c6612505a78c01f479ef14ea23b064bff232231514cc38bc87c893b475da85ad",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexQuotient.lean": "130c8c65f05a2fe28e787a02610598714342db3b787c1e93f2488ff275e1e6f2",
+    "RequestProject/Jorgenson/ForwardFlatTorusClosedLaplacian.lean": "32a374c9cb33cf2859c22a3236018955d04f56b10838cb76281ab9c464a2d4ea",
+    "RequestProject/Jorgenson/ForwardFlatTorusDifferentialPolynomial.lean": "8563d07e4a47471561947851747aea8cd652f741d563240f37004daa316aca86",
+    "RequestProject/Jorgenson/ForwardSquareSpectrumIndexCore.lean": "5b29df351f2c977cf625ebfe134ba19fe4f6899080a96a023ba0cf6dac2e6be4",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean": "25977205df43ead274acb363fae8678d475dd9f00ca3e134534515952d8a001d",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierBasis.lean": "e145de55b2157bb681b0f4e920ffc623979929122e849206617d0a643c4ce22f",
+    "RequestProject/Jorgenson/ForwardFlatTorusTrigPolynomial.lean": "1d941d68aaa01f299782415e267570f00ca3823684da2e68a2c981b186001a76",
+    "RequestProject/Jorgenson/ForwardHilbertDiagonalSelfAdjoint.lean": "12faa2743f91410fffeb8c3a885e7029b2f139c6ee157c7e9d6b70d248eee810",
+    "RequestProject/Jorgenson/ForwardHilbertDiagonalGraph.lean": "f961a16c3a064ba4b858bba911b5a88a1550ae46a5eddff8ceb8a6bb752a0989",
+    "RequestProject/Jorgenson/ForwardLpMeasureEquiv.lean": "5d681442a8fd465c4df3df58392e780d3f5fda56bb27433b522db1f4d4f64803",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexC2.lean": "9fce3629340407a1ae0eaa9958c7245286631d084387c24487aba8ad314d222e",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothGraph.lean": "a003038a16230864fd4c179b4303f2e1a801c908a5958af0bac33e93142b37fc",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierDerivatives.lean": "c636e81fa90703ecffa7e86ba1fbd6c20883e13107b1d5992b14961bb25f1148",
+    "RequestProject/Jorgenson/ForwardFlatTorusFourierFubini.lean": "8b32511ba7897c518f0175196a1199b8de92ee1bf53c2a40c1fc6fff7352be4d",
+    "RequestProject/Jorgenson/ForwardCircleFourierDerivative.lean": "9393ba1b691df9a42a51910dd02f7a7c3d8124af254d1d86d469bb511b58b097",
+    "RequestProject/Jorgenson/ForwardFlatTorusComplexC2Inverse.lean": "27318dda56b282625e879cdfe3e53f9d38a79d59bf3c8a71e7d2be89c7d3049a",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothClosure.lean": "045e776789390b32a040e450eab2734e0b909241667b66a3f78f9c74a849402e",
+    "RequestProject/Jorgenson/ForwardFlatTorusSmoothPolynomial.lean": "a21c79a784e4530786f4535c0c231e170707c69cd8b801f94842de4521faadf1",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinLatticeEvenSplit.lean": "82926d124fea5c09164b681374bf662cae697fe5c43e5679e2796211e90a96fe",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerShiftRowSummabilityCore.lean": "a94456f62126a36a0a20f5bb9e80119f4869a164c74a88fcd2a5cb5889b90e2c",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinLatticeSummable.lean": "ec8073cd11f764c686c1a3061bd5d03ece8752069974ff07ab03c5e657e48fc6",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinOriginalRowSplit.lean": "7657c0c5b4249d9584eb71bef7ce2ed820545adf54f343b3f2ad63c4c405d436",
+    "RequestProject/Jorgenson/ForwardKroneckerRowSeriesDomination.lean": "04b9c3a5e5040d88ed9646583cb1fdd86bbb6b40ef71301409e2c6e127d24f81",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinZetaRowsCore.lean": "800541302a7613672a6fac10a512f59f8915c6f6da5f8a7493a11ff88e5448f3",
+    "RequestProject/Jorgenson/ForwardSquareEpsteinZetaRowIdentification.lean": "48117305f424cf8d7a23a2ed6cd8e9cb8346d10105b5e6118d0e547117ce597b",
+    "RequestProject/Jorgenson/ForwardKroneckerRowExpressionCore.lean": "d46e9ab79232cd7d957ba19f0da210de0cd79722881b0d01a2a32427a2cd0d27",
+    "RequestProject/Jorgenson/ForwardKroneckerZetaPoleGamma.lean": "bad0fc5dd844e7d8c7ed9c962a0d9cf6b108253654f65540acae80dc069fcba1",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticRemainderEtaCore.lean": "40dcd090b8ae502a1a62716724d7e0bbccad5f4369d11720f289cb983da7e121",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticResidualLambertCore.lean": "a9f0502ba80a4a1025f2ab6d2feb3aa658dd02b8e56e089df1af0f55ac801870",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticSignedNomeRowsCore.lean": "9420e367d74c17c1b8560cec3fd32d7478da950f9c6c41f7a9785daecddc92f3",
+    "RequestProject/Jorgenson/ForwardEllipticPeriodCore.lean": "ab62ac078114c2fa8d4406ce7bf0068fe663a71ee771c6498a87bb905970ec63",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticCotangentNomeCore.lean": "4562b40452d777e25179f40681f7941b57371a48916a5d73da685807b29cab57",
+    "RequestProject/Jorgenson/ForwardOriginalShiftedCotangentRowCore.lean": "4c9906941ecce869f6ff2d93b962277144300685afbd58b2f6218d125d4ec398",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowAtOneCore.lean": "2697b877cfce75818fbfc62657e10dbbf4e1e18be1d8d382fa0cf99d990004b0",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRowAtOne.lean": "715236f9dd350e7060bb12268b3909799d7eeee695707fbb933ba885eaf701e2",
+    "RequestProject/Jorgenson/ForwardKroneckerRowRemainder.lean": "9a70e006bfc2e1a00ae6c07ce7c40e425d65c90c8e89d20c247103c64d5f70db",
+    "RequestProject/Jorgenson/ForwardKroneckerRationalRow.lean": "1af00c85035b40e6136ee018bd1295f4635a32cbf5a587a9c8668cbe1e08c356",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertEtaCore.lean": "dca8b9445090d0be26483fc502f065a72db316bc1d84e9dd24e021906770467d",
+    "RequestProject/Jorgenson/ForwardOriginalEllipticComplexLambertCore.lean": "b433daa7f370742f055931af236ea9c6a7383d4c74f0dbe05dd7a6d30b22a381",
+    "RequestProject/Jorgenson/ForwardDedekindEtaLogProduct.lean": "8776a7eb307f790de6818ea7319d6fcf7a624ed2d270b4bc6764aad997f531c4",
+    "RequestProject/Jorgenson/ForwardOriginalIntegerRowTanneryCore.lean": "75b74521964d0b709e03d1e2db495dadf4343d0b99151d522075fd5d0d0ad417",
+    "RequestProject/Jorgenson/ForwardOriginalAllScaleRowContinuityCore.lean": "dddf27d2f4d454a9d05140601596ca1b1e169bb4a65da0aa6f867c5aadbcd3c6",
+    "RequestProject/Jorgenson/ForwardKroneckerRowExpressionFinitePart.lean": "606feb1ae3515f8ba0c9cd5a8f9a28fdecc6583479dfdded6eb9961193e52cb2",
+    "RequestProject/Jorgenson/ForwardKroneckerActualRemainderEta.lean": "dd3e1af9d140fb135cd7943587061ea61ec1f16e703a09840f60279f6bd70bb8",
+    "RequestProject/Jorgenson/ForwardKroneckerRealComplexRowComparison.lean": "d4ed4233c625fee63944a9aba30d730b988992675ef8d1fd9d0f941bcd439bba",
+    "RequestProject/Jorgenson/ForwardSquareEtaLambertBridge.lean": "a2dd866c2a86b067293ab0c171c84cf04c21e7a917be54ca06deb24ddf844f6d",
+    "RequestProject/Jorgenson/ForwardKroneckerLambertLogProduct.lean": "c9ce3736acfc296493f004c6d932aefbdcd6d7069280422bd83ee1dda26b5f7f",
+    "RequestProject/Jorgenson/ForwardKroneckerRowContinuity.lean": "26340340e659aaa15a06649a3ff93676fe172127d6668cf70a1ab82569d5c518",
+    "RequestProject/Jorgenson/ForwardOriginalGeneralEpsteinFirstLimitCore.lean": "30988efc4ac6fb849e09cd5bd1d5d840a712228ab6bf0457319dbc13eec29d86",
+    "Verification/JorgensonGeneralPeriodFirstKroneckerAudit.lean": "e03fdbb63a159ffc8d5060c16ed66d82cdff84385fe2268c037cb5b3acc78d49"
+  },
+  "exact_remote_closure_check_sha256": "a578f42f4137ca1c41bca27ac54f5efe6caf51032c30b3d176ffd318494bde8e",
+  "retained_refs": [
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalScaledKroneckerPoleFinitePartCore.json",
+      "sha256": "c732e5860bf0d1ccc942e6d637790522ef6a650ea9d60a9dc7961838f21817b1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinRowExpressionCore.json",
+      "sha256": "e635275c7598d319459991c11470d6b5e7793185bb1848275fc009e09f3e25dd"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSummabilityCore.json",
+      "sha256": "6aec164606849bdd5984f531b11549ab866b3a24d3e18d825ad1794df4ae4c3b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalOuterRowMajorantsCore.json",
+      "sha256": "8084f4eaefcb1b1f42cba0aea8b8a1c325ae78e82303054bc748192b545ff24a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowResidualBoundCore.json",
+      "sha256": "616decec6b216d5bc08096cafbda9db321854fa30e6434e238ccfa5bf01bc86d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowDefinitionCore.json",
+      "sha256": "4fe6fe6f13b671a400812914c1931ba26cd68d855feafddb7328ac1a46d8651c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRowDomination.json",
+      "sha256": "888173e4954f471bbfebea917a214c198288f2d72f19c76e31be967dd5148e01"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowIntegral.json",
+      "sha256": "8f76cbb7616d6f23b7ee06a4922817113992cef787ffc1d19bec0d45f8367c10"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowKernel.json",
+      "sha256": "20686f181aa18210ebe33ac08225a65fb3650b74531ccd0d921b4f1558f06751"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalFractionalRowResidualBoundCore.json",
+      "sha256": "7b152e7f3a30a9d0ddae7bd8ecd7b5fa8fe95b2319ff88148e948750cfedbe0b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalFractionalRowSandwichCore.json",
+      "sha256": "57e2d32052ce25472feda604212c0b3bdb6fa9cad6968b2550303278fc47f5b5"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleHalfRowsCore.json",
+      "sha256": "624cc124a4cd31c179b2b3c267a638e84b904ac745ad486f210394a04db89277"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerGeneralContinuumScaling.json",
+      "sha256": "689c47873b72ef40002227ebe85cb324ff8fb36d2b875ffe20f37faf71080ad3"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerGammaFactor.json",
+      "sha256": "38a6f1a1240dcc8b2736b551f15e4ab695ae7d7ffa6a1b61343020e7417c50cb"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleContinuumGammaCore.json",
+      "sha256": "66004a5cd3ff391bf3f309d574b315b82b290c17494c1cdccb306a0845d6bb13"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinAllRowsCore.json",
+      "sha256": "cad5588db8e93287ed48ab03f2d06de95d98a2da74a17fe8a960b650a980d988"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinSplitCore.json",
+      "sha256": "afe5301465295aa9127bf723df050aebfb380c907a2794bc180a1f36d12956cc"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticOriginalSpectrumQuadraticCore.json",
+      "sha256": "8039e04905824d2d4ecb1100b3ef672e2e3e414912774ec1ca14cc7cc11afb2b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexSpectrum.json",
+      "sha256": "5e63366103423a2817e147dc9bd46e23527c0dce0f12ae23f206fc0513bfd07a"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexGraph.json",
+      "sha256": "e4294938bdc95352418e7a3082ae2cfc20ad1854abeeaedc488ced5b01dc2362"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexL2Continuous.json",
+      "sha256": "24407f5462537d7087fa266605782bb82c00e68b0874d543f941c8040b66fcf9"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexL2.json",
+      "sha256": "986fe3468ec9c8ef2f64cd070c2ad08e0c2cafcfb56e9b92806f481dcfb8b2e6"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusPeriodCell.json",
+      "sha256": "ec1a6d8579b71e8f84c8a2ac94afde9f0678b6f15359c71c090fb01a5b5b22b8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusAreaCoordinates.json",
+      "sha256": "e78172f5c7571378571dff33917f267bb4db1e6c0a43ee388c1e0321e5c39cf0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusMetricCoordinates.json",
+      "sha256": "475df51217bfc92e5e7afd67e4af88f20b916e1645783ad9484362248a8ef00f"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusCellMeasure.json",
+      "sha256": "a9003b1658fa3915595026ade3eea60be890f6c805d546dcd862811581e608ab"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexHomeomorph.json",
+      "sha256": "07773154772bbac4f4f840d661787ac48b46e27f1768e66e889fd126ddac85a8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexQuotient.json",
+      "sha256": "25fa9dc03a9b6a5a831ba83fa9dadf8053e46c5cad1e47fe903e80b987e8aba1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusClosedLaplacian.json",
+      "sha256": "8190bf5a24a28a289cb6d075648b84bc31a316c2701f89822e695180de47d982"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusDifferentialPolynomial.json",
+      "sha256": "c3290f04082116cab043380bc32c6836c8831fcb6c4e5c99c8d25156688c3368"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareSpectrumIndexCore.json",
+      "sha256": "c4655082b3c19a2efddd20a163077465b85ce0b9559cfb0cb86d31a83f8eddda"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierModes.json",
+      "sha256": "442358971047e51888ac8225172571356838ba8a2fb92464a592d3406e960c18"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierBasis.json",
+      "sha256": "4c3628864ec4275d4a40c92fc328b20b087a528cba23a8d23704b2e8ee8a7459"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusTrigPolynomial.json",
+      "sha256": "65491d9af1c37e7a92743ed0ae8ea3c0396c4c71c30f742c6d222388b586b806"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHilbertDiagonalSelfAdjoint.json",
+      "sha256": "1274adb52c8cdf9cddfee0c9ed74b46285b9e6090632b3b99e2c2ae033a00756"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardHilbertDiagonalGraph.json",
+      "sha256": "2bd80ec2e44745bd81901c8a8cdf67fe4a51c22f3e1c663173266fbdb4a4c273"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardLpMeasureEquiv.json",
+      "sha256": "adc06f3b72d8f19c868b932cf5c39279fd31886ed55d626e8be6cef6a7ec0a9c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexC2.json",
+      "sha256": "011bba79969a6d9bfac769107a0dfd6c11ac3ed569f6a418fa2e708e2286cf6c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothGraph.json",
+      "sha256": "e89416d7d929884efd3158a7daa0d0ffe8ba942a1dba0bc31fe344b554e4a913"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierDerivatives.json",
+      "sha256": "5f8532957f828b959ff41eb6677c256c17aa3e29540616307074bbbb4c26b2ae"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusFourierFubini.json",
+      "sha256": "d52b8eb7a536fb1adaf2c8ed3a84322eda2c9e2d44d66b6a7df8802d1cd581b2"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardCircleFourierDerivative.json",
+      "sha256": "d823d67105bf3591e9a514b09a7c3ca30fa5f3074e1af5964ec667889b54519d"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusComplexC2Inverse.json",
+      "sha256": "3f2f89a37340638ed4a722313e73d242f69477504f2c3e70690183aa8b7ac209"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothClosure.json",
+      "sha256": "d8648aa32873654746b8efe7e2b9cdcec254edbb8dc3d34d0027ab0dd77dc6ac"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardFlatTorusSmoothPolynomial.json",
+      "sha256": "93a3e35cce87dd08e9004ca6e92deb78f1ecfb61be8b8df65c03c16a9084a403"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinLatticeEvenSplit.json",
+      "sha256": "5b79265e8c992f81096a4645845f30c7e9badb7078cbb1986d9059fa19d3caf4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerShiftRowSummabilityCore.json",
+      "sha256": "e91bf4fe1a160a9f3ede1e64e2500e31df1e01ffee8ff75fe807b7e0f4ccd514"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinLatticeSummable.json",
+      "sha256": "ffccb295c03382828bc5b1a797d036b1715b95862439f13f939157a3c20f9276"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinOriginalRowSplit.json",
+      "sha256": "433af626e16631ee12e379a3046f314bd9386188946c969c4e63378b54a85e39"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowSeriesDomination.json",
+      "sha256": "ceada21facf4029f4384fcc0507de19c6a55ff34b316d067118353ea65a564f0"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalGeneralEpsteinZetaRowsCore.json",
+      "sha256": "ee6a0ff8cefe5d530235c2fc6a2e32066f045bda51f2606e0589e16c905d4cdc"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEpsteinZetaRowIdentification.json",
+      "sha256": "ae6a3f5af5e5bcb6c31f7ab82abd925a77f8dcc1a93c2da85b5a339782454b3c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowExpressionCore.json",
+      "sha256": "408e7188fc9c15ef7d2cd94cddc86935e9561d8d3e0ab47f6937bf0924112d13"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerZetaPoleGamma.json",
+      "sha256": "f5895ccd623d25769d3807d2e8651ca24fce49561c30d0b6bd335cf6fa36dc61"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticRemainderEtaCore.json",
+      "sha256": "a82b24216ff1bc838f39aa482b055fe89d221c6d848f359e0e5cc9936f204e05"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticResidualLambertCore.json",
+      "sha256": "6d0ae380581c2eac3aefcb1eaabf6584497154933f1e7e0a383e045c83073f12"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticSignedNomeRowsCore.json",
+      "sha256": "54ba387f947140057f17cd1e13cff27b22e288237f8d6a2eea4b5fb2ac979227"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardEllipticPeriodCore.json",
+      "sha256": "3883e0b71653312422bb7d0e238de32f8c5db87f83e4cfed891d084b0b6f93ed"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticCotangentNomeCore.json",
+      "sha256": "4855ffc314537c6cb54e97c153bf86a06cf9f8aac285a69051e5d7600a0ff7e4"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalShiftedCotangentRowCore.json",
+      "sha256": "aaa3fa832dea73f278df4322d91d6647e2d39580948cd2f79d13d29cc815ec32"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowAtOneCore.json",
+      "sha256": "424c37e918d2c85e9a03369d539a71217604e2cc3932d8a9b57e07585b486513"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRowAtOne.json",
+      "sha256": "ed45b84baf60bb3d802325930aa36cb822ee59540ae05e6bb3a72b83ef188210"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowRemainder.json",
+      "sha256": "0d851d653f599822183686a9ec2026088ed04909766208bd81d139fb5df0aa9c"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRationalRow.json",
+      "sha256": "f5dee8f93259c32681eef3746efa3f8f4bac5ac9b1f6814088ff1cd1612e1bec"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertEtaCore.json",
+      "sha256": "a1bc93ee820da45357e87049c62d02ebd8aa05a7b050ccd8e48833ff96aaf1bd"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalEllipticComplexLambertCore.json",
+      "sha256": "55f5c1ff678bfcfba6fcfe988f10608dfc10d5087bbff83e378353e5940c6519"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardDedekindEtaLogProduct.json",
+      "sha256": "840e9175daac5a2864096edeebec970b73e9591d13cc5ecb6accfeffbd12f000"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalIntegerRowTanneryCore.json",
+      "sha256": "66a6b85207da4fd562cf5b0fd4ded7a52afabbba2f7850895f0d0dcf36816d1b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardOriginalAllScaleRowContinuityCore.json",
+      "sha256": "eebbb41c33240259a0acd0958930ed0931c890ef0dfca36ec50686c0cc6b18d8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowExpressionFinitePart.json",
+      "sha256": "1400d208bb5bf6427cd2d7afad5dc6ba07a95ea9489b1886916be2dd288638c1"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerActualRemainderEta.json",
+      "sha256": "35f02fdafc005920a658a517a825a5227e1d77ea0d4957b65781ec6acef93688"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRealComplexRowComparison.json",
+      "sha256": "e1ea4ea784ea70cbae5ed05709dd61afba1b58cae85d450042c03473427c9ed8"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardSquareEtaLambertBridge.json",
+      "sha256": "acd2d33056768f79fd8d95167162b232220f45a13be5a45ea5fdcdabf798a37b"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerLambertLogProduct.json",
+      "sha256": "2199f3c15859c767b49a712f501ba4273533d22b61e4ff3c12ba5e8bdaed27be"
+    },
+    {
+      "path": "verification/accepted-families/RequestProject.Jorgenson.ForwardKroneckerRowContinuity.json",
+      "sha256": "c06f06f73110169b1b9cbff3c9cfc7c4e15a64b436003c532b2344ffed1224fa"
+    },
+    {
+      "path": "verification/actual-first-kronecker-preflight-20261015T0844/SOURCE_PROPOSAL01.json",
+      "sha256": "e7c91df49e183342f9954134e717f918b8c28b3d7dadda75348e3bc0e1faaa6c"
+    },
+    {
+      "path": "verification/actual-first-kronecker-preflight-20261015T0844/typed-limit-proof-preflight02.diff",
+      "sha256": "8080a8e20161aac0f2c3d6622de6a7906d89013a2a2fdf246ff405d58e01c889"
+    },
+    {
+      "path": "verification/general-period-actual-remainder-eta20261015T0827/PROOF_TERMINAL_CAPTURE.json",
+      "sha256": "f726400300203a5669383d8550c62c70c2367b6f3667d9c10b6bede51f17bae4"
+    },
+    {
+      "path": "verification/launcher-release-evidence-20261015T0835/CHANGE_RECEIPT.json",
+      "sha256": "d960a5d46b0697dcccdaa511ad115ea37c032548159e59dd59178ffc0294dc00"
+    },
+    {
+      "path": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+      "sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8"
+    }
+  ],
+  "outer_launcher": "/workspace/scratch/cbb599bc73b9/launch_bound_wj_gate.py",
+  "outer_launcher_sha256": "5fd426102a7e8023ca40c842a129562c7be78e6be728ba3b6dcc54e5cf5862b8",
+  "release_evidence": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/general-period-first-kronecker20261015T0847/AUTOMATIC_POSTCHECK.json",
+    "sha256": "4fe81d32b61185ea147bc30c6588f4b4b8be960aa1f26d97b8d176cbe4173265",
+    "checked": "2026-10-15T08:50:26.827412+00:00",
+    "kind": "contemporaneous_automatic_terminal_postcheck"
+  },
+  "source_proposal": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/actual-first-kronecker-preflight-20261015T0844/SOURCE_PROPOSAL01.json",
+    "sha256": "e7c91df49e183342f9954134e717f918b8c28b3d7dadda75348e3bc0e1faaa6c"
+  },
+  "proof_only_preflight_diff": {
+    "path": "/workspace/shared/jorgenson-normalization-recovery-20261013T1922/verification/actual-first-kronecker-preflight-20261015T0844/typed-limit-proof-preflight02.diff",
+    "sha256": "8080a8e20161aac0f2c3d6622de6a7906d89013a2a2fdf246ff405d58e01c889"
+  },
+  "statements": [
+    {
+      "name": "originalGeneralEllipticKroneckerRowExpression_finitePart",
+      "statement_sha256": "610e1e4428aebb8c39267c2004559d301646d60de96a7a6cfaaf9fe4ff647fdb",
+      "original_statement_byte_exact": true
+    },
+    {
+      "name": "originalGeneralEpstein_firstKroneckerLimit",
+      "statement_sha256": "4618627e21e135ea54693d1e031398e4056baf0a112fc967704be531f8000df2",
+      "original_statement_byte_exact": true
+    }
+  ],
+  "compatibility_facades": [
+    {
+      "path": "RequestProject/Jorgenson/ForwardEllipticGeneralRowFinitePart.lean",
+      "preimage_sha256": "e62bbaf34931b2524e41c9590bd4b5011c7b125f41631522bb6d55e18c31af9c",
+      "facade_sha256": "e63011835e48090b0a36ab48302636107a2287737b835e6e609361d9341a3f6d",
+      "moved_theorem": "originalGeneralEllipticKroneckerRowExpression_finitePart",
+      "all_unmoved_bytes_and_original_imports_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "3efdde83be88fb06a885b63dcf9ce54d2c30d88e810edd80ff379ff89f1cd5d7",
+      "removed_original_region_sha256": "f8d81da9501ce8fafa090f5362fd2f20ce568d898714fb83a139f53e1f4c0ac3"
+    },
+    {
+      "path": "RequestProject/Jorgenson/ForwardEllipticOriginalEpsteinFirstLimit.lean",
+      "preimage_sha256": "916446841e334c9e89d79dff95c6586e8752510d462e13ed85700e26f6b05a4a",
+      "facade_sha256": "bf524fb5fe96b9c466eaf41b070a8b51d82dee624b66e8f1dff53a38463612c1",
+      "moved_theorem": "originalGeneralEpstein_firstKroneckerLimit",
+      "all_unmoved_bytes_and_original_imports_preserved": true,
+      "explicitly_uncompiled": true,
+      "diff_sha256": "ae65cc5875d8144056aeb6c345557351c1271756d8f9e3d5dfe680d6c71b8201",
+      "removed_original_region_sha256": "b10ef2e2c6e80619e639a7f2201a7b3875bfc12391bc28067e12b5fb41e353bf"
+    }
+  ],
+  "scope": "Exact original real-right finite part of the independently defined full row expression, then the literal general Epstein Z\u00b2 series via its already checked identity on s>1. Full zero row pi\u00b2/3 cancels the actual remainder -pi\u00b2/3; scaled pole pi/b and log b remain.",
+  "normalization": "(2*pi/b)*(EulerGamma-log2-logb-2*log(norm eta(a+i*b))); raw spectrum4*pi\u00b2/b\u00b2 unchanged.",
+  "not_claimed": [
+    "New complex continuation",
+    "Completed Mellin eta finite-part identification",
+    "Auxiliary eta derivative",
+    "Derivative transfer",
+    "Raw determinant"
+  ],
+  "whole_branch_build": false
+}

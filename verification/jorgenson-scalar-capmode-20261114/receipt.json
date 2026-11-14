@@ -1,0 +1,26 @@
+{
+ "slug": "scalar-capmode",
+ "date": "20261031",
+ "base": "4c4a29fcb2fa3be280398ad1e8e940a70abbcff0",
+ "scope": "Twist-0 cap mode solutions and Robin data, cap inner DtN operator, the cap-side fields hN, ha, hb of ScalarCmpData given ScalarCapPairDtNIdentity; ofTraceIsoCap.",
+ "hypotheses": "ScalarCapPairDtNIdentity (port of CappedInputs Cyl/Lower/Upper/Tip/DtN to the scalar weights).",
+ "audit_command": "lake env lean Verification/JorgensonScalarCapModeAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarCapMode.lean": "e870c7a24128e71130e4918e8fd7005c3f66abf9e2f193c49c542c7a7bc6758c",
+  "RequestProject/Jorgenson/JoLu/ScalarCapModeExist.lean": "4c8cd398a0123e7390fb4f0c21e9845d70eae8a20d97a279560aa482ab873d0b",
+  "RequestProject/Jorgenson/JoLu/ScalarCapModeOp.lean": "bb78bbed1b56e2b58ef8e6f9bc6b8f2679206acf701bdf2a73dff680b533e4e7",
+  "Verification/JorgensonScalarCapModeAudit.lean": "61de0078704083da0fc360c353a91bc012420670b053dec8d3e16a2189d722a6"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 14,
+  "observed_count": 14,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

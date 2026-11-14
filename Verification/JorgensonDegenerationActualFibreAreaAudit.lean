@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingGlobalArea
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedArea_neck_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

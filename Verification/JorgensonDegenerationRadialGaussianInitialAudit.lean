@@ -1,0 +1,47 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianKernel
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianPDE
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianSchur
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianInitial
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianEvolution
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianStrongInitial
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianVariance
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianVariance_ne_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_formula
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_symm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_row_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_column_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_row_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_column_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_joint_continuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianExp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_eq_exp
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianExp_time_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_time_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_spatial_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_second_hasDerivAt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_heatEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_output_heatEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianSchur
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOperator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOperator_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianOperator_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_standard_map
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_integral_standard
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_initial_boundedContinuous
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_positive
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_contracts
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussian_integral_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_test_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_test_pair_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_test_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

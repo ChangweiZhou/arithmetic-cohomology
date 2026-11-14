@@ -1,0 +1,30 @@
+{
+ "slug": "pair-zero-fay",
+ "date": "20261031",
+ "base": "ba09c3fdcbb74a5517cbcfc99962497bc00cd905",
+ "scope": "Pair-0 Fay marking data: Liouville on P1 and on the flat torus, genus 0 and 1, the empty marking on P1, the torus symplectic marking (embedded A/B loops, area identity <dW,dW> = b, period matrix = Fay old period matrix), spin characteristic 0 for spin (true,true) via spin-quadratic values on the loops; analysis of the parameter-synchronisation field and the synchronised pair pairZeroSync.",
+ "hypotheses": "P1 seed collection N0 and period data P0 (Cauchy kernels on the four charts, crossing arc), eventual fibre markings I1/I0 (genus-2 bilinear relations on plumbed fibres) not built; h\u03c40 unprovable for pairZero as defined, use pairZeroSync; member-1 lemmas not restated for pairZeroSync.",
+ "audit_command": "lake env lean Verification/JorgensonPairZeroFayAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFay.lean": "5d64891a6c91bfbd54dcea68211e9712c347947ba346b7a7ad52ee5c5601b73e",
+  "RequestProject/Jorgenson/Degeneration/PairZeroP1Forms.lean": "9801382fef97416c6f5ee4d123bed6884fa8eb91aecda7498423f020061e2258",
+  "RequestProject/Jorgenson/Degeneration/PairZeroTorusArea.lean": "76328bc0a1603ceb4511cd6880ded61c278d195c06b16a455559daac8414bd30",
+  "RequestProject/Jorgenson/Degeneration/PairZeroTorusForms.lean": "b6182b7378d728d4945661c513f55796abee0cb751f79b3bbda2e509adb7ee81",
+  "RequestProject/Jorgenson/Degeneration/PairZeroTorusLoops.lean": "a0a096d0d5475236635b123b4ad7f715b388ed3308ad51c06351a8db0c68fcc8",
+  "RequestProject/Jorgenson/Degeneration/PairZeroTorusMarking.lean": "7c7c8e08aaf147bffc3dd54e54f23486d5a5e250c68d050a7f22a94b380dc0ed",
+  "RequestProject/Jorgenson/Degeneration/PairZeroTorusSpin.lean": "e860465dffa0352e274d522c85c51e26e6e082f937ebf10fd8c711cacdd237b9",
+  "Verification/JorgensonPairZeroFayAudit.lean": "8caac107dbecfc3a03e9460cd807cd35e3c3267cc534b2c509ed4990352e8605"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 111,
+  "observed_count": 111,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

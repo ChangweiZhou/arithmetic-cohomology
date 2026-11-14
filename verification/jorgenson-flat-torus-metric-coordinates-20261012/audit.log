@@ -1,0 +1,16 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodCoordinateEquiv (a b : ℝ) (hb : b ≠ 0) : (ℝ × ℝ) ≃L[ℝ] ℂ
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodCoordinateEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodCoordinate_norm_sq (a b : ℝ) (p : ℝ × ℝ) :
+  ‖flatPeriodCoordinate a b p‖ ^ 2 = p.1 ^ 2 + 2 * a * p.1 * p.2 + (a ^ 2 + b ^ 2) * p.2 ^ 2
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodCoordinate_norm_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodGram_det (a b : ℝ) : (flatPeriodGram a b).det = b ^ 2
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodGram_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodGram_mul_inverse (a b : ℝ) (hb : b ≠ 0) :
+  flatPeriodGram a b * (b ^ 2)⁻¹ • !![a ^ 2 + b ^ 2, -a; -a, 1] = 1
+'ArithCoh.Jorgenson.ForwardFlatTorus.flatPeriodGram_mul_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

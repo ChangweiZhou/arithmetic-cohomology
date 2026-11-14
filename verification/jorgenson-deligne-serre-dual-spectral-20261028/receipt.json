@@ -1,0 +1,24 @@
+{
+ "slug": "deligne-serre-dual-spectral",
+ "date": "20261028",
+ "base": "213180329e9632d838ffed2b11091764c93a0484",
+ "scope": "Zeta determinants on X_sigma depend only on the finranks of the actual dbar*dbar (or dbar dbar* on (0,1)-forms) eigenspaces; SerreDualRemaining built from eigenspace-multiplicity identities, so the BGS line anomaly needs only Dat, hconf, hline and three chart-integral identities.",
+ "hypotheses": "hconf, hline (Hodge map alpha -> H conj alpha on eigenspaces: smoothness of degree-one eigenforms, chart intertwining, domain membership); curv, lap, lineLog (Laplacian chain rule under holomorphic maps); DerivativeFrameAtlas for omegaAdj.",
+ "audit_command": "lake env lean Verification/DeligneSerreDualSpectralAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardDeligneSerreDualSpectral.lean": "d1a8c20eb27b8129f689eb52e65f880af29464081ffd04c1353f51e49621671d",
+  "Verification/DeligneSerreDualSpectralAudit.lean": "028204ee7ed9281955dbe2309c1af2fc92875c81ad208cc0ccc3b1b780299d14"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 4,
+  "observed_count": 4,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

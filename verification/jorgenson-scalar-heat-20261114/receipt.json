@@ -1,0 +1,25 @@
+{
+ "slug": "scalar-heat",
+ "date": "20261031",
+ "base": "d432ac6a789b7ae7f19944617959b5f3e50e7929",
+ "scope": "Heat coefficient cancellation for the scalar four-surface pair (leading via volume splits, constant via areaLog locality under localized conformal change); Phi integrability for matched cut data.",
+ "hypotheses": "-",
+ "audit_command": "lake env lean Verification/JorgensonScalarHeatAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarHeat.lean": "bdcf4986db6bb1d30b3b283c3ad1b38c99264d55b4aa0580b8511c13b4ede1a1",
+  "RequestProject/Jorgenson/JoLu/ScalarHeatLocal.lean": "8abd1fd85a967b8cc29186a1ae1a497a8936d8b099527ae87841b89d4b963e43",
+  "Verification/JorgensonScalarHeatAudit.lean": "80b8bd4a58859817056fac4e7aee30151a2b64444deeb604773dbdd56c95697e"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 6,
+  "observed_count": 6,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

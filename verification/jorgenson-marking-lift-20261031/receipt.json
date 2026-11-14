@@ -1,0 +1,26 @@
+{
+ "slug": "marking-lift",
+ "date": "20261031",
+ "base": "9f046cfe23e7ed660a51303ac1d2e6507a1a13cd",
+ "scope": "MarkingLift reduced exactly (iff) to compatibility of old loops with the Fay chains, Fay period symmetry, area identity on the Fay basis, lattice periods, and a new B-loop; compatibility proved necessary; general-genus marking algebra; lattice periods from an Abel-Jacobi map modulo the lattice.",
+ "hypotheses": "TowerFay compatibility field, NewBLoop (embedded crossing arc datum), AbelJacobiMod, LevelPeriodSymm, LevelAreaBasis.",
+ "audit_command": "lake env lean Verification/JorgensonMarkingLiftAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/MarkingLift.lean": "ed2064bee61aa1c267a7acc1c7a008b3e2fe23dbce115234214755a4524bfc0d",
+  "RequestProject/Jorgenson/Degeneration/MarkingLiftAlgebra.lean": "e6fd44a2f7d4c0e613ea60d1056ec6fcd84a8a0b709c694274bc43ed916c88fa",
+  "RequestProject/Jorgenson/Degeneration/MarkingLiftLattice.lean": "419115cd74a8feb9b3a2e5350eb50b0fb261e5e93f507f234fd82430ada17f14",
+  "Verification/JorgensonMarkingLiftAudit.lean": "36985ea9e9ee254f17b371783a87e10df2c07b400b6095f318fe6319facfbad2"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 19,
+  "observed_count": 19,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

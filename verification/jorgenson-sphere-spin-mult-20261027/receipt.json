@@ -1,0 +1,54 @@
+{
+  "scope": "Multiplicity of the spin eigenvalue (k+1)^2 of the d-Laplacian on O(-1) over P1 (round metric): the span E_k of the coherent eigen-sections lies in the (k+1)^2-eigenspace of Lop (k+1) and has dimension 2(k+1), with an explicit basis of coefficient sections of distinct Euler weight.",
+  "open": "no other eigenvalues (completeness on all smooth/L2 sections)",
+  "source_pin": {
+    "base_commit": "bc3e25456b935a43c189c55e754e7149d6765b53",
+    "files": {
+      "RequestProject/Jorgenson/ForwardSphereSpinMult.lean": "e39bd050b39007c7a6ea5737965f3d5814102438e6ba1747caea0539e9ee2721",
+      "Verification/JorgensonSphereSpinMultAudit.lean": "e36f9ce00e938ed3324df443500648455694336c8c3814f9ebea9e789cc8f2fe"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardSphereSpinMult",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereSpinMult:leanArts",
+      "exit_code": 0,
+      "log_sha256": "277215539c276d9477d429cd88f5bb46a56b6dec09b1b8502bc73406a59cf4ff"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-sphere-spin-mult-20261027/setup.json Verification/JorgensonSphereSpinMultAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "218a80e01394662e1e9855ced4136bab35b1a36387bfd24de538cbe848d58d5b"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 6,
+    "observed_count": 6,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}

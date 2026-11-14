@@ -1,0 +1,12 @@
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_adjoint_real.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] (e : HilbertBasis ι ℂ E) (eigenvalue : ι → ℝ) :
+  (diagonalGraph e fun i => ↑(eigenvalue i)).adjoint = diagonalGraph e fun i => ↑(eigenvalue i)
+ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_selfAdjoint.{u_1, u_2} {ι : Type u_1} {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] (e : HilbertBasis ι ℂ E) (eigenvalue : ι → ℝ) :
+  IsSelfAdjoint (diagonalOperator e fun i => ↑(eigenvalue i))
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalGraph_adjoint_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardHilbertDiagonal.diagonalOperator_selfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

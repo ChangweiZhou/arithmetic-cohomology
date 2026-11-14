@@ -1,0 +1,30 @@
+{
+ "slug": "pair-zero-i1",
+ "date": "20261031",
+ "base": "c3cdb1bf1bcccafcf278cb20548d63cb92e16df5",
+ "scope": "Genus-2 fibre marking for the (2,1) pair: reduction of I1 to old cycles (lifted base loops, forced) and a new pair; C1 crossing arc, embedded neck-crossing B-loop on the plumbed genus-2 fibre with periods equal to the crossing chain's; spin quadratic value 0; I1 from the three genus-2 analytic conditions (Riemann bilinear, area identity, generation).",
+ "hypotheses": "PZ1HoloAltB, PZ1InnerEqB, PZ1GeneratesB (genus-2 analytic conditions) remain hypotheses.",
+ "audit_command": "lake env lean Verification/JorgensonPairZeroI1Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1.lean": "0dc2eda09cc8976125f540a30194fcc0c500061e1b7fe591d69934cc27c2f7c8",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1Arc.lean": "def67ebcf05d10569b22c156d5ba15c7cd759c2ba15f92ed9b4e41d3bab5aca0",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1Assembly.lean": "86ae6765d356c9590658a95bc20798109a6247cadae299d2ceb8bb5708b9fd45",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1Embed.lean": "d2654671586cbdd6612321eea4bfbaa3645d2dc2b64cf3d6387864f4144f2de0",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1Loop.lean": "5f173a5251b7ba55818da4eb3d125d03843f46945883538c610d043967bb111e",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1Periods.lean": "d90090d3fb88e8fad6836ca178171e1a6c03667a007af236344661418847d9e7",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1Spin.lean": "35aa63f8bf7a3894ab9564a525c02fef5697d83bde51f8b010205c5c74392ee5",
+  "Verification/JorgensonPairZeroI1Audit.lean": "4428366913f47083c4ba93247ec10716e4f75381a233e0cae70018c2230a23dc"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 278,
+  "observed_count": 278,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

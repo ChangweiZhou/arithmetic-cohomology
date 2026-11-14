@@ -1,0 +1,27 @@
+{
+ "slug": "fibre-matched",
+ "date": "20261031",
+ "base": "a4b686f208d19ca2adbcf53420c27d1c7e5418b2",
+ "scope": "Fibre-side gate residuals at matched radii: uniform trace and outside HS unconditional, fibre gap from the capped gap; GateResiduals from CappedGapResiduals; M0v7_capped.",
+ "hypotheses": "CappedGapResiduals (from BaseExteriorCoercive per base).",
+ "audit_command": "lake env lean Verification/JorgensonFibreMatchedAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/FibreMatched.lean": "058d73f2271cc3078d917ccfccc6a34e2a354ad4c0d62f91666e29a24398f187",
+  "RequestProject/Jorgenson/Gluing/FibreMatchedGap.lean": "15a2bd85d689dea50204e458f02fcd493622d83d738e9aaef895555d208dc8aa",
+  "RequestProject/Jorgenson/Gluing/FibreMatchedHS.lean": "f7d9d1ce62486acb32b97f6612543df259ce3c9744cf6d2c9f894eb16ffa82aa",
+  "RequestProject/Jorgenson/Gluing/FibreMatchedTrace.lean": "d5d2aef111568c2c107b5110f145daf37f234c5ea790aa5bfd938cc7cd03a3a8",
+  "Verification/JorgensonFibreMatchedAudit.lean": "ecb6b6d756ecbb2dcb29856b8061777bc21b108f79934887f529b9df14a6f75c"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 16,
+  "observed_count": 16,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

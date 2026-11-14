@@ -1,0 +1,14 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSourceHeatSquareBound
+import RequestProject.Jorgenson.Degeneration.SpinCylinderSourceDerivativeSquareBound
+import RequestProject.Jorgenson.Degeneration.SpinRadialCutoffDerivativeEnergy
+import RequestProject.Jorgenson.Degeneration.SpinCylinderCutoffDerivativeEnergy
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSourceHeat_basis_square_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderSourceRadialDerivative_basis_square_bound
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.closedSpinLaplacian_cutoff_derivative_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderCoefficientL2_norm_square_hasSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_cutoff_derivative_energy
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

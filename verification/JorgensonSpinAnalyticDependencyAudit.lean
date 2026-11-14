@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.Surface.AtlasScalar
+import RequestProject.Jorgenson.Surface.AtlasPort.IntegratedDbarOperator
+
+#print axioms ArithCoh.Archimedean.AtlasPort.scalarLineAtlas
+#print axioms ArithCoh.Archimedean.AtlasPort.exists_scalarFramePartition
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedDbarOperator
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedDbarOperator_isClosed
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedDbarOperator_denseDomain
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreIntegratedDbarOperator_onSmooth

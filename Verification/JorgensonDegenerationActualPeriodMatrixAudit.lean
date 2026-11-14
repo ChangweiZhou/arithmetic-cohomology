@@ -1,0 +1,49 @@
+import RequestProject.Jorgenson.ForwardRiemannThetaDegeneration
+import RequestProject.Jorgenson.Degeneration.SurfaceChartChainAppendIntegral
+import RequestProject.Jorgenson.Degeneration.PlumbingCrossingChartChains
+import RequestProject.Jorgenson.Degeneration.FayFixedBPeriodData
+import RequestProject.Jorgenson.Degeneration.FayBPeriodMatrix
+import RequestProject.Jorgenson.Degeneration.FayBPeriodLimits
+import RequestProject.Jorgenson.Degeneration.FayBPeriodFirstOrder
+import RequestProject.Jorgenson.Degeneration.FayActualOneNodePeriods
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Differentials.ChartChain.appendSegment_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neck_differential_chart_symm
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neck_crossing_chart_start
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neck_crossing_chart_finish
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.CrossingArc.chartChain
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.CrossingArc.chartChain_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.CrossingArc.chartChain_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedBPeriodData
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedBPeriodData.mk
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedBPeriodData.oldPeriodMatrix
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedBPeriodData.coupling
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedBPeriodData.cornerConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.FixedBPeriodData.segments
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bCycles
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bCycles_closed
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix_old
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix_crossing
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix_geometricBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.old_b_period_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.crossing_b_period_log_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix_top_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix_col_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix_row_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.bPeriodMatrix_corner_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.parameter_half_radius
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.old_b_period_first_order
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.crossing_b_period_first_order
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.periodMainTerm
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.period_entry_first_order
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.period_matrix_uniform_first_order
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.oneNodePeriods
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.oneNodePeriods_matrix
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.oneNodePeriods_geometricBasis
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.actual_theta_norm_limit
+#print axioms ArithCoh.Jorgenson.Degeneration.Fay.NormalizedSeedCollection.actual_inverse_imaginary_det_limit
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.mk
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.corollary_2_3
+#print axioms ArithCoh.Jorgenson.Theta.OneNodePeriods.theorem_2_4

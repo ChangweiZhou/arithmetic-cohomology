@@ -1,0 +1,29 @@
+{
+ "slug": "convergence",
+ "date": "20261031",
+ "base": "d1a12e878f0cc96d789e35b19c8ab2ac94fc4a88",
+ "scope": "B6-T6: Krein spectral inputs on the matched capped base unconditionally; log-det double difference as a lambda-integral of Krein traces; per-lambda trace comparison; annulus vs half-cylinder mode-block estimate with exponential decay; fibre R vs outside + reference unconditional; hdd from named comparison/domination hypotheses.",
+ "hypotheses": "X\u00b0 isometry and cap inner DtN operator, cap half of the inner estimate, R' difference, uniform invertibility and R' trace bound, domination near lambda = 0, hdelta, hlead/hconst, radii/Lcap choice.",
+ "audit_command": "lake env lean Verification/JorgensonConvergenceAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/ConvergenceCappedInputs.lean": "bbf377cccd720de6105a2205fb210faabf90c9235aee1ba930b4ced4c2906a31",
+  "RequestProject/Jorgenson/Gluing/ConvergenceGate.lean": "53a029bc6e3a935b4f8f8380857b86f1d96c9ae7e079e46cfe816e0dfd54e859",
+  "RequestProject/Jorgenson/Gluing/ConvergenceLaplace.lean": "955320d15890d79403ab2b47c75de81b8fe2a8d9efdbec7b59834582b63d6fcb",
+  "RequestProject/Jorgenson/Gluing/ConvergenceModeBlock.lean": "81203cbbfe0dcb1e417f6e388233288403e7f8c5db1b1e31aeab3e15981b8023",
+  "RequestProject/Jorgenson/Gluing/ConvergenceSplit.lean": "ff46e8142054010cb4fdc0efd117bbb198ae64a7ec43404ee536863a1b36bd7e",
+  "RequestProject/Jorgenson/Gluing/ConvergenceTrace.lean": "a269e7c3f87712b64f9047c5749f2fa1bd440ad9593e49a3328758df6433cd73",
+  "Verification/JorgensonConvergenceAudit.lean": "4e532811ca5cb9b8263904acd2cbe23aa7186b97b76bf50a17a2c758d75c421f"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 29,
+  "observed_count": 29,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

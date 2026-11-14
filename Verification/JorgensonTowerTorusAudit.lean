@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.Degeneration.TowerTorusBase
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.torusBaseResidual
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.towerTorusBaseResidual
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.towerTorusSeeds
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.seedFayQ
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.towerTorusMarking_spin
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.towerTorusMarking_periodMatrix
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.torusFirstKindBasisQ
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.torusBPeriodsQ
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.bilinear_identityQ
+#print axioms ArithCoh.Jorgenson.Degeneration.PairTower.torusLevelFay
+#print axioms ArithCoh.Jorgenson.Degeneration.TowerTorusBase.torusLevelFayData

@@ -1,0 +1,12 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.unitCircle_fourierCoeff_derivative (f g : C(UnitAddCircle, ℂ))
+  (hfg : ∀ (x : ℝ), HasDerivAt (fun y => f ↑y) (g ↑x) x) (n : ℤ) :
+  fourierCoeff (⇑g) n = 2 * ↑Real.pi * Complex.I * ↑n * fourierCoeff (⇑f) n
+'ArithCoh.Jorgenson.ForwardFlatTorus.unitCircle_fourierCoeff_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardFlatTorus.unitCircle_fourierCoeff_secondDerivative (f g h : C(UnitAddCircle, ℂ))
+  (hfg : ∀ (x : ℝ), HasDerivAt (fun y => f ↑y) (g ↑x) x) (hgh : ∀ (x : ℝ), HasDerivAt (fun y => g ↑y) (h ↑x) x)
+  (n : ℤ) : fourierCoeff (⇑h) n = (2 * ↑Real.pi * Complex.I * ↑n) ^ 2 * fourierCoeff (⇑f) n
+'ArithCoh.Jorgenson.ForwardFlatTorus.unitCircle_fourierCoeff_secondDerivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

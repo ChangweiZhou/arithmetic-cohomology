@@ -1,0 +1,30 @@
+'ArithCoh.Theta.NondegChainMarking.thirdKindReciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.NondegChainMarking.thirdKindReciprocity_of_genus_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Theta.NondegChainMarking.secondKindReciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.NondegChainMarking.secondKindReciprocity_of_genus_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Theta.NondegChainMarking.fderiv_theta_eq_zero_of_mem_Y' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Theta.Reciprocity.ThirdData.loop_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.Reciprocity.ThirdData.chain_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.Reciprocity.ThirdData.mero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.Reciprocity.SecondData.loop_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.Reciprocity.SecondData.mero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.Reciprocity.MeroDiff.exists_holForm_of_principal_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Theta.NondegChainMarking.exists_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.NondegChainMarking.zeros_eq_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Theta.interior_chartImage_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@ArithCoh.Theta.NondegChainMarking.thirdKindReciprocity : ∀ {M : Type u_1} [inst : TopologicalSpace M]
+  {S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas M} {κ : Type u_2} [inst_1 : Fintype κ] [inst_2 : DecidableEq κ]
+  [inst_3 : CompactSpace M] [inst_4 : T2Space M] [inst_5 : PreconnectedSpace M]
+  (m : ArithCoh.Theta.NondegChainMarking S κ), ArithCoh.Theta.Reciprocity.ThirdKindReciprocity m
+@ArithCoh.Theta.NondegChainMarking.secondKindReciprocity : ∀ {M : Type u_1} [inst : TopologicalSpace M]
+  {S : ArithCoh.Jorgenson.Surface.FiniteHolAtlas M} {κ : Type u_2} [inst_1 : Fintype κ] [inst_2 : DecidableEq κ]
+  [inst_3 : CompactSpace M] [inst_4 : T2Space M] [PreconnectedSpace M] (m : ArithCoh.Theta.NondegChainMarking S κ),
+  ArithCoh.Theta.Reciprocity.SecondKindReciprocity m

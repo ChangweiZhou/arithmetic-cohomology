@@ -1,0 +1,20 @@
+import RequestProject.Jorgenson.Degeneration.SpinCylinderPhysicalHeat
+import RequestProject.Jorgenson.Degeneration.SpinCylinderPhysicalHeatEquation
+import RequestProject.Jorgenson.Degeneration.SpinCylinderHeatUniqueness
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_apply
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_normalize
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_add
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_contracts
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_mem_domain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_laplacian_action
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.physicalCylinderHeat_original_heatEquation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_zero_solution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.cylinderHeat_solution_unique
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

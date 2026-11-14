@@ -1,0 +1,24 @@
+{
+ "slug": "m0",
+ "date": "20261031",
+ "base": "94e65856b4c9f4a1859edf7ff1434b3ba6121804",
+ "scope": "Milestone M0: jorgenson_theorem_3_13_M0 (and M0' with C4 replaced by the gluing double-difference gate, M0_closure with C2 replaced by the closure clause): for every admissible surface of genus >= 2, every Tate genus-1 model, and P1, the paper's J equals (1 - genus) a(0) with a(0) = jorgensonA0 zetaPrimeNegOne; assembled from the curve-dependent genus law, the geometric pair producers, Tate genus-1 vanishing, J(P1) = a(0), metric independence, the zeta(0) bridges, fibre h0 via theta, fibre markings and the C3/C4 gates; sanity lemmas that J is the concrete surfacePaperJ/plumbingPaperJ.",
+ "hypotheses": "SupplyOfPairs, FayBaseData (fixed-base Fay data, markings, FibreMarkingInput), LowGenusModels, CitedDeligne (C1, C2), CitedJoLu (C3), CitedTheta (Faltings theta Props), P1Normalization, GluingC4 or GluingGate (hdd).",
+ "audit_command": "lake env lean Verification/JorgensonM0Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ForwardJorgensonM0.lean": "ec18dd788e08c852d2e58f1f78bec9b5165ac66398acbece06cbd0ed79296d77",
+  "Verification/JorgensonM0Audit.lean": "8b294047c770c57f3584ee371b734543da40ea3502a2bccde58181802d03abe3"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 29,
+  "observed_count": 29,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

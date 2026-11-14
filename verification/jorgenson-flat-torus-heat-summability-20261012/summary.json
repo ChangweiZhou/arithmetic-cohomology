@@ -1,0 +1,43 @@
+{
+  "status": "passed focused kernel and transitive axiom audit",
+  "recorded_at_utc": "2026-10-12T08:46:42.056881+00:00",
+  "baseline_commit": "e5e935a19bd9465647b370fb7a294508a9dd4655",
+  "scope": "One independently checked new producer and its exact standalone audit; accepted predecessors unchanged.",
+  "checks": 5,
+  "axiom_reports": 5,
+  "axiom_report_names": [
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity_pos",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_coercive",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_nonneg",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusEigenvalue_eq_zero_iff",
+    "ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusFourierHeat_summable"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "examples": {
+    "square_torus_coercivity_positive": "passed",
+    "square_torus_time_one_heat_summable": "passed"
+  },
+  "build_exit_code": 0,
+  "audit_exit_code": 0,
+  "resource_limits": {
+    "exclusive_lean_process": true,
+    "threads": 1,
+    "address_space_mb": 6500,
+    "per_source_wall_seconds": 180
+  },
+  "source_and_config_unchanged": true,
+  "hosted_ci_requested": false,
+  "parshin_dependency_count": 0,
+  "full_scoped_branch_build": "not passed; no repeat large build",
+  "remaining_inputs": [
+    "full smooth-domain geometric Laplacian comparison",
+    "complex-period geometric metric and measure normalization",
+    "actual nonrectangular heat expansion and Kronecker determinant",
+    "elliptic anchor"
+  ],
+  "historical_candidate_header": "Superseded only for the exact source hash in this accepted receipt."
+}

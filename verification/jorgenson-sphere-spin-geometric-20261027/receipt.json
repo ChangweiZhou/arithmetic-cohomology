@@ -1,0 +1,54 @@
+{
+  "scope": "The d-Laplacian -w d_z(w d_zbar .) on sections of S = O(-1) over P1 for the round metric mu_ah, in polynomial form on sections P w^{-n} (Lop_spec, an exact identity in any commutative C-algebra with the two derivations and w invertible), and the coherent eigen-sections Phi_{k,a} with eigenvalue (k+1)^2 (Lop_Phi).",
+  "open": "multiplicity 2(k+1) and completeness of these eigen-sections",
+  "source_pin": {
+    "base_commit": "3e63effaa939533d3afccfcd32db28f46bb471d6",
+    "files": {
+      "RequestProject/Jorgenson/ForwardSphereSpinGeometric.lean": "4334c695b380a36c2cc57cf2889f2214a23a5928189d24c97fe24d92836eac98",
+      "Verification/JorgensonSphereSpinGeometricAudit.lean": "fdcbfba9cc37e595f30c9ea8cdb442f74f920036d792fd244ff39681b07ef969"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardSphereSpinGeometric",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereSpinGeometric:leanArts",
+      "exit_code": 0,
+      "log_sha256": "6e26956f9a15b59aea09d6534949a3d945b7a0e847ac3f7e591dae9604d5311a"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-sphere-spin-geometric-20261027/setup.json Verification/JorgensonSphereSpinGeometricAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "f99b9907608ba5d97992dbf3cc9a620554a478efcc3423b4ea4026ae4aaef87d"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 3,
+    "observed_count": 3,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}

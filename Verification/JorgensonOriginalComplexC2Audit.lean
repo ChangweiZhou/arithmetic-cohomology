@@ -1,0 +1,24 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexC2Inverse
+import RequestProject.Jorgenson.ForwardFlatTorusComplexL2Continuous
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexCoverPoint
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph_symm_vec
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexContinuousToTorus
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexContinuousToTorus_vec
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.FlatComplexC2Derivatives
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexPartial0_transfer
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexPartial1_transfer
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.FlatComplexC2Derivatives.toTorus
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_toTorus
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_cover
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusContinuousToComplex
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientHomeomorph_coverPoint
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusContinuousToComplex_cover
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexContinuousToTorus_inverse
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusContinuousToComplex_inverse
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.FlatTorusC2Derivatives.toComplex
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Laplacian_of_torus
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotient_compact
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientArea_probability
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexQuotientL2Equiv_continuous

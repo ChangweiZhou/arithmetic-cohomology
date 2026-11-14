@@ -1,0 +1,42 @@
+ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_nome (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow a b =
+    ↑Real.pi / ↑b *
+      ↑((1 + ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome a b) /
+            (1 - ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome a b)).re
+ArithCoh.Jorgenson.ForwardElliptic.actualShiftedRow_residual_eq_nome (a b : ℝ) (hb : 0 < b) :
+  ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow a b - ↑Real.pi / ↑b =
+    2 * ↑Real.pi / ↑b *
+      ↑(ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome a b /
+            (1 - ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome a b)).re
+ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome_scale_nat (a b : ℝ) (m : ℕ) :
+  ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome (↑m * a) (↑m * b) =
+    ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome a b ^ m
+ArithCoh.Jorgenson.ForwardElliptic.rowNome_eq_conj_originalNome (a b : ℝ) :
+  ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome (-a) b =
+    (starRingEnd ℂ) (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticNome a b)
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveMode_nome (a b : ℝ) (m : ℕ) :
+  ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome (-(↑m * a)) (↑m * b) =
+    (starRingEnd ℂ) (ArithCoh.Jorgenson.ForwardElliptic.originalEllipticNome a b ^ m)
+ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveRow_residual_eq_nome (a b : ℝ) (hb : 0 < b) (m : ℕ) :
+  ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveRow a b m - ↑Real.pi / ↑(↑(m + 1) * b) =
+    2 * ↑Real.pi / ↑(↑(m + 1) * b) *
+      ↑(ArithCoh.Jorgenson.ForwardElliptic.originalEllipticNome a b ^ (m + 1) /
+            (1 - ArithCoh.Jorgenson.ForwardElliptic.originalEllipticNome a b ^ (m + 1))).re
+'ArithCoh.Jorgenson.ForwardElliptic.actualShiftedPairedRow_eq_nome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualShiftedRow_residual_eq_nome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.actualEllipticNome_scale_nat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.rowNome_eq_conj_originalNome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveMode_nome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalEllipticPositiveRow_residual_eq_nome' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

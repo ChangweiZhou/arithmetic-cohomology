@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.ForwardSpinPhysicalGeometricPolynomialC2Core
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalToTorus_fromTorus
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalReduced_fromTorus
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalPolynomialC2_toLp
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPhysicalFourierC2Mode_toLp

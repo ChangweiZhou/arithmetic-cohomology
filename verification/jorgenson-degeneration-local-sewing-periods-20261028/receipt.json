@@ -1,0 +1,172 @@
+{
+  "scope": "Actual holomorphic Laurent one-form coefficients on the existing plumbing neck, exact covector transformation under the actual sewing derivative, zero periods of regular holomorphic disk forms on actual closed C1 curves using proved primitives, and exact A-period normalization on the actual geodesic core independent of both regular tails.",
+  "fixed_base_inputs": [
+    "The two regular branch coefficients are holomorphic functions on their fixed coordinate disks. No global varying differential or period matrix is supplied."
+  ],
+  "open_inputs": [
+    "Global matching/sewing from fixed-base normalized first/third kind differentials remains open; these results construct only the local sewn neck coefficient.",
+    "Symplectic A/B marking, global normalized differentials, the period matrix asymptotics and OneNodePeriods remain open.",
+    "D2-D6 remain open; the shared FiniteHolAtlas/AtlasMetric interface will be used for the global analytic constructions as requested."
+  ],
+  "source_pin": {
+    "base_commit": "3ffe629c32e846cd10d615d5606ec1e4e9688664",
+    "files": {
+      "RequestProject/Jorgenson/Degeneration/PlumbingLaurentDifferential.lean": "3682d9289c456bf434ae8a81b7cdebc5095b8022ebd6f329b415aa1cdfed18f3",
+      "RequestProject/Jorgenson/Degeneration/ComplexDiskPeriods.lean": "a1a7ed85a5fd381eb31be1eeaefcfc1defb86592422e8f5f54277ae0b7af3299",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCorePeriods.lean": "ab94faa237c7a61560977142eb223c219102e656f78cbc5d899d53dc5dc47f00",
+      "Verification/JorgensonDegenerationLocalSewingAudit.lean": "72795f8c99859acd23e76c9d3829877d9252f06579aa69ef3bf86260d9628429"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "prior_local_dependency_receipts": [
+    {
+      "path": "verification/jorgenson-degeneration-cylinder-20261028/receipt.json",
+      "sha256": "5a11347359feda3c214974f1f9f1b16a6c3b02beabf9e929353c7c6ab2956ae9",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-plumbing-topology-20261028/receipt.json",
+      "sha256": "1d92cbaeb18f460063fbad675bede446e7e6f3f1b0020f2442e3edb63a368858",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-global-metric-20261028/receipt.json",
+      "sha256": "6a5266fb93968e3469a3d6d57cb0c345a9aa8d9862fb88beca126dcbcd514823",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-connected-20261028/receipt.json",
+      "sha256": "d7020cffa43ae80abd3b27a16c3f4bf6a523e4f6333b88cdb64117992dfb2605",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-total-family-20261028/receipt.json",
+      "sha256": "223361edda54509e61a4ab9d41546e7abe67ff99f6bfc66e576473b760ad2dbb",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-holomorphic-total-20261028/receipt.json",
+      "sha256": "3a2ce8100fd7b554d3a40158d54b7f69343ffbfb6a6e6ae6aedaae1809516aad",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-central-normalization-20261028/receipt.json",
+      "sha256": "7ba287a0703178bd5bf04fa574ad016b4e72d10375e1f13077a76f99e7da6e28",
+      "source_config_hashes_match": true,
+      "passed": true
+    },
+    {
+      "path": "verification/jorgenson-degeneration-proper-nodal-20261028/receipt.json",
+      "sha256": "d18899cc9ee6bb001263be1984efe6f481ae2a1b3c4b6e81260756f866e3e079",
+      "source_config_hashes_match": true,
+      "passed": true
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_commit": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "mathlib_provenance": "Existing local Mathlib v4.28.0 compiled artifacts. All three new modules are freshly compiled sequentially; their unchanged project dependencies match the eight referenced source-pinned passing receipts. The unchanged local dependencies match the two earlier passing source-pinned receipts.",
+  "limits": {
+    "seconds_per_command": 180,
+    "threads_per_compiler": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "audit_scope": "All explicit definitions, abbreviations, theorems, structures, structure constructors, and named instances in the three freshly compiled modules; generated projections/recursors not separately enumerated.",
+  "terminal_records": [
+    {
+      "name": "build-PlumbingLaurentDifferential",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingLaurentDifferential.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingLaurentDifferential.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:17:52.187245+00:00",
+      "completed_at_utc": "2026-10-28T18:18:04.879926+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-ComplexDiskPeriods",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ComplexDiskPeriods.olean",
+        "RequestProject/Jorgenson/Degeneration/ComplexDiskPeriods.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:18:04.880178+00:00",
+      "completed_at_utc": "2026-10-28T18:18:07.216181+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-PlumbingCorePeriods",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCorePeriods.olean",
+        "RequestProject/Jorgenson/Degeneration/PlumbingCorePeriods.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:18:07.216341+00:00",
+      "completed_at_utc": "2026-10-28T18:18:12.846240+00:00",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "Verification/JorgensonDegenerationLocalSewingAudit.lean"
+      ],
+      "exit_code": 0,
+      "started_at_utc": "2026-10-28T18:18:12.846420+00:00",
+      "completed_at_utc": "2026-10-28T18:18:31.728384+00:00",
+      "log_sha256": "eb192e1c9318125aaf8c4cfe5c9133fe9241371eb0ab051617b630d2ec115ddb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 13,
+    "observed_count": 13,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "gate": "source_scan",
+    "files_scanned": 3648,
+    "passed": true,
+    "findings": [],
+    "limitation": "Static token scan only; build and axiom audit are separate gates."
+  },
+  "source_and_config_hashes_unchanged": true,
+  "passed": true
+}

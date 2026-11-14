@@ -1,0 +1,46 @@
+{
+  "audit": "Verification/JorgensonFinitePositiveCoercivityAudit.lean",
+  "audit_sha256": "82b4d01ff1674793f26ed840b5fc80a700ce843ca3e984d0777e8fe56f485280",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header, after the single producer target supplied its normal artifacts and trace.",
+  "commands": "Only after explicit coordinator admission and source/config binding verification:\n\nbash /workspace/shared/proof-runtime-20261012T0224/full-build.sh RequestProject.Jorgenson.ForwardFinitePositiveCoercivity\n\nOnly after producer success:\nbash /workspace/shared/proof-runtime-20261012T0224/setup-file-no-build.sh Verification/JorgensonFinitePositiveCoercivityAudit.lean > AUDIT_SETUP.json 2> AUDIT_SETUP.log\nRequire setup exit 0 and valid JSON; hash and preserve exact metadata.\nbash /workspace/shared/proof-runtime-20261012T0224/check-file.sh Verification/JorgensonFinitePositiveCoercivityAudit.lean --setup AUDIT_SETUP.json\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "6bf6b8b1b224320198c3560f7e76372dfeef6746732cfed9feb50ce35d430a6a",
+  "setup_bytes": 1546871,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T06:37:13.009220+00:00",
+    "session": 53329,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardThetaGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardThetaSchur.lean": true,
+      "RequestProject/Jorgenson/ForwardJacobiSeries.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteLatticeGaussian.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteThetaDomination.lean": true,
+      "RequestProject/Jorgenson/ForwardFiniteThetaOneNode.lean": true,
+      "RequestProject/Jorgenson/ForwardFinitePeriodCoercivity.lean": true,
+      "RequestProject/Jorgenson/ForwardFinitePositiveCoercivity.lean": true,
+      "Verification/JorgensonFinitePositiveCoercivityAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFinitePositiveCoercivity.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonFinitePositiveCoercivityAudit.lean"
+    ],
+    "failed_sources": [],
+    "audit_exit": 0
+  }
+}

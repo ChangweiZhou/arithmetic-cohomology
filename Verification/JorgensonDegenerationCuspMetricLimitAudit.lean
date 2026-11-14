@@ -1,0 +1,35 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedCuspLimit
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspArea
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspBackgroundScale
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularCollarLam
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularCollarLam_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.collarLam_eq_regular
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.regularCollarLam_continuousAt_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.collarLam_tendsto_cusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.parameterLogLength_tendsto
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckModelDensity_tendsto_cusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.reflected_cutoff_eventually_zero
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.neckDensity_tendsto_graftedCusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspDensity_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspDensity_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspDensity_le_cusp
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspLogAreaDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspDensity_log_pullback
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspLogAreaDensity_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspLogAreaDensity_integral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.area_le_cusp_tail
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspDensity_continuousOn
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exists_background_scale_on_compact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftTransitionAnnulus
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftTransitionAnnulus_isCompact
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exists_background_scale_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspDensity_le_of_transition
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exists_background_scale_pair
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

@@ -1,0 +1,75 @@
+{
+  "scope": "Proof-only repair of ForwardFlatTorusSpinOriginalHeat (three theorems) and exact move of the two declarations of ForwardSpinCoverSpectralControl (undefined coverEigen) into ForwardOriginalSpinCoverSpectralControlCore with unchanged statements; the facade now compiles.",
+  "source_pin": {
+    "base_commit": "539b2676f16b084d5610159bfdf1ff12db17d426",
+    "files": {
+      "RequestProject/Jorgenson/ForwardOriginalSpinCoverSpectralControlCore.lean": "87a08836fd401ccabd7d96e06a1e0ce56a43223a8550b3213194a56bfd89bfab",
+      "RequestProject/Jorgenson/ForwardFlatTorusSpinOriginalHeat.lean": "fbca9f9cdb4d34a6b018dbd353cb11b6126d012b507de0aeaaee333f2e96b1ef",
+      "RequestProject/Jorgenson/ForwardSpinCoverSpectralControl.lean": "13009afd86e1c278996b6ec3c7b9be488e091fbe8cc5b89b6d2a0193ae97aa87",
+      "Verification/JorgensonOriginalSpinCoverSpectralControlAudit.lean": "919145821d17e687780fd2fb5bafc18e65d678a0221c5a6da164fabc32b3d106"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment (prebuilt cache hosts unreachable); no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-core",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardOriginalSpinCoverSpectralControlCore:leanArts",
+      "exit_code": 0,
+      "log_sha256": "113d55d81bfd438ba04a3f835e329a4fae47a790d5b1880487a77b594363f074",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-heat",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardFlatTorusSpinOriginalHeat:leanArts",
+      "exit_code": 0,
+      "log_sha256": "604c5357d1351921abf3ac02a9091fc4f9e45e3ae9119c2faf3a3d861558d8df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-facade",
+      "command": "lake build RequestProject.Jorgenson.ForwardSpinCoverSpectralControl",
+      "exit_code": 0,
+      "log_sha256": "b4e037350d5a3ef24e738ccb90ae0752835e95c66d9a255b49697cfe4587a2f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup setup.json Verification/JorgensonOriginalSpinCoverSpectralControlAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "e2ff094645b55a797ca8ab4dd49a6aca9962432b01452186e80ccf23b77581d5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "audit_reports": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 5,
+    "observed_count": 5,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": "scripts/check_source.py: no findings",
+  "statements_preserved": true,
+  "proof_changes": {
+    "ForwardFlatTorusSpinOriginalHeat.spinHalfFourierHeat_upper_bound": "let-bound coercivity replaced by an opaque variable with equation; redundant ring/rfl removed (field_simp now closes the goals)",
+    "ForwardFlatTorusSpinOriginalHeat.spinHalfFourierHeat_largeTime": "reserved token h\u03bb renamed; dsimp-at-*/nlinarith replaced by an explicit linear split; t=1 summability normalized from exp(-1*x) to exp(-x) to avoid a defeq timeout",
+    "ForwardSpinCoverSpectralControl": "both declarations moved to the Core with new proofs; facade keeps original imports and documentation"
+  },
+  "not_claimed": "No cover Mellin/zeta direct sum, determinant, or geometric statement.",
+  "created_utc": "2026-10-27T22:29:49.531011+00:00"
+}

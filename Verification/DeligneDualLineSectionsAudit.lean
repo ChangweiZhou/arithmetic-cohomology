@@ -1,0 +1,19 @@
+import RequestProject.Jorgenson.ForwardDeligneDualLineSections
+import RequestProject.Jorgenson.ForwardDeligneDualLineKaehler
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.rebaseFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.lineTransition_rebaseFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexLineTransitionAt_rebaseFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.DerivativeFrameAtlas
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.derivSerreIndex
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexLineTransitionAt_derivSerreFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexFibreLineFrameCoefficient_derivSerreIndex
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.sectionFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.lineTransition_sectionFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.evaluatedLineTransition_cotangentFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.derivativeFrameAtlasOfKaehlerIso
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexFibreLineFrameCoefficient_kaehlerSerreIndex
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.globalTransition_deriv_comp
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.fwdLinear
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.bwdComp
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complementaryEquivSerreTargetHolomorphic
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complementaryEquivSerreTargetIntegratedH0

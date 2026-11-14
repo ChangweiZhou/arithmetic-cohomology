@@ -1,0 +1,55 @@
+{
+ "scope": "Jorgenson Lemma 6.2 on the actual compact surface X_sigma (complex fibre of an arithmetic curve) built by the Wentworth infrastructure: for the constructed Laplacian of any smooth area density and line metric, under mu_d = e^d mu, log det* changes by -d zeta(0) and the structure constant log(det*/vol) by -d(zeta(0)+1).",
+ "hypothesis": "positive total area (vol > 0) for the structure-constant statement",
+ "source_pin": {
+  "base_commit": "5c1f244e2887ce1382f2f02f23dd14833c4188a3",
+  "files": {
+   "RequestProject/Jorgenson/ForwardJorgensonLemma62Surface.lean": "8e1fd9c3c03e51730a360716a09e67eb0d3c6c28c6b5b4227142495a66a4e839",
+   "Verification/JorgensonLemma62SurfaceAudit.lean": "a913f980a54b0e8a3241b0ebac1cb3176e278cb0a10095d950dc5260b682c27d"
+  }
+ },
+ "configs": {
+  "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+  "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+  "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+ },
+ "toolchain": "leanprover/lean4:v4.28.0",
+ "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+ "limits": {
+  "seconds": 180,
+  "virtual_memory_mib": 6500,
+  "threads": 1,
+  "heartbeats": "default (no increase)"
+ },
+ "terminal_records": [
+  {
+   "name": "build-ForwardJorgensonLemma62Surface",
+   "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardJorgensonLemma62Surface:leanArts",
+   "exit_code": 0,
+   "log_sha256": "8c001c0eb42a5a39f37613fcebb3aa0f55eaf793c081f29806c33f6af13be524"
+  },
+  {
+   "name": "audit",
+   "command": "lake env lean -j1 --setup verification/jorgenson-lemma-6-2-surface-20261027/setup.json Verification/JorgensonLemma62SurfaceAudit.lean",
+   "exit_code": 1,
+   "log_sha256": "818f0a3b3cff2b8fc21cfb6993ab52acbed1adf795344af8e461c7db7fe2bc9e"
+  }
+ ],
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 4,
+  "observed_count": 4,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "source_gate": {
+  "command": "python3 scripts/check_source.py",
+  "exit_code": 0
+ },
+ "passed": true,
+ "audit_command": "lake env lean Verification/JorgensonLemma62SurfaceAudit.lean (direct; the --setup route failed to read Mathlib AlgebraicGeometry oleans for this large import closure)"
+}

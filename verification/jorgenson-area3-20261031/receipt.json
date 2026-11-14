@@ -1,0 +1,30 @@
+{
+ "slug": "area3",
+ "date": "20261031",
+ "base": "2d33388649bc1ae866f026d85000d60c46ce783d",
+ "scope": "Area identity on the plumbed genus-2 fibre for all entries: slit primitives on the exterior and neck, slit Green identities, planar area identity without the core-period condition; PZ1AreaBasis m for all m; pairZeroSyncFayCore.I1Prop holds unconditionally, so the (2,1) pair's Fay data is complete.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonArea3Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaSlitAlg.lean": "2c6d2988dc208e39051a36b8c512242dda1c4af36037acee861f5a361e01beaa",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaSlitFinal.lean": "e4d537d73fa34690c0cdb051d74758ff54ef10f40d6be5b1be7f59cd55437a83",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaSlitGreenN.lean": "4e9f61f824503c8acd7df14066634d59618ad68c9bed975026e6fab301776d73",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaSlitGreenW.lean": "8f08780b1e681fdf3ef44c39bb710ae622c4562bf34cdd565af20f69df23e1f8",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaSlitMain.lean": "3549b3414c63614a5ef513bc27615336b0070612db08aed752924aa02131a48a",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaSlitPrim.lean": "3eef57dc7fbeffd3f35f5c4e6da2d1fe374d48d3eff278592c4a038b6620e0ae",
+  "RequestProject/Jorgenson/Degeneration/PairZeroFibreMarking1AreaClose.lean": "7d5de06ebe579cc0e2be510b359ae12ec753dadabfcf829e0a8ee493761cd7b5",
+  "Verification/JorgensonArea3Audit.lean": "778c757ff9cbca807de507176ac19ac29073b6497eee8d77fb03c52c9a7735b6"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 179,
+  "observed_count": 179,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

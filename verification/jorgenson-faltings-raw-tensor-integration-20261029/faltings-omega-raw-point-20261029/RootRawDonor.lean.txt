@@ -1,0 +1,52 @@
+import RequestProject.Jorgenson.OmegaAdjKaehler.OmegaAdjFrames
+noncomputable section
+set_option autoImplicit false
+open AlgebraicGeometry CategoryTheory Opposite NumberField TopologicalSpace
+open ArithCoh.Projective ArithCoh.RelativeCanonical ArithCoh.SerreLambda ArithCoh.Geom
+open ArithCoh.Archimedean ArithCoh.Curves ArithCoh.Jorgenson.DeligneDualLine
+open scoped TensorProduct
+namespace RootOmegaFrame
+
+@[irreducible] def rawStatement {X : Scheme.{0}} {F G : X.Modules} {U : X.Opens}
+    (T : ModuleTrivialOn (sheafTensor F G) U) (A : ModuleTrivialOn F U) (B : ModuleTrivialOn G U)
+    (W : X.Opens) (hW : W ≤ U) : Prop :=
+  (T.e W hW).symm 1 = sheafTensorSection F G W
+    ((A.e W hW).symm 1 ⊗ₜ[Γ(X,W)] (B.e W hW).symm 1)
+
+theorem rawStatement_of_tensor {X : Scheme.{0}} {F G : X.Modules}
+    (hF : LocallyRankOne F) (hG : LocallyRankOne G) {U : X.Opens}
+    (T : ModuleTrivialOn (sheafTensor F G) U) (A : ModuleTrivialOn F U) (B : ModuleTrivialOn G U)
+    (hT : T = tensorFrame hF hG A B) (W : X.Opens) (hW : W ≤ U) : rawStatement T A B W hW := by
+  unfold rawStatement
+  rw [hT]
+  exact tensorFrame_symm_one hF hG A B W hW
+
+variable {K : Type} [Field K] [NumberField K] (C : LCIProjectiveFlatRelativeCurve K)
+
+def actual_omegaAdjFrame_raw (j : C.regularImmersion.ι) (a : Fin (C.dimension + 1))
+    (W : C.X.Opens)
+    (hW : W ≤ conormalCover C j ⊓ C.embedding ⁻¹ᵁ standardOpen (𝓞 K) C.dimension a) :=
+  rawStatement_of_tensor (arithmeticNormalDeterminant_locallyRankOne C)
+    (arithmeticAmbientCanonical_locallyRankOne C)
+    (ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C j a)
+    ((serreChartCoordinates (normalDeterminantCocycle (conormalCover C) (conormalCoordinates C)) j).mono inf_le_left)
+    ((lineCoordinatesOfRestrictionIso (serreTargetAmbientFrame C a)).mono inf_le_right)
+    rfl W hW
+
+#print axioms rawStatement_of_tensor
+#print axioms actual_omegaAdjFrame_raw
+end RootOmegaFrame
+
+#check @RootOmegaFrame.actual_omegaAdjFrame_raw
+run_elab do
+  let ci ← Lean.getConstInfo ``RootOmegaFrame.actual_omegaAdjFrame_raw
+  Lean.Meta.forallTelescopeReducing ci.type fun xs body => do
+    unless ← Lean.Meta.isProp body do throwError "Actual raw frame result is not a Prop"
+    unless body.getAppFn.isConstOf ``RootOmegaFrame.rawStatement do
+      throwError "Unexpected raw frame result predicate"
+    let args := body.getAppArgs
+    unless args.size == 9 do throwError "Unexpected raw frame predicate arity"
+    unless args[4]!.getAppFn.isConstOf ``ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame do
+      throwError "Original omegaAdjFrame was replaced"
+    unless xs.size == 8 do throwError "Unexpected additional hypothesis or parameter"
+    Lean.logInfo "PASS actual original omegaAdjFrame literal raw predicate, Prop, exact8parameters/no comparison premise"

@@ -1,0 +1,27 @@
+{
+ "slug": "dir-concrete",
+ "date": "20261031",
+ "base": "6f8b4672b81e1ecb98b9d489f61db73178548c5b",
+ "scope": "T5 concrete: Dirichlet Split for any KerClosedSplitting with Dirichlet density, piece eigenfamilies by compression, piece isometries from KerIso, hdelta from four splittings; NS fibre: unconditional KerClosedSplitting, Dirichlet split X\u00b0_fib + annulus, annulus pieces of any two fibres isometric; hdelta reduced to capped-base data.",
+ "hypotheses": "Capped-base KerClosedSplitting (cap-pair model space and densities), capped DirichletDense, cap-pair KerIso, exterior KerIso between fibre and capped base (R2).",
+ "audit_command": "lake env lean Verification/JorgensonDirConcreteAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/DirichletConcreteEigen.lean": "e5a77f8481c30b0b86036b3dba62cc3664dead368cb084e563048c7b9e80d697",
+  "RequestProject/Jorgenson/Gluing/DirichletConcreteIso.lean": "31c2302ab2d9acdd242d4df0442b3a392cb12a37f45756c53f0b3b820c41dd7b",
+  "RequestProject/Jorgenson/Gluing/DirichletConcreteNS.lean": "8e243929515458214a789b914b70759b61bf20c69efd3429574f768591a39ec6",
+  "RequestProject/Jorgenson/Gluing/DirichletConcreteSplit.lean": "ee1ae7c58a5c919f16862df3520c9cae05c382181e2455c46326fd07e96afaec",
+  "Verification/JorgensonDirConcreteAudit.lean": "a4d9bbf9c780bf34da0ce903a0fe379868309b4b1eea23cd269580e9c0747fa8"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 28,
+  "observed_count": 28,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

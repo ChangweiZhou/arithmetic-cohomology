@@ -1,0 +1,50 @@
+import RequestProject.Jorgenson.Degeneration.SpinRadialGaussianEnvelope
+import RequestProject.Jorgenson.Degeneration.SpinRadialResidualKernel
+import RequestProject.Jorgenson.Degeneration.SpinRadialResidualEnvelope
+import RequestProject.Jorgenson.Degeneration.SpinRadialResidualSeries
+import RequestProject.Jorgenson.Degeneration.SpinRadialCorrectedKernel
+import RequestProject.Jorgenson.Degeneration.SpinRadialResidualOriginalOperator
+import RequestProject.Jorgenson.Degeneration.SpinRadialCorrectedInitial
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_spaceTime_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianKernel_le_inv_sqrt
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialPotentialBound_nonneg
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel_measurable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel_norm_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel_row_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel_column_integrable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel_row_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel_column_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualKernel_sup
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualConstant
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualConstant_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidual_profile_ge
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidual_envelope
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualTime
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualTime_pos
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidual_half
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidual_small
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialFreeGaussian_envelope
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualSum
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualSeries_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualSum_equation
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedKernel
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectionTerms_summable
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedKernel_convolution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectionSchur
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedOperator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectionOperator_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidualSchur
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialResidual_operator
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.radialGaussianEvolution_mem_spinDomain
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialGaussian_original_residual
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedOperator_ae
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedOperator_error_norm
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedEvolution
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedEvolution_error
+#print axioms ArithCoh.Jorgenson.Degeneration.Spin.spinRadialCorrectedEvolution_initial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

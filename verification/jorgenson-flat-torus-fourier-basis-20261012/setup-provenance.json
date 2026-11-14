@@ -1,0 +1,40 @@
+{
+  "audit": "Verification/JorgensonFlatTorusFourierBasisAudit.lean",
+  "audit_sha256": "8b63660952b3c040ac4575513cd36c3f0d0a3c0e42b310cdc3f12d2e770b1b75",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header, after the single producer target supplied its normal artifacts and trace.",
+  "commands": "Only after explicit coordinator admission and source/config binding verification:\n\nbash /workspace/shared/proof-runtime-20261012T0224/full-build.sh RequestProject.Jorgenson.ForwardFlatTorusFourierBasis\n\nOnly after producer success:\nbash /workspace/shared/proof-runtime-20261012T0224/setup-file-no-build.sh Verification/JorgensonFlatTorusFourierBasisAudit.lean > AUDIT_SETUP.json 2> AUDIT_SETUP.log\nRequire setup exit 0 and valid JSON; hash and preserve exact metadata.\nbash /workspace/shared/proof-runtime-20261012T0224/check-file.sh Verification/JorgensonFlatTorusFourierBasisAudit.lean --setup AUDIT_SETUP.json\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "3a1118a0e1494e1008a4d9cdb4c92a9eda00ec693a655da4ec8462a7754b3a64",
+  "setup_bytes": 1438122,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T07:38:20.741929+00:00",
+    "session": 91089,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardFlatTorusFourierModes.lean": true,
+      "RequestProject/Jorgenson/ForwardFlatTorusFourierBasis.lean": true,
+      "Verification/JorgensonFlatTorusFourierBasisAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardFlatTorusFourierBasis.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonFlatTorusFourierBasisAudit.lean"
+    ],
+    "failed_sources": [],
+    "audit_exit": 0
+  }
+}

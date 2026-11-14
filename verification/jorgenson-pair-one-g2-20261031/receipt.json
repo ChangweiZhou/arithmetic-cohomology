@@ -1,0 +1,27 @@
+{
+ "slug": "pair-one-g2",
+ "date": "20261031",
+ "base": "90fa7cef5bfa09efa52d4a3cad694457aa5df5c0",
+ "scope": "Atlas-refinement transfer of holomorphic forms, genus, chains, partitions and symplectic markings; genus of the (3,2) pair's genus-2 base is 2; pair 0's Fay forms, marking and spin characteristic 0 transferred; PairOneGenusTwoFay reduced to P1GenusTwoSeeds plus pair 0's area identity.",
+ "hypotheses": "P1GenusTwoSeeds: meromorphic differentials with prescribed simple poles (Cauchy kernels, third-kind seed) on the plumbed genus-2 fibre; PZ1AreaBasis.",
+ "audit_command": "lake env lean Verification/JorgensonPairOneG2Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Degeneration/PairOneGenusTwoAssembly.lean": "f5338aecbe85ff93055d38fae9e5dca89055c3a6451170acb206f4be7d490aa0",
+  "RequestProject/Jorgenson/Degeneration/PairOneGenusTwoAtlas.lean": "6e4d2aae8b4717c319c0a7d05afac29eec5d89c69a642e61f9812461f7797fc7",
+  "RequestProject/Jorgenson/Degeneration/PairOneGenusTwoSpin.lean": "ff2eece4e3765c49feb8641ef7d7dec7d76d60ca34f30a9e1986bcee6abf0654",
+  "RequestProject/Jorgenson/Degeneration/PairOneGenusTwoTransfer.lean": "483bf34e974eccf26d22ad1500b122d82ffa28546170772c440f336ba50a717a",
+  "Verification/JorgensonPairOneG2Audit.lean": "2dceecce8331a0494751fcb3b54fc663af596a66e0ed7e2526e77eaebd805760"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 21,
+  "observed_count": 21,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

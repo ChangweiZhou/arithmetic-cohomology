@@ -1,0 +1,18 @@
+import RequestProject.Jorgenson.ForwardFlatTorusComplexClosed
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexL2PairHomeomorph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_eq_image
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_closure
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexFourierBasis
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexFourierBasis_apply
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexFourierBasis_inner
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_closure_mem
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2Graph_closure_eq_diagonal
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexC2_span_closure
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_eq_diagonal
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_graph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_isClosed
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_dense_domain
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatComplexClosedLaplacian_selfAdjoint

@@ -1,0 +1,30 @@
+{
+ "slug": "rec-theta",
+ "date": "20261031",
+ "base": "8cb6de671de3ec326b56fe0ca6b88c5a9994012e",
+ "scope": "Third- and second-kind reciprocity (R2, R3) for every NondegChainMarking on a compact connected atlas: removable singularities for MeroDiff, generic auxiliary divisor via Riemann's theorem and Baire, theta-quotient third-kind and theta second-kind differentials, multiplicative FTC along chains, periods and normalization.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/FaltingsSupportRecThetaAudit.lean",
+ "sources": {
+  "RequestProject/Theta/Support/ReciprocityThetaDiff.lean": "49e0a7f818b9915529552bf5ae710158d9ff2fa9385b5587db50496f18b1ac40",
+  "RequestProject/Theta/Support/ReciprocityThetaGeneric.lean": "00a2f57d70b6fb22988f6d0f176fa29d78ac873a2a846fee40e50ab51678f35e",
+  "RequestProject/Theta/Support/ReciprocityThetaMain.lean": "03f8f08aee40e23895833a3a51c6966d169a23c86259c7f9dc3cff8d06fdca14",
+  "RequestProject/Theta/Support/ReciprocityThetaPeriods.lean": "be500e53048ae5332f6ef9a19f94c7a18c80ab0e4cd82fb2c9485c7ee153deb7",
+  "RequestProject/Theta/Support/ReciprocityThetaRemovable.lean": "4ab0fcdb90cc5eae9d7fdfdf1153449fc4e0fd08486e517467f84b5d6efd9d11",
+  "RequestProject/Theta/Support/ReciprocityThetaSecond.lean": "4cbcd2126bc8e7208fd59703db3d137bca04b703f2cae3250fbb50dda7b7ead6",
+  "RequestProject/Theta/Support/ReciprocityThetaSecondMain.lean": "f6a8e49b9e8b02a59a3eced234deb132f4a545cd79ad7efa089ab359e14ee825",
+  "Verification/FaltingsSupportRecThetaAudit.lean": "a64ccc1253079a5b0d97e000d26c6146153d68f5aa1004394e1ea7443346c15a"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 14,
+  "observed_count": 14,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

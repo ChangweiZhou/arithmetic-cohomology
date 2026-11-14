@@ -1,0 +1,17 @@
+import RequestProject.Jorgenson.ForwardDeligneDualLineFibre
+import RequestProject.Jorgenson.ForwardDeligneDualLineTransport
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.tensorFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.lineTransition_tensorFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.lineTransition_inverseFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.lineTransition_inverseFrame_mul
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.pullbackCoordinates_pulled
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.lineTransition_pullbackCoordinates
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexLineTransitionAt_fibreFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexLineTransitionAt_tensorFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexLineTransitionAt_inverseFrame_mul
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexLineTransitionAt_serreFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexFibreLineFrameChart_serreIndex
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexFibreLineFrameCoefficient_serreIndex
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.transportFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.lineTransition_transportFrame
+#print axioms ArithCoh.Jorgenson.DeligneDualLine.complexLineTransitionAt_transportFrame

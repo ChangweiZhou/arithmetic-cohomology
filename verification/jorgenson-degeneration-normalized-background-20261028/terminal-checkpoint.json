@@ -1,0 +1,81 @@
+[
+  {
+    "name": "build-PlumbingNormalizedBackground",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingNormalizedBackground.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingNormalizedBackground.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:12:04.676944+00:00",
+    "completed_at_utc": "2026-10-29T01:12:13.366646+00:00",
+    "log_sha256": "1f93f9fbf76272e77127f68c68f3fe7b02b30678e4eeb2f0252bf9b5f2735d49",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "build-PlumbingCuspAdaptedFamily",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/PlumbingCuspAdaptedFamily.olean",
+      "RequestProject/Jorgenson/Degeneration/PlumbingCuspAdaptedFamily.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:12:13.367001+00:00",
+    "completed_at_utc": "2026-10-29T01:12:16.661189+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationNormalizedBackgroundAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:12:16.661522+00:00",
+    "completed_at_utc": "2026-10-29T01:12:34.923732+00:00",
+    "log_sha256": "6eec02e2625a3d0bbd118cf38eebf8ce1183e6706a80c2491d7192218a473888",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

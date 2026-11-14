@@ -1,0 +1,29 @@
+{
+ "slug": "capped-split",
+ "date": "20261031",
+ "base": "27bc8c5aae31c0c6e310f02df164598ac0ab089a",
+ "scope": "Capped-base side of the Dirichlet cancellation: Dirichlet density for two-chart cuts, abstract graph-closure models and restriction data, cap-pair model space with weights, restriction from the capped surface, capped splitting given densities, cap-pair isometry (refl), hdelta assembled with the local disk density as input.",
+ "hypotheses": "CapLocalDense (H1_0 density on the weighted disk), OutsideDense on the capped base, exterior isometry IX between fibre and capped base, capped spectral inputs.",
+ "audit_command": "lake env lean Verification/JorgensonCappedSplitAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/CappedSplitDense.lean": "37e53e9f4bcc1cd4680e91e15f7b4a282dfc3755879402eada1ce62a4a3a57da",
+  "RequestProject/Jorgenson/Gluing/CappedSplitGraph.lean": "19bbfee6374a91fe126f21d5df083a8bc749da33fcbc3037ec608e7c66a81670",
+  "RequestProject/Jorgenson/Gluing/CappedSplitLocal.lean": "83d2743b29b236b5748b206369ff3dcf822576b70400a34bb855add9b6a64079",
+  "RequestProject/Jorgenson/Gluing/CappedSplitMatched.lean": "feecb4105ef0916ab407aa2fe69f3e5973670c682afc8253dd9abe03d06ffa75",
+  "RequestProject/Jorgenson/Gluing/CappedSplitModel.lean": "e0ca835e392ed9650cdeba0e532919cb67f035718a55158615a0d054411df38e",
+  "RequestProject/Jorgenson/Gluing/CappedSplitRestr.lean": "0a2501890e47a32794e9d3d1672324d3b6f7134b26a3315b2836df1886e3dadf",
+  "Verification/JorgensonCappedSplitAudit.lean": "45420b54753e33e582641fac7b36963705c9c408efbc96228ddfab06033a2e9f"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 28,
+  "observed_count": 28,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

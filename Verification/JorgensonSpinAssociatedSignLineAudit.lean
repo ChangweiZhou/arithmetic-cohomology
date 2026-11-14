@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSpinAssociatedSignLine
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinAssociatedFlip_involutive
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalCoverPhysicalToBase_deck_invariant
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinAssociatedProjection_class
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinAssociatedClass_deck
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinAssociatedClass_injective_at
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinAssociatedFiber_existsUnique

@@ -1,0 +1,7 @@
+import RequestProject.Jorgenson.ForwardHeatPositiveMellinConvergence
+
+open ArithCoh.Jorgenson.ForwardHeatZeta
+
+#print axioms SpectralControl.positiveHeatFunction_isBigO_zero
+#print axioms SpectralControl.positiveHeatFunction_isBigO_exp
+#print axioms SpectralControl.positiveHeatFunction_mellinConvergent

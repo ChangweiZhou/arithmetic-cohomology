@@ -1,0 +1,14 @@
+ArithCoh.Jorgenson.ForwardLpMeasureEquiv.compMeasureEquiv_L2_surjective.{u_1, u_2} {α : Type u_1} {β : Type u_2}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} (e : α ≃ᵐ β)
+  (he : MeasureTheory.MeasurePreserving (⇑e) μ ν) :
+  Function.Surjective ⇑(MeasureTheory.Lp.compMeasurePreservingₗᵢ ℂ (⇑e) he)
+'ArithCoh.Jorgenson.ForwardLpMeasureEquiv.compMeasureEquiv_L2_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ArithCoh.Jorgenson.ForwardLpMeasureEquiv.measureEquivL2_coeFn.{u_1, u_2} {α : Type u_1} {β : Type u_2}
+  [MeasurableSpace α] [MeasurableSpace β] {μ : MeasureTheory.Measure α} {ν : MeasureTheory.Measure β} (e : α ≃ᵐ β)
+  (he : MeasureTheory.MeasurePreserving (⇑e) μ ν) (f : ↥(MeasureTheory.Lp ℂ 2 ν)) :
+  ↑↑((measureEquivL2 e he) f) =ᵐ[μ] ↑↑f ∘ ⇑e
+'ArithCoh.Jorgenson.ForwardLpMeasureEquiv.measureEquivL2_coeFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,5 @@
+import RequestProject.Jorgenson.ForwardGenusOneWentworthConsistency
+
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.wentworth_prop33_genusOne
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.wentworth_eq2_genusOne
+#print axioms ArithCoh.Jorgenson.ForwardElliptic.faltingsDeltaGenusOne_eq_arakelovDeterminant

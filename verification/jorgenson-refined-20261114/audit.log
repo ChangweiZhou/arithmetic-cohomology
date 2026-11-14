@@ -1,0 +1,18 @@
+'ArithCoh.Jorgenson.ForwardJorgensonM0v11.jorgenson_theorem_3_13_M0v11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardJorgensonM0v11.jorgenson_theorem_3_13_M0v11'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ThetaC5.refinedThetaEvV3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ThetaC5.lowGenusModelsR_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.ThetaC5.torusSpinR_h0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.TowerRefined.towerFayR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.TowerRefined.GoodLevel.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.TowerRefined.nextAt_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Jorgenson.Degeneration.TowerRefined.torusGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+ArithCoh.Jorgenson.ForwardJorgensonM0v11.jorgenson_theorem_3_13_M0v11 : ArithCoh.Jorgenson.ForwardJorgensonM0.CitedDeligne →
+  ∀ (Gs : ArithCoh.Jorgenson.JoLu.GluingGateScalarMatched ArithCoh.Jorgenson.Degeneration.TowerRefined.towerSupplyR)
+    (X : ArithCoh.Jorgenson.Degeneration.GeometricPair.GeometricSurface),
+    ArithCoh.Jorgenson.ForwardJorgensonM0v2.M0ClassV2 X →
+      X.J = (1 - ↑(ArithCoh.Jorgenson.ThetaBridge.thetaGenus X)) * ArithCoh.Jorgenson.ForwardJorgensonM0.a0

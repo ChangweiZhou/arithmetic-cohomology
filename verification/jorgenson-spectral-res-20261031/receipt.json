@@ -1,0 +1,26 @@
+{
+ "slug": "spectral-res",
+ "date": "20261031",
+ "base": "10ad763d54fbb10d0e353180ef68ac38adb58d65",
+ "scope": "Positive area on every nonempty atlas surface, Dirichlet density for any two-circle cut, two-circle Krein spectral inputs from Hilbert-Schmidt alone, and unconditional Krein spectral inputs on the flat NS fibre.",
+ "hypotheses": "None.",
+ "audit_command": "lake env lean Verification/JorgensonSpectralResAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/SpectralResidualArea.lean": "39635202128206da1184cd6952e5a494ec7226aaf1f90c149182855454551097",
+  "RequestProject/Jorgenson/Gluing/SpectralResidualDense.lean": "6a538137deec18d7f32e558b0a602f508d329507a1170a49cccb4ace0c60caf7",
+  "RequestProject/Jorgenson/Gluing/SpectralResidualFibre.lean": "937e2da75d13764608057aa2fd66d3e0781d5857394ec8fcc5480df1126f66ce",
+  "Verification/JorgensonSpectralResAudit.lean": "6b14b632973f0041d83c818331180cd113656029163d9399ecb57c7803eb1238"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 7,
+  "observed_count": 7,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

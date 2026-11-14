@@ -1,0 +1,45 @@
+ArithCoh.Jorgenson.ForwardFlatTorus.integerPlusHalf_sq_ge_quarter (m : ℤ) : 1 / 4 ≤ (↑m + 1 / 2) ^ 2
+ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_xTwist (a b : ℝ) (hb : b ≠ 0) (δ : Bool) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity a b / 4 ≤
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b true δ m n
+ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_yTwist (a b : ℝ) (hb : b ≠ 0) (ε : Bool) (m n : ℤ) :
+  ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity a b / 4 ≤
+    ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b ε true m n
+ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_gap (a b : ℝ) (hb : b ≠ 0) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true) (m n : ℤ) :
+  0 < ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity a b / 4 ∧
+    ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusCoercivity a b / 4 ≤
+      ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b ε δ m n
+ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_ne_zero (a b : ℝ) (hb : b ≠ 0) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true) (m n : ℤ) : ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue a b ε δ m n ≠ 0
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_empty (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true) :
+  IsEmpty
+    (ArithCoh.Jorgenson.ForwardHeatZeta.ZeroIndex (ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b ε δ))
+ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_card_zero (a b : ℝ) (hb : 0 < b) (ε δ : Bool)
+  (htwist : ε = true ∨ δ = true) :
+  Nat.card
+      (ArithCoh.Jorgenson.ForwardHeatZeta.ZeroIndex
+        (ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfIndexEigenvalue a b ε δ)) =
+    0
+'ArithCoh.Jorgenson.ForwardFlatTorus.integerPlusHalf_sq_ge_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_xTwist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_gap_of_yTwist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfEigenvalue_nontrivial_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinZeroIndex_card_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

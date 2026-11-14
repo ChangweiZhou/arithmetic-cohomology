@@ -1,0 +1,32 @@
+ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedResidual_tendsto_one_pos (r θ : ℝ) (hr : 0 < r) (hθ0 : 0 ≤ θ)
+  (hθ1 : θ ≤ 1) :
+  Filter.Tendsto
+    (fun p =>
+      ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedRow r p θ -
+        2 * ∫ (x : ℝ) in Set.Ioi 0, ArithCoh.Jorgenson.ForwardKronecker.actualRealRowKernel r p x)
+    (nhds 1)
+    (nhds
+      (ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedRow r 1 θ -
+        2 * ∫ (x : ℝ) in Set.Ioi 0, ArithCoh.Jorgenson.ForwardKronecker.actualRealRowKernel r 1 x))
+ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_majorant_all (a b p : ℝ) (hb : 0 < b)
+  (hp0 : 3 / 4 ≤ p) (hp1 : p ≤ 5 / 4) (m : ℕ) :
+  |ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual a b p m| ≤
+    ArithCoh.Jorgenson.ForwardElliptic.originalShiftedRowMajorantConstant b / (↑m + 1) ^ (3 / 2)
+ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_tendsto_one_all (a b : ℝ) (hb : 0 < b) (m : ℕ) :
+  Filter.Tendsto (fun p => ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual a b p m) (nhds 1)
+    (nhds (ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual a b 1 m))
+ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_one_all (a b : ℝ) (hb : 0 < b) :
+  Filter.Tendsto (ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder a b) (nhds 1)
+    (nhds (ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder a b 1))
+'ArithCoh.Jorgenson.ForwardElliptic.actualFractionalShiftedResidual_tendsto_one_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_majorant_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRowResidual_tendsto_one_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ArithCoh.Jorgenson.ForwardElliptic.originalIntegerSpectralRemainder_tendsto_one_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

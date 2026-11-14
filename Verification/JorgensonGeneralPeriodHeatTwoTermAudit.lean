@@ -1,0 +1,12 @@
+import RequestProject.Jorgenson.ForwardSpinEllipticHeatTwoTermCore
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualGaussianConstant
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinHeatErrorConstant
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualGaussianConstant_nonneg
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinHeatErrorConstant_nonneg
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonDualKernel_origin
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinPoissonDualCorrection_norm_le_tail
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfHeat_remainder_le_dualTail
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinDualGaussian_fixedBound
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.originalSpinExponential_le_quadratic
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.spinHalfFourierHeat_twoTerm

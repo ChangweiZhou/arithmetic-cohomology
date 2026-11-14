@@ -1,0 +1,10 @@
+import RequestProject.Jorgenson.ForwardFlatTorusFourierDerivatives
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusSlice0
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorusSlice1
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorus_fourierCoeff_iterated0
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorus_fourierCoeff_iterated1
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.unitCircle_fourierCoeff_derivative
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.unitCircle_fourierCoeff_secondDerivative
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorus_fourierCoeff_partial0
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.flatTorus_fourierCoeff_partial1

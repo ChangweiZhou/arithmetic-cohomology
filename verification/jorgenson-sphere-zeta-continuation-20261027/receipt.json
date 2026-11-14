@@ -1,0 +1,80 @@
+{
+  "scope": "J16 genus-zero scalar endpoint: analytic continuation of the original round-sphere positive spectral zeta sum_{l>=1}(2l+1)(l(l+1))^{-s} (spectrum and multiplicities from ForwardSphereScalarSpectralInputs) to {Re s > -1/2, s != 1}, its value at 0 and its derivative at 0, from Mathlib's Riemann zeta only.",
+  "endpoint": {
+    "identity_re_gt_1": "zeta_S2(s) = 2 zeta(2s-1) - 1/2 - (s^2/2)(2 zeta(2s+1) - 1/2) + G(s), G absolutely convergent, |G(s)| <= C|s|^2",
+    "value_at_zero": "zeta_S2(0) = -2/3",
+    "derivative_at_zero": "zeta_S2'(0) = 4 zeta'(-1) - 1/2, i.e. log det' Delta_S2 = 1/2 - 4 zeta'(-1)",
+    "convention": "round unit sphere (area 4 pi), Laplacian eigenvalues l(l+1); zeta'(-1) is Mathlib deriv riemannZeta (-1); no Arakelov metric rescaling applied."
+  },
+  "source_pin": {
+    "base_commit": "b72a1273b0eefe934c53ec308283954629223170",
+    "files": {
+      "RequestProject/Jorgenson/ForwardSphereScalarSpectralInputs.lean": "d686b6de41c5309bd0d9dfd4fbec402f3bac14a03f3218842ecc46a275f98b57",
+      "RequestProject/Jorgenson/ForwardSphereZetaElementaryBounds.lean": "7940b04696c8a7372d55e83c27d1484132766f8fac7d9525205e6553faf646d4",
+      "RequestProject/Jorgenson/ForwardSphereZetaRemainder.lean": "37c6a5d5edaff1570892b97e4f942f544ae0c12119c4bfc6de6406994029d3e5",
+      "RequestProject/Jorgenson/ForwardSphereZetaContinuationCore.lean": "59cf4f1417dd722c0212576d82cc83155bda7d2aef03e6f2781aa1f6164f7bbf",
+      "Verification/JorgensonSphereZetaContinuationAudit.lean": "7f6d46506a2c6195e4faebf1d9ba5ea7831b735cb73caeb250b681e173b49b88"
+    }
+  },
+  "configs": {
+    "lakefile.toml": "b1481968ce2912f2b85288fc18aa05fb22750e4083f9e03f49f59a8814ba268a",
+    "lake-manifest.json": "116c6ef00aa899fb38c08c5e4c92c0e434d0e7f9d574fcb5d4d42cc90ffb07cb",
+    "lean-toolchain": "db7bb24b756d745bbde83fe92718b51bd3625dae3701ba0f598d0eedcd3f3028"
+  },
+  "toolchain": "leanprover/lean4:v4.28.0",
+  "mathlib_provenance": "Mathlib v4.28.0 built from source in this environment; no cache.",
+  "limits": {
+    "seconds": 180,
+    "virtual_memory_mib": 6500,
+    "threads": 1,
+    "heartbeats": "default (no increase)"
+  },
+  "terminal_records": [
+    {
+      "name": "build-ForwardSphereScalarSpectralInputs",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereScalarSpectralInputs:leanArts",
+      "exit_code": 0,
+      "log_sha256": "655e2460441b3ace7ba641f1d05e046c1bf6adcfcbb3b62e13f60a4bb4031fe6"
+    },
+    {
+      "name": "build-ForwardSphereZetaElementaryBounds",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereZetaElementaryBounds:leanArts",
+      "exit_code": 0,
+      "log_sha256": "56ee2bb1e03ed2d1a5c5adf5213e4df9bac6516f4b1cad5228a4dd3a1b58ce3c"
+    },
+    {
+      "name": "build-ForwardSphereZetaRemainder",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereZetaRemainder:leanArts",
+      "exit_code": 0,
+      "log_sha256": "9be5cc106894a10763d57a8582b7c689af641f74451b5bab1d1b6bd7ec343d7c"
+    },
+    {
+      "name": "build-ForwardSphereZetaContinuationCore",
+      "command": "lake --no-cache -v build +RequestProject.Jorgenson.ForwardSphereZetaContinuationCore:leanArts",
+      "exit_code": 0,
+      "log_sha256": "0b6c882fa586cf3b05c382442071e6aa6c4a8469aa7ed08f13c3faa9cc4ece6a"
+    },
+    {
+      "name": "audit",
+      "command": "lake env lean -j1 --setup verification/jorgenson-sphere-zeta-continuation-20261027/setup.json Verification/JorgensonSphereZetaContinuationAudit.lean",
+      "exit_code": 0,
+      "log_sha256": "e975ea9b3899aa5f2ba5c6ad7e4d87e11cba208ee7934b9a0028ae8990bc79c8"
+    }
+  ],
+  "axiom_gate": {
+    "gate": "listed_axiom_receipts",
+    "expected_count": 22,
+    "observed_count": 22,
+    "missing": {},
+    "unexpected": {},
+    "violations": [],
+    "lean_errors": false,
+    "passed": true,
+    "scope": "Only declarations explicitly listed in the audit source."
+  },
+  "source_gate": {
+    "command": "python3 scripts/check_source.py",
+    "exit_code": 0
+  },
+  "passed": true
+}

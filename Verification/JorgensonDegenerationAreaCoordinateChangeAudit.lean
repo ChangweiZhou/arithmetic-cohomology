@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.Degeneration.ConformalAreaCoordinateChange
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.complex_derivative_real_det
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.AtlasMetric.area_coordinate_change
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

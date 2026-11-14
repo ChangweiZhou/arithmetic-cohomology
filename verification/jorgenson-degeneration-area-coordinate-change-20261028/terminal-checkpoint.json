@@ -1,0 +1,54 @@
+[
+  {
+    "name": "build-ConformalAreaCoordinateChange",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RequestProject/Jorgenson/Degeneration/ConformalAreaCoordinateChange.olean",
+      "RequestProject/Jorgenson/Degeneration/ConformalAreaCoordinateChange.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:54:38.613788+00:00",
+    "completed_at_utc": "2026-10-29T01:54:41.183450+00:00",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "audit",
+    "argv": [
+      "python3",
+      "/private/tmp/arithmetic-cohomology-lean-serial.py",
+      "--owner",
+      "jorgenson-audit",
+      "--cwd",
+      "/Users/pencilbard/.codex/worktrees/jorgenson-analytic-assist/arithmetic_cohomology",
+      "--",
+      "python3",
+      "/private/tmp/jorgenson-lean-command-timeout.py",
+      "180",
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "Verification/JorgensonDegenerationAreaCoordinateChangeAudit.lean"
+    ],
+    "exit_code": 0,
+    "started_at_utc": "2026-10-29T01:54:41.183713+00:00",
+    "completed_at_utc": "2026-10-29T01:54:50.257652+00:00",
+    "log_sha256": "2b9ab19823728bd52c275ece110199e40e0528149473796179795c4ce6d37c41",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

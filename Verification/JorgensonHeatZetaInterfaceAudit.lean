@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardHeatZetaInterface
+
+open ArithCoh.Jorgenson.ForwardHeatZeta
+
+#print axioms SpectralControl.positive_eigenvalue
+#print axioms SpectralControl.zeroIndex_finite
+#print axioms SpectralControl.positive_heat_summable
+#print axioms SpectralControl.trace_nonneg
+#print axioms SpectralControl.trace_eq_zeroModes_add_positive

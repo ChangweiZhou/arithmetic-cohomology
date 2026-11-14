@@ -1,0 +1,26 @@
+{
+ "slug": "exterior-gap",
+ "date": "20261031",
+ "base": "87933ced6880ad269350f5a99818bcbad9f9b4f8",
+ "scope": "Abstract gap through a cut and transplant; fibre uniform gap from an L-uniform capped gap; capped gap from the CapCutResidual (ext, capD, extension).",
+ "hypotheses": "ext (no L2 harmonic spinors on the exterior with NS ends, h0=0), capD (cap DtN >= NS DtN), extension; TraceIso for L-independence of the exterior.",
+ "audit_command": "lake env lean Verification/JorgensonExteriorGapAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/ExteriorGapAbstract.lean": "31198fd3a69ed9ccd126e3c3a0476d8714fa608999b0f13920a92930244655a2",
+  "RequestProject/Jorgenson/Gluing/ExteriorGapCapped.lean": "123f93078b42645ea6faf09f18effe5df63ace44bae59c58c3bb22deb048eeac",
+  "RequestProject/Jorgenson/Gluing/ExteriorGapFibre.lean": "da6d6c12e61a46d455f453dcf3acd045b4e0e836da8c8d8548f48b5667efe20e",
+  "Verification/JorgensonExteriorGapAudit.lean": "05cfe88d39cda4ecb522ed0672ba6efaf4fbbc18db2e4c37f4a3b3d5c95ef4fd"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 22,
+  "observed_count": 22,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

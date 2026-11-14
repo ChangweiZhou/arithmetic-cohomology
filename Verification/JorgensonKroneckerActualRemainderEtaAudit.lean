@@ -1,0 +1,9 @@
+import RequestProject.Jorgenson.ForwardKroneckerActualRemainderEta
+
+open ArithCoh.Jorgenson.ForwardKronecker
+
+#print axioms actualRealRowResidual_one_cast
+#print axioms actualRealRowResidual_one_eq_nome
+#print axioms kronecker_nome_positiveIndex
+#print axioms actualSquareKroneckerRemainder_one_eq_lambert
+#print axioms actualSquareKroneckerRemainder_one_eq_eta

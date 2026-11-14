@@ -1,0 +1,8 @@
+import RequestProject.Jorgenson.ForwardSquareGeometricSpectralAnchor
+
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareComplexClosedLaplacian_eq_diagonal
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareComplexClosedLaplacian_basis_mem_graph
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareComplexClosedLaplacian_basis_mem_domain
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareComplexClosedLaplacian_basis_apply
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareComplexClosedLaplacian_basis_zero_iff
+#print axioms ArithCoh.Jorgenson.ForwardFlatTorus.squareComplexClosedLaplacian_spectralAnchor

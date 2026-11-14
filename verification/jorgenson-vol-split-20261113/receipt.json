@@ -1,0 +1,26 @@
+{
+ "slug": "vol-split",
+ "date": "20261031",
+ "base": "7855e4db6ecb5f2d9769bdfa64e6badbb53e30ad",
+ "scope": "C2 volume residuals: CapVolSplit (Lcap to infinity) and FibreVolSplit proved; Jo reduces to the scalar log-det double difference.",
+ "hypotheses": "R3: scalarLogDetDD -> 0.",
+ "audit_command": "lake env lean Verification/JorgensonVolSplitAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/VolSplit.lean": "9bd34f3bfe6270574d48f898e181fa687b14e34b9670fc47080875e522e2c873",
+  "RequestProject/Jorgenson/JoLu/VolSplitCap.lean": "c2543f33e066d8090cf5bf3bc86b42d7916a2ccd5864bdc143e147ee2d2d03c1",
+  "RequestProject/Jorgenson/JoLu/VolSplitFibre.lean": "acb76c11b44243ad3617a896017501ccf02a97ff3db8d87117acf17493f88a83",
+  "Verification/JorgensonVolSplitAudit.lean": "b62a61265a65e1b4c708c0cc5671b2379173ea8dc13fc5e5096a6b1804472d41"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 16,
+  "observed_count": 16,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

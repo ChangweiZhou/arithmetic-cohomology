@@ -1,0 +1,6 @@
+import RequestProject.Jorgenson.Surface.AtlasPort.GlobalChartTestCoefficients
+
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreGlobalChartTestSection
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreOriginalLineCoefficient_globalChartTest
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreOriginalLineCoefficient_supportedChartTest_self
+#print axioms ArithCoh.Archimedean.AtlasPort.complexFibreOriginalLineDbarCoefficient_globalChartTest_self

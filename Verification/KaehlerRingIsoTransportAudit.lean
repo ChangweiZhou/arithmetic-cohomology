@@ -1,0 +1,7 @@
+import RequestProject.Archimedean.KaehlerRingIsoTransport
+
+#print axioms ArithCoh.Archimedean.kaehlerMap_bijective_of_bijective_algebraMap
+#print axioms ArithCoh.Archimedean.kaehlerEquivOfBijectiveAlgebraMap
+#print axioms ArithCoh.Archimedean.kaehlerEquivOfBijectiveAlgebraMap_D
+#print axioms ArithCoh.Archimedean.kaehlerRingIsoTransport
+#print axioms ArithCoh.Archimedean.kaehlerRingIsoTransport_D

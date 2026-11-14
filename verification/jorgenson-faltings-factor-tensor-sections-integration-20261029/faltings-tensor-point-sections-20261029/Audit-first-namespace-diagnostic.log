@@ -1,0 +1,40 @@
+'ArithCoh.Faltings.RiemannRochConstruction.TensorPointSections.actualCartierTensorPointSectionCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ArithCoh.Faltings.RiemannRochConstruction.TensorPointSections.actualCartierTensorPointSectionCoordinate : ∀ {K : Type}
+  [inst : Field K] [inst_1 : NumberField K] (C : ArithCoh.RelativeCanonical.LCIProjectiveFlatRelativeCurve K)
+  (E : ArithCoh.DRR.Divisor.RelEffCartierDivisor C.f) (σ : K →+* ℂ)
+  (hSmooth :
+    AlgebraicGeometry.SmoothOfRelativeDimension 1
+      (ArithCoh.Archimedean.genericFibreMap C.toProjectiveFlatRelativeCurve))
+  {c : ArithCoh.Archimedean.ComplexRationalPoint C.toProjectiveFlatRelativeCurve σ}
+  (D : ArithCoh.Jorgenson.OmegaAdjKaehler.AdjunctionChart C σ hSmooth c)
+  (g :
+    ↑((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).presheaf.obj
+        (Opposite.op (ArithCoh.Jorgenson.OmegaAdjKaehler.fibreOpen C σ D.V))))
+  (q :
+    ArithCoh.Archimedean.AffineSchemePoint (ArithCoh.Archimedean.complexFibreMap C.toProjectiveFlatRelativeCurve σ)
+      ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g))
+  (x : ↥C.X)
+  (hCartier :
+    (TopologicalSpace.Opens.map C.embedding.base).obj D.V ≤
+      ArithCoh.SerreLambda.lineInverseCover (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯ x),
+  ArithCoh.Faltings.RiemannRochConstruction.TensorPointSections.sectionProductStatement✝
+    (ArithCoh.RelativeCanonical.omegaAdj C)
+    (ArithCoh.SerreLambda.lineInverse (ArithCoh.RelativeCanonical.immersionIdealSheaf E.ι) ⋯)
+    (CategoryTheory.CategoryStruct.comp
+      (CategoryTheory.CategoryStruct.comp (↑q)
+        ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+      (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+    ((TopologicalSpace.Opens.map C.embedding.base).obj D.V)
+    (AlgebraicGeometry.IsOpenImmersion.lift ((TopologicalSpace.Opens.map C.embedding.base).obj D.V).ι
+      (CategoryTheory.CategoryStruct.comp
+        (CategoryTheory.CategoryStruct.comp (↑q)
+          ((ArithCoh.Archimedean.complexFibre C.toProjectiveFlatRelativeCurve σ).basicOpen g).ι)
+        (ArithCoh.Archimedean.complexFibreι C.toProjectiveFlatRelativeCurve σ))
+      ⋯)
+    ⋯ ⋯ ((ArithCoh.Jorgenson.OmegaAdjKaehler.omegaAdjFrame C D.j D.a).mono ⋯)
+    ((ArithCoh.Faltings.RiemannRochConstruction.CanonicalCartierTensor.inverseCoordinates C E x).mono hCartier)
+    (ArithCoh.Faltings.RiemannRochConstruction.FactorTensorPointMetric.actualTensorPointCoordinate C E σ hSmooth D g q x
+      hCartier)
+verification/faltings-tensor-point-sections-20261029/Audit.lean:21:14: error(lean.unknownIdentifier): Unknown constant `ArithCoh.RelativeCanonical.sheafTensorSection`

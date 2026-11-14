@@ -1,0 +1,14 @@
+import RequestProject.Jorgenson.Degeneration.ConformalLiftedChartRestriction
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspLiftedCharts
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Conformal.liftedChart_eq_original_restriction
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.puncturedNormalization_nonempty
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.firstCuspLiftedChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.secondCuspLiftedChart
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.firstCuspLiftedChart_original
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.secondCuspLiftedChart_original
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspExteriorLiftedChart_original
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact

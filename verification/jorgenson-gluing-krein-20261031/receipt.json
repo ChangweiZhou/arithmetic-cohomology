@@ -1,0 +1,25 @@
+{
+ "slug": "gluing-krein",
+ "date": "20261031",
+ "base": "6074204022f8039d7c2390e0a56014b713bbf8a9",
+ "scope": "Gluing route B4a/B5: minimal nuclear (trace-class) and Hilbert-Schmidt operator library on real Hilbert spaces (trace independent of presentation and basis, ideal, cyclicity, finite rank, HS products, positivity criterion); form-level Krein resolvent formula G - G_D = P R^-1 P* via Lax-Milgram, harmonic extension, Poisson and DtN operators, dR/dlambda = P*P in operator norm, and Tr(G - G_D) = Tr(R^-1 dR/dlambda).",
+ "hypotheses": "Identification of form resolvents with AtlasPort operators (B4c); Hilbert-Schmidt Poisson for concrete surfaces (B4b); heat-trace Laplace identity (B4d); trace-norm bounds for the limit (B6).",
+ "audit_command": "lake env lean Verification/JorgensonGluingKreinAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/Gluing/NuclearOperators.lean": "96df4fc95db3d7e9c93e5c80926c969cdc66eb4dc63754106cd0ef900aca4626",
+  "RequestProject/Jorgenson/Gluing/KreinForm.lean": "86ccd8e2951c9f184fd3562bb9059d6fb784c260f72a6db69f6cb88b2b65146b",
+  "Verification/JorgensonGluingKreinAudit.lean": "558c44f2284f07fdb3a830a926727bbfa9417780bae1abae737a42dbfab6ed41"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 62,
+  "observed_count": 62,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

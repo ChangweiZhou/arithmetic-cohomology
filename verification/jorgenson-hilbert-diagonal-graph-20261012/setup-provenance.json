@@ -1,0 +1,41 @@
+{
+  "audit": "Verification/JorgensonHilbertDiagonalGraphAudit.lean",
+  "audit_sha256": "6ae2600e61d1cf1da51b62dd2026fdb5a4d0f6ab7b055d534cbaa05f12dcaffc",
+  "method": "Genuine Lake setup-file --no-build on the exact ordinary-import audit header, after the single producer target supplied its normal artifacts and trace.",
+  "commands": "Only after explicit coordinator admission and source/config binding verification:\n\nbash /workspace/shared/proof-runtime-20261012T0224/full-build.sh RequestProject.Jorgenson.ForwardHilbertDiagonalGraph\n\nOnly after producer success:\nbash /workspace/shared/proof-runtime-20261012T0224/setup-file-no-build.sh Verification/JorgensonHilbertDiagonalGraphAudit.lean > AUDIT_SETUP.json 2> AUDIT_SETUP.log\nRequire setup exit 0 and valid JSON; hash and preserve exact metadata.\nbash /workspace/shared/proof-runtime-20261012T0224/check-file.sh Verification/JorgensonHilbertDiagonalGraphAudit.lean --setup AUDIT_SETUP.json\n",
+  "setup_exit": 0,
+  "json_validation_exit": 0,
+  "setup_sha256": "59d4b635cf8e233f89be07b5fc9f5d3de3bb623fdfe69d7d5d500d21214378d3",
+  "setup_bytes": 1253000,
+  "setup_top_level_keys": [
+    "dynlibs",
+    "importArts",
+    "isModule",
+    "name",
+    "options",
+    "plugins"
+  ],
+  "bounded_audit_exit": 0,
+  "terminal": {
+    "captured_utc": "2026-10-12T07:49:24.821557+00:00",
+    "session": 86816,
+    "build_exit": 0,
+    "source_and_config_unchanged": true,
+    "source_checks": {
+      "RequestProject/Jorgenson/ForwardHilbertDiagonalGraph.lean": true,
+      "Verification/JorgensonHilbertDiagonalGraphAudit.lean": true,
+      "lakefile.toml": true,
+      "lake-manifest.json": true,
+      "lean-toolchain": true
+    },
+    "bounded_compiler_invocations": 2,
+    "passed_sources": [
+      "/workspace/shared/jorgenson-recovery-20261012T0222/RequestProject/Jorgenson/ForwardHilbertDiagonalGraph.lean",
+      "/workspace/shared/jorgenson-recovery-20261012T0222/Verification/JorgensonHilbertDiagonalGraphAudit.lean"
+    ],
+    "failed_sources": [],
+    "bundle_interval_start": "2026-10-12T07:48:30.318471+00:00",
+    "bundle_interval_end": "2026-10-12T07:48:51.718734+00:00",
+    "audit_exit": 0
+  }
+}

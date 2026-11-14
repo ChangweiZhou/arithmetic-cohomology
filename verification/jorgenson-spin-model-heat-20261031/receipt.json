@@ -1,0 +1,28 @@
+{
+ "slug": "spin-model-heat",
+ "date": "20261031",
+ "base": "8d3760cf7fdd46379347272ee126de1cbab99e35",
+ "scope": "Spin (NS) model heat kernels: Fermi distance and lattice counting, scalar (4.14) Gaussian bound uniform in ell, SL2 spin phase and SpinProfile interface, NS periodization and its parabolic limit (4.13) for S, p.26 near-diagonal estimate, (4.14) for S with constant 4/(1-2eps), bridge to Codex's spinPeriodization, and an unconditional intrinsic Gaussian bound (constant 32) for Codex's physical cylinder kernel.",
+ "hypotheses": "SpinProfile: the weight-1 heat kernel on h is not constructed; identification of Codex's cylinder kernel with the periodization (I2).",
+ "audit_command": "lake env lean Verification/JorgensonSpinModelHeatAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/ModelHeat/SpinFermiDistance.lean": "b7c57d198c1c2b1af78508e7418c12b43a9f61d3ba1ea196f12f1c5545bbd9f7",
+  "RequestProject/Jorgenson/ModelHeat/SpinHalfPlaneKernel.lean": "f8bb67295ad5fd6c252a533b79d52faed2ae51791dae2efc29285b0b6bf35d9c",
+  "RequestProject/Jorgenson/ModelHeat/SpinCollarLimit.lean": "740bfba4c41ac0da2132988ad6549d2a09210940babc82974a2e45ac35671ffb",
+  "RequestProject/Jorgenson/ModelHeat/SpinPeriodizationBridge.lean": "a62caa2b52a5478ca219023576d2ca4329959380f7a7d05fb8d430987617fc5c",
+  "RequestProject/Jorgenson/ModelHeat/SpinCylinderIntrinsicGaussian.lean": "6403ee48725c96146e91dc5d9b15c5e98509fe70a322370c84dedaaef4e0f178",
+  "Verification/JorgensonSpinModelHeatAudit.lean": "c48cbb2f8ce6289a8d23c0223e7386511cb1195f9d929ad24677468804d7653d"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 29,
+  "observed_count": 29,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}

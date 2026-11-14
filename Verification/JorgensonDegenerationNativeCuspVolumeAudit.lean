@@ -1,0 +1,16 @@
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspRadialArea
+import RequestProject.Jorgenson.Degeneration.PlumbingCuspPolarArea
+import RequestProject.Jorgenson.Degeneration.PlumbingGraftedMetric
+
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspRadialAreaDensity
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.exp_neg_image_Ioi
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspRadialArea_lintegral_substitution
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspRadialArea_lintegral
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspChartArea_mass_polar
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspChartArea_mass_radial
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspChartArea_mass
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCuspChartArea_mass_le
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.cuspAdaptedBackground_native_area_bounds
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_exterior_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedMetric_neck_weight
+#print axioms ArithCoh.Jorgenson.Degeneration.Plumbing.graftedCoreLength_exact
