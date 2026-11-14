@@ -1,0 +1,25 @@
+{
+ "slug": "scalar-inf",
+ "date": "20261031",
+ "base": "e5ea31a48d0a13ec454086ed0420732ba0a1dcd0",
+ "scope": "Constant block large-lambda limit: altLog of the four Schur determinants tends to 0 given a lambda^2 operator rate; integrability of chi4 from Phi integrability and the C-perp majorant; SchurBlockData with l = 0.",
+ "hypotheses": "R-inf: lambda^2 * ||2pi ann - U N U^-1|| -> 0 including the n = 0 block; hPhi integrability.",
+ "audit_command": "lake env lean Verification/JorgensonScalarInfAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarInfCore.lean": "df304a3873feddceae56b3bfc6718b366bfb3acb391acbd39a63c7173b72bd81",
+  "RequestProject/Jorgenson/JoLu/ScalarInfGate.lean": "51dd777462923a6f8019596afccbd8f0b7bf0c48d685dc8cf33af2ab799ebf3a",
+  "Verification/JorgensonScalarInfAudit.lean": "379de010e02288e99f011b3b7fbb7fb9313c7b5495e0ea8039d592c3739e5139"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 12,
+  "observed_count": 12,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
