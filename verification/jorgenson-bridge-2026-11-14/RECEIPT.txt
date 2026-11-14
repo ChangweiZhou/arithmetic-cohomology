@@ -1,0 +1,439 @@
+Jorgenson bridge J1/J2 — receipt (2026-11-14)
+==============================================
+
+Delivered as PATCH FILES only (docs/consumer_patches/jorgenson/), not as built modules of
+codex/mumford-branch: they import Jorgenson-only files. They were developed and compiled in a
+LOCAL, never-pushed preview merge.
+
+1. Preview base
+---------------
+ours   (origin/codex/mumford-branch) 458824c3322938882dc7696569ad023c495805db
+theirs (origin/jorgenson/branch)     e29a282f4463e9e94286b1bd47501085e282925e
+merge-base                           485685a93a72daab510f3e4e493d48908e799f46
+Local preview branch: preview/jorgenson-bridge-local in /home/user/wt-merge, local merge
+commit c828cce4fbbdeba9271f533075ffdbd728061165 (upstream unset; NEVER pushed).
+Commands: git fetch origin jorgenson/branch; git switch -c preview/jorgenson-bridge-local
+origin/codex/mumford-branch; git merge --no-commit --no-ff origin/jorgenson/branch.
+lakefile.toml / lake-manifest.json / lean-toolchain: unchanged by the merge.
+
+2. Conflict resolutions (10 conflicts, as Jorgenson specified for the real merge)
+---------------------------------------------------------------------------------
+OURS (shared algebraic files; ours carries the *Core split, theirs are
+declaration-preserving refactors):
+  RequestProject/Archimedean/AffineOpenKaehlerTilde.lean
+  RequestProject/Archimedean/AffineOpenSectionAlgebraIso.lean
+  RequestProject/Archimedean/ComplexFibrePrincipalKaehlerComparison.lean
+  RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean
+  RequestProject/DRR/Divisor/RelativeCartierCore.lean
+  RequestProject/RelativeCanonical/SectionFrameIso.lean
+  RequestProject/SheafCohomology/AffineCech.lean
+  RequestProject/Theta/AuditTheta7.lean
+UNION (git merge-file --union): README.md, docs/BRANCH_STATUS.md
+All other files: auto-merged (their own files kept as theirs).
+Local import fixes: NONE needed. The whole needed closure (incl. 186 previously unbuilt modules
+of PaperJ's closure) built against our split versions with exit 0.
+
+3. Modules (intended destination path -> patch file; git blob hash)
+-------------------------------------------------------------------
+  RequestProject/Archimedean/XSigmaAnalyticPaperJBridge.lean
+     patch: docs/consumer_patches/jorgenson/RequestProject/Archimedean/XSigmaAnalyticPaperJBridge.lean
+     blob:  ea7a39a6142bdf68dcd080aa409a69bdbe04fd0f
+  RequestProject/Theta/SpinRefine/DiscRefinement.lean
+     patch: docs/consumer_patches/jorgenson/RequestProject/Theta/SpinRefine/DiscRefinement.lean
+     blob:  70c3b92f21315623af15baeb758c154221488fd0
+  RequestProject/Theta/SpinRefine/HolSqrtBall.lean
+     patch: docs/consumer_patches/jorgenson/RequestProject/Theta/SpinRefine/HolSqrtBall.lean
+     blob:  91a5e86c9a648b50460e4a0f2e1161c1607a698c
+  RequestProject/Theta/SpinRefine/RestrictH0.lean
+     patch: docs/consumer_patches/jorgenson/RequestProject/Theta/SpinRefine/RestrictH0.lean
+     blob:  8b1adced48eb08f4c794708c4aba51ff3e02339a
+  RequestProject/Theta/SpinRefine/SpinAtlasOfSpinData.lean
+     patch: docs/consumer_patches/jorgenson/RequestProject/Theta/SpinRefine/SpinAtlasOfSpinData.lean
+     blob:  dbfed8f3c6c5c2c682d92201010718c4f71eefa1
+  RequestProject/Theta/SpinRefine/SpinAtlasOfSqrt.lean
+     patch: docs/consumer_patches/jorgenson/RequestProject/Theta/SpinRefine/SpinAtlasOfSqrt.lean
+     blob:  c3410bf2e29c492fcd7445069392ec0eb1b31439
+  RequestProject/Theta/SpinRefine/SpinSqrtInvariants.lean
+     patch: docs/consumer_patches/jorgenson/RequestProject/Theta/SpinRefine/SpinSqrtInvariants.lean
+     blob:  3dd708b8669b9877de3932819d0e765944e02546
+
+4. Builds (in the preview, toolchain lean-4.28.0 from scratchpad tc/, one process at a time,
+   no lake update / cache get, no maxHeartbeats changes)
+---------------------------------------------------------------------------------------------
+Closure build: lake build RequestProject.Jorgenson.Surface.PaperJ
+  RequestProject.Archimedean.XSigmaAnalyticJConstant -> exit 0 (8967 jobs)
+Closure build: lake build RequestProject.Jorgenson.Degeneration.SurfaceSpinAtlas
+  RequestProject.Theta.Core.Statements -> exit 0 (4046 jobs)
+Per module (0 warnings in every new file):
+  lake build RequestProject.Theta.SpinRefine.HolSqrtBall -> exit 0 (warnings in new file: 0; Build completed successfully (2712 jobs).)
+  lake build RequestProject.Theta.SpinRefine.DiscRefinement -> exit 0 (warnings in new file: 0; Build completed successfully (3071 jobs).)
+  lake build RequestProject.Theta.SpinRefine.RestrictH0 -> exit 0 (warnings in new file: 0; Build completed successfully (3072 jobs).)
+  lake build RequestProject.Theta.SpinRefine.SpinAtlasOfSqrt -> exit 0 (warnings in new file: 0; Build completed successfully (4048 jobs).)
+  lake build RequestProject.Theta.SpinRefine.SpinSqrtInvariants -> exit 0 (warnings in new file: 0; Build completed successfully (4049 jobs).)
+  lake build RequestProject.Theta.SpinRefine.SpinAtlasOfSpinData -> exit 0 (warnings in new file: 0; Build completed successfully (4053 jobs).)
+  lake build RequestProject.Archimedean.XSigmaAnalyticPaperJBridge -> exit 0 (warnings in new file: 0; Build completed successfully (8968 jobs).)
+
+5. #print axioms (lake env lean on an audit file importing the J1 and J2 roots; exit 0), verbatim
+--------------------------------------------------------------------------------------
+  'ArithCoh.Archimedean.XSigmaAnalyticSurfaceData.zetaS_eventuallyEq' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Archimedean.XSigmaAnalyticSurfaceData.logDetS_eq_logDet' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Archimedean.XSigmaAnalyticSurfaceData.zetaZeroS_eq_zetaZero' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Archimedean.XSigmaAnalyticSurfaceData.paperLogDetS_eq_paperLogDet' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Archimedean.XSigmaAnalyticSurfaceData.thetaTerm_eq_thetaCharNormSq' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Archimedean.XSigmaAnalyticSurfaceData.J_eq_paperJ_form' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Theta.SpinRefine.exists_log_of_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.exists_sqrt_of_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.exists_discRefinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.chart_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.restrictCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.IsSpinWitness.restrict' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Theta.SpinRefine.SpinSqrt.toSpinAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.SpinSqrt.gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.SpinSqrt.toSpinAtlas_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.SpinSqrt.gauge_h0' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.SpinSqrt.spinQuadraticOf_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.spinAtlasOfSpinData' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.exists_spinAtlas_of_spinData' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.restrictSectionsEquiv' depends on axioms: [propext,
+   Classical.choice,
+   Quot.sound]
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.restrictCocycle_h0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Every declaration: [propext, Classical.choice, Quot.sound].
+
+6. Token scan
+-------------
+grep -rnE "\b(sorry|admit|axiom|unsafe|implemented_by|native_decide|maxHeartbeats)\b"
+  docs/consumer_patches/jorgenson   -> no matches (exit 1)
+grep -rn "set_option" docs/consumer_patches/jorgenson -> no matches (exit 1)
+
+7. Import closures (RequestProject modules; Mathlib otherwise)
+--------------------------------------------------------------
+HolSqrtBall: Mathlib only (Mathlib.Analysis.Complex.HasPrimitives).
+DiscRefinement, RestrictH0: 16 RequestProject modules, ALL byte-identical on both branches
+  (Theta/Core/Statements and its closure). These two (+HolSqrtBall) could be built on either branch.
+SpinAtlasOfSqrt, SpinSqrtInvariants, SpinAtlasOfSpinData: the above + the closure of
+  SpinAtlas's own file Jorgenson/Degeneration/SurfaceSpinAtlas.lean. That closure contains
+  8 jorgenson-only files:
+    Jorgenson/Degeneration/{SurfaceSpinAtlas,GluingAtlas,PlumbingCharts,PlumbingCompactness,
+      PlumbingFamily,PlumbingGluing,PlumbingHolomorphic}, Jorgenson/Surface/HolAtlasSurface
+  and (via Archimedean/ComplexFibreIsManifold) 4 algebraic files that differ between branches
+  (our *Core split): Archimedean/AlgebraicFibres, RelativeCanonical/PullbackLocalFrames (both
+  differ), RelativeCanonical/{ProjectiveCanonicalLineCore,PullbackLocalFramesCore} (ours only).
+  No other file is imported. Full lists below.
+XSigmaAnalyticPaperJBridge (J1): 942 modules: 710 byte-identical, 176 jorgenson-only (closure
+  of Surface/PaperJ: AtlasPort heat stack, ForwardRiemannThetaDegeneration), 56 ours-only or
+  differing (our XSigmaAnalytic* stack and the *Core split).
+
+--- RequestProject.Theta.SpinRefine.HolSqrtBall: 0 RequestProject modules (+ Mathlib)
+--- RequestProject.Theta.SpinRefine.DiscRefinement: 16 RequestProject modules (+ Mathlib)
+    RequestProject.Archimedean.ChartComplementaryWirtingerCovariance
+    RequestProject.Archimedean.ChartForms
+    RequestProject.Archimedean.ChartFrameDbarCovariance
+    RequestProject.Archimedean.ChartWirtinger
+    RequestProject.Archimedean.ChartWirtingerCovariance
+    RequestProject.Archimedean.TestFunctionDerivative
+    RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
+    RequestProject.Jorgenson.Degeneration.SurfaceChartChains
+    RequestProject.Jorgenson.Degeneration.SurfaceDifferentials
+    RequestProject.Jorgenson.Degeneration.SurfacePeriodBounds
+    RequestProject.Jorgenson.Surface.AtlasPort.Core
+    RequestProject.Jorgenson.Surface.HolAtlasCore
+    RequestProject.Theta.Core.Marking
+    RequestProject.Theta.Core.Sections
+    RequestProject.Theta.Core.Statements
+    RequestProject.Theta.Core.Theta
+--- RequestProject.Theta.SpinRefine.RestrictH0: 17 RequestProject modules (+ Mathlib)
+    RequestProject.Archimedean.ChartComplementaryWirtingerCovariance
+    RequestProject.Archimedean.ChartForms
+    RequestProject.Archimedean.ChartFrameDbarCovariance
+    RequestProject.Archimedean.ChartWirtinger
+    RequestProject.Archimedean.ChartWirtingerCovariance
+    RequestProject.Archimedean.TestFunctionDerivative
+    RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
+    RequestProject.Jorgenson.Degeneration.SurfaceChartChains
+    RequestProject.Jorgenson.Degeneration.SurfaceDifferentials
+    RequestProject.Jorgenson.Degeneration.SurfacePeriodBounds
+    RequestProject.Jorgenson.Surface.AtlasPort.Core
+    RequestProject.Jorgenson.Surface.HolAtlasCore
+    RequestProject.Theta.Core.Marking
+    RequestProject.Theta.Core.Sections
+    RequestProject.Theta.Core.Statements
+    RequestProject.Theta.Core.Theta
+    RequestProject.Theta.SpinRefine.DiscRefinement
+--- RequestProject.Theta.SpinRefine.SpinAtlasOfSqrt: 77 RequestProject modules (+ Mathlib)
+    RequestProject.Archimedean.AffineChartCoordinate
+    RequestProject.Archimedean.AffineComplexPoint
+    RequestProject.Archimedean.AffinePointRestriction
+    RequestProject.Archimedean.AffineSchemeChartRestriction
+    RequestProject.Archimedean.AffineSchemePoint
+    RequestProject.Archimedean.AffineSectionPresentation
+    RequestProject.Archimedean.AlgebraicFibres
+    RequestProject.Archimedean.ChartComplementaryWirtingerCovariance
+    RequestProject.Archimedean.ChartForms
+    RequestProject.Archimedean.ChartFrameDbarCovariance
+    RequestProject.Archimedean.ChartWirtinger
+    RequestProject.Archimedean.ChartWirtingerCovariance
+    RequestProject.Archimedean.CommonPrincipalChartTransition
+    RequestProject.Archimedean.CommonPrincipalPoint
+    RequestProject.Archimedean.ComplexFibreAffinePoints
+    RequestProject.Archimedean.ComplexFibreChartedSpace
+    RequestProject.Archimedean.ComplexFibreChosenChart
+    RequestProject.Archimedean.ComplexFibreGlobalTransitions
+    RequestProject.Archimedean.ComplexFibreIsManifold
+    RequestProject.Archimedean.ComplexFibreLocalChart
+    RequestProject.Archimedean.ComplexFibrePointTopology
+    RequestProject.Archimedean.ComplexFibreRegularChart
+    RequestProject.Archimedean.ComplexFibreSmoothPresentation
+    RequestProject.Archimedean.GlobalPointAffineTopology
+    RequestProject.Archimedean.GlobalSchemePoint
+    RequestProject.Archimedean.ImplicitZeroSliceChart
+    RequestProject.Archimedean.PolynomialComplementImplicit
+    RequestProject.Archimedean.PolynomialDerivative
+    RequestProject.Archimedean.PolynomialJacobian
+    RequestProject.Archimedean.PolynomialZeroLocusChart
+    RequestProject.Archimedean.PresentationComplement
+    RequestProject.Archimedean.PresentationPointHomeomorph
+    RequestProject.Archimedean.PrincipalAffinePointEquiv
+    RequestProject.Archimedean.PrincipalAffinePoints
+    RequestProject.Archimedean.PrincipalChartAnalytic
+    RequestProject.Archimedean.SmoothAffinePointPresentation
+    RequestProject.Archimedean.SmoothAffinePresentation
+    RequestProject.Archimedean.TestFunctionDerivative
+    RequestProject.Geometry.TwoChartCharts
+    RequestProject.Geometry.TwoChartGluing
+    RequestProject.Geometry.TwoChartMorphisms
+    RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
+    RequestProject.Jorgenson.Degeneration.GluingAtlas
+    RequestProject.Jorgenson.Degeneration.PlumbingCharts
+    RequestProject.Jorgenson.Degeneration.PlumbingCompactness
+    RequestProject.Jorgenson.Degeneration.PlumbingFamily
+    RequestProject.Jorgenson.Degeneration.PlumbingGluing
+    RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
+    RequestProject.Jorgenson.Degeneration.SurfaceChartChains
+    RequestProject.Jorgenson.Degeneration.SurfaceDifferentials
+    RequestProject.Jorgenson.Degeneration.SurfacePeriodBounds
+    RequestProject.Jorgenson.Degeneration.SurfaceSpinAtlas
+    RequestProject.Jorgenson.Surface.AtlasPort.Core
+    RequestProject.Jorgenson.Surface.HolAtlasCore
+    RequestProject.Jorgenson.Surface.HolAtlasSurface
+    RequestProject.ProjectiveTwists.BasicSectionLocalization
+    RequestProject.ProjectiveTwists.CoordinateFrame
+    RequestProject.ProjectiveTwists.CoordinateOverlap
+    RequestProject.ProjectiveTwists.CoordinateRatios
+    RequestProject.ProjectiveTwists.FiniteChartGluing
+    RequestProject.ProjectiveTwists.FiniteChartTrivial
+    RequestProject.ProjectiveTwists.IntersectionFrame
+    RequestProject.ProjectiveTwists.LocalizationRestriction
+    RequestProject.ProjectiveTwists.LocalizedDegree
+    RequestProject.ProjectiveTwists.PNTwist
+    RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore
+    RequestProject.RelativeCanonical.PullbackLocalFrames
+    RequestProject.RelativeCanonical.PullbackLocalFramesCore
+    RequestProject.RelativeCanonical.PullbackUnit
+    RequestProject.Round4E.GradedPieces
+    RequestProject.Round4E.ProjectiveCurve
+    RequestProject.Round4E.ProjectiveSpaceCover
+    RequestProject.Theta.Core.Marking
+    RequestProject.Theta.Core.Sections
+    RequestProject.Theta.Core.Statements
+    RequestProject.Theta.Core.Theta
+    RequestProject.Theta.SpinRefine.DiscRefinement
+--- RequestProject.Theta.SpinRefine.SpinSqrtInvariants: 78 RequestProject modules (+ Mathlib)
+    RequestProject.Archimedean.AffineChartCoordinate
+    RequestProject.Archimedean.AffineComplexPoint
+    RequestProject.Archimedean.AffinePointRestriction
+    RequestProject.Archimedean.AffineSchemeChartRestriction
+    RequestProject.Archimedean.AffineSchemePoint
+    RequestProject.Archimedean.AffineSectionPresentation
+    RequestProject.Archimedean.AlgebraicFibres
+    RequestProject.Archimedean.ChartComplementaryWirtingerCovariance
+    RequestProject.Archimedean.ChartForms
+    RequestProject.Archimedean.ChartFrameDbarCovariance
+    RequestProject.Archimedean.ChartWirtinger
+    RequestProject.Archimedean.ChartWirtingerCovariance
+    RequestProject.Archimedean.CommonPrincipalChartTransition
+    RequestProject.Archimedean.CommonPrincipalPoint
+    RequestProject.Archimedean.ComplexFibreAffinePoints
+    RequestProject.Archimedean.ComplexFibreChartedSpace
+    RequestProject.Archimedean.ComplexFibreChosenChart
+    RequestProject.Archimedean.ComplexFibreGlobalTransitions
+    RequestProject.Archimedean.ComplexFibreIsManifold
+    RequestProject.Archimedean.ComplexFibreLocalChart
+    RequestProject.Archimedean.ComplexFibrePointTopology
+    RequestProject.Archimedean.ComplexFibreRegularChart
+    RequestProject.Archimedean.ComplexFibreSmoothPresentation
+    RequestProject.Archimedean.GlobalPointAffineTopology
+    RequestProject.Archimedean.GlobalSchemePoint
+    RequestProject.Archimedean.ImplicitZeroSliceChart
+    RequestProject.Archimedean.PolynomialComplementImplicit
+    RequestProject.Archimedean.PolynomialDerivative
+    RequestProject.Archimedean.PolynomialJacobian
+    RequestProject.Archimedean.PolynomialZeroLocusChart
+    RequestProject.Archimedean.PresentationComplement
+    RequestProject.Archimedean.PresentationPointHomeomorph
+    RequestProject.Archimedean.PrincipalAffinePointEquiv
+    RequestProject.Archimedean.PrincipalAffinePoints
+    RequestProject.Archimedean.PrincipalChartAnalytic
+    RequestProject.Archimedean.SmoothAffinePointPresentation
+    RequestProject.Archimedean.SmoothAffinePresentation
+    RequestProject.Archimedean.TestFunctionDerivative
+    RequestProject.Geometry.TwoChartCharts
+    RequestProject.Geometry.TwoChartGluing
+    RequestProject.Geometry.TwoChartMorphisms
+    RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
+    RequestProject.Jorgenson.Degeneration.GluingAtlas
+    RequestProject.Jorgenson.Degeneration.PlumbingCharts
+    RequestProject.Jorgenson.Degeneration.PlumbingCompactness
+    RequestProject.Jorgenson.Degeneration.PlumbingFamily
+    RequestProject.Jorgenson.Degeneration.PlumbingGluing
+    RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
+    RequestProject.Jorgenson.Degeneration.SurfaceChartChains
+    RequestProject.Jorgenson.Degeneration.SurfaceDifferentials
+    RequestProject.Jorgenson.Degeneration.SurfacePeriodBounds
+    RequestProject.Jorgenson.Degeneration.SurfaceSpinAtlas
+    RequestProject.Jorgenson.Surface.AtlasPort.Core
+    RequestProject.Jorgenson.Surface.HolAtlasCore
+    RequestProject.Jorgenson.Surface.HolAtlasSurface
+    RequestProject.ProjectiveTwists.BasicSectionLocalization
+    RequestProject.ProjectiveTwists.CoordinateFrame
+    RequestProject.ProjectiveTwists.CoordinateOverlap
+    RequestProject.ProjectiveTwists.CoordinateRatios
+    RequestProject.ProjectiveTwists.FiniteChartGluing
+    RequestProject.ProjectiveTwists.FiniteChartTrivial
+    RequestProject.ProjectiveTwists.IntersectionFrame
+    RequestProject.ProjectiveTwists.LocalizationRestriction
+    RequestProject.ProjectiveTwists.LocalizedDegree
+    RequestProject.ProjectiveTwists.PNTwist
+    RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore
+    RequestProject.RelativeCanonical.PullbackLocalFrames
+    RequestProject.RelativeCanonical.PullbackLocalFramesCore
+    RequestProject.RelativeCanonical.PullbackUnit
+    RequestProject.Round4E.GradedPieces
+    RequestProject.Round4E.ProjectiveCurve
+    RequestProject.Round4E.ProjectiveSpaceCover
+    RequestProject.Theta.Core.Marking
+    RequestProject.Theta.Core.Sections
+    RequestProject.Theta.Core.Statements
+    RequestProject.Theta.Core.Theta
+    RequestProject.Theta.SpinRefine.DiscRefinement
+    RequestProject.Theta.SpinRefine.SpinAtlasOfSqrt
+--- RequestProject.Theta.SpinRefine.SpinAtlasOfSpinData: 81 RequestProject modules (+ Mathlib)
+    RequestProject.Archimedean.AffineChartCoordinate
+    RequestProject.Archimedean.AffineComplexPoint
+    RequestProject.Archimedean.AffinePointRestriction
+    RequestProject.Archimedean.AffineSchemeChartRestriction
+    RequestProject.Archimedean.AffineSchemePoint
+    RequestProject.Archimedean.AffineSectionPresentation
+    RequestProject.Archimedean.AlgebraicFibres
+    RequestProject.Archimedean.ChartComplementaryWirtingerCovariance
+    RequestProject.Archimedean.ChartForms
+    RequestProject.Archimedean.ChartFrameDbarCovariance
+    RequestProject.Archimedean.ChartWirtinger
+    RequestProject.Archimedean.ChartWirtingerCovariance
+    RequestProject.Archimedean.CommonPrincipalChartTransition
+    RequestProject.Archimedean.CommonPrincipalPoint
+    RequestProject.Archimedean.ComplexFibreAffinePoints
+    RequestProject.Archimedean.ComplexFibreChartedSpace
+    RequestProject.Archimedean.ComplexFibreChosenChart
+    RequestProject.Archimedean.ComplexFibreGlobalTransitions
+    RequestProject.Archimedean.ComplexFibreIsManifold
+    RequestProject.Archimedean.ComplexFibreLocalChart
+    RequestProject.Archimedean.ComplexFibrePointTopology
+    RequestProject.Archimedean.ComplexFibreRegularChart
+    RequestProject.Archimedean.ComplexFibreSmoothPresentation
+    RequestProject.Archimedean.GlobalPointAffineTopology
+    RequestProject.Archimedean.GlobalSchemePoint
+    RequestProject.Archimedean.ImplicitZeroSliceChart
+    RequestProject.Archimedean.PolynomialComplementImplicit
+    RequestProject.Archimedean.PolynomialDerivative
+    RequestProject.Archimedean.PolynomialJacobian
+    RequestProject.Archimedean.PolynomialZeroLocusChart
+    RequestProject.Archimedean.PresentationComplement
+    RequestProject.Archimedean.PresentationPointHomeomorph
+    RequestProject.Archimedean.PrincipalAffinePointEquiv
+    RequestProject.Archimedean.PrincipalAffinePoints
+    RequestProject.Archimedean.PrincipalChartAnalytic
+    RequestProject.Archimedean.SmoothAffinePointPresentation
+    RequestProject.Archimedean.SmoothAffinePresentation
+    RequestProject.Archimedean.TestFunctionDerivative
+    RequestProject.Geometry.TwoChartCharts
+    RequestProject.Geometry.TwoChartGluing
+    RequestProject.Geometry.TwoChartMorphisms
+    RequestProject.Jorgenson.Degeneration.ConformalAtlasMetric
+    RequestProject.Jorgenson.Degeneration.GluingAtlas
+    RequestProject.Jorgenson.Degeneration.PlumbingCharts
+    RequestProject.Jorgenson.Degeneration.PlumbingCompactness
+    RequestProject.Jorgenson.Degeneration.PlumbingFamily
+    RequestProject.Jorgenson.Degeneration.PlumbingGluing
+    RequestProject.Jorgenson.Degeneration.PlumbingHolomorphic
+    RequestProject.Jorgenson.Degeneration.SurfaceChartChains
+    RequestProject.Jorgenson.Degeneration.SurfaceDifferentials
+    RequestProject.Jorgenson.Degeneration.SurfacePeriodBounds
+    RequestProject.Jorgenson.Degeneration.SurfaceSpinAtlas
+    RequestProject.Jorgenson.Surface.AtlasPort.Core
+    RequestProject.Jorgenson.Surface.HolAtlasCore
+    RequestProject.Jorgenson.Surface.HolAtlasSurface
+    RequestProject.ProjectiveTwists.BasicSectionLocalization
+    RequestProject.ProjectiveTwists.CoordinateFrame
+    RequestProject.ProjectiveTwists.CoordinateOverlap
+    RequestProject.ProjectiveTwists.CoordinateRatios
+    RequestProject.ProjectiveTwists.FiniteChartGluing
+    RequestProject.ProjectiveTwists.FiniteChartTrivial
+    RequestProject.ProjectiveTwists.IntersectionFrame
+    RequestProject.ProjectiveTwists.LocalizationRestriction
+    RequestProject.ProjectiveTwists.LocalizedDegree
+    RequestProject.ProjectiveTwists.PNTwist
+    RequestProject.RelativeCanonical.ProjectiveCanonicalLineCore
+    RequestProject.RelativeCanonical.PullbackLocalFrames
+    RequestProject.RelativeCanonical.PullbackLocalFramesCore
+    RequestProject.RelativeCanonical.PullbackUnit
+    RequestProject.Round4E.GradedPieces
+    RequestProject.Round4E.ProjectiveCurve
+    RequestProject.Round4E.ProjectiveSpaceCover
+    RequestProject.Theta.Core.Marking
+    RequestProject.Theta.Core.Sections
+    RequestProject.Theta.Core.Statements
+    RequestProject.Theta.Core.Theta
+    RequestProject.Theta.SpinRefine.DiscRefinement
+    RequestProject.Theta.SpinRefine.HolSqrtBall
+    RequestProject.Theta.SpinRefine.RestrictH0
+    RequestProject.Theta.SpinRefine.SpinAtlasOfSqrt
+    RequestProject.Theta.SpinRefine.SpinSqrtInvariants
+
+8. What is proved / what remains
+--------------------------------
+J1 (XSigmaAnalyticPaperJBridge): logDetS = Lemma62Surface.logDet, zetaZeroS =
+  Lemma62Surface.zetaZero, paperLogDetS = PaperJ.paperLogDet (all on D.lineAtlas with
+  D.partitionS, D.areaS, D.metricS), thetaTerm = thetaCharNormSq D.period (ε/2) (ε'/2), and
+  J_eq_paperJ_form. NOT proved: the O-part. D.paperLogDetO and D.vol live on our scheme-based
+  complex-fibre stack (Archimedean.ComplexFibreFiniteFramePartition C σ hSmooth O, ...), a
+  different structure from AtlasPort's; they are NOT definitionally PaperJ/Lemma62Surface
+  quantities (not rfl). Identifying them needs a transport of the whole spectral stack
+  (unitary equivalence of the L² spaces intertwining the resolvents -> same eigenvalue
+  multiplicities -> same zeta). surfacePaperJ itself is not reached: it needs a SpinAtlas with
+  metric 1/√A and spinAnalyticPartition, not our (PO, (|h|²/A)^{1/2}).
+J2 (SpinRefine/*): finite disc refinement (compactness), chartwise holomorphic √h (Morera on a
+  disc), SpinAtlas on the refinement, its spin line = restricted cocycle gauged by √h,
+  h⁰ equal to h⁰(c) (gauge iso + restriction iso), spin quadratic value of every immersed loop
+  OF THE REFINED ATLAS equal to that of the restricted spin structure. Remaining: (a) transport
+  of a SymplecticMarking / ImmersedLoops of S to the refined atlas (re-chaining loops into disc
+  charts; holo_alt, inner_eq, generates); (b) invariance of spinQuadraticOf under that transport;
+  (c) independence of `spinQuadratic` from the `Classical.choose` witness (h unique up to a
+  constant on a connected surface); (d) one-liner on the Jorgenson side:
+  spinCocycle (spinAtlasOfSpinData hc) = gauge (from SpinSqrt.toSpinAtlas_change and
+  spinLineCoeff_of_mem; both sides are 0 off the overlap).
