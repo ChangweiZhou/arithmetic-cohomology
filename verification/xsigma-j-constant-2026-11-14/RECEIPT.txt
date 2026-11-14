@@ -1,0 +1,98 @@
+XSigmaJConstant receipt (2026-11-14)
+Base: codex/mumford-branch at 06c0c6f2a (origin had not moved at fetch time).
+
+Deliverable: cited input C1, restricted to number-field curves, for jorgenson/branch.
+It is STATED, NOT PROVED: XSigmaJConstant g is a Prop (def). No theorem asserts it.
+
+Modules (all <= 200 lines):
+  RequestProject/Archimedean/XSigmaLineHolAtlas.lean  (142) frame atlas + LineCocycle of L; area transfer O -> L
+  RequestProject/Archimedean/XSigmaSpinDatum.lean     (180) XSigmaSpinDatum, SpinData, spin characteristic, spin metric
+  RequestProject/Archimedean/XSigmaJConstant.lean     (132) xSigmaPaperLogDet, xSigmaThetaCharNormSq, xSigmaJ, XSigmaJConstant
+Audit: RequestProject/Verification/XSigmaJConstantAudit.lean
+
+Build command:
+  PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH lake build RequestProject.Archimedean.XSigmaJConstant RequestProject.Verification.XSigmaJConstantAudit
+Exit code: 0   ("Build completed successfully (8730 jobs).")
+(Dependency closure first built with: lake build RequestProject.Archimedean.ComplexFibreIntegratedZetaDeterminant
+ RequestProject.Archimedean.ComplexFibrePartitionHeatTraceCoefficients, exit 0, 8638 jobs. No lake update / cache get.)
+
+Axioms (#print axioms, all subsets of [propext, Classical.choice, Quot.sound]):
+'ArithCoh.Archimedean.XSigmaJConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaPaperLogDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaThetaCharNormSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSpinDatum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSpinDatum.spinData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaSpinCharacteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaSpinCharacteristic_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaSpinCharacteristic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaSpinMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaSpinMetricWeight_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaAreaToLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaLineHolAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaLineCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaLineFrameChart_transition_mem_complexGroupoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaJ_areaDensity_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaJ_unitPartition_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaJ_linePartition_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Token scan: grep -nwE "sorry|admit|axiom|unsafe|implemented_by|native_decide|maxHeartbeats" over the 4 new
+Lean files: no matches (grep exit 1). CLEAN.
+
+Determinacy:
+  * epsilon = xSigmaSpinCharacteristic S P m, the unique epsilon with Theta.IsSpinCharacteristic (spec: rfl; unique).
+  * Omega = Theta.periodMatrix of the SymplecticMarking m (rank g = genus of the frame atlas).
+  * Metric on S = (|h|^2/A)^{1/2} (xSigmaSpinMetric), the square root of the metric 1/A that A induces on K, via
+    the spin isomorphism h; in a spin frame (h = 1) it is A^{-1/2} = Jorgenson's spinAnalyticMetric.
+  * Metric on O = complexFibreCanonicalUnitMetric (|1| = 1). Same A for O and S (xSigmaAreaToLine).
+  * h is unique up to a constant on compact connected X_sigma; a constant rescales the S-metric by a constant
+    (D*D unchanged) and does not change the spin quadratic form.
+Metric class: every ComplexFibreSmoothAreaDensity on O (any smooth positive density transforming by |T'|^2,
+  i.e. any conformal metric, unnormalized).
+
+Normalization choice: keep the repository D*D and add the explicit zeta(0)*log 4 correction
+  (xSigmaPaperLogDet = log det'(D*D) + log 4 * Re zeta_{D*D}(0)), Jorgenson's paperLogDet of 4*Delta_AtlasPort;
+  vol = (complexFibrePartitionHeatAreaIntegral O PO A).re (unnormalized, = Lemma62Surface.vol);
+  theta: sqrt(det (Omega.map im)) * |HalfChar.theta eps Omega 0|^2. thetaCharNormSq does NOT exist on this branch
+  (only ArithCoh.Jorgenson.Theta.thetaCharNormSq on origin/jorgenson/branch, PaperJ.lean); HalfChar.theta =
+  thetaChar (eps/2) (eps'/2) is term for term riemannThetaChar Omega (eps/2) (eps'/2) (imMat Omega = Omega.map im).
+  J = 4 (paperLogDet_S + (paperLogDet_O - log vol)/2 - log ||theta||^2), as surfacePaperJ_eq.
+
+Non-vacuity (proved): xSigmaJ_areaDensity_nonempty, xSigmaJ_unitPartition_nonempty, xSigmaJ_linePartition_nonempty.
+NOT proved here: inhabitants of XSigmaSpinDatum (an actual spin line on C.X) and of SymplecticMarking on the
+  L-frame atlas. On X_sigma, SymplecticMarking existence is only conditional on L6 PrimitiveEmbeddable and only on
+  the O-partition atlas (Theta/Surface/CupUnimodular.lean:137 exists_symplecticMarking_xSigma). No bridge
+  NondegChainMarking -> SymplecticMarking was written: it needs embedded C^1 representatives (L6); the spin
+  quadratic form is a homology invariant only on simple loops (Theta/Surface/MarkingChainCompat.lean docstring).
+
+Disk note: free space on /home/user fell to 1.7 GB during the dependency build (the 2.5 GB floor was not kept;
+  .lake/build grew 2.1G -> 3.5G). Nothing was deleted to compensate.
+
+STOP_XSIGMA.md normalization section (copied verbatim before deleting that file):
+## Laplacian and normalization finding (for the eventual docstring)
+
+`complexFibreIntegratedCohomologySpectralNorm` is defined at
+Archimedean/ComplexFibreIntegratedDeterminantSpectralNorm.lean:70 as
+`l2Norm · exp(−log det1 / 2)`, which is ‖·‖_{L²} · det′^{−1/2}. Here det1 is
+`exp(−ζ₁′(0))` (ComplexFibreIntegratedFullOneSpectralZeta.lean:153), and the zeta
+eigenvalues are the actual D*D eigenvalues (`λ = μ⁻¹ − 1` from the resolvent,
+ComplexFibreIntegratedResolventHilbertBasis.lean:75).
+
+* The degree-0 pairing is `∑ᵢ ∫ ρᵢ · A · H · |f|² dx dy`
+  (ComplexFibreIntegratedLinePairing.lean:117). The degree-1 pairing on the coefficient c of
+  `c dz̄` is `∑ᵢ ∫ ρᵢ · H · |c|² dx dy`, with **no A factor**
+  (ComplexFibreIntegratedFormCompletion.lean:105).
+* ∂̄ has the Wirtinger coefficient `∂_z̄ = ½(∂_x + i∂_y)` (ChartWirtinger.lean:52).
+* A is a density with respect to chart Lebesgue measure. It transforms by |φ′|², and the
+  total area is not normalized (ComplexFibreSmoothAreaDensity.lean:146).
+
+Hence the operator is ∂̄*∂̄ for (H, A): locally `D*D f = −(A H)⁻¹ ∂_z(H ∂_z̄ f)`.
+
+* For trivial H this is `−A⁻¹ ∂_z∂_z̄ = ¼ Δ_A`, where `Δ_A = −(4/A) ∂_z∂_z̄` is the positive
+  Laplace–Beltrami operator of the metric with area form A dx dy. That is the
+  "Δ = −4∂∂̄" convention.
+* So the repo operator is **¼ of Jorgenson's Δ** (equivalently ½ of the standard Kähler
+  ∂̄*∂̄, because the degree-1 norm omits the |dz̄|² = 2/A factor).
+* With eigenvalues λ/4, `ζ_repo(s) = 4^s ζ_Δ(s)`, so `ζ′_repo(0) = ζ′_Δ(0) + ζ_Δ(0) log 4`.
+  Since ζ_Δ(0) depends only on (g, deg L, h⁰), this shifts a by an amount that depends
+  only on g, for S with h⁰ = 0 and for O.
