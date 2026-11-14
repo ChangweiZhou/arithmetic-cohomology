@@ -1,0 +1,26 @@
+{
+ "slug": "scalar-zero",
+ "date": "20261031",
+ "base": "dcee9c0cd6d10842c62c0777328c107d1c0be40c",
+ "scope": "ScalarConstZeroModes4 for any ScalarCutData with connected surfaces: constants 1 and i, traces on the 4-mode frame, masses = area, Poincare gap from the spectral inputs (two zero modes).",
+ "hypotheses": "Gap constant not uniform in m (not needed for SchurBlockData); integrability, hinf, hlim.",
+ "audit_command": "lake env lean Verification/JorgensonScalarZeroAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarZeroAtlas.lean": "292922a5dbfa5e42cdafb1024eabf562eb37408e1983dd16b71e274b04d7142f",
+  "RequestProject/Jorgenson/JoLu/ScalarZeroGap.lean": "9640d2f589aea69eb381350dcb084401a0f1bb57ec8bde023149d8576852a8d7",
+  "RequestProject/Jorgenson/JoLu/ScalarZeroModes.lean": "7db2e1a1e68b10f1af954633162b44a0c02225aa5adde3131d90a0a27cd74bd6",
+  "Verification/JorgensonScalarZeroAudit.lean": "43d940437a637d9289b8df1524e527c145c301083ffa9a182644f8004ad3c1fb"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 10,
+  "observed_count": 10,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
