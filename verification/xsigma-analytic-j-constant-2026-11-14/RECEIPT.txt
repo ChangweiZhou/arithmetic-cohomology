@@ -1,0 +1,124 @@
+XSigmaAnalyticJConstant receipt (2026-11-14)
+Base: codex/mumford-branch at 4a01a2a9b (origin had not moved at fetch time).
+Vendored from: origin/jorgenson/branch at 042e8d509.
+
+Deliverable: XSigmaAnalyticJConstant g, the shared cited input C1 (analytic-spin variant,
+number-field curves) for jorgenson/branch. It is STATED, NOT PROVED. Sources: Deligne 11.3,
+Jorgenson Thm 1.2 / (1.14), Moret-Bailly/Faltings (1.7)-(1.10).
+
+Step 0 (closure of AtlasPort/IntegratedResolventHilbertBasis, which defines
+complexFibreIntegratedResolventBasisLaplacianEigenvalue; it is one file above
+IntegratedLaplacianEigenvectors, whose closure is 45 files / 8519 lines):
+  (a) identical on our branch: 31   (b) conflicting: 0   (c) only on theirs: 46 files, 8607 lines
+  No whole `import Mathlib` in the closure. No rr/ (FaltingsRR) module imported. All paths unchanged.
+  The vendored files fall under the RequestProject lib glob `RequestProject.+`; none are in FaltingsRR.
+  An earlier sizing of the full PaperJ closure (222 files, 29263 lines, 23 conflicts) was rejected.
+
+Modules (all <= 200 lines):
+  RequestProject/Archimedean/XSigmaAnalyticSurfaceData.lean (189): the record (PO, A, spin cocycle,
+      spin isomorphism h with its laws, marking m) on atlas = xSigmaLineHolAtlas O PO; hspin : SpinData;
+      char (spec/unique); period; lineAtlas; partitionS, areaS (PO, A read on the LineAtlas);
+      metricS = (|h|^2/A)^{1/2} with its transition law; eigenvalueS; Admissible.
+  RequestProject/Archimedean/XSigmaAnalyticJConstant.lean (186): zetaS, detS, logDetS, zetaZeroS,
+      paperLogDetS/O, vol, thetaTerm, J; logDetS_eq, zetaZeroS_eq, J_eq_expanded; zetaS_control_indep;
+      J_indep (PROVED); XSigmaAnalyticJConstant; non-vacuity of A and PO.
+  Audit: RequestProject/Verification/XSigmaAnalyticJConstantAudit.lean
+
+Signatures (verbatim):
+  structure XSigmaAnalyticSurfaceData (κ : Type) [Fintype κ] [DecidableEq κ] where
+    PO : ComplexFibreFiniteFramePartition C σ hSmooth O
+    A : ComplexFibreSmoothAreaDensity C σ hSmooth O
+    spin : ArithCoh.Theta.LineCocycle (xSigmaLineHolAtlas C σ hSmooth O PO)
+    h : (xSigmaLineHolAtlas C σ hSmooth O PO).ι → ℂ → ℂ
+    h_holo, h_ne_zero, h_spin   (the SpinData laws for h)
+    m : ArithCoh.Theta.SymplecticMarking (xSigmaLineHolAtlas C σ hSmooth O PO) κ
+  def Admissible (g : ℕ) : Prop :=
+    ConnectedSpace (ComplexRationalPoint C σ) ∧ D.spin.h0 = 0 ∧ ArithCoh.Theta.genus D.atlas = g
+  def J : ℝ :=
+    4 * (D.paperLogDetS sc te + (D.paperLogDetO - Real.log D.vol) / 2 - Real.log D.thetaTerm)
+  theorem J_indep (sc₁ sc₂ : HeatZetaBridge.SpectralControl D.eigenvalueS)
+      (te₁ te₂ : HeatZetaBridge.TwoTermExpansion D.eigenvalueS) :
+      D.J sc₁ te₁ = D.J sc₂ te₂
+  def XSigmaAnalyticJConstant (g : ℕ) : Prop :=
+    ∃ a : ℝ, ∀ (K : Type) [Field K] [NumberField K] (C : ProjectiveFlatRelativeCurve K)
+      (σ : K →+* ℂ) (hSmooth : SmoothOfRelativeDimension 1 (genericFibreMap C))
+      (D : XSigmaAnalyticSurfaceData C σ hSmooth (Fin g))
+      (sc : HeatZetaBridge.SpectralControl D.eigenvalueS)
+      (te : HeatZetaBridge.TwoTermExpansion D.eigenvalueS),
+      D.Admissible g → 3 ≤ g → D.J sc te = a
+
+Normalization: paperLogDet = logDet + log 4 * zeta(0) on S and O. logDetS = log exp(-Re zetaS'(0)),
+  where zetaS = (constructedZetaContinuation sc te).zeta, the same construction behind
+  complexFibreIntegratedZetaDeterminant. vol is unnormalized. The theta term is
+  xSigmaThetaCharNormSq period char. The O-part (xSigmaPaperLogDet O PO A canonicalUnitMetric,
+  complexFibrePartitionHeatAreaIntegral) is literally that of XSigmaSurfaceDataJ.
+Choice-freeness: eps = char (char_spec / char_unique, IsSpinCharacteristic); the S-metric is
+  (|h|^2/A)^{1/2}; the S-partition and S-area are PO and A; the O-metric is canonical.
+  Independence from sc is rfl (zetaS_control_indep). Independence from te is proved:
+  J_indep, via constructedZetaContinuation_eventuallyEq_zero_of_expansion, which also gives
+  equal values and derivatives at 0.
+Not proved here: existence of an analytic spin datum on X_σ; existence of sc/te for the spin
+  operator (on jorgenson/branch these come from the unvendored heat-trace stack); connectedness
+  of X_σ. The optional implication XSigmaJConstant -> XSigmaAnalyticJConstant was skipped as instructed.
+
+Build commands (one at a time; PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH):
+  lake build RequestProject.Jorgenson.Surface.AtlasPort.IntegratedLaplacianEigenvectors   exit 0
+  lake build RequestProject.Jorgenson.Surface.AtlasPort.IntegratedResolventHilbertBasis   exit 0
+  lake build RequestProject.Archimedean.HeatConstructedZetaExpansionIndependence          exit 0
+  lake build RequestProject.Archimedean.XSigmaAnalyticSurfaceData                         exit 0
+  lake build RequestProject.Archimedean.XSigmaAnalyticJConstant                           exit 0
+  lake build RequestProject.Verification.XSigmaAnalyticJConstantAudit                     exit 0 (8782 jobs)
+Axioms: all 31 #print axioms in the audit = [propext, Classical.choice, Quot.sound].
+No warnings in the new files. No lake update / cache get; maxHeartbeats not raised.
+Scan (sorry/admit/axiom/unsafe/implemented_by/native_decide), new and vendored files: clean.
+  The one token hit is the word "axiom" in prose in OpenLineDescent.lean line 13 (a docstring,
+  not a declaration).
+Disk: 4.9G free before, 4.8G after.
+
+Vendored files (path, blob hash = git hash-object = git rev-parse origin/jorgenson/branch:<path>, lines):
+  RequestProject/Jorgenson/Surface/AtlasPort/ChartJacobian.lean 3472821985a2c1b484efa2c36f2f74912a0016ec 94
+  RequestProject/Jorgenson/Surface/AtlasPort/FiniteCoefficientReconstruction.lean 9fe5965adff67775c3466c9568087ffbeba8c878 119
+  RequestProject/Jorgenson/Surface/AtlasPort/FiniteFormReconstruction.lean c6c1afb33e03ef5aa7154bc5f30857a117fe1a24 158
+  RequestProject/Jorgenson/Surface/AtlasPort/FiniteFramePartition.lean 3761c3742b8c1d0be8b20926cdc23e3d1cc843c2 39
+  RequestProject/Jorgenson/Surface/AtlasPort/FiniteGlobalDbar.lean a43dfdfe9de4ef3afce71b8ce7b5143ffa770576 186
+  RequestProject/Jorgenson/Surface/AtlasPort/FiniteL2Coordinates.lean 4af03b5a2a30c238345f7f71045943398f01c035 126
+  RequestProject/Jorgenson/Surface/AtlasPort/FiniteLocalizedGraph.lean 5062cd0c6e28ce3cfedeab6bf3b49adab4585464 158
+  RequestProject/Jorgenson/Surface/AtlasPort/FiniteOverlapTransport.lean 22c7d6059c9df90e56bbe75767767773c6abe661 181
+  RequestProject/Jorgenson/Surface/AtlasPort/FrameCoordinateDerivatives.lean 249a18e9e2aebe00275abeb65a9a648a703acdba 109
+  RequestProject/Jorgenson/Surface/AtlasPort/GlobalLineDbar.lean 8a229b8ec8dc67e0823f19a487fed308eee6ddef 267
+  RequestProject/Jorgenson/Surface/AtlasPort/GradedLineDolbeault.lean 9358c0ee2c68bfee995a1cbe569b663c8ed464cc 436
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedDbarOperator.lean 242487d569b785922e89a89f25a0edbd617a6c62 106
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedFiniteEquivalence.lean 769dfd07cb95a4ba094e53cea276a8f06bf78a0e 92
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedFiniteFormEquivalence.lean 8422d2636ec0b1407f99444a0115244fc2ca7105 177
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedFiniteFormNorms.lean 6365a2a565e98ee37ccc59957098373d668487a2 452
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedFiniteNorms.lean 74e1b9b8599bce353b8895223e8227fd48d5ebd8 543
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedFormCompletion.lean 85dc47fadecd6f2190fb1aca0053b8dab4a8d493 266
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedGlobalClosedRange.lean fc56b4ce97d0658cd5d8bb1fcb77ab0462188af9 52
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedGlobalGraph.lean b18a368f5d970d788bf287252594dc0a4f5ca2bb 230
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedLaplacianEigenvectors.lean 1528b09a6b88a2e1d70ed1c125a40345a15cdd06 95
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedLineEnergy.lean 3f095d7a2cdba09793f76b826f7f41af85cc918b 213
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedLinePairing.lean 7dc1e60dd78c12a935fbbca0eb55ed7a0000794b 215
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedResolventHilbertBasis.lean 5aa6417dc0d06ce08819285f7ee21856ae6e5c88 88
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedResolventSpectrum.lean 1dbc7e320584135f68913ab54a3a044f8f05221e 98
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedWeakAdjoint.lean d7f4a8260cccffc7fc19a3e502389f1b786f70f5 149
+  RequestProject/Jorgenson/Surface/AtlasPort/IntegratedWeakResolvent.lean d6dfe7c74cb7d5d545595093b00c54d73262ab60 198
+  RequestProject/Jorgenson/Surface/AtlasPort/LineEnergyChangeVariables.lean c3a5f34de65ead29a16f874ad12a20220294d7c8 164
+  RequestProject/Jorgenson/Surface/AtlasPort/LineEnergyDefinite.lean 6c3f63b175adf1180822976d29dc82fc5de325d7 138
+  RequestProject/Jorgenson/Surface/AtlasPort/LineL2Completion.lean 64b12c8ac051d11cabb4d523f2cf29c34392e098 118
+  RequestProject/Jorgenson/Surface/AtlasPort/LineL2Pairing.lean d9869807376b413267f313b82c66a184b93364c7 339
+  RequestProject/Jorgenson/Surface/AtlasPort/LineMetricLocalBounds.lean 9e7f81a3c732248edfc94068fc448407f270c98b 80
+  RequestProject/Jorgenson/Surface/AtlasPort/LineMetricPairing.lean 8d21d4529e227d48f60da2103fe29b430ab0170c 130
+  RequestProject/Jorgenson/Surface/AtlasPort/LineOneL2Hilbert.lean baa0fa40bb076ee6c274966f574dc4b3cb848d7b 124
+  RequestProject/Jorgenson/Surface/AtlasPort/LineOneL2Pairing.lean ef4e8dbd6f66ce7db8f8007d5f161a9c67038fa7 278
+  RequestProject/Jorgenson/Surface/AtlasPort/OpenLineDbar.lean af36010f46122e911b8900b7e244968b2104f81a 332
+  RequestProject/Jorgenson/Surface/AtlasPort/OpenLineDescent.lean 491a2e4315d3598f8168d75817f7672fe2e56be0 365
+  RequestProject/Jorgenson/Surface/AtlasPort/OriginalPatchEnergy.lean 877c65bbb936c5458fc8284098a562fab58cac36 123
+  RequestProject/Jorgenson/Surface/AtlasPort/PartitionChartSupport.lean b10d364ecfab82b96dc413fef79fbc0feb94e158 107
+  RequestProject/Jorgenson/Surface/AtlasPort/PartitionCoefficientTest.lean 95f9880f04e223e496ab701d254f8b821f87522f 107
+  RequestProject/Jorgenson/Surface/AtlasPort/PartitionDbar.lean 9ad5c8e00df30da4b0315a79f5f7da714f49cf97 152
+  RequestProject/Jorgenson/Surface/AtlasPort/PartitionEnergy.lean cc33105882e7233ac1080a63380228572ffb2592 249
+  RequestProject/Jorgenson/Surface/AtlasPort/PartitionErrorBound.lean 93fc26277dd89a50325aca1520edb2d08b37c9f8 203
+  RequestProject/Jorgenson/Surface/AtlasPort/PartitionFormTest.lean 8bb16178379ac8be0233533d557c0471a818b306 139
+  RequestProject/Jorgenson/Surface/AtlasPort/SmoothAreaDensity.lean c5449fc4e9a0f1bcc951f44bfc11d9e9f742195c 205
+  RequestProject/Jorgenson/Surface/AtlasPort/SmoothLineDescent.lean 1fbb948798b1fc81f89cfc8a09b19cc9a2c16a82 184
+  RequestProject/Jorgenson/Surface/AtlasPort/SmoothLineMetric.lean bee092f4673dcabd1c33ebef06eff036c079b95d 223
