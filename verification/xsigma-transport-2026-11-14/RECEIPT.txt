@@ -1,0 +1,174 @@
+XSigma transport package receipt (2026-11-14)
+Base: codex/mumford-branch at aa9974d6c (origin had not moved at fetch time).
+Compared against: origin/jorgenson/branch at 7b0937768.
+
+Deliverable: XSigmaSurfaceData, the inputs of xSigmaJ bundled in a plain record, its images in
+objects declared identically on both branches, unfolding lemmas for every J-ingredient, and the
+theorem J = 4 (logdet_S + (logdet_O - log vol)/2 - log theta) on the record. Nothing is cited
+or assumed; XSigmaJConstant is unchanged.
+
+Modules (all <= 200 lines):
+  RequestProject/Archimedean/XSigmaSurfaceData.lean   (189) record; atlas, spinCocycle, spinH, spinData;
+      metric/metricO : AtlasMetric; lineAtlas/lineAtlasO : AtlasPort.LineAtlas; spinWeight;
+      period, char, charα, charβ; compact + T2 of the carrier
+  RequestProject/Archimedean/XSigmaSurfaceDataJ.lean  (175) J, logDetS/O, zetaZeroS/O, paperLogDetS/O,
+      vol, thetaTerm; J_eq, J_eq_expanded; zeta(0) heat formula; vol as sum of chart integrals;
+      Admissible; XSigmaJConstant.surfaceData
+Audit: RequestProject/Verification/XSigmaTransportAudit.lean
+
+Build command:
+  PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH lake build RequestProject.Archimedean.XSigmaSurfaceData \
+    RequestProject.Archimedean.XSigmaSurfaceDataJ RequestProject.Verification.XSigmaTransportAudit
+Exit code: 0   ("Build completed successfully (8732 jobs)."), no warnings in the new files.
+No lake update / cache get; maxHeartbeats not raised. Scan (sorry/admit/axiom/unsafe/
+implemented_by/native_decide): clean. Disk: 4.9G free before and after.
+
+Main signatures:
+  structure XSigmaSurfaceData (κ : Type) [Fintype κ] [DecidableEq κ] where
+    L : C.X.Modules
+    P : ComplexFibreFiniteFramePartition C σ hSmooth L
+    S : XSigmaSpinDatum C σ hSmooth L
+    PO : ComplexFibreFiniteFramePartition C σ hSmooth O
+    A : ComplexFibreSmoothAreaDensity C σ hSmooth O
+    m : ArithCoh.Theta.SymplecticMarking (xSigmaLineHolAtlas C σ hSmooth L P) κ
+  abbrev atlas : FiniteHolAtlas (ComplexRationalPoint C σ) := xSigmaLineHolAtlas C σ hSmooth D.L D.P
+  def spinCocycle : ArithCoh.Theta.LineCocycle D.atlas := xSigmaLineCocycle C σ hSmooth D.L D.P
+  theorem spinData : ArithCoh.Theta.SpinData D.atlas D.spinCocycle := D.S.spinData D.P
+  def metric : AtlasMetric D.atlas.chart            (weight = areaWeight = A on the unit chart at the same center)
+  def metricO : AtlasMetric D.atlasO.chart          (weight k = D.A.weight k.val)
+  theorem J_eq : D.J =
+    4 * (D.paperLogDetS + (D.paperLogDetO - Real.log D.vol) / 2 - Real.log D.thetaTerm) := rfl
+
+Which ingredients are atlas-level (shared objects only):
+  * theta term: thetaTerm = sqrt(det Im period) * ‖thetaChar charα charβ period 0‖^2
+      (definition; thetaTerm_eq : = xSigmaThetaCharNormSq period char, rfl). period =
+      periodMatrix atlas m; char = spinQuadratic of the shared SpinData (char_spec, rfl).
+  * vol: vol_eq_sum_integral : vol = Σ_k ∫ partitionWeightO k z * metricO.weight k z
+      (partitionWeightO_of_mem / _of_not_mem: the PO weight read in chart k, 0 off the target).
+  * metrics: metric / metricO (AtlasMetric), spinWeight = sqrt(|spinH|^2 / metric.weight)
+      with its transition law (spinWeight_transition).
+Which remain X_σ-specific (spectral; stated through complexFibre* defs, via rfl):
+  * logDetS = Real.log (complexFibreIntegratedZetaDeterminant C σ hSmooth D.L D.P D.areaL D.metricS)
+  * logDetO = Real.log (complexFibreIntegratedZetaDeterminant C σ hSmooth O D.PO D.A complexFibreCanonicalUnitMetric)
+  * zetaZeroS/O = (complexFibreIntegratedSpectralZeta … 0).re, and zetaZeroS/O_formula:
+      = −areaLog.re/(24π) − lineLog.re/(8π) − Nat.card (ZeroIndex eigenvalue)
+  * paperLogDetS_eq / paperLogDetO_eq : = xSigmaPaperLogDet … (rfl)
+  These complexFibre* definition files are byte-identical on both branches (see below), and
+  jorgenson/branch's Lemma62Surface.{logDet,vol} (RequestProject/Jorgenson/ForwardJorgensonLemma62Surface.lean)
+  are literally Real.log complexFibreIntegratedZetaDeterminant / (complexFibrePartitionHeatAreaIntegral).re.
+
+Shared-file comparison (git hash-object vs git rev-parse origin/jorgenson/branch:<file>):
+  byte-identical: Jorgenson/Surface/HolAtlasCore.lean (FiniteHolAtlas, transition),
+    Theta/Core/{Sections,Marking,Statements,Theta}.lean (LineCocycle, h0, canonicalCocycle, genus,
+    SymplecticMarking, periodMatrix, SpinData, spinQuadratic, IsSpinCharacteristic, HalfChar,
+    thetaChar), Theta/Surface/MarkingChainCompat.lean, Jorgenson/Degeneration/ConformalAtlasMetric.lean
+    (AtlasMetric), Jorgenson/Surface/AtlasPort/Core.lean (LineAtlas); their transitive RequestProject
+    import closure (16 files): 16/16 identical. Theta/Core: no difference at all.
+  Theta/ as a whole: the only file modified on both sides is Theta/AuditTheta7.lean (an audit);
+    the rest of the difference is files present on one side only (Support/Reciprocity*, ChordOpen
+    on theirs; Surface/FaltingsDelta*, FaltingsLambda*, FaltingsTheorem1*, FaltingsThetaVanishing
+    on ours).
+  Import closure of XSigmaJConstant (704 files): 651 identical, 24 only on ours (the three XSigma
+    files and *Core splits), 29 differ: refactors in Curves/, Geometry/P1*, SheafCohomology/,
+    RelativeCanonical/{LineCoordinates,ModuleRankFrames,PullbackLocalFrames}, TwistGeneration
+    (declarations moved into *Core files), whitespace (ComplexFibreWirtingerCovariance,
+    ComplexFibreScalarDolbeault), and one re-proved operator body (ChartL2CompactMultiplier).
+    Every Archimedean/ComplexFibre* file that defines a J-ingredient is identical.
+
+Not shared, hence NOT targeted: GeometricSurface, SpinAtlas, Lemma62Surface, surfacePaperJ,
+  paperLogDet, thetaCharNormSq (jorgenson/branch only). Notes for the consumer:
+  * SpinAtlas needs change^2 = T' (a spin frame, h ≡ 1). The shared SpinData carries a general
+    nowhere-vanishing h_k (D.spinH). Passing to SpinAtlas needs chartwise square roots of h_k,
+    i.e. simply connected charts or a refinement. This is not done here.
+  * thetaCharNormSq Ω α β with α = charα, β = charβ should match thetaTerm after unfolding
+    riemannThetaChar to thetaChar (their side).
+  * Connectedness of the carrier is not proved on this branch; it is a field of Admissible.
+
+Axioms (#print axioms, all subsets of [propext, Classical.choice, Quot.sound]):
+'ArithCoh.Archimedean.XSigmaSurfaceData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaSurface_compactSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigmaSurface_t2Space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinCocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinH_holo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinH_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinH_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.areaWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.metric_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.atlasO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.metricO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.metricO_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinWeight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinWeight_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.spinWeight_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.lineAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.lineAtlasO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.char_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.charα' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.charβ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.char_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.xSigma_zetaZero_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.logDetS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.zetaZeroS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.logDetO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.zetaZeroO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.paperLogDetS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.paperLogDetO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.vol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.thetaTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.paperLogDetS_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.paperLogDetO_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.thetaTerm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.zetaZeroS_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.zetaZeroO_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.J_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.J_eq_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.partitionWeightO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.partitionWeightO_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.partitionWeightO_of_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.vol_eq_sum_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaSurfaceData.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArithCoh.Archimedean.XSigmaJConstant.surfaceData' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Task 2 (assessment only, nothing built): existence of XSigmaSpinDatum C σ hSmooth L
+  What exists on this branch:
+  * analytic: canonical divisor K = div ω₀, deg K = 2g−2, analytic RR for every divisor (g ≥ 1)
+    (Archimedean/ComplexFibreAnalyticRRGeneral.lean); Jac Ω = ℂ^g/Λ (Theta/Analytic/Jacobian.lean;
+    divisible for free); Riemann's theorem, Jacobi inversion, κ, divisor-form Riemann vanishing
+    (Theta/Support/RiemannAssembly.lean: xSigma_riemannClassical, xSigma_riemannVanishingMult);
+    FaltingsThetaPic: ‖θ‖ on Pic_{g−1} via AJ + κ; Abel–Jacobi period lattice, H¹ character
+    injectivity (Archimedean/ThetaFamily/Abel*).
+  * missing: Abel's theorem, converse direction (AJ(E)=0 ⇒ E principal); 2κ ≡ −AJ(K);
+    divisor → LineCocycle O(D); ANY construction of SpinData (no file constructs one);
+    SpinThetaVanishing (cocycle form) is only stated (Theta/Core/Statements.lean);
+    existence of a nonvanishing even theta-null.
+  * algebraic: rr/xSigma_T1i/T1ii, xSigmaThetaNormPic work with analytic divisors on X_σ, not with
+    lines on C.X. omegaAdj is defined only for LCI curves, and its comparison with K_{X_σ} is local
+    ("no global bundle descent is asserted"). Base change C ×_{O_K} O_{K'} is never constructed:
+    ActualRRBaseChangeModel / FaltingsArithmeticBaseChange take it as data or citation, and the
+    tree says the complex fibres X'_{w'}(ℂ), X_w(ℂ) "are not identified anywhere". There is no
+    GAGA for line bundles, no descent from ℂ to a number field, and no extension of a
+    generic-fibre line to a LocallyRankOne line on a possibly non-regular C.X.
+  Algebraic route (S on L : C.X.Modules), estimate: the analytic core below plus GAGA for
+    lines, field-of-definition descent to K', base change as a ProjectiveFlatRelativeCurve K' with
+    hSmooth and an X'_{σ'} ≅ X_σ identification, and extension to C.X. Roughly 30–50+ modules
+    (6,000–10,000+ lines). Not realistic near-term.
+  Analytic core (a square root of K as a LineCocycle with SpinData), estimate:
+    Abel converse via theta quotients 5–8 modules; 2κ ≡ −AJ(K) 3–5; O(D) cocycle and
+    SpinData from 2D ~ K 3–4; h⁰ = 0 (RV in spin form or via L(D), plus a nonvanishing even
+    theta-null for g ≥ 3) 4–6. Total ≈ 15–23 modules (≈ 3,000–4,500 lines).
+  Cheaper honest route (proposal, XSigmaJConstant unchanged): XSigmaAnalyticSpinDatum =
+    (c : LineCocycle atlas, hc : SpinData atlas c) on an atlas of X_σ, with no algebraic L. On
+    this branch J would then need the spin determinant on a cocycle line. Our spectral stack is
+    built on L : C.X.Modules; the AtlasPort stack on LineAtlas (LineCocycle.toLineAtlas, shared) is
+    jorgenson/branch only. So an analytic C1 variant naturally lives there (surfacePaperJ is
+    already analytic), and comparing it with XSigmaJConstant needs AtlasPort det = complexFibre
+    det for algebraic L. The analytic core above is still needed for existence. It only removes
+    the algebraic part (the larger cost).
