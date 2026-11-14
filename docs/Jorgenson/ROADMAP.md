@@ -840,3 +840,9 @@ Scalar gate status: every field is proved except `ScalarConstNeckResidual`, whic
 ### AnalyticJConstant landed (2026-11-14)
 `AnalyticJConstant g` (C1 over ℂ, on `AnalyticSurfaceData`) is on codex/mumford-branch @ 4264ab8b7. It is cited, not proved. 8 more vendored files were frozen (the list in VENDORED_TO_MUMFORD.txt is now 54 files; blob hashes checked identical).
 Possible source for c2 (genus 2): Wentworth's CAG addendum, Prop. 3.3, gives a(g) + c_g + 4(g+1) log 2π = 0 for all g ≥ 1, via Faltings insertion. Constancy of c_g comes from Fay's bosonization theory, not from Deligne's M_g argument. Only the addendum and *Precise constants* were read; Fay was not checked.
+
+### M0v13 (2026-11-14): the only hypothesis is CitedDeligne
+`ArithCoh.Jorgenson.ForwardJorgensonM0v13.jorgenson_theorem_3_13_M0v13 (hD : CitedDeligne) (X) (hX : M0ClassV2 X) : X.J = (1 - thetaGenus X) * a0`. The axiom audit shows only propext, Classical.choice and Quot.sound. The spin gate, the scalar (Jo/Lu) gate, the theta input C5, the Fay data and the low-genus models are all proved.
+Remaining:
+- c1: bridge GeometricSurface → `AnalyticSurfaceData` and `AnalyticJConstant` (Deligne branch), at merge.
+- c2: genus-2 constancy; keep as a citation (original argument) or cite via Wentworth's addendum, Prop. 3.3.

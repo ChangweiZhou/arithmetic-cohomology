@@ -1,0 +1,27 @@
+{
+ "slug": "m0v13",
+ "date": "20261031",
+ "base": "2a6bd3f15afaeea69a2ad34af0a1b67053512ca4",
+ "scope": "Neck residual proved for matched cut data; TowerNeckResidual; M0v13: the genus law X.J = (1 - g) a0 on M0ClassV2 with the single hypothesis CitedDeligne.",
+ "hypotheses": "CitedDeligne (shared citation: c1 = AnalyticJConstant on the Deligne branch, bridge at merge; c2 genus-2 constancy).",
+ "audit_command": "lake env lean Verification/JorgensonM0v13Audit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarNeckDefect.lean": "232a7f17899dc60ca15069fb2d363e101567315adca54f7af5cae4ce06d2575b",
+  "RequestProject/Jorgenson/JoLu/ScalarNeckDefectMode.lean": "10f4fc6d04d443df8d346034d66a89ea31309b1f933142757eeabb6ee1108bef",
+  "RequestProject/Jorgenson/JoLu/ScalarNeckDefectTower.lean": "256962ec135e77719e9295076666bd4662f8a192b9195ede227ba58d6cf01274",
+  "RequestProject/Jorgenson/ForwardJorgensonM0v13.lean": "214b25f5e775ef1e7b7c574ac6a2ed3c19577a094f38c587bc4acfc18f9d44be",
+  "Verification/JorgensonM0v13Audit.lean": "eaaf2dd67dc5a268e31059c70162492cf5ce0cd85be4c00ba805deaaed5ea626"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 6,
+  "observed_count": 6,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
