@@ -1,6 +1,7 @@
 module
 
 public import RequestProject.Theta.Surface.ChordPairing
+public import Mathlib.Logic.Equiv.Bool
 
 /-!
 # Open chord paths: the multiplicative function with a zero and a pole
