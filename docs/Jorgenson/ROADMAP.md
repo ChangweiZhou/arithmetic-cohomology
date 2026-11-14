@@ -831,3 +831,8 @@ The Deligne/Mumford session hosts `ArithCoh.Archimedean.XSigmaDeligneConstant g 
 - SpinData → SpinAtlas;
 - continuity of J in moduli plus density of number-field curves;
 - c2 via `c2_of_closure`.
+
+### C1 route decision (2026-11-14, user)
+C1 is cited over ℂ directly, as `AnalyticJConstant g` (requested to be hosted on codex/mumford-branch). It is the same statement for any compact connected Riemann surface given by a FiniteHolAtlas with analytic spin data. Density and continuity of J are dropped; the scoping estimate for them was 15–20k lines.
+Our side keeps: the bridge GeometricSurface → that data (J1/J2 patches: det identification and SpinData → SpinAtlas), and c2 via `c2_of_closure`.
+Scalar gate status: every field is proved except `ScalarConstNeckResidual`, which has a worker on it. The remaining step is to assemble the gate.
