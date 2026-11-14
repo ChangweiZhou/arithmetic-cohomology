@@ -846,3 +846,12 @@ Possible source for c2 (genus 2): Wentworth's CAG addendum, Prop. 3.3, gives a(g
 Remaining:
 - c1: bridge GeometricSurface → `AnalyticSurfaceData` and `AnalyticJConstant` (Deligne branch), at merge.
 - c2: genus-2 constancy; keep as a citation (original argument) or cite via Wentworth's addendum, Prop. 3.3.
+
+### Deligne-branch bridge patches complete (2026-11-14)
+The consumer patches are on codex/mumford-branch @ fe1be9603 under docs/consumer_patches/jorgenson/: 7 earlier files plus 17 new ones (Theta/SpinRefine/*, Archimedean/AnalyticPaperJ{Bridge,Refine}). Main results: `J_eq_refined_paperJ`, `J_eq_refined_marked` and `exists_refined_spin_marking`.
+To do at merge:
+- apply the patches;
+- check `(D.J_eq_refined_paperJ R …).trans rfl` against `surfacePaperJ`;
+- prove `spinCocycle (spinAtlasOfSpinData hc) = gauge` via `Q.eq_gauge_of_coeff`;
+- supply SpectralControl/TwoTermExpansion from our AtlasPort heat stack;
+- write the GeometricSurface → AnalyticSurfaceData transport, which gives c1 from `AnalyticJConstant`.
