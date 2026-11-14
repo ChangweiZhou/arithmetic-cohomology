@@ -1,0 +1,113 @@
+AnalyticJConstant receipt (2026-11-14)
+Base: codex/mumford-branch at b5d2cfef8 (origin had not moved at fetch time).
+Vendored from: origin/jorgenson/branch at 75ceaeb95; re-checked byte-identical at its later tip 13ab52eac.
+
+Deliverable: AnalyticJConstant g, the shared cited input C1 directly over C, for an arbitrary compact
+connected Riemann surface given analytically (compact T2 carrier M + FiniteHolAtlas). It is STATED,
+NOT PROVED. Sources: Deligne 11.3 / 11.4, Jorgenson Thm 1.2 / (1.14), Moret-Bailly/Faltings
+(1.7)-(1.10). It supersedes the number-field restriction (Jorgenson decision, 2026-11-14);
+XSigmaJConstant and XSigmaAnalyticJConstant are kept for compatibility.
+
+Step 0 (vendoring). Needed beyond the 46 AtlasPort files already vendored:
+  * AtlasPort.scalarLineAtlas / scalarUnitLineMetric / exists_scalarFramePartition (trivial line,
+    unit metric, partitions on any atlas): Surface/AtlasScalar and its closure.
+  * AtlasPort.complexFibrePartitionHeatAreaIntegral (vol): Surface/AtlasPort/PartitionHeatTraceCoefficients.
+  Status of the combined closure: every already-present import is byte-identical to jorgenson;
+  conflicting: 0; only on theirs (absent at merge base 485685a93 and at HEAD): 8 files, 1446 lines.
+  No whole `import Mathlib` (PlumbingGluing imports Mathlib.Tactic). No rr/ (FaltingsRR) module.
+  Paths unchanged; all under the RequestProject lib glob.
+  Vendored files (path, git blob hash = origin/jorgenson/branch blob):
+    RequestProject/Jorgenson/Surface/AtlasScalar.lean                          9611ae0a63f15c3d80b4e7f03ed336c4d48953c3
+    RequestProject/Jorgenson/Degeneration/PlumbingHolomorphic.lean             66fc3849722ab5f5f765497f35944a207bd0853c
+    RequestProject/Jorgenson/Degeneration/GluingAtlas.lean                     387d0fc8fc22396fea967d38b68484df3619dacd
+    RequestProject/Jorgenson/Degeneration/PlumbingCharts.lean                  16cee2bc89778f93ba7e6bfc7c5c4969f9a4a198
+    RequestProject/Jorgenson/Degeneration/PlumbingGluing.lean                  5bb5062c1440722045aa1b5d22e374d2cf6d1d21
+    RequestProject/Jorgenson/Degeneration/PlumbingCompactness.lean             ee9dceb867c204f663a798cfb43135765a3a8dd1
+    RequestProject/Jorgenson/Degeneration/PlumbingFamily.lean                  5c43b5b64b31b7b8ad34a6163408c78ed1939b20
+    RequestProject/Jorgenson/Surface/AtlasPort/PartitionHeatTraceCoefficients.lean 2bce0216d57a9e8396562ae3b39a0df0f0a42f7b
+
+Modules (new):
+  RequestProject/Archimedean/AnalyticSurfaceData.lean (201): trivialCocycle (+ toLineAtlas = scalarLineAtlas,
+      rfl); the record; hspin : SpinData; char (spec/unique); period; O: lineAtlasO (= trivial cocycle,
+      rfl), metricO (unit, weight 1 rfl), eigenvalueO; S: lineAtlas, partitionS, areaS, metricS =
+      (|h|^2/A)^{1/2} with its transition law, eigenvalueS; Admissible.
+  RequestProject/Archimedean/AnalyticJConstant.lean (199): analyticThetaCharNormSq; analyticPaperLogDet
+      (+ _eq, _indep); paperLogDetS/O, vol, thetaTerm, J; J_indep (PROVED); J_eq_expanded;
+      vol_eq_sum_integral; AnalyticJConstant; non-vacuity of partition and A.
+  Audit: RequestProject/Verification/AnalyticJConstantAudit.lean (also: analyticThetaCharNormSq Ω ε =
+      xSigmaThetaCharNormSq Ω ε by rfl).
+
+Signatures (verbatim):
+  structure AnalyticSurfaceData (M : Type) [TopologicalSpace M] [CompactSpace M] [T2Space M]
+      (κ : Type) [Fintype κ] [DecidableEq κ] where
+    atlas : FiniteHolAtlas M
+    spin : ArithCoh.Theta.LineCocycle atlas
+    h : atlas.ι → ℂ → ℂ
+    h_holo : ∀ k, DifferentiableOn ℂ (h k) (atlas.chart k).target
+    h_ne_zero : ∀ k z, z ∈ (atlas.chart k).target → h k z ≠ 0
+    h_spin : ∀ k l z, z ∈ (transition atlas.chart k l).source →
+      h k z * spin.coeff k l z ^ 2 =
+        (ArithCoh.Theta.canonicalCocycle atlas).coeff k l z * h l (transition atlas.chart k l z)
+    partition : AtlasPort.ComplexFibreFiniteFramePartition
+      (AtlasPort.scalarLineAtlas atlas.chart atlas.cover atlas.holo)
+    A : AtlasPort.ComplexFibreSmoothAreaDensity
+      (AtlasPort.scalarLineAtlas atlas.chart atlas.cover atlas.holo)
+    m : ArithCoh.Theta.SymplecticMarking atlas κ
+  def Admissible (g : ℕ) : Prop :=
+    ConnectedSpace M ∧ D.spin.h0 = 0 ∧ ArithCoh.Theta.genus D.atlas = g
+  def J : ℝ :=
+    4 * (D.paperLogDetS scS teS + (D.paperLogDetO scO teO - Real.log D.vol) / 2 -
+      Real.log D.thetaTerm)
+  theorem J_indep (scS₁ scS₂ : HeatZetaBridge.SpectralControl D.eigenvalueS)
+      (teS₁ teS₂ : HeatZetaBridge.TwoTermExpansion D.eigenvalueS)
+      (scO₁ scO₂ : HeatZetaBridge.SpectralControl D.eigenvalueO)
+      (teO₁ teO₂ : HeatZetaBridge.TwoTermExpansion D.eigenvalueO) :
+      D.J scS₁ teS₁ scO₁ teO₁ = D.J scS₂ teS₂ scO₂ teO₂
+  def AnalyticJConstant (g : ℕ) : Prop :=
+    ∃ a : ℝ, ∀ (M : Type) [TopologicalSpace M] [CompactSpace M] [T2Space M]
+      (D : AnalyticSurfaceData M (Fin g))
+      (scS : HeatZetaBridge.SpectralControl D.eigenvalueS)
+      (teS : HeatZetaBridge.TwoTermExpansion D.eigenvalueS)
+      (scO : HeatZetaBridge.SpectralControl D.eigenvalueO)
+      (teO : HeatZetaBridge.TwoTermExpansion D.eigenvalueO),
+      D.Admissible g → 3 ≤ g → D.J scS teS scO teO = a
+
+O term and zero modes: O = AtlasPort.scalarLineAtlas on the charts of the atlas (= LineCocycle.toLineAtlas
+  of trivialCocycle, rfl), unit metric (weight 1), the same partition and A as S; eigenvalues from the
+  vendored complexFibreIntegratedResolventBasisLaplacianEigenvalue. analyticPaperLogDet sc te =
+  log exp(-Re zeta'(0)) + log 4 * Re zeta(0), zeta = (constructedZetaContinuation sc te).zeta: term for
+  term xSigmaPaperLogDet (whose complexFibreIntegratedHeatZetaContinuation is constructedZetaContinuation).
+  ZetaContinuation.zeta_eq_tsum sums over PositiveIndex (eigenvalue /= 0) and zero_value gives
+  zeta(0) = constantTerm - #ZeroIndex, so zero modes are excluded for both S (det') and O (det*, kernel
+  = constants, h0(O) = 1 on connected M). analyticPaperLogDet_eq: = -twoTermZetaDerivativeValue +
+  log 4 (constantTerm - #ZeroIndex).
+vol: (AtlasPort.complexFibrePartitionHeatAreaIntegral D.lineAtlasO D.partition D.A).re, i.e. Jorgenson's
+  Lemma62Surface.vol shape; vol_eq_sum_integral: = sum over partition frames k of
+  ∫ complexFibrePartitionChartWeight k z * A.weight k z (the XSigmaSurfaceData shape, summed over frames).
+Normalization: paperLogDet = logDet + log 4 * zeta(0) on S and O; vol unnormalized; theta term
+  analyticThetaCharNormSq period char = xSigmaThetaCharNormSq period char (rfl, in the audit).
+  This is Jorgenson's paperJ / surfacePaperJ: O-data = trivial line + unit metric + A, S-data = spin line
+  + same A + spin metric.
+Choice-freeness: eps = char (IsSpinCharacteristic, char_spec / char_unique); S-metric (|h|^2/A)^{1/2};
+  O-metric the unit metric; J_indep over all four spectral data (via
+  constructedZetaContinuation_eventuallyEq_zero_of_expansion).
+Specialization AnalyticJConstant g -> XSigmaAnalyticJConstant g: NOT proved. The X_σ O-determinant and vol
+  live on the scheme-side complexFibre stack; identifying them with the AtlasPort ones needs a unitary
+  equivalence intertwining the resolvents (J1 finding; not rfl). Stated as open in the docstring.
+Non-vacuity: proved: frame partitions (analytic_partition_nonempty, via exists_scalarFramePartition) and
+  area densities (analytic_area_nonempty) exist on every finite holomorphic atlas of a compact T2 space.
+  NOT shown: existence of a spin cocycle with spin isomorphism and h0 = 0, of a SymplecticMarking on a
+  given atlas, of genus >= 3 data, and of SpectralControl / TwoTermExpansion for either operator (these
+  come from jorgenson's unvendored heat-trace stack). Where no spectral data exist the statement is
+  empty for that D.
+
+Builds (lean 4.28.0, one process at a time, no lake update / cache get, no heartbeat changes):
+  lake build RequestProject.Jorgenson.Surface.AtlasScalar
+             RequestProject.Jorgenson.Surface.AtlasPort.PartitionHeatTraceCoefficients   exit 0
+  lake build RequestProject.Archimedean.AnalyticSurfaceData                               exit 0
+  lake build RequestProject.Archimedean.AnalyticJConstant                                 exit 0
+  lake build RequestProject.Verification.AnalyticJConstantAudit                           exit 0
+  lake env lean RequestProject/Verification/AnalyticJConstantAudit.lean                  exit 0
+  Axioms: 40 / 40 #print axioms = [propext, Classical.choice, Quot.sound].
+  Scan (sorry/admit/axiom/unsafe/implemented_by/native_decide/maxHeartbeats) over new + vendored files: clean.
+  Disk: 3.9G free before, 3.8G after (floor 2.5G).
