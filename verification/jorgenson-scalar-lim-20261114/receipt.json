@@ -1,0 +1,25 @@
+{
+ "slug": "scalar-lim",
+ "date": "20261031",
+ "base": "e29a282f4463e9e94286b1bd47501085e282925e",
+ "scope": "Constant block m->infinity: mass terms cancel scalarLogVolDD exactly; hlim reduced to the per-member Gram comparison ScalarConstNeckResidual (fibre vs capped base), with a relative-bound sufficient condition.",
+ "hypotheses": "ScalarConstNeckResidual (lambda->0 Gram determinant fibre vs cap, per member).",
+ "audit_command": "lake env lean Verification/JorgensonScalarLimAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarLim.lean": "ae0c2e1acee58874e3f84fc10e80be7e7b71a59b48cc9e026565bd6e27653f15",
+  "RequestProject/Jorgenson/JoLu/ScalarLimInf.lean": "7f9bb135b23f03994087e2c9d06992599acd11ed6edea9a933294185e9eccba1",
+  "Verification/JorgensonScalarLimAudit.lean": "f98f5fbd8736e9f1a8fcaa36f58678a7475e08e8dbd20ec2a43cc1960e743bb3"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 23,
+  "observed_count": 23,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
