@@ -818,3 +818,6 @@ Also open: a `TraceIso` making `matchedCapOutside` independent of L.
 
 ### M0v8: spin gluing gate discharged (2026-11-13)
 `baseExteriorCoercive_of_noHarmonic`, `cappedGapResiduals_of_theta`. The genus law is now `jorgenson_theorem_3_13_M0v8 (hD) (Gs : GluingGateScalarMatched towerSupply7) (T : CitedThetaEvV3 …)`: X.J = (1 − g)·a0 on M0ClassV2. The spin gate (C4) is fully proved. Remaining: Gs ⇔ Jo (C3, scalar gate: C2_PLAN.md) and T (C5); hD is cited and out of scope.
+
+### M0v11: theta input C5 discharged (2026-11-14)
+The refined tower `towerSupplyR` chooses each step index where the fibre theta-null ≠ 0 and the fibre h⁰ = 0, so both pass up the tower by induction from the torus. `refinedThetaEvV3` proves every C5 field. The genus law is `jorgenson_theorem_3_13_M0v11 (hD : CitedDeligne) (Gs : GluingGateScalarMatched towerSupplyR)`, and `jorgenson_theorem_3_13_of_supply` holds for any supply. Remaining: Gs (scalar gate, C3); hD is cited.
