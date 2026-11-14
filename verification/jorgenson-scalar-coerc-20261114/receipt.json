@@ -1,0 +1,26 @@
+{
+ "slug": "scalar-coerc",
+ "date": "20261031",
+ "base": "63c0f4dda70e08dcfb0b425870b19d1759191790",
+ "scope": "C-perp coercivity c = pi/4 for scalar fibre and capped forms, uniform, from trace-conjugation symmetry (FormConj) and the per-mode cancellation; hM reduced to the exterior DtN derivative bound.",
+ "hypotheses": "FormConj for the two AtlasPort scalar forms (Stokes); exterior derivative trace-norm bound uniform in m.",
+ "audit_command": "lake env lean Verification/JorgensonScalarCoercAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarCoerc.lean": "6bed26944876db92676fa460c7686c1a93839945e626572bd142fc9b8c5fc206",
+  "RequestProject/Jorgenson/JoLu/ScalarCoercDeriv.lean": "75bfe995b4a2fa91d3c512504185726959af805d32de46800ad4d4d89e2d09ae",
+  "RequestProject/Jorgenson/JoLu/ScalarCoercForms.lean": "4bdf7e80e12ef4701758578e14f51dab9b85deddff5cd9407fe11b77dcf8415d",
+  "Verification/JorgensonScalarCoercAudit.lean": "40c2b169465b4c94cc68012ec16949df5f8bc19888489dbfee9b182480d21672"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 14,
+  "observed_count": 14,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
