@@ -824,3 +824,10 @@ The refined tower `towerSupplyR` chooses each step index where the fibre theta-n
 
 ### CitedDeligne split with the Deligne/Mumford branch (2026-11-14, user chose A)
 The Deligne/Mumford session hosts `ArithCoh.Archimedean.XSigmaDeligneConstant g a` (Deligne 11.3 on number-field X_σ, with the canonical Mumford map). It also hosts the Thm 1.2 inputs on `XSigmaSpinMumfordData`, the X_σ → atlas transport, and the marking bridge. Our side owns continuity of J in moduli and the density of number-field curves, which give `CitedDeligne.c1` for all admissible surfaces, and c2 via `c2_of_closure`. We also own the operator-normalization conversion (factor 4 / ζ(0) shift).
+
+### Shared cited input landed (2026-11-14)
+`XSigmaAnalyticJConstant g` is on codex/mumford-branch @ 458824c33. It is C1 for number-field X_σ with analytic spin, quantified over SpectralControl + TwoTermExpansion, with `J_indep`. The 46 vendored AtlasPort files are listed in `VENDORED_TO_MUMFORD.txt`. They are byte-identical (checked), and the agreement is that we do not change them without notifying that session. Our side still owes:
+- the identification of their S log-det/ζ(0) with `Lemma62Surface.logDet`/`zetaZero` (via `logDetS_eq`, `zetaZeroS_eq`);
+- SpinData → SpinAtlas;
+- continuity of J in moduli plus density of number-field curves;
+- c2 via `c2_of_closure`.
