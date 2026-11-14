@@ -1,0 +1,195 @@
+Jorgenson bridge, round 2 (items 3 and 2): receipt (2026-11-14)
+=============================================================
+
+Delivered as PATCH FILES only, under docs/consumer_patches/jorgenson/. They are not modules of
+codex/mumford-branch, because they import Jorgenson-only files. They were developed and compiled
+in the LOCAL, never-pushed preview branch preview/jorgenson-bridge-local in /home/user/wt-merge.
+
+1. Preview base
+---------------
+Preview branch before this round: c828cce4fbbdeba9271f533075ffdbd728061165
+  (= merge of ours 458824c33 and jorgenson e29a282f4, plus the J1/J2 patches at their paths).
+Merged in this round (local merge commits; upstream unset; NEVER pushed):
+  ours   origin/codex/mumford-branch  4264ab8b7df2f7c09c7211570946a4cbc9ba4584
+         -> local merge commit 16a430c73
+  theirs origin/jorgenson/branch      2a6bd3f15afaeea69a2ad34af0a1b67053512ca4
+         -> local merge commit 57f78e731
+  new modules committed locally on the preview: c4c4e82f8
+lakefile.toml, lake-manifest.json and lean-toolchain are unchanged.
+
+2. Resolutions
+--------------
+Merge of 4264ab8b7: 1 conflict, docs/BRANCH_STATUS.md, resolved as a UNION (git merge-file --union).
+  The other changes were added files (Archimedean/AnalyticSurfaceData, AnalyticJConstant,
+  Verification/AnalyticJConstantAudit).
+Merge of jorgenson 2a6bd3f15: 0 conflicts. Only their own files changed (JoLu/Scalar*,
+  ForwardJorgensonM0v12, Verification/*, receipts), so theirs was kept.
+  No shared algebraic file changed in this round, so the earlier OURS resolutions
+  (including the *Core split) stand.
+The existing patches under docs/consumer_patches/jorgenson/ were already present at their
+intended paths in the preview. They are byte-identical, unchanged in this round, and were rebuilt (section 4).
+Local import fixes: none.
+
+3. Modules (intended path; patch = docs/consumer_patches/jorgenson/<intended path>; git blob)
+--------------------------------------------------------------------------------------------
+  RequestProject/Theta/SpinRefine/AdaptedRefinement.lean ba28d313143647f1319f240a580ee52637d50c7d
+  RequestProject/Theta/SpinRefine/FormRestrict.lean 9d1ec9115cf8451403679cba5cffc80b5c55f489
+  RequestProject/Theta/SpinRefine/SubdivideIndex.lean 8d66f832a2d36be31b6c2162cf57036231d77572
+  RequestProject/Theta/SpinRefine/LoopSubdivide.lean b4db746714deb0ca85ce03b5ae5cbdf94b89242a
+  RequestProject/Theta/SpinRefine/SubdividePeriod.lean 5b569062a2d5a74c91d263d1f338082bc1b28643
+  RequestProject/Theta/SpinRefine/MarkingTransport.lean 464f17e6327d348dcb2f80983995da74bf084cd4
+  RequestProject/Theta/SpinRefine/SubdivideFloor.lean 18667ec49580aed59f68dae1200f2c8890159235
+  RequestProject/Theta/SpinRefine/SubdivideSpinBase.lean 3efbc6567ddd4f661a107ba1fdcfef0f8a860245
+  RequestProject/Theta/SpinRefine/SubdivideSpin.lean 4aedc88d0f614a90284f290a9bac103beb929bd0
+  RequestProject/Theta/SpinRefine/WitnessIndep.lean a43749192fb974803a05ba31001ccd5cf1b7a91d
+  RequestProject/Theta/SpinRefine/CharTransport.lean 0332a5256e0389ab964ec7bb916ff0d791732660
+  RequestProject/Theta/SpinRefine/GaugeEnergy.lean 79b0858e843f1ba03ec435fcc5f7eba56c441fab
+  RequestProject/Theta/SpinRefine/GaugeSpectral.lean 96940d21ccf8f9712d0f8196933829b369b3b543
+  RequestProject/Theta/SpinRefine/UnionLine.lean adf424aa2de73ab15c79ff2c84e36e95c4d6005c
+  RequestProject/Theta/SpinRefine/UnionSpectral.lean e657034aaaa0e718acacb06167901cc507385c71
+  RequestProject/Archimedean/AnalyticPaperJBridge.lean a9a9bb3a157285ed25046ce9686cb1db16126853
+  RequestProject/Archimedean/AnalyticPaperJRefine.lean 7c006296fd8fa9457ad2f9c69e5d9ab6dc141f88
+Every module has 200 lines or fewer (line counts in section 4).
+
+4. Builds (in the preview; toolchain lean-4.28.0 from scratchpad tc/; one process at a time;
+   no lake update / cache get; no maxHeartbeats changes; df checked before builds, >= 3.5G free)
+-------------------------------------------------------------------------------------------
+Closure build: lake build RequestProject.Jorgenson.Surface.AtlasIndependenceRestrict
+  RequestProject.Jorgenson.Degeneration.SurfaceSpinAnalyticAtlas
+  RequestProject.Theta.Surface.PartitionIndependence -> exit 0 (8854 jobs; 8 previously unbuilt
+  jorgenson modules: AtlasIndependence{Partition,Restrict,Spectral,Transport}, PaperJTransfer,
+  SurfaceSpin{AnalyticAtlas,Metric,TransitionProperties})
+Per module ("warnings in new file" = warnings lake reports for that file):
+  lake build RequestProject.Theta.SpinRefine.AdaptedRefinement -> exit 0 (warnings in new file: 0; Build completed successfully (3072 jobs).) [95 lines]
+  lake build RequestProject.Theta.SpinRefine.FormRestrict -> exit 0 (warnings in new file: 0; Build completed successfully (3124 jobs).) [185 lines]
+  lake build RequestProject.Theta.SpinRefine.SubdivideIndex -> exit 0 (warnings in new file: 0; Build completed successfully (1017 jobs).) [164 lines]
+  lake build RequestProject.Theta.SpinRefine.LoopSubdivide -> exit 0 (warnings in new file: 0; Build completed successfully (3074 jobs).) [181 lines]
+  lake build RequestProject.Theta.SpinRefine.SubdividePeriod -> exit 0 (warnings in new file: 0; Build completed successfully (3128 jobs).) [101 lines]
+  lake build RequestProject.Theta.SpinRefine.MarkingTransport -> exit 0 (warnings in new file: 0; Build completed successfully (3129 jobs).) [110 lines]
+  lake build RequestProject.Theta.SpinRefine.SubdivideFloor -> exit 0 (warnings in new file: 0; Build completed successfully (1035 jobs).) [93 lines]
+  lake build RequestProject.Theta.SpinRefine.SubdivideSpinBase -> exit 0 (warnings in new file: 0; Build completed successfully (3076 jobs).) [126 lines]
+  lake build RequestProject.Theta.SpinRefine.SubdivideSpin -> exit 0 (warnings in new file: 0; Build completed successfully (3077 jobs).) [130 lines]
+  lake build RequestProject.Theta.SpinRefine.WitnessIndep -> exit 0 (warnings in new file: 0; Build completed successfully (3181 jobs).) [169 lines]
+  lake build RequestProject.Theta.SpinRefine.CharTransport -> exit 0 (warnings in new file: 0; Build completed successfully (4140 jobs).) [118 lines]
+  lake build RequestProject.Theta.SpinRefine.GaugeEnergy -> exit 0 (warnings in new file: 0; Build completed successfully (8831 jobs).) [144 lines]
+  lake build RequestProject.Theta.SpinRefine.GaugeSpectral -> exit 0 (warnings in new file: 0; Build completed successfully (8832 jobs).) [165 lines]
+  lake build RequestProject.Theta.SpinRefine.UnionLine -> exit 0 (warnings in new file: 0; Build completed successfully (8850 jobs).) [143 lines]
+  lake build RequestProject.Theta.SpinRefine.UnionSpectral -> exit 0 (warnings in new file: 0; Build completed successfully (8851 jobs).) [133 lines]
+  lake build RequestProject.Archimedean.AnalyticPaperJBridge -> exit 0 (warnings in new file: 0; Build completed successfully (8907 jobs).) [125 lines]
+  lake build RequestProject.Archimedean.AnalyticPaperJRefine -> exit 0 (warnings in new file: 0; Build completed successfully (8908 jobs).) [169 lines]
+  lake build RequestProject.Theta.SpinRefine.HolSqrtBall -> exit 0 (Build completed successfully (2712 jobs).) [existing patch, unchanged]
+  lake build RequestProject.Theta.SpinRefine.DiscRefinement -> exit 0 (Build completed successfully (3071 jobs).) [existing patch, unchanged]
+  lake build RequestProject.Theta.SpinRefine.RestrictH0 -> exit 0 (Build completed successfully (3072 jobs).) [existing patch, unchanged]
+  lake build RequestProject.Theta.SpinRefine.SpinAtlasOfSqrt -> exit 0 (Build completed successfully (4048 jobs).) [existing patch, unchanged]
+  lake build RequestProject.Theta.SpinRefine.SpinSqrtInvariants -> exit 0 (Build completed successfully (4049 jobs).) [existing patch, unchanged]
+  lake build RequestProject.Theta.SpinRefine.SpinAtlasOfSpinData -> exit 0 (Build completed successfully (4053 jobs).) [existing patch, unchanged]
+  lake build RequestProject.Archimedean.XSigmaAnalyticPaperJBridge -> exit 0 (Build completed successfully (8968 jobs).) [existing patch, unchanged]
+
+5. #print axioms (lake env lean on an audit file importing Archimedean.AnalyticPaperJRefine,
+   whose closure contains every new module; exit 0), verbatim
+------------------------------------------------------------------------------------------
+  'ArithCoh.Theta.SpinRefine.exists_adapted' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.formsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.chainIntegral_liftLoop' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.formInner_pushPartition' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.subLoop' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.chainIntegral_subLoop' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.exists_adapted_marking' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.transportMarking' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.periodMatrix_transport' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.spinLiftPeriodic_subLoop_iff' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.spinQuadraticOf_subLoop' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.spinLiftPeriodic_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.exists_const_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.spinQuadratic_eq_spinQuadraticOf' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.isSpinCharacteristic_iff_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.SpinSqrt.spinLineCoeff_toSpinAtlas' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.SpinSqrt.eq_gauge_of_coeff' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.spinQuadratic_transport' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.refined_char_eq' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.isSpinCharacteristic_transport_iff' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.exists_refined_spin_marking' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.Gauge.gaugeSectionEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.Gauge.gaugeEnergyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.Gauge.paperLogDet_gauge' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.Gauge.paperLogDet_metric_scale' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.unionCocycle' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Theta.SpinRefine.DiscRefinement.paperLogDet_refine' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Archimedean.AnalyticSurfaceData.J_eq_paperJ' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Archimedean.AnalyticSurfaceData.paperLogDetS_refine' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Archimedean.AnalyticSurfaceData.paperStructureConstO_refine' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Archimedean.AnalyticSurfaceData.J_eq_refined_paperJ' depends on axioms: [propext, Classical.choice, Quot.sound] 
+  'ArithCoh.Archimedean.AnalyticSurfaceData.J_eq_refined_marked' depends on axioms: [propext, Classical.choice, Quot.sound] 
+Every declaration listed depends on [propext, Classical.choice, Quot.sound].
+
+6. Token scan
+-------------
+grep -nE "\b(sorry|admit|axiom|unsafe|implemented_by|native_decide|maxHeartbeats)\b" <17 new files>
+  -> no matches (exit 1)
+grep -n "set_option" <17 new files> -> no matches (exit 1)
+(The 7 existing patch files are unchanged; their scan from the previous receipt still holds.)
+
+7. Imports
+----------
+Theta/SpinRefine/{AdaptedRefinement,SubdivideIndex,SubdivideFloor,FormRestrict,LoopSubdivide,
+  SubdividePeriod,MarkingTransport,SubdivideSpinBase,SubdivideSpin,WitnessIndep}: only the shared
+  layer (Theta/Core/Statements, Theta/Surface/{PartitionIndependence,HarmonicConstant}, which are on
+  both branches) and the J2 patch DiscRefinement/RestrictH0. Mathlib otherwise.
+Theta/SpinRefine/CharTransport: in addition, J2's SpinAtlasOfSpinData and jorgenson-only
+  Degeneration/SurfaceSpinAnalyticAtlas (for spinLineCoeff).
+Theta/SpinRefine/{GaugeEnergy,GaugeSpectral,UnionLine,UnionSpectral}: jorgenson-only
+  Surface/AtlasIndependence{Transport,Restrict} (and their closure), Surface/AtlasScalar.
+Archimedean/{AnalyticPaperJBridge,AnalyticPaperJRefine}: Archimedean/AnalyticJConstant (ours),
+  jorgenson-only Surface/PaperJ, and the above.
+Not imported: Surface/SurfacePaperJ, Degeneration/GeometricPairOneNode and
+  ForwardJorgensonThetaBridge. Their closures contain 288 to 503 unbuilt plumbing modules,
+  which would exceed the disk budget. See section 8 for how the statements line up with them.
+
+8. What is proved / what remains
+--------------------------------
+ITEM 3 (characteristic). Proved, for every finite holomorphic atlas S of a compact M:
+ (a) exists_adapted_marking: a disc refinement R and n such that every segment of every marking
+     loop is cut into n+1 pieces, each inside one disc of the same parent chart. subLoop: the
+     subdivided loop is an EmbeddedLoop of R.atlas (the same curve on M), chainIntegral_subLoop:
+     it has the same periods. transportMarking: a SymplecticMarking R.atlas κ ((α) and (β) hold via
+     formsEquiv : holForms S ≃ holForms R.atlas, with formInner_pushPartition for (β); (γ) holds via
+     liftLoop). periodMatrix_transport: the period matrix is unchanged.
+ (b) spinQuadraticOf_subLoop: q of (S, c, h) on γ equals q of (R.atlas, R.restrictCocycle c,
+     R.restrictFun h) on subLoop γ. The converse gluing uses mIdx/tIdx and a finite closed cover.
+     Combined with J2's spinQuadraticOf_gauge: spinQuadratic_transport, refined_char_eq,
+     isSpinCharacteristic_transport_iff, exists_refined_spin_marking.
+ (c) spinLiftPeriodic_scale_iff and spinQuadraticOf_scale: a constant λ ≠ 0 changes nothing, and
+     this needs no connectedness. exists_const_ratio: on a compact connected M, two witnesses
+     differ by such a λ (h'/h has transition 1, and its real and imaginary parts are
+     chart-harmonic, hence constant). spinQuadratic_eq_spinQuadraticOf: the Classical.choose
+     witness is irrelevant. On the metric: (|λh|²/A)^{1/2} = |λ|·(|h|²/A)^{1/2}. This is NOT
+     invariant. What is invariant is D*D's spectral data. paperLogDet_metric_scale: H = c·H' with
+     c > 0 constant gives the same log det(4Δ) and structure constant.
+ (d) SpinSqrt.spinLineCoeff_toSpinAtlas and eq_gauge_of_coeff: any LineCocycle whose coeff is
+     spinLineCoeff Q.toSpinAtlas equals Q.gauge. Jorgenson's
+     spinCocycle (spinAtlasOfSpinData hc) = gauge is `Q.eq_gauge_of_coeff (spinCocycle Q.toSpinAtlas) rfl` with Q := discRefinement-spinSqrt. It is not compiled
+     here because ForwardJorgensonThetaBridge is not built; spinCocycle.coeff is
+     (spinLineAtlas Q).coeff = spinLineCoeff Q by definition.
+ITEM 2 (J equals surfacePaperJ). No missing independence lemma: the vendored stack already
+ has partition independence (AtlasIndependencePartition) and common-refinement independence
+ (spectralInvariants_of_common_atlas). Missing pieces added and proved here:
+  - the union atlas S ⊔ R with the extended cocycle. Its sub-atlases inl and inr are
+    definitionally c.toLineAtlas and (R.restrictCocycle c).toLineAtlas (paperLogDet_refine);
+  - the gauge energy equivalence f ↦ f·s with H = H'·|s|² (gaugeEnergyEquiv, paperLogDet_gauge).
+ J_eq_refined_paperJ: for any disc refinement R,
+   D.J = PaperJ.paperJ (scalarLineAtlas R.atlas …) (scalarFramePartition …)
+     (atlasMetricAreaDensity A_R) (scalarUnitLineMetric …) (spinLineAtlas Q) (spinAnalyticPartition Q)
+     (spinAnalyticArea Q A_R) (spinAnalyticMetric Q A_R) D.period (ε/2) (ε'/2),
+   with Q = D.refinedSpin R and A_R = D.refinedMetric R. The S-metric (|h|²/A)^{1/2} becomes
+   spinAnalyticMetric = A^{-1/2} after the √h gauge (hH in paperLogDetS_refine). vol and the O-part
+   use paperStructureConstO_refine.
+ J_eq_refined_marked (connected M): additionally periodMatrix R.atlas m' = D.period, and D.char is the
+   characteristic of the refined spin line w.r.t. m'.
+ Remaining (not compiled here, statement-level only): the right side of J_eq_refined_paperJ is
+   the δ-unfolding of surfacePaperJ R.atlas Q A_R D.period D.charAlpha D.charBeta
+   (surfaceScalarAtlas = scalarLineAtlas, an abbrev; surfaceScalarPartition = scalarFramePartition;
+   surfaceScalarArea = atlasMetricAreaDensity; surfaceScalarMetric = scalarUnitLineMetric),
+   i.e. GeometricSurface.J of ⟨M, R.atlas, Q, A_R, κ, D.period, ε/2, ε'/2⟩. The expected one-liner
+   on Jorgenson's side is `(D.J_eq_refined_paperJ R …).trans rfl`. It has not been built here
+   because SurfacePaperJ's plumbing closure (288 modules) does not fit the disk budget.
+ Not addressed: existence of SpectralControl/TwoTermExpansion for D*D, and AnalyticJConstant itself.
