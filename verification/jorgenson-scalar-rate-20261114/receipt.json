@@ -1,0 +1,27 @@
+{
+ "slug": "scalar-rate",
+ "date": "20261031",
+ "base": "5647cd750f77ad282337eda033ff685fc3ab5c9d",
+ "scope": "Large-lambda full-norm exponential bound and lambda^2 rate for annulus vs cap pair; hPhi reduced to the heat Laplace identity.",
+ "hypotheses": "hlead/hconst heat-coefficient cancellation (T7); hdelta wiring.",
+ "audit_command": "lake env lean Verification/JorgensonScalarRateAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarRate.lean": "4f0b778761558244e09981c52e938cd4d56fd62b5ddabedc80ca01b55f3326e8",
+  "RequestProject/Jorgenson/JoLu/ScalarRateCap.lean": "5bea8ebf4259b3b75a8e98686d79da78e870ceab15d16923674bccb37b6d65d4",
+  "RequestProject/Jorgenson/JoLu/ScalarRateGate.lean": "7961a4f85d512600b8c0fc4d53fd9f0b073aa30b553e36197bb1983730cc08dd",
+  "RequestProject/Jorgenson/JoLu/ScalarRatePhi.lean": "191601f13cdd924d7c9ea461ddad20da9ff3a1d0f71658383d6f044f9d84fae2",
+  "Verification/JorgensonScalarRateAudit.lean": "cbf68ecb286ad1a44cd9bf10c5854ea2562085480d5c469c0eeb16f5c8c71068"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 12,
+  "observed_count": 12,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
