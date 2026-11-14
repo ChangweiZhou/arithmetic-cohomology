@@ -1,0 +1,30 @@
+import RequestProject.Jorgenson.JoLu.ScalarPerpFrame
+
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.conjL_proj
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.trace_mul_eq_compress
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.perpInv_sub_eq
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.abs_trace_perpInv_mul_sub_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.norm_compl_proj_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.norm_compress_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.traceNorm_compress_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.PerpComparison
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.PerpComparison.abs_perpTrace_sub_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.PerpComparison.of_full
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.perpMajorant
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.integrableOn_perpMajorant
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.ScalarSchurFrames.abs_Ψ_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.ScalarSchurFrames.hbound_of_perp
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.ScalarSchurFrames.hlim_of_perp
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.ScalarSchurFrames.toKreinCorePerp
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.ScalarSchurFrames.perp_fields_of_profile
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.ScalarSchurFrames.toKreinCoreProfile
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.frameTrace
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.isUnit_bordered_of_pos
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.FramePerpComparison
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.FramePerpComparison.abs_frameTrace_sub_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.FramePerpComparison.of_full
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.framePsi
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.abs_framePsi_le
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.framePsi_hbound
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.framePsi_hlim
+#print axioms ArithCoh.Jorgenson.JoLu.ScalarPerp.framePsi_fields_of_profile

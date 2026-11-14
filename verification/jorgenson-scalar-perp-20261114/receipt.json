@@ -1,0 +1,26 @@
+{
+ "slug": "scalar-perp",
+ "date": "20261031",
+ "base": "6a4e9b07b48ffb9789cd2b3723388af18e8bebb5",
+ "scope": "C-perp dominated convergence for frames of any size from FramePerpComparison (explicit integrable majorant). The Fin-2 wiring in ScalarPerpGate is conditional on a hypothesis that fails for the Fin-2 frame and must not be used.",
+ "hypotheses": "FramePerpComparison (twist-0 port of CapDtNPair/CapRobinDeriv/UniformGap on nu != 0 modes) at the 4-mode frame; 4-mode Schur split.",
+ "audit_command": "lake env lean Verification/JorgensonScalarPerpAudit.lean",
+ "sources": {
+  "RequestProject/Jorgenson/JoLu/ScalarPerp.lean": "75d56f9a90e1e0a307b0cbebf4664c358c1f4d52edb9a18fd88e115d040433a5",
+  "RequestProject/Jorgenson/JoLu/ScalarPerpFrame.lean": "89215106deec16656f0bb48811a7902a1a06e2b045e1e9b641f831c9239a49e5",
+  "RequestProject/Jorgenson/JoLu/ScalarPerpGate.lean": "5cd08068ee05b44854b45ea116620d5054250990f921aaceeee2dbb889019aa9",
+  "Verification/JorgensonScalarPerpAudit.lean": "4f8f6141c1434f9254a166716ecab5b3ea945b5534c50c9e1c751a89568ffcd7"
+ },
+ "axiom_gate": {
+  "gate": "listed_axiom_receipts",
+  "expected_count": 28,
+  "observed_count": 28,
+  "missing": {},
+  "unexpected": {},
+  "violations": [],
+  "lean_errors": false,
+  "passed": true,
+  "scope": "Only declarations explicitly listed in the audit source."
+ },
+ "passed": true
+}
