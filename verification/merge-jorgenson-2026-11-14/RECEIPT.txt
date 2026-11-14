@@ -1,0 +1,163 @@
+MERGE RECEIPT: origin/jorgenson/branch -> codex/mumford-branch, 2026-11-14
+=========================================================================
+
+Parents
+-------
+  ours   (origin/codex/mumford-branch)  fe1be96031a08f814fb5b104fc08b85bff128824
+  theirs (origin/jorgenson/branch)      7d496ee3364c5dfb3fbb2b3f77af9ca76bb58740
+  merge base                            485685a93a72daab510f3e4e493d48908e799f46
+  merge commit                          ba0fdd3a6  (git merge --no-ff, fresh; NOT based on
+                                        the local preview/jorgenson-bridge-local branch)
+  follow-up                             8056162c7  ChordOpen targeted import fix
+                                        (+ the commit carrying this receipt)
+  Worktree /home/user/wt-merge, detached HEAD. Toolchain lean-4.28.0 (scratchpad/tc).
+  No `lake update`, no `lake exe cache get`, no maxHeartbeats changes.
+
+Diff size: theirs adds 6996 files (~998k lines) relative to ours; it modifies no file of
+ours outside the 10 conflicts below (checked: `git diff --name-status HEAD` showed only
+those 10 as M before resolution; everything else was A).
+
+Conflicts (10) and resolutions
+------------------------------
+  RequestProject/Archimedean/AffineOpenKaehlerTilde.lean            add/add  -> OURS
+      theirs only lacked our import of Archimedean.KaehlerAffineTildeComparison.
+  RequestProject/Archimedean/AffineOpenSectionAlgebraIso.lean       add/add  -> OURS
+      theirs only lacked two of our imports.
+  RequestProject/Archimedean/ComplexFibrePrincipalKaehlerComparison.lean add/add -> OURS
+      import lists differ only (ours: ComplexFibreChartSections + AffinePointRestriction).
+  RequestProject/Archimedean/OriginalPullbackUnitNaturality.lean    add/add  -> OURS
+      theirs inlines originalPullbackComp_unit, originalRestrictPullback_unit{,_inv,_section};
+      ours gets the same four names (same namespace ArithCoh.Archimedean) by importing
+      rr/FaltingsOriginalPullbackUnitNaturality.
+  RequestProject/DRR/Divisor/RelativeCartierCore.lean               add/add  -> OURS
+      only import differs (ours: PullbackLocalFramesCore, the *Core split).
+  RequestProject/RelativeCanonical/SectionFrameIso.lean             add/add  -> OURS
+      ours is the `module`/public-import version; same declarations.
+  RequestProject/SheafCohomology/AffineCech.lean                    content  -> OURS
+      theirs inlines exists_extend_pow_mul / exists_pow_mul_eq_zero_of_res; ours has both
+      names in ArithCoh.SheafCoh via Projective/ModuleTrivialLocalizationCore (*Core split).
+  RequestProject/Theta/AuditTheta7.lean                             add/add  -> OURS
+      "union if feasible": ours is a strict superset of theirs (3 extra imports, 4 extra
+      #print axioms lines), so the union IS ours.
+  README.md                                                         content  -> OURS
+      union: theirs contributed no lines ours lacks (theirs only lacked our FaltingsRR para).
+  docs/BRANCH_STATUS.md                                             add/add  -> UNION
+      our page unchanged, their page appended verbatim under "# Jorgenson branch status".
+
+Names added to our versions: NONE NEEDED. Every declaration name in their versions of the
+shared files is already provided in ours (see above). Losing-nothing check done by diffing
+ours vs theirs for each file.
+
+P1Scheme / P1Laurent / MayerVietorisBridge: not touched by the merge (ours kept, targeted
+imports). No whole `import Mathlib` was introduced into any non-Jorgenson file, and none
+into the FaltingsRR closure (rr/ imports only RequestProject.Jorgenson.OmegaAdjKaehler.*).
+
+Vendored files: all 54 listed in docs/Jorgenson/VENDORED_TO_MUMFORD.txt are byte-identical
+(same blob hash) at fe1be9603 and 7d496ee33. checked=54 mismatched=0.
+
+Lakefile: theirs did not change lakefile.toml / lake-manifest.json / lean-toolchain
+(diff from merge base empty). Ours kept. Their modules all live under RequestProject/**,
+covered by globs = ["RequestProject.+"]; their Verification/*.lean audits are standalone
+(run with `lake env lean`), as before.
+
+Import fixes
+------------
+  RequestProject/Theta/Surface/ChordOpen.lean (theirs, new): `Unknown constant
+  Equiv.boolNot` in the merged tree -> added `public import Mathlib.Logic.Equiv.Bool`
+  (commit 8056162c7). Import-only; no proof edited.
+
+Applied consumer patches (24), copied verbatim from docs/consumer_patches/jorgenson/
+(blob-identical to the preview branch's copies), then that directory was deleted (they are
+now real modules):
+  RequestProject/Archimedean/AnalyticPaperJBridge.lean
+  RequestProject/Archimedean/AnalyticPaperJRefine.lean
+  RequestProject/Archimedean/XSigmaAnalyticPaperJBridge.lean
+  RequestProject/Theta/SpinRefine/{AdaptedRefinement, CharTransport, DiscRefinement,
+    FormRestrict, GaugeEnergy, GaugeSpectral, HolSqrtBall, LoopSubdivide, MarkingTransport,
+    RestrictH0, SpinAtlasOfSpinData, SpinAtlasOfSqrt, SpinSqrtInvariants, SubdivideFloor,
+    SubdivideIndex, SubdividePeriod, SubdivideSpin, SubdivideSpinBase, UnionLine,
+    UnionSpectral, WitnessIndep}.lean
+  All built in w1 without changes.
+
+Jorgenson merge checklist (docs/Jorgenson/ROADMAP.md, "Deligne-branch bridge patches")
+-------------------------------------------------------------------------------------
+  (a) DONE. Verification/JorgensonMergeChecklistAudit.lean:
+      ArithCoh.MergeChecklist.J_eq_refined_surfacePaperJ :
+        D.J scS teS scO teO = PaperJ.surfacePaperJ R.atlas (D.refinedSpin R)
+          (D.refinedMetric R) D.period D.charAlpha D.charBeta
+        := (D.J_eq_refined_paperJ R scS teS scO teO).trans rfl
+      axioms [propext, Classical.choice, Quot.sound].
+  (b) DONE. Same file:
+      ArithCoh.MergeChecklist.spinCocycle_spinAtlasOfSpinData (hc : SpinData S c) :
+        ThetaBridge.spinCocycle (spinAtlasOfSpinData hc) = Q.gauge   (Q the chosen SpinSqrt)
+        := Q.eq_gauge_of_coeff (spinCocycle Q.toSpinAtlas) rfl
+      axioms [propext, Classical.choice, Quot.sound].
+  (c) REMAINING (theirs): SpectralControl / TwoTermExpansion from the AtlasPort heat stack.
+  (d) REMAINING (theirs): GeometricSurface -> AnalyticSurfaceData transport (gives c1 from
+      AnalyticJConstant).
+  Log: Checklist.log (`lake env lean Verification/JorgensonMergeChecklistAudit.lean`, exit 0).
+
+Builds (one lake process at a time; `df -h /home/user` logged before each; wrapper deletes
+regenerable .lake/build/**/*.setup.json files and kills lake below 2.7 GB free)
+-------------------------------------------------------------------------------
+  w1  lake build <8 conflicted Lean modules + 24 patches>          exit 0, 9183 jobs
+  w2  lake build RequestProject.Deligne.{DRRCurve,A06T3Classical,ChartXSigma}
+        + RequestProject.Archimedean.{Analytic*,XSigma*} (12 modules)
+        + RequestProject.Verification.{XSigmaTransport,AnalyticJConstant,XSigmaJConstant,
+          XSigmaAnalyticJConstant}Audit                             exit 0, 9498 jobs
+  w3  lake build FaltingsZetaHdualClosed FaltingsTheorem7bComplete FaltingsRRCorollaryClosed
+        FaltingsTheorem4Index FaltingsTheorem5Repaired FaltingsTheorem6Audit
+                                                                    exit 0, 10872 jobs
+  w4a lake build RequestProject.Jorgenson.ForwardJorgensonM0v13
+        RequestProject.Jorgenson.Surface.SurfacePaperJ
+        RequestProject.Jorgenson.ForwardJorgensonThetaBridge        exit 1 (ChordOpen only)
+  w4  same targets after the ChordOpen import fix                  exit 0, 10065 jobs
+  w5  lake build FaltingsRR                                         exit 0, 11028 jobs
+  Per-build summaries: w*.summary.txt. All "#print axioms" outputs inside the build logs
+  (w1: 36, w2: 140, w5: 1698 reports) are subsets of [propext, Classical.choice, Quot.sound].
+  w4 closure estimate before building: 1195 unbuilt modules; free space went 5.6G -> 4.8G.
+
+Axioms (all exactly [propext, Classical.choice, Quot.sound])
+------------------------------------------------------------
+  MergeAxioms.lean.txt via `lake env lean` (log MergeAxioms.log, exit 0):
+    ArithCoh.Deligne.drr_curve
+    ArithCoh.Deligne.A06.T3.h1OmegaDualTarget_of_relativeDuality
+    ArithCoh.Deligne.A06.arakelovAlgebraicSerreDualityRank_proof
+    ArithCoh.Faltings.Zeta.frrZ_hdual
+    ArithCoh.Faltings.Elliptic.faltingsElliptic_theorem7b_complete
+    ArithCoh.Faltings.R08.faltingsRRCorollary_closed
+    ArithCoh.Faltings.Theta4Index.faltingsHodge_theorem4d_index
+    ArithCoh.Faltings.HodgeIndex.faltingsTheorem5a_repaired
+    ArithCoh.Faltings.Noether.faltingsNoether_theorem6_serre_of_boundaryCoefficientsOne
+  Verification/JorgensonM0v13Audit.lean via `lake env lean` (log M0v13Audit.log, exit 0):
+    ArithCoh.Jorgenson.ForwardJorgensonM0v13.jorgenson_theorem_3_13_M0v13
+      (hypotheses: hD : CitedDeligne, X : GeometricSurface, hX : M0ClassV2 X)
+    ArithCoh.Jorgenson.JoLu.ScalarNeckDefect.{scalarConstNeckResidual_matched,
+      towerNeckResidual, member_hθ, defect_upper, defect_lower}
+  Checklist.log: the two checklist theorems above.
+
+Forbidden-token scan (sorry|admit|axiom|unsafe|implemented_by|native_decide as tokens,
+comments and string literals stripped, `#print axioms` lines skipped) over all 2635 .lean
+files added or modified relative to fe1be9603, plus the checklist file:
+  files 2635 hits 0   (forbidden_scan.txt, file list scanned_files.txt, scanner
+  forbidden_scan.py.txt). Raw grep hits are all in doc comments.
+
+Disk / deleted items
+--------------------
+  Scratchpad worktree dirs: NONE deleted (drr-c, drr-i, drr-k, review-codex, jorg-omega,
+  xsa all left in place; drr-k and jorg-omega have untracked work anyway).
+  Deleted only regenerable build outputs under /home/user/wt-merge/.lake/build: the
+  *.setup.json lake setup files (705 at start, ~2.1 GB, plus those created during the
+  builds). Tested first: deleting a module's setup.json does not trigger a rebuild (lake
+  replays it). Free space: 3.5 GB at start -> 5.6 GB after cleanup -> 4.8 GB at the end.
+
+Untouched: MERGE_NOTES.md (untracked, not committed); preview/jorgenson-bridge-local
+(local only, not pushed).
+
+Remaining
+---------
+  - Checklist (c) SpectralControl/TwoTermExpansion from AtlasPort and (d) GeometricSurface
+    -> AnalyticSurfaceData transport: Jorgenson's side.
+  - c2 (genus-2 constancy) stays a citation per their ROADMAP.
+  - Jorgenson to adopt our *Core split in their copies of the shared files on their branch.
+  - Their ChordOpen should take the same Mathlib.Logic.Equiv.Bool import on their branch.

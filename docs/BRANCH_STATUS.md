@@ -20,6 +20,23 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Merge 2026-11-14: jorgenson/branch (7d496ee33) merged into this branch
+
+This branch now also carries Jorgenson's tree (`RequestProject/Jorgenson/**`, `docs/Jorgenson/**`,
+their `Verification/*Audit.lean` and receipts). Receipt: `verification/merge-jorgenson-2026-11-14/RECEIPT.txt`.
+
+- Conflicts (10): the shared algebraic files keep ours, including the `*Core` split; every name in
+  their versions is already available in ours. `AuditTheta7` and `README.md` keep ours, which is a superset of theirs.
+  This page is the union: their page follows below as "# Jorgenson branch status".
+- All 54 vendored files are byte-identical. The lakefile is unchanged.
+- The 24 consumer patches are now real modules (`Archimedean/{XSigma,}AnalyticPaperJ*`,
+  `Theta/SpinRefine/*`), and `docs/consumer_patches/jorgenson/` was removed.
+- One import fix: `Theta/Surface/ChordOpen` now imports `Mathlib.Logic.Equiv.Bool`.
+- Checklist (a) `J_eq_refined_surfacePaperJ` and (b) `spinCocycle_spinAtlasOfSpinData` are proved in
+  `Verification/JorgensonMergeChecklistAudit.lean`. Items (c) and (d) remain on Jorgenson's side.
+- Built, with standard axioms only: our 3 finals, the 6 FRR finals, and Jorgenson's
+  `jorgenson_theorem_3_13_M0v13` (cited hypothesis: `CitedDeligne`). `lake build FaltingsRR` passes.
+
 ## Merge 2026-11-13: Faltings-RR (gifted-allen aba26801d) and codex/faltings (339be6407) merged into this branch
 
 This branch now carries Deligne/DRR, Mumford and Faltings–RR. The `rr/` tree (lake lib `FaltingsRR`) is byte-identical to

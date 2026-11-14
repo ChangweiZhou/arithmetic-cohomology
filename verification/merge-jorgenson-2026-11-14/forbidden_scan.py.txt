@@ -1,0 +1,29 @@
+import sys, re
+toks = re.compile(r'(?<![\w.\'])(sorry|admit|axiom|unsafe|implemented_by|native_decide)(?![\w\'])')
+def strip(s):
+    out=[]; i=0; n=len(s); depth=0
+    while i<n:
+        if depth==0 and s.startswith('--',i):
+            j=s.find('\n',i); i = n if j<0 else j; continue
+        if s.startswith('/-',i): depth+=1; i+=2; continue
+        if depth>0 and s.startswith('-/',i): depth-=1; i+=2; continue
+        if depth>0:
+            if s[i]=='\n': out.append('\n')
+            i+=1; continue
+        if s[i]=='"':
+            j=i+1
+            while j<n and s[j]!='"':
+                j += 2 if s[j]=='\\' else 1
+            out.append('""'); i=j+1; continue
+        out.append(s[i]); i+=1
+    return ''.join(out)
+hits=0; nfiles=0
+for p in open(sys.argv[1]).read().split():
+    try: s=open(p,encoding='utf-8').read()
+    except Exception as e: print('UNREADABLE',p); continue
+    nfiles+=1
+    for ln,line in enumerate(strip(s).split('\n'),1):
+        if line.lstrip().startswith('#print axioms'): continue
+        m=toks.search(line)
+        if m: hits+=1; print(f'{p}:{ln}: {line.strip()[:160]}')
+print('files',nfiles,'hits',hits)
