@@ -821,3 +821,6 @@ Also open: a `TraceIso` making `matchedCapOutside` independent of L.
 
 ### M0v11: theta input C5 discharged (2026-11-14)
 The refined tower `towerSupplyR` chooses each step index where the fibre theta-null ≠ 0 and the fibre h⁰ = 0, so both pass up the tower by induction from the torus. `refinedThetaEvV3` proves every C5 field. The genus law is `jorgenson_theorem_3_13_M0v11 (hD : CitedDeligne) (Gs : GluingGateScalarMatched towerSupplyR)`, and `jorgenson_theorem_3_13_of_supply` holds for any supply. Remaining: Gs (scalar gate, C3); hD is cited.
+
+### CitedDeligne split with the Deligne/Mumford branch (2026-11-14, user chose A)
+The Deligne/Mumford session hosts `ArithCoh.Archimedean.XSigmaDeligneConstant g a` (Deligne 11.3 on number-field X_σ, with the canonical Mumford map). It also hosts the Thm 1.2 inputs on `XSigmaSpinMumfordData`, the X_σ → atlas transport, and the marking bridge. Our side owns continuity of J in moduli and the density of number-field curves, which give `CitedDeligne.c1` for all admissible surfaces, and c2 via `c2_of_closure`. We also own the operator-normalization conversion (factor 4 / ζ(0) shift).
