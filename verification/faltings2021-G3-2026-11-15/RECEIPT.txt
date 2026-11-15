@@ -1,0 +1,111 @@
+Faltings (2021) graph layer, milestone G3 receipt (2026-11-15): Theorem 7 algebra, continuity,
+worked examples, legacy defect fixes (d), (e)
+Base: codex/mumford-branch at 9ca6e973f (G2).
+
+New modules (RequestProject/Faltings/Degenerating/Graph/):
+  Theorem7.lean       rhs7, gMid, rhs82k/rhs82/rhs82first; sum_val_mul, gMid_eq, sum_canon_diag,
+                      rhs82_eq_rhs7, rhs82first_eq, excess_pos, rhs7_lower, gKK_scale, cGam_scale,
+                      rhs7_scale.
+  Continuity.lean     amat s = L(s) + J; amat_mulVec, amat_ker, amat_inj, amat_det_ne, amat_solve,
+                      amat_continuousOn, amat_inv_continuousOn, solve_continuousOn.
+  ContinuityRHS.lean  weight_eq_amat, weight_continuousOn, muPrime_continuousOn, gG_eq_amat,
+                      gG_continuousOn, rhs7_continuousOn.
+  Examples.lean       TwoV.separating, printed_sign_not_normalized, printed_sign_KK,
+                      gG_eq_twoVertexGreen, rhs7_eq_twoVertexDeltaExpression; loopG,
+                      LoopG.nonseparating, rhs7_eq_oneLoopDeltaLinear.
+Audit: RequestProject/Verification/Faltings2021G3Audit.lean (49 #print axioms).
+
+Verbatim statements:
+  def rhs7 (s : E → ℝ) : ℝ :=
+    Γ.gKK s + 4 * ((Γ.genusTotal : ℝ) - 1) * Γ.cGam s + ∑ e, s e +
+      ((Γ.genusTotal : ℝ) - 1) / (3 * Γ.genusTotal) * ∑ e, Γ.weight s e ^ 2 * s e
+  def gMid (s : E → ℝ) (e : E) : ℝ :=
+    Γ.greenB s (Γ.muPrime s) (midpt (Γ.src e) (Γ.dst e)) (midpt (Γ.src e) (Γ.dst e))
+  def rhs82k (k : ℝ) (s : E → ℝ) : ℝ :=
+    -Γ.gKK s - 4 * ∑ v, ((Γ.genus v : ℝ) - 1) * Γ.gG s v v - 4 * ∑ e, Γ.gMid s e +
+      k * ∑ e, (2 - Γ.weight s e) * s e +
+      ((Γ.genusTotal : ℝ) - 1) / (3 * Γ.genusTotal) * ∑ e, Γ.weight s e ^ 2 * s e
+  def rhs82 s := Γ.rhs82k 1 s        def rhs82first s := Γ.rhs82k 2 s
+  theorem rhs82_eq_rhs7 (hs : ∀ e, 0 < s e) (hg : 0 < Γ.genusTotal) : Γ.rhs82 s = Γ.rhs7 s
+  theorem rhs82first_eq (hs) (hg) :
+      Γ.rhs82first s = Γ.rhs7 s + ∑ e, (2 - Γ.weight s e) * s e
+  theorem rhs7_lower (hs) (hg) (hK : ∀ v, 0 ≤ Γ.canon v) :
+      4 * Γ.genusTotal * ((Γ.genusTotal : ℝ) - 1) * Γ.cGam s / (2 * Γ.genusTotal - 1) +
+        ((Γ.genusTotal : ℝ) - 1) / (3 * Γ.genusTotal) * ∑ e, Γ.weight s e ^ 2 * s e +
+        ∑ e, s e ≤ Γ.rhs7 s
+  theorem rhs7_scale (hs) (hg) {c : ℝ} (hc : 0 < c) :
+      Γ.rhs7 (fun e => c * s e) = c * Γ.rhs7 s
+  theorem rhs7_continuousOn (hg : 0 < Γ.genusTotal) : ContinuousOn Γ.rhs7 posOrthant
+  theorem TwoV.separating (hs : ∀ e, 0 < s e) (hg : 0 < g₁ + g₂) :
+      (twoV g₁ g₂).genusTotal = g₁ + g₂ ∧ (twoV g₁ g₂).weight s () = 0 ∧
+      (twoV g₁ g₂).gG s 0 0 = -(s () * g₂ ^ 2 / (g₁ + g₂) ^ 2) ∧
+      (twoV g₁ g₂).gG s 1 1 = -(s () * g₁ ^ 2 / (g₁ + g₂) ^ 2) ∧
+      (twoV g₁ g₂).gG s 0 1 = s () * g₁ * g₂ / (g₁ + g₂) ^ 2 ∧
+      (twoV g₁ g₂).gG s 1 0 = s () * g₁ * g₂ / (g₁ + g₂) ^ 2 ∧
+      (twoV g₁ g₂).cGam s = s () * g₁ * g₂ / (g₁ + g₂) ^ 2 ∧
+      (twoV g₁ g₂).gKK s = -(s () * ((g₁ : ℝ) - g₂) ^ 2 / (g₁ + g₂) ^ 2) ∧
+      (twoV g₁ g₂).rhs7 s = 4 * s () * g₁ * g₂ / (g₁ + g₂)
+  theorem LoopG.nonseparating (hs : ∀ e, 0 < s e) :
+      (loopG g₀).weight s () = 1 ∧ (loopG g₀).gG s () () = 0 ∧ (loopG g₀).cGam s = 0 ∧
+      (loopG g₀).canon () = 2 * ((g₀ + 1 : ℕ) : ℝ) - 2 ∧ (loopG g₀).gKK s = 0 ∧
+      (loopG g₀).rhs7 s = (4 * ((g₀ + 1 : ℕ) : ℝ) - 1) / (3 * ((g₀ + 1 : ℕ) : ℝ)) * s ()
+    (loopG g₀: one vertex of genus g₀ with one loop; genusTotal = g₀ + 1 = g)
+
+Item 8 (rationality/homogeneity): rhs7 is homogeneous of degree 1 (rhs7_scale) and continuous on
+  s > 0 (rhs7_continuousOn). All quantities are explicit in A(s)⁻¹ (weight_eq_amat, gG_eq_amat),
+  with A(s) = L(s) + J having entries in ℚ[1/s_e]; rationality then follows by Cramer's rule, but
+  a formal "is a rational function" statement is NOT given; continuity is.
+
+Paper-error verdicts:
+  1. p.83 separating example, g_Γ(A₁,A₂): CONFIRMED ERROR. Lean proves g_Γ(A₁,A₂) = +s g₁g₂/g²
+     (TwoV.separating). With the printed -s g₁g₂/g² the row is not μ′-normalized
+     (printed_sign_not_normalized, g₁,g₂ ≥ 1) and g(K,K) would be -s(4g₁g₂-g)²/g²
+     (printed_sign_KK), e.g. -1 instead of the printed 0 at g₁ = g₂ = 1, s = 1. The other printed
+     values (g(A₁,A₁), g(A₂,A₂), c(Γ), g(K,K), δ ~ 4 s g₁g₂/g) are CONFIRMED.
+     Non-separating example: w = 1, g(v,v) = 0, rhs7 = (4g-1)s/(3g): CONFIRMED.
+  2. p.82 displays: the second display (coefficient Σ(2-w_e)s_e) is EXACTLY rhs7 (rhs82_eq_rhs7,
+     with g(M_e,M_e) the bilinear midpoint value and Lemma 6). The first display's coefficient
+     2Σ(2-w_e)s_e gives rhs7 + Σ(2-w_e)s_e (rhs82first_eq), which is strictly larger whenever
+     there is an edge (excess_pos); in the separating example it would give 4sg₁g₂/g + 2s,
+     contradicting the printed example and the Jorgenson/Wentworth asymptotics the paper cites.
+     So the first display's factor 2 is wrong (or the passage D -> K/2 silently changes it);
+     Theorem 7 follows from the second display. CONFIRMED.
+  3. References: "Lemma 1" on p.77 = Lemma 2 (uniform projection bound, proj_abs_le);
+     "Lemma 3" on p.82 = Lemma 6 (D -> K/2 and the c(Γ) bookkeeping use lemma6_rel). CONFIRMED.
+  4. 2π normalization: the graph layer uses b_s = Σ s_e x_e² (p.77) throughout; no 2π appears in
+     any graph statement. The p.72 form 2π Σ s_e x_e² is not used. Recorded, not a Lean claim.
+
+Defect fixes (G3 part):
+  (d) MetricDefectBridge_Defs/Lemma1 (converted to non-`module` files): Bridge.DualGraph now holds
+      an actual GenusGraph and a direction σ (s = tσ); greenKK, graphConst, graphPart are computed
+      defs. FaltingsDegenerationData has NO free principal part: principal Γ logDetY t =
+      -6 logDetY t + rhs7(Γ, tσ); the field `theorem7` bounds |δ - principal|. The old fields
+      principal, boundedRem, remainder_bounded, bounded_below (the paper's conclusion stored as a
+      field) and the theorem delta_bounded_below (which only returned that field) are removed.
+      separatingNodeData_of / loopNodeData_of now build the twoV / loopG graphs; their graph parts
+      are proved (sepGraph_values, loopGraph_graphPart, loopGraph_principal_one).
+      PrintedSignRegression and its Audit theorem unchanged and rebuilt.
+  (e) Setup/GraphGreen/DeltaAsymptotics_Defs/DefectBridge (converted to non-`module` files):
+      DegenerationInput now holds a GenusGraph; the free fields weight, hw0, hw1, mu0, hmu0, hmu1,
+      genusTotal and the structure Degenerating.DualGraph are removed; weight/muPrime/canonDiv are
+      computed. GraphGreenData (named Green function) DELETED; gGamma, cGamma, gK, gKK are the
+      constructed ones; cGamma_nonneg, cGamma_homog, gKK_homog now need hs : ∀ e, 0 < s e;
+      lemma6_rel and lemma6_ineq added. thm7RHS = -6 logDetY + rhs7; Theorem7Data and
+      LogLogDominated lose the gd argument and stay named (analytic). New delta_lower_bound.
+  Users checked with git grep: only these files, PrintedSignRegression, docs, and the historical
+  snapshots verification/main-integration-20261010/MainIntegrationAudit.lean (imports modules
+  only) and Verification/MuseDefectGateAudit.lean (re-run: compiles, all printed names exist).
+  Stale `module` build artifacts (.olean.private/.server/.ir) of the converted files had to be
+  removed from .lake/build before rebuilding (they made `lean` hang on import).
+
+Build commands (one at a time):
+  lake build RequestProject.Faltings.Degenerating.Graph.{Theorem7,Examples,Continuity,ContinuityRHS}
+  lake build RequestProject.Faltings.Degenerating.{Setup,GraphGreen,DeltaAsymptotics_Defs,
+    DefectBridge,MetricDefectBridge_Defs,MetricDefectBridge_Lemma1,PrintedSignRegression}
+                                                                each exit 0
+  lake build RequestProject.Verification.Faltings2021G3Audit   exit 0
+  lake env lean RequestProject/Verification/Faltings2021G3Audit.lean   exit 0
+  lake env lean Verification/MuseDefectGateAudit.lean          exit 0
+Axioms: 49/49 ⊆ [propext, Classical.choice, Quot.sound].
+Token scan over RequestProject/Faltings/Degenerating/ and the G1-G3 audits: clean. No warnings
+in the new/changed modules. No protected file edited. Disk 4.4G free.

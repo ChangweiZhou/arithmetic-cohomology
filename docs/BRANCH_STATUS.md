@@ -20,6 +20,20 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings (2021) graph layer, G3 (2026-11-15): Theorem 7 algebra and the p.83 examples
+
+Receipt: `verification/faltings2021-G3-2026-11-15/RECEIPT.txt`. Modules:
+`RequestProject/Faltings/Degenerating/Graph/{Theorem7,Continuity,ContinuityRHS,Examples}.lean`.
+
+- p.82 second display = Theorem 7's graph part (proved); the first display's `2Σ(2-w_e)s_e`
+  exceeds it by `Σ(2-w_e)s_e`. Lower bound of p.83 under `K ≥ 0`. Degree-1 homogeneity and
+  continuity on `s > 0`.
+- Separating example: `g_Γ(A₁,A₂) = +s g₁g₂/g²` (paper prints `-`), `c = s g₁g₂/g²`,
+  `g(K,K) = -s(g₁-g₂)²/g²`, `rhs7 = 4sg₁g₂/g`. Loop example: `rhs7 = (4g-1)s/(3g)`.
+- Legacy `Degenerating/{Setup,GraphGreen,DeltaAsymptotics_Defs,DefectBridge,MetricDefectBridge_*}`
+  rebased on the constructed graph objects: no free `w_e`, `μ₀`, Green function or principal part.
+  `Theorem7Data`/`LogLogDominated` remain the only (analytic) hypotheses.
+
 ## Faltings (2021) graph layer, G2 (2026-11-15): Lemma 6 and midpoints
 
 Receipt: `verification/faltings2021-G2-2026-11-15/RECEIPT.txt`. Modules:
