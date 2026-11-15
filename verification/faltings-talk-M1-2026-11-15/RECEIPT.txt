@@ -1,0 +1,80 @@
+Faltings talk §2, M1 receipt (2026-11-15): conventions and variation rules
+Base: codex/mumford-branch at fa53480c8 (origin had not moved at fetch time).
+Source: faltings_abc_program_1.tex §2 (Green functions, variation under change of density).
+
+Modules (new, RequestProject/FaltingsTalk/):
+  DensityRatio.lean     (176)  r = dmu_{A'}/dmu_A: chart formula, positivity, continuity,
+                               mu_{A'} = mu_A.withDensity r, integral transfer, LF_A t = r * LF_{A'} t.
+  GreenChange.lean      (210)  DensityPoisson (the talk's Poisson equation), meanAgainst,
+                               logAreaResidual_ratio, normalizedLogPotential_change.
+  GreenChangeTalk.lean  (234)  regular part / log G / point-pair sums / archKernel / archSelf,
+                               degree-0 invariance, the talk's rule as written, its corrected reading.
+  OmegaChange.lean      (145)  residue metric on omega, log||dz||, frame log norms,
+                               actualRRPrimeGreenIntersection (repo object) change.
+  Audit: RequestProject/Verification/FaltingsTalkM1Audit.lean (23 #print axioms).
+
+Convention table (talk vs repo; derived and checked in Lean):
+  talk mu (probability)        = mu_A / V,  V = (complexFibreGlobalAreaMeasure P A).real univ
+  talk nu                      = mu_{A'} / V'
+  talk dd^c/(pi i) t           = LF_A t * mu_A   (LF_A = complexFibreSmoothScalarFaltingsLaplacian
+                                 = -(2 pi A)^{-1} Laplacian in charts; independent of A:
+                                 densityRatio_laplacian_pairing)
+  talk g_mu(x,y)               = Re u_A(x,y) = -log G_A(x,y)   (u_A = complexFibreNormalizedLogPotential;
+                                 weak identity: int u_A(x,.) LF_A t dmu_A = t(x) - int t mu;
+                                 int u_A(x,.) dmu_A = 0).  SIGN: g = -log G, not +log G.
+  talk phi with dd^c phi/(pi i) = nu - mu   <->   DensityPoisson: LF_A phi = r/V' - 1/V pointwise, phi real.
+  regularized diagonal          Re R_A(x,x) = log ||dz_x||_A(x)  (R = complexFibreLogRegularPart).
+
+Verbatim main statements:
+  structure DensityPoisson (φ : complexFibreSmoothScalarSubmodule C σ hSmooth) : Prop where
+    real : ∀ p, (φ.val p).im = 0
+    eq : ∀ p, (LF A φ).val p = ((densityRatio C σ hSmooth A A' p / V' - V⁻¹ : ℝ) : ℂ)
+  theorem normalizedLogPotential_change (φ) (hφ : DensityPoisson C σ hSmooth P A A' φ) (q p) :
+    u' q p = u q p - φ.val p - φ.val q +
+      (meanAgainst C σ hSmooth P A φ.val + meanAgainst C σ hSmooth P A' φ.val)
+  theorem logGreen_change (q p) (hpq : p ≠ q) :
+    Real.log (G' q p) = Real.log (G q p) + (φ.val p).re + (φ.val q).re - (cst).re
+  theorem residueNorm_change ... (p : Pt) (v) :
+    (residueMetric C σ hSmooth P A' hConnected).norm p v =
+      (residueMetric C σ hSmooth P A hConnected).norm p v *
+        Real.exp (-2 * (φ.val p).re + (talkConst C0 σ hSmooth P A A' φ).re)
+  theorem logNormDz_change / frameLogNorm_change: log||dz||_{A'} = log||dz||_A - 2 φ + Re c
+  theorem archSelf_degreeZero_invariant (D : Pt →₀ ℤ) (hD : ∑ x ∈ D.support, (D x : ℝ) = 0) :
+    archSelf C σ hSmooth P hConnected A' D = archSelf C σ hSmooth P hConnected A D
+  theorem actualRRPrimeGreenIntersection_change : ∀ p q w, ∃ L T,
+    green A' p q w = green A p q w - #T Σ_L φ - #L Σ_T φ + #L #T Re c
+  def TalkGreenRule : Prop := ∀ x y, x ≠ y →
+    (u' x y).re = (u x y).re + (φ.val x).re + (φ.val y).re - (meanAgainst C σ hSmooth P A φ.val).re
+  theorem talkGreenRule_forces_equal_density (hT : TalkGreenRule ...) :
+    ∀ p, densityRatio C σ hSmooth A A' p = V' / V
+  theorem talk_logGreen_of_normalized (hn : meanAgainst C σ hSmooth P A' φ.val = 0) (q p) (hpq : p ≠ q) :
+    Real.log (G' q p) = Real.log (G q p) + (φ.val p).re + (φ.val q).re - (meanAgainst C σ hSmooth P A φ.val).re
+  (c = cst = talkConst = ∫φ μ + ∫φ ν.)
+
+Verdict on the talk's rule and on the scoping claims:
+  * g_nu = g_mu - phi(x) - phi(y) + ∫phi(mu+nu)   (Lean; the scoping's corrected form is CONFIRMED).
+  * The talk's rule as written (g = Re u, +phi, -∫phi mu) holds only when nu = mu
+    (talkGreenRule_forces_equal_density): it is FALSE whenever nu != mu. No explicit pair
+    A != A' is exhibited.
+  * Read for log G = -g and with ∫phi nu = 0, the talk's rule is TRUE (talk_logGreen_of_normalized).
+  * omega log norm changes by -2 phi + Re(∫phi mu + ∫phi nu) (-2 phi up to a constant: CONFIRMED).
+  * point intersections change by -(phi(x)+phi(y)) + const (sign opposite to the talk's
+    "+phi(x)+phi(y)" with g = -log G; the constant does not vanish in general).
+  * degree-0 self-intersections are unchanged (CONFIRMED, for the archimedean pairing of
+    divisors of points of X_sigma with the regularized diagonal).
+Not proved in M1: existence of phi for given A, A' (done in M2); identification of
+  archSelf's diagonal with actualRRHorizontalSelfRestrictionDegree.
+
+Build commands (one at a time; PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH):
+  lake build RequestProject.Archimedean.ComplexFibreGreenPartitionIndependence   exit 0 (was unbuilt)
+  lake build RequestProject.FaltingsTalk.DensityRatio                           exit 0
+  lake build RequestProject.FaltingsTalk.GreenChange                            exit 0
+  lake build RequestProject.FaltingsTalk.GreenChangeTalk                        exit 0
+  lake build RequestProject.FaltingsTalk.OmegaChange                            exit 0 (9422 jobs)
+  lake build RequestProject.Verification.FaltingsTalkM1Audit                    exit 0 (9423 jobs)
+  lake env lean RequestProject/Verification/FaltingsTalkM1Audit.lean            exit 0
+Axioms: all 23 #print axioms in the audit = [propext, Classical.choice, Quot.sound].
+No warnings in the new files. No lake update / cache get; maxHeartbeats not raised.
+Scan (sorry/admit/axiom/unsafe/implemented_by/native_decide) of the new files: clean.
+No protected file edited. No Prop hypothesis introduced in M1.
+Disk: 4.7G free before and after.

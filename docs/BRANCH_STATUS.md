@@ -20,6 +20,20 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings talk §2, M1 (2026-11-15): change of density for the Green function and ω
+
+New folder `RequestProject/FaltingsTalk/` (receipt `verification/faltings-talk-M1-2026-11-15/RECEIPT.txt`).
+For any two area densities `A, A'` on one complex fibre, and `φ` solving the talk's
+`∂∂̄φ/(πi) = ν − μ` (`DensityPoisson`), all of the following are proved with no new hypothesis.
+
+- The talk's `g_μ` is the repo's `Re u_A = −log G_A`.
+- `normalizedLogPotential_change`: `g_ν = g_μ − φ(x) − φ(y) + ∫φ(μ+ν)`, including at the pole.
+- The ω residue metric: `‖·‖_ν = ‖·‖_μ · e^{−2φ + c}`.
+- The repo's point-pair intersection `actualRRPrimeGreenIntersection` changes by `−(φ(x)+φ(y)) + c` per pair.
+- Degree-0 archimedean self-intersections are unchanged.
+- The talk's rule as written (`+φ(x)+φ(y) − ∫φμ`) forces `ν = μ`: `talkGreenRule_forces_equal_density`.
+- Read for `log G` with `∫φν = 0`, the talk's rule holds.
+
 ## Merge 2026-11-14: jorgenson/branch (7d496ee33) merged into this branch
 
 This branch now also carries Jorgenson's tree (`RequestProject/Jorgenson/**`, `docs/Jorgenson/**`,
