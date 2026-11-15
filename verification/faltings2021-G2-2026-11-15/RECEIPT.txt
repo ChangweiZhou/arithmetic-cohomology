@@ -1,0 +1,88 @@
+Faltings (2021) graph layer, milestone G2 receipt (2026-11-15): Lemma 6, midpoints
+Paper: Faltings, "Arakelov geometry on degenerating curves", Crelle 771 (2021), pp.79-83.
+Base: codex/mumford-branch at a046b6c4b (G1).
+
+New modules (RequestProject/Faltings/Degenerating/Graph/):
+  Resistance.lean          dipole, greenB_dipole, green_edge, greenB_edge (p.83), midpt,
+                           greenB_midpoint (p.82), diag_edge (per-edge Laplacian of the diagonal).
+  Lemma6.lean              cGam, gKA, gKK; cGam_nonneg, laplacian_diag, lemma6_rel, gKK_eq,
+                           lemma6_ineq.
+  TwoVertex.lean           twoV g1 g2 (one edge); closed forms of rank X, g, w, mu', K, g_Gamma,
+                           c(Gamma), g(K,K); lemma6_ineq_fails_genus0_leaf.
+  Subdivision.lean         subdiv e0 (A -> M -> B, lengths s/2, genus(M) = 0), connectivity,
+                           lap_ext (Laplacian of linear interpolation).
+  SubdivisionGreen.lean    muExt, lap_tent, subdiv_green_old, subdiv_green_mid_row,
+                           subdiv_green_mid, subdiv_green_mid'.
+  SubdivisionWeights.lean  subdiv_weight_half, subdiv_weight_none, subdiv_weight_other,
+                           subdiv_genusTotal.
+Audit: RequestProject/Verification/Faltings2021G2Audit.lean (23 #print axioms).
+
+Verbatim statements:
+  def cGam (s : E → ℝ) : ℝ := -∑ v, Γ.muPrime s v * Γ.gG s v v
+  def gKA (s : E → ℝ) (A : V) : ℝ := ∑ v, Γ.canon v * Γ.gG s v A
+  def gKK (s : E → ℝ) : ℝ := ∑ v, ∑ w, Γ.canon v * Γ.canon w * Γ.gG s v w
+  def canon (v : V) : ℝ := 2 * (Γ.genus v : ℝ) - 2 + Γ.val v      -- val counts loops twice
+  theorem cGam_nonneg (hs : ∀ e, 0 < s e) (hg : 0 < Γ.genusTotal) : 0 ≤ Γ.cGam s
+  theorem lemma6_rel (hs : ∀ e, 0 < s e) (hg : 0 < Γ.genusTotal) (A : V) :
+      Γ.gKA s A = -Γ.gG s A A - Γ.cGam s
+  theorem lemma6_ineq (hs : ∀ e, 0 < s e) (hg : 0 < Γ.genusTotal) (hK : ∀ v, 0 ≤ Γ.canon v) :
+      -(Γ.cGam s * (2 * Γ.genusTotal - 2) ^ 2 / (2 * Γ.genusTotal - 1)) ≤ Γ.gKK s
+  theorem lemma6_ineq_fails_genus0_leaf :
+      (twoV 2 0).canon 1 = -1 ∧ (twoV 2 0).gKK (fun _ => 1) = -1 ∧
+      (twoV 2 0).cGam (fun _ => 1) = 0 ∧
+      ¬ (-((twoV 2 0).cGam (fun _ => 1) * (2 * (twoV 2 0).genusTotal - 2) ^ 2 /
+          (2 * (twoV 2 0).genusTotal - 1)) ≤ (twoV 2 0).gKK (fun _ => 1))
+  theorem laplacian_diag (hs) (hg) (x : V) :
+      laplacian Γ.src Γ.dst s (fun y => Γ.gG s y y) x =
+        Γ.canon x - (2 * Γ.genusTotal - 2) * Γ.muPrime s x
+  theorem greenB_edge (hs) (hμ : ∑ v, μ v = 1) (e : E) :
+      Γ.greenB s μ (dipole (Γ.src e) (Γ.dst e)) (dipole (Γ.src e) (Γ.dst e)) =
+        -(s e * (1 - Γ.weight s e)) ∧
+      Γ.greenB s μ (dipole (Γ.src e) (Γ.dst e)) (dipole (Γ.src e) (Γ.dst e)) =
+        -sInner s (fun a => (Pi.single e 1 : E → ℝ) a - Γ.proj s (Pi.single e 1) a)
+          (fun a => (Pi.single e 1 : E → ℝ) a - Γ.proj s (Pi.single e 1) a)
+  theorem greenB_midpoint (hs) (hμ) (a b : V) :
+      Γ.greenB s μ (midpt a b) (midpt a b) =
+        (Γ.green s μ a a + Γ.green s μ b b) / 2 - Γ.greenB s μ (dipole a b) (dipole a b) / 4
+  theorem subdiv_green_mid (hs) (hμ) :
+      (Γ.subdiv e₀).green (sdLen e₀ s) (muExt μ) none none =
+        (Γ.green s μ (Γ.src e₀) (Γ.src e₀) + Γ.green s μ (Γ.dst e₀) (Γ.dst e₀)) / 2 -
+          Γ.greenB s μ (dipole (Γ.src e₀) (Γ.dst e₀)) (dipole (Γ.src e₀) (Γ.dst e₀)) / 4 -
+          s e₀ / 4
+  theorem subdiv_weight_half (hs) : (Γ.subdiv e₀).weight (sdLen e₀ s) (some e₀) = Γ.weight s e₀ / 2
+  theorem subdiv_weight_none (hs) : (Γ.subdiv e₀).weight (sdLen e₀ s) none = Γ.weight s e₀ / 2
+
+Lemma 6 analysis (item 5):
+  * Identity g(K,A) = -g(A,A) - c(Γ): TRUE with no extra hypothesis (any connected graph, g >= 1).
+    The paper's proof only says "c(Γ) is computed by taking the μ′-average"; it does not show that
+    A ↦ g(K,A) + g(A,A) is constant. That needs Δ[g(v,v)] = K - (2g-2)μ′ (laplacian_diag), which
+    needs g(A_e-B_e,A_e-B_e) = -s_e(1-w_e) (stated only later, p.83) and 2gμ′ = 2g_v + Σ_{e∋v} w_e.
+    So the paper's proof of the identity is incomplete (it cites Zhang [9]); it is now proved.
+  * Estimate: the chain "Σ d_v g(K,v) ≥ (2g-2) Σ d_v g(v,v)" uses d_w ≥ 0 (min principle inside
+    g(K,v)) and d_v ≥ 0 (outer multiplication). Proved under hK : ∀ v, 0 ≤ K(v).
+    K(v) < 0 happens exactly for genus-0 vertices of valence ≤ 1. Semistable dual graphs have
+    K(v) ≥ 0 (K(v) = 0 for genus-0 valence-2 vertices). Stable graphs have K(v) ≥ 1.
+    WITHOUT the hypothesis the estimate is FALSE: lemma6_ineq_fails_genus0_leaf (genus 2 vertex
+    joined to a genus-0 leaf, s = 1: g(K,K) = -1 < 0 = -c(Γ)(2g-2)²/(2g-1)).
+  * The estimate also needs 2g - 1 > 0, i.e. g ≥ 1 (hg).
+
+Midpoints (item 6):
+  * p.83 g(A_e-B_e, A_e-B_e) = -s_e(1-w_e) = -(square s-norm of the projection of 1_e to X^⊥):
+    greenB_edge, for ANY probability μ (in particular μ′). CONFIRMED.
+  * p.82 g(M_e,M_e) = ½(g(A,A)+g(B,B)) - ¼g(A-B,A-B): CONFIRMED for M_e = (A+B)/2 in the bilinear
+    extension (greenB_midpoint), which is how p.82 evaluates g_Γ at midpoints.
+  * Subdividing e₀ (two edges of length s/2): with μ pushed forward (no mass at M), the Green
+    function on old vertices is unchanged, g'(M,Q) = ½(g(A,Q)+g(B,Q)), and
+    g'(M,M) = [p.82 value] - s/4 = ½(g(A,A)+g(B,B)) - s w/4. This is p.79's "subtract s_e/4" rule.
+    Each half edge has weight w/2 ("half the invariants", p.79 Remark), other weights and g are
+    unchanged. The natural μ′ of the subdivided graph moves mass w/(2g) to M; that further change
+    of measure (p.79's "+ w_e s_e/(8g)") is not formalized.
+
+Build commands (one at a time):
+  lake build RequestProject.Faltings.Degenerating.Graph.{Resistance,Lemma6,TwoVertex,Subdivision,
+    SubdivisionGreen,SubdivisionWeights}                       each exit 0
+  lake build RequestProject.Verification.Faltings2021G2Audit   exit 0
+  lake env lean RequestProject/Verification/Faltings2021G2Audit.lean   exit 0
+Axioms: 23/23 ⊆ [propext, Classical.choice, Quot.sound].
+Token scan (sorry|admit|axiom|unsafe|implemented_by|native_decide|maxHeartbeats): clean.
+No warnings in the new modules. No protected file edited. Disk 4.5G free.

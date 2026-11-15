@@ -20,6 +20,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings (2021) graph layer, G2 (2026-11-15): Lemma 6 and midpoints
+
+Receipt: `verification/faltings2021-G2-2026-11-15/RECEIPT.txt`. Modules:
+`RequestProject/Faltings/Degenerating/Graph/{Resistance,Lemma6,TwoVertex,Subdivision,SubdivisionGreen,SubdivisionWeights}.lean`.
+
+- Lemma 6: `c(Γ) ≥ 0` and `g_Γ(K,A) = -g_Γ(A,A) - c(Γ)` proved with no extra hypothesis (via
+  `Δ[g(v,v)] = K - (2g-2)μ′`). `g_Γ(K,K) ≥ -c(Γ)(2g-2)²/(2g-1)` proved under `K(v) ≥ 0`, and
+  FALSE without it (genus-0 leaf counterexample).
+- p.83 `g(A_e-B_e,A_e-B_e) = -s_e(1-w_e)`; p.82 midpoint identity; edge subdivision
+  (half-edges have weight `w_e/2`, genus unchanged, `g'(M,M) = ½(g(A,A)+g(B,B)) - s_e w_e/4`).
+
 ## Faltings (2021) graph layer, G1 (2026-11-15): Lemma 2, Corollary 3, w_e, μ′, g_Γ
 
 Receipt: `verification/faltings2021-G1-2026-11-15/RECEIPT.txt`. Modules:
