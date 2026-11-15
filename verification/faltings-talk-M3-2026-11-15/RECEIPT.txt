@@ -1,0 +1,89 @@
+Faltings talk §2, M3 receipt (2026-11-15): extremality of omega^2 at the Arakelov density
+Base: codex/mumford-branch at 5f0de907b (M2; origin had not moved at fetch time).
+
+Modules (new, RequestProject/FaltingsTalk/):
+  ArakelovTwist.lean       (130)  canonPair, canonMeasure, canonLF, ArchTwist, twistMean, twistEnergy,
+                                  twistPair, with checks: twistPair_zero, twistPair_symm,
+                                  twistPair_const (constant twists = the repo's fibres), canonPair_fibre,
+                                  canonMeasure_real_univ.
+  DirichletEnergy.lean     (133)  dirichletEnergy = Re ∫ φ LF φ = (2/π)‖∂̄φ‖², nonneg, = 0 iff φ constant;
+                                  poissonPairing; dirichletEnergy_poisson (E = ∫φν − ∫φμ); faltingsLaplacian_smul.
+  OmegaExtremal.lean       (234)  ArchDensity, ArchPoisson, omegaTwist, omegaSq, omegaTwist_metric,
+                                  omegaHat_fibre, omegaSq_change, omegaSq_le, omegaSq_eq_iff.
+  OmegaFirstVariation.lean (235)  firstVariation, placeEnergy_add_smul, omegaSq_hasDerivAt,
+                                  firstVariation_eq_zero_iff, omegaSq_hasDerivAt_exists.
+  DensityOfPotential.lean  (140)  densityOfPotential (ν = μ + dd^c ψ/(πi)), its Poisson property,
+                                  exists_potential_family (non-vacuity of the variation hypothesis).
+  Audit: RequestProject/Verification/FaltingsTalkM3Audit.lean (27 #print axioms).
+  New infrastructure for M3: about 870 lines.
+
+Why new infrastructure was needed: the repo's omega^2 is (canonPair X).pair K̂ K̂. Here
+K̂ = faltingsCanonicalOmegaHat X = omega_rel + Σ c_w F_w, at A = mu_Ar. Divisors carry the Green
+metrics, adjusted only by a constant on each fibre. omega with the residue metric of nu ≠ mu_can
+differs from omega_can by ‖·‖_nu = ‖·‖_can e^{-f}, f_w = 2φ_w - c_w, which is not constant. So
+it is not a divisor of actualRRIntersection. twistPair is the Gillet–Soulé/Deligne extension:
+  twistPair D E f h = (D,E) + Σ_w [ (D,F_w)·∫h_w μ_w + (E,F_w)·∫f_w μ_w − ε_w Re∫ f_w LF h_w dμ_w ]
+  (c1(D̂) = deg D · μ_can for admissible D̂ and (D,F_w) = ε_w deg D; c1(O(h)) = −dd^c h/(πi)).
+  It extends the repo pairing (twistPair_zero), is symmetric for real twists (twistPair_symm), and
+  agrees with the repo's own fibre rule on constant twists (twistPair_const).
+omegaTwist_metric (from M1 residueNorm_change) identifies the twist with the residue metric:
+  (residueMetric (A' w)).norm p v = (residueMetric (μ_can,w)).norm p v * exp(-Re f_w(p)).
+  So omegaSq X A' φ = twistPair K̂ K̂ f f is omega^2 for the residue metric of nu, built on the
+  repo's omega^2 at mu_can.
+
+Verbatim final statements:
+  theorem omegaSq_change (A' : ArchDensity X) (φ : ArchTwist X) (hφ : ArchPoisson X A' φ) :
+    omegaSq X A' φ - (canonPair X).pair (faltingsCanonicalOmegaHat X) (faltingsCanonicalOmegaHat X) =
+      -(4 * (ArakelovOmegaMetric.genus X.C : ℝ)) * ∑ w : InfinitePlace K, (w.mult : ℝ) * placeEnergy X φ w
+  theorem omegaSq_le (A' : ArchDensity X) (φ : ArchTwist X) (hφ : ArchPoisson X A' φ) :
+    omegaSq X A' φ ≤ (canonPair X).pair (faltingsCanonicalOmegaHat X) (faltingsCanonicalOmegaHat X)
+  theorem omegaSq_eq_iff (hgen : 1 ≤ ArakelovOmegaMetric.genus X.C)
+      (A' : ArchDensity X) (φ : ArchTwist X) (hφ : ArchPoisson X A' φ) :
+    omegaSq X A' φ = (canonPair X).pair (faltingsCanonicalOmegaHat X) (faltingsCanonicalOmegaHat X) ↔
+      ∀ (w : InfinitePlace K) (p : ComplexRationalPoint X.C₀ w.embedding),
+        densityRatio X.C₀ w.embedding X.smooth (faltingsCanonicalA X w) (A' w) p =
+        Measure.real (complexFibreGlobalAreaMeasure X.C₀ w.embedding X.smooth
+          (SheafOfModules.unit X.C.X.ringCatSheaf) (faltingsCanonicalP X w) (A' w)) univ
+  theorem omegaSq_hasDerivAt (A'fam : ℝ → ArchDensity X) (φ ψ : ArchTwist X)
+      (hfam : ∀ᶠ (t : ℝ) in 𝓝 0, ArchPoisson X (A'fam t) (fun w => φ w + (t : ℂ) • ψ w)) :
+    HasDerivAt (fun t : ℝ => omegaSq X (A'fam t) (fun w => φ w + (t : ℂ) • ψ w))
+      (firstVariation X (A'fam 0) ψ) 0
+  def firstVariation (A' : ArchDensity X) (ψ : ArchTwist X) : ℝ :=
+    8 * (genus X.C : ℝ) * ∑ w, (w.mult : ℝ) * ((meanAgainst … (faltingsCanonicalA X w) (ψ w).val).re -
+      (meanAgainst … (A' w) (ψ w).val).re)          -- = 8g Σ ε_w ∫ψ_w (μ_can − ν)
+  theorem firstVariation_eq_zero_iff (hgen : 1 ≤ ArakelovOmegaMetric.genus X.C) (A') (φ) (hφ) :
+    (∀ ψ : ArchTwist X, firstVariation X A' ψ = 0) ↔ ∀ w p, densityRatio … (A' w) p = μ_{A'_w}(X_w)
+  theorem omegaSq_hasDerivAt_exists (A') (φ ψ) (hφ : ArchPoisson X A' φ) (hψ : ψ real) :
+    ∃ A'fam, ArchPoisson X (A'fam 0) φ ∧ HasDerivAt (…) (firstVariation X (A'fam 0) ψ) 0
+  (Section hypotheses of omegaSq_change/_le/_eq_iff/_hasDerivAt/firstVariation_eq_zero_iff:
+   hg : ∀ w, 0 < complexFibreAnalyticGenus X.C₀ w.embedding X.smooth   [so faltingsCanonicalA = mu_Ar, mass 1]
+   hne : ∀ w, Nonempty (ComplexRationalPoint X.C₀ w.embedding).)
+  placeEnergy X φ w = dirichletEnergy … (φ w) = Re ∫ φ_w dd^cφ_w/(πi) = (2/π)‖∂̄φ_w‖²_{L²}, ≥ 0.
+
+MIN/MAX VERDICT: MAXIMUM. ω_ν² − ω_{μ_can}² = −4g Σ_w ε_w E_w ≤ 0, with equality iff ν = μ_can
+  at every place (g ≥ 1). The talk's slide says "minimum"; Lean says maximum, as the email does.
+  In Euclidean charts E_w = (1/2π)∫|∇φ_w|² dx dy. So per place this is −(2g/π)∫|∇φ|², the
+  scoping's form (the chart identity itself is not formalized here).
+First variation: CONFIRMED. d/dt ω²_{ν_t}|_{t=0} = 8g Σ_w ε_w ∫ψ_w(μ_can − ν_0). It vanishes in
+  every direction iff ν_0 = μ_can. Families exist (omegaSq_hasDerivAt_exists).
+Genus: g = ArakelovOmegaMetric.genus X.C = dim_K H¹(X_K, O). The factor 2g−2 comes from
+  omegaHat_fibre via actualRRCanonicalDegree_from_existingS3B. No genus comparison is assumed.
+
+Named Props introduced: NONE. Hypotheses hg, hne are ordinary assumptions on X, not unproved claims.
+Not formalized: identification of twistPair with an independently built Gillet–Soulé
+  pairing (it is defined here, with the consistency checks above); that K̂ carries exactly
+  the mu_Ar residue metric (repo M5ce, not re-proved here).
+
+Build commands (one at a time; PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH):
+  lake build RequestProject.FaltingsTalk.DirichletEnergy          exit 0
+  lake build RequestProject.FaltingsTalk.ArakelovTwist            exit 0 (10374 jobs)
+  lake build RequestProject.FaltingsTalk.OmegaExtremal            exit 0 (10376 jobs)
+  lake build RequestProject.FaltingsTalk.DensityOfPotential       exit 0
+  lake build RequestProject.FaltingsTalk.OmegaFirstVariation      exit 0 (10378 jobs)
+  lake build RequestProject.Verification.FaltingsTalkM3Audit      exit 0 (10379 jobs)
+  lake env lean RequestProject/Verification/FaltingsTalkM3Audit.lean exit 0
+Axioms: all 27 #print axioms = [propext, Classical.choice, Quot.sound].
+No warnings in the new files. No lake update / cache get; maxHeartbeats not raised.
+Scan (sorry/admit/axiom/unsafe/implemented_by/native_decide) of the new files: clean.
+No protected file edited.
+Disk: 4.7G free before, 4.6G after.

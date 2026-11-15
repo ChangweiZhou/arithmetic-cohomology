@@ -20,6 +20,21 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings talk §2, M3 (2026-11-15): ω² is MAXIMAL at the Arakelov density
+
+Receipt: `verification/faltings-talk-M3-2026-11-15/RECEIPT.txt`.
+
+- New: `twistPair`, the Gillet–Soulé extension of the repo pairing `actualRRIntersection` by
+  smooth archimedean metric twists. It reduces to the repo pairing with no twist and to its
+  fibre rule on constant twists.
+- `ω_ν² := twistPair K̂ K̂ f f`. `omegaTwist_metric` shows the twist `f` is the residue metric of `ν`.
+- `omegaSq_change`: `ω_ν² − ω̂² = −4g Σ_w ε_w E_w`, where `E_w = (2/π)‖∂̄φ_w‖² ≥ 0`.
+- `omegaSq_le`: this is a MAXIMUM.
+- `omegaSq_eq_iff`: equality holds iff `ν = μ_can` at every place.
+- First variation `8g Σ ε_w ∫ψ(μ_can − ν)`: `omegaSq_hasDerivAt`. It vanishes in every direction
+  only at `μ_can` (`firstVariation_eq_zero_iff`). The needed families exist (`omegaSq_hasDerivAt_exists`).
+- No named Prop. The hypotheses are `g(X_w) > 0` and `X_w` nonempty.
+
 ## Faltings talk §2, M2 (2026-11-15): curvature of ω for a general density
 
 Receipt: `verification/faltings-talk-M2-2026-11-15/RECEIPT.txt`.
