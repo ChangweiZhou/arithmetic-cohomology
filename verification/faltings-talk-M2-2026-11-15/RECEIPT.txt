@@ -1,0 +1,52 @@
+Faltings talk §2, M2 receipt (2026-11-15): curvature of omega with the residue metric of a general density
+Base: codex/mumford-branch at 8ea5ea23d (M1; origin had not moved at fetch time).
+
+Modules (new):
+  RequestProject/FaltingsTalk/PoissonExistence.lean (110)  densityRatioScalar (r as a smooth scalar),
+      densityPoisson_exists: for ANY two densities A, A' (same partition, preconnected fibre)
+      there is a real smooth phi with dd^c phi/(pi i) = nu - mu. So M1's hypothesis is never vacuous.
+  RequestProject/FaltingsTalk/OmegaCurvature.lean (144)    omegaResidue_curvature.
+  Audit: RequestProject/Verification/FaltingsTalkM2Audit.lean (4 #print axioms).
+
+Verbatim final statement:
+  theorem omegaResidue_curvature
+      (P : ComplexFibreFiniteFramePartition C0 σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+      (hbpf : ComplexFibreHolomorphicOneFormsBasePointFree C0 σ hSmooth)
+      (hConnected : PreconnectedSpace Pt)
+      (A' : ComplexFibreSmoothAreaDensity C0 σ hSmooth (SheafOfModules.unit C.X.ringCatSheaf))
+      (c : Pt) (t : complexFibreSmoothScalarSubmodule C0 σ hSmooth)
+      (ht : tsupport t.val ⊆ {q : Pt | q.val default ∈ cotangentFrameDom C0 σ hSmooth c}) :
+      Integrable (fun q => ((residueMetric C σ hSmooth P A' hConnected).frameLogNorm
+          C σ hSmooth P A' hConnected c q : ℂ) * (LF_{A'} t).val q) μ_{A'} ∧
+      (∫ q, (frameLogNorm' c q : ℂ) * (LF_{A'} t).val q ∂μ_{A'}) =
+        (2 * (complexFibreAnalyticGenus C0 σ hSmooth : ℂ)) * (∫ q, t.val q ∂μ_can) -
+          ((2 / μ_{A'}.real univ : ℝ) : ℂ) * ∫ q, t.val q ∂μ_{A'}
+  (μ_can = complexFibreGlobalAreaMeasure ... P (complexFibreArakelovAreaDensity C0 σ hSmooth hbpf),
+   which has mass 1; written out in full in the source.)
+
+Meaning: c1(omega, residue metric of A') = 2g mu_can - 2 nu, nu = mu_{A'}/V', in the repo's
+weak framed form (d6, ArakelovAdmissibleOn shape: integrability plus the integral identity on
+every cotangent frame domain). The scoping claim c1(omega_mu) = 2g mu_can - 2 mu is CONFIRMED.
+At A' = mu_can it reduces to (2g-2) mu_can, the repo's admissibility.
+
+Genus: g = complexFibreAnalyticGenus (analytic). The statement is UNCONDITIONAL. Its inputs are:
+  arakelovOmegaResidueMetric_framed_admissibleOfDegree'  (rr/FaltingsArakelovAdmissibleOmegaClosed)
+  arakelovGreenDiagonalRegularization_holds               (rr/...OmegaFinal)
+  arakelovGreenBergmanIdentity_holds (the A-general Bergman identity) (rr/...OmegaFinal2)
+  arakelovArakelovArea_real_univ (mass of mu_can = 1)
+  M1: frameLogNorm_change, densityRatio_*; M2: densityPoisson_exists.
+The d2 form (OmegaAdmissible, algebraic genus, no integrability) is not restated here. It
+holds at mu_can under ArakelovGagaH1UnitFinrank. The d6 form above is stronger.
+hbpf follows from geometric irreducibility and g > 0
+(complexFibreHolomorphicOneFormsBasePointFree_of_geomIrred).
+
+Build commands (one at a time; PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH):
+  lake build RequestProject.FaltingsTalk.PoissonExistence          exit 0
+  lake build RequestProject.FaltingsTalk.OmegaCurvature            exit 0 (9511 jobs)
+  lake build RequestProject.Verification.FaltingsTalkM2Audit       exit 0 (9512 jobs)
+  lake env lean RequestProject/Verification/FaltingsTalkM2Audit.lean exit 0
+Axioms: all 4 #print axioms = [propext, Classical.choice, Quot.sound].
+No warnings in the new files. No lake update / cache get; maxHeartbeats not raised.
+Scan (sorry/admit/axiom/unsafe/implemented_by/native_decide) of the new files: clean.
+No protected file edited. No Prop hypothesis introduced in M2.
+Disk: 4.7G free before and after.

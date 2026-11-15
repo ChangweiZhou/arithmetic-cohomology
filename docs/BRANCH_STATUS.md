@@ -20,6 +20,14 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings talk §2, M2 (2026-11-15): curvature of ω for a general density
+
+Receipt: `verification/faltings-talk-M2-2026-11-15/RECEIPT.txt`.
+
+- `omegaResidue_curvature` (unconditional, d6 framed weak form, analytic genus):
+  `c₁(ω, ‖·‖_{A'}) = 2g·μ_can − 2·μ_{A'}/V'` for every area density `A'`.
+- `densityPoisson_exists`: the talk's `φ` exists for any two densities, so M1 is non-vacuous.
+
 ## Faltings talk §2, M1 (2026-11-15): change of density for the Green function and ω
 
 New folder `RequestProject/FaltingsTalk/` (receipt `verification/faltings-talk-M1-2026-11-15/RECEIPT.txt`).
