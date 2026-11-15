@@ -1,0 +1,44 @@
+Faltings talk §5, M6 receipt (2026-11-15): Frey's modular degree conjecture as a Prop
+Base: codex/mumford-branch at ccf3e5fa2 (M5).
+
+Module (new): RequestProject/FaltingsTalk/FreyConjecture.lean (101 lines; imports only Mathlib's
+  Weierstrass curves and real powers).
+  IntegralEllipticModel, ModularParametrization, FreyModularDegreeConjecture, constAssignment,
+  frey_of_deg_one, mordellCurve, mordellCurve_Δ, not_frey_example.
+  Audit: RequestProject/Verification/FaltingsTalkM6Audit.lean (3 #print axioms).
+
+Verbatim statements:
+  abbrev IntegralEllipticModel : Type := {E : WeierstrassCurve ℤ // E.Δ ≠ 0}
+  structure ModularParametrization (E : WeierstrassCurve ℤ) where
+    conductor : ℕ
+    deg : ℕ
+    conductor_pos : 0 < conductor
+    deg_pos : 0 < deg
+    conductor_dvd_disc : (conductor : ℤ) ∣ E.Δ
+  def FreyModularDegreeConjecture (m : ∀ E : IntegralEllipticModel, ModularParametrization E.1) : Prop :=
+    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ E : IntegralEllipticModel,
+      ((m E).deg : ℝ) ≤ C * ((m E).conductor : ℝ) ^ (2 + ε)
+  theorem frey_of_deg_one : FreyModularDegreeConjecture (constAssignment (fun _ => 1) (fun _ => one_pos))
+  theorem not_frey_example :
+    ¬ FreyModularDegreeConjecture (constAssignment (fun E => E.1.a₆.natAbs + 1) (fun _ => Nat.succ_pos _))
+
+Honesty notes (also in the docstrings):
+  * It is a CONJECTURE, open, and not proved here.
+  * Abstract: the conductor and the degree are data, not computed from E. Mathlib has no conductor,
+    no modularity and no modular parametrization. The only constraint is N ∣ Δ (Ogg–Saito, true for
+    every integral model). The Prop is the intended conjecture only for m = (true conductor, true
+    optimal degree), which cannot be expressed here.
+  * Anti-vacuity: as a predicate on m it is neither trivially true nor trivially false. It holds for
+    deg ≡ 1 (frey_of_deg_one) and fails for deg = |a₆|+1 with conductor 1 on y² = x³ + n
+    (not_frey_example).
+  * B1–B3 and R1–R3 are documented in the module docstring ONLY. No (B1 ∧ B2 ∧ B3) → bound
+    implication is stated: with the available objects it would have to assume the missing global
+    inequality (R1–R3), and so only restate the conjecture. The talk itself says it lacks that
+    inequality. Stating it would fake the bridge.
+
+Build commands (one at a time):
+  lake build RequestProject.FaltingsTalk.FreyConjecture          exit 0 (2017 jobs)
+  lake build RequestProject.Verification.FaltingsTalkM6Audit     exit 0 (2018 jobs)
+  lake env lean RequestProject/Verification/FaltingsTalkM6Audit.lean exit 0
+Axioms: 3/3 = [propext, Classical.choice, Quot.sound]. No warnings. Scan clean. No protected file
+edited. Disk: 4.6G free.

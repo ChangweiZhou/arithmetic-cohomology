@@ -20,6 +20,17 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings talk §5, M6 (2026-11-15): Frey's modular degree conjecture (Prop, NOT proved)
+
+Receipt: `verification/faltings-talk-M6-2026-11-15/RECEIPT.txt`.
+
+- `FreyModularDegreeConjecture m`: `deg ≤ C_ε N^{2+ε}`, for an abstract assignment `m` of
+  conductor (with `N ∣ Δ`) and degree to integral Weierstrass models. Mathlib has no conductor and
+  no modularity.
+- The predicate is not constant: `frey_of_deg_one` and `not_frey_example`.
+- B1–B3 and R1–R3 are documented only. No bridge implication is stated, because it would only
+  restate the conjecture.
+
 ## Faltings talk §4, M5 (2026-11-15): X₀(N) at prime N ≡ 1 mod 12, conditional package
 
 Receipt: `verification/faltings-talk-M5-2026-11-15/RECEIPT.txt`.
