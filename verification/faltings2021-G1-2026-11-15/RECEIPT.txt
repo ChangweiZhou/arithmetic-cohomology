@@ -1,0 +1,78 @@
+Faltings (2021) graph layer, milestone G1 receipt (2026-11-15)
+Paper: Faltings, "Arakelov geometry on degenerating curves", Crelle 771 (2021) 65-84, pp.74-79.
+Base: codex/mumford-branch at c641774cc.
+
+New modules (RequestProject/Faltings/Degenerating/Graph/, non-`module` files, all <= 168 lines):
+  Basic.lean        GenusGraph (finite connected graph, loops/multi-edges allowed, vertex genera),
+                    d = divLin, X = cycles = ker d, sInner, Poisson existence `exists_poisson`, `pot`.
+  Projection.lean   proj = s-orthogonal projection onto X; proj_unique (characterization), linearity,
+                    proj_scale (degree 0), projLin_isProj, LEMMA 2 `proj_abs_le` (reuses the repo's
+                    connectedWeightedCycleLinear_abs_le).
+  Weights.lean      weight s e := (P_s 1_e)_e;  s_e w_e = |P1_e|_s^2, s_e(1-w_e) = |1_e-P1_e|_s^2,
+                    0 <= w_e <= 1, weight_dual_norm (paper's p.77 form), weight_scale, weight_loop.
+  Rank.lean         sum_weight (FOSTER), finrank_cycles_add_card (rank X + |V| = |E| + 1),
+                    IsBridge, weight_eq_zero_iff_isBridge.
+  Green.lean        green s mu p (any mu with sum 1): Poisson, mean zero, uniqueness, symmetry,
+                    degree-1 homogeneity, g(p,p) <= 0, Thomson minimal energy, p.79 projection form.
+  MinPrinciple.lean minimum principle green_min (mu >= 0).
+  Measure.lean      genusTotal g = sum g_v + rank X, muPrime, canon K, gG = g_Gamma; probability,
+                    2g mu'(v) = 2g_v + sum_{e∋v} w_e, deg K = 2g-2, gG symmetry/homogeneity/min.
+  Cor3.lean         sBil, norm bounds, cor3_general (existence, uniqueness, bound).
+  Cor3Remark.lean   cor3 (min s_e >= 2), cor3_remark_scaled (>= 2c, norms <= c),
+                    cor3_remark_limit (O(1/c) convergence to the projection).
+Audit: RequestProject/Verification/Faltings2021G1Audit.lean (41 #print axioms).
+
+Verbatim key statements:
+  theorem proj_abs_le (hs : ∀ e, 0 < s e) (x : E → ℝ) (a : E) :
+      |Γ.proj s x a| ≤ 2 * ∑ e, |x e|
+  theorem cor3 (hs2 : ∀ e, 2 ≤ s e) (b : LinearMap.BilinForm ℝ (E → ℝ))
+      (hb : ∀ x ∈ Γ.cycles, ∀ x' ∈ Γ.cycles, |b x x'| ≤ ‖x‖ * ‖x'‖)
+      (lam : (E → ℝ) →ₗ[ℝ] ℝ) (hlam : ∀ x ∈ Γ.cycles, |lam x| ≤ ‖x‖) (y : E → ℝ) :
+      (∃! y', Cor3Eq (Γ := Γ) s b lam y y') ∧
+      ∀ y', Cor3Eq (Γ := Γ) s b lam y y' → ‖y'‖ ≤ 1 + 4 * Fintype.card E * ‖y‖
+    (Cor3Eq s b lam y y' := y' ∈ X ∧ ∀ x ∈ X, ⟨x,y'⟩_s + b x y' = ⟨x,y⟩_s + lam x; sup norm)
+  theorem sum_weight (hs : ∀ e, 0 < s e) :
+      ∑ e, Γ.weight s e = (Module.finrank ℝ Γ.cycles : ℝ)
+  theorem weight_eq_zero_iff_isBridge (hs : ∀ e, 0 < s e) (e : E) :
+      Γ.weight s e = 0 ↔ Γ.IsBridge e
+  theorem weight_dual_norm (hs : ∀ e, 0 < s e) (e : E) :
+      (∀ x ∈ Γ.cycles, s e * x e ^ 2 ≤ Γ.weight s e * sInner s x x) ∧
+      s e * (Γ.proj s (Pi.single e 1) e) ^ 2 =
+        Γ.weight s e * sInner s (Γ.proj s (Pi.single e 1)) (Γ.proj s (Pi.single e 1))
+  theorem muPrime_sum (hs : ∀ e, 0 < s e) (hg : 0 < Γ.genusTotal) : ∑ v, Γ.muPrime s v = 1
+  theorem gG_min (hs : ∀ e, 0 < s e) (hg : 0 < Γ.genusTotal) (A B : V) :
+      Γ.gG s A A ≤ Γ.gG s A B
+  theorem green_diag_isLeast (hs) (hμ : ∑ v, μ v = 1) (p : V) :
+      IsLeast {E' | ∃ f : E → ℝ, (∀ v, divergence Γ.src Γ.dst f v = μ v - vertexCharge p v) ∧
+        E' = flowEnergy s f} (-Γ.green s μ p p)
+
+Definition choice for w_e: w_e := (P_s 1_e)_e (P_s = s-orthogonal projection onto X).
+  Equivalent to the paper's p.77 definition (w_e/s_e = squared s-dual norm of x ↦ x_e on X):
+  weight_dual_norm. Bound/Foster/bridge/homogeneity as above. Normalization: b_s = Σ s_e x_e^2
+  (the p.77 one, no 2π).
+
+Defect fixes in existing Degenerating files (G1 part):
+  (a) GraphGreen.lean: `Lemma6Data` (both signs flipped, no users: `git grep Lemma6Data` showed only
+      a string in DefectBridge.faltingsDefectOpenItems and docs) DELETED; docstring points to the
+      proved Lemma 6 (milestone G2). The string in faltingsDefectOpenItems updated.
+  (b) MetricDefectBridge_Defs.lean: Bridge.DualGraph doc now says s_e = -log|t_e|.
+  (c) MetricDefectBridge_Lemma1.lean: separatingNodeData_of now has
+      greenKK := -(N.se * ((g₁ : ℝ) - g₂) ^ 2 / g ^ 2) (was the value of c(Γ)).
+  (d), (e): deferred to G3 (they need the Theorem 7 algebra and the examples).
+
+Paper-error verdicts so far:
+  3. "Lemma 1" on p.77: the bound used there is the uniform projection bound, i.e. Lemma 2
+     (proj_abs_le). Confirmed reference slip (there is no Lemma 1 on that subject in §5).
+  4. Normalization: everything uses b_s = Σ s_e x_e^2 (p.77); no 2π factor enters the graph layer.
+  1, 2: see G3.
+
+Build commands (one at a time; toolchain lean-4.28.0):
+  lake build RequestProject.Faltings.Degenerating.Graph.{Basic,Projection,Weights,Rank,Green,
+    MinPrinciple,Measure,Cor3,Cor3Remark}                     each exit 0
+  lake build RequestProject.Faltings.Degenerating.{GraphGreen,DefectBridge,
+    MetricDefectBridge_Lemma1,PrintedSignRegression}          each exit 0
+  lake build RequestProject.Verification.Faltings2021G1Audit   exit 0
+  lake env lean RequestProject/Verification/Faltings2021G1Audit.lean   exit 0
+Axioms: 41/41 ⊆ [propext, Classical.choice, Quot.sound].
+Token scan (sorry|admit|axiom|unsafe|implemented_by|native_decide|maxHeartbeats) over Graph/ and
+the audit: clean. No warnings in the new modules. No protected file edited. Disk 4.5G free.

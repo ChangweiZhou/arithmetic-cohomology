@@ -72,7 +72,8 @@ public def separatingNodeData_of {g g₁ g₂ : ℕ} (N : SeparatingNodeData g g
     FaltingsDegenerationData
       { nV := 2, genus := ![g₁, g₂], nE := 1
         edgeParam := ![N.se], edgeParam_pos := by intro e; fin_cases e; exact N.se_pos
-        greenKK := N.se * g₁ * g₂ / g ^ 2, graphConst := N.se * g₁ * g₂ / g ^ 2 } g where
+        greenKK := -(N.se * ((g₁ : ℝ) - g₂) ^ 2 / g ^ 2),
+        graphConst := N.se * g₁ * g₂ / g ^ 2 } g where
   delta := δfun
   principal := fun _ => separatingNodePrincipal N
   boundedRem := rem

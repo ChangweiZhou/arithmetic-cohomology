@@ -27,7 +27,7 @@ namespace ArithCoh.Faltings.Degenerating.Bridge
 
 /-- Dual graph of a semistable degeneration (Faltings §1, §7):
 vertices are components (with genera), edges are nodes with parameters
-`s_e = |t_e| > 0`. Records the two graph quantities in Theorem 7: the
+`s_e = -log |t_e| > 0` (the paper's §5 parameter). Records the two graph quantities in Theorem 7: the
 Green function `g_Γ(K,K)` and the graph constant `c(Γ)`. -/
 public structure DualGraph where
   nV : ℕ

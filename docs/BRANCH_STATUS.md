@@ -20,6 +20,19 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings (2021) graph layer, G1 (2026-11-15): Lemma 2, Corollary 3, w_e, μ′, g_Γ
+
+Receipt: `verification/faltings2021-G1-2026-11-15/RECEIPT.txt`. Modules:
+`RequestProject/Faltings/Degenerating/Graph/{Basic,Projection,Weights,Rank,Green,MinPrinciple,Measure,Cor3,Cor3Remark}.lean`.
+
+- Arbitrary finite connected graph (loops, multi-edges), genera `g_v`, lengths `s_e > 0`.
+- Proved: Lemma 2 (`|(P_s x)_a| ≤ 2Σ|x_e|`), Corollary 3 and both readings of its Remark,
+  `w_e := (P_s 1_e)_e` with Foster `Σ w_e = rank X`, `0 ≤ w_e ≤ 1`, `w_e = 0 ↔ bridge`,
+  degree-0 homogeneity, the paper's dual-norm form; `μ′` is a probability measure; `g_Γ`
+  symmetric, degree-1 homogeneous, minimum principle, `g(A,A) ≤ 0`, Thomson characterization.
+- Fixed: deleted sign-flipped unused `Lemma6Data`; `s_e = -log|t_e|` doc; separating-node
+  `greenKK` value.
+
 ## Faltings talk §5, M6 (2026-11-15): Frey's modular degree conjecture (Prop, NOT proved)
 
 Receipt: `verification/faltings-talk-M6-2026-11-15/RECEIPT.txt`.

@@ -79,15 +79,11 @@ public theorem gKK_homog {V E : Type*} [Fintype V] [Fintype E]
     fun v w => by ring
   simp_rw [gKK, gd.g_homog c hc, h, ← Finset.mul_sum]
 
-/-- Lemma 6 (Faltings 2021), special case of Zhang [9, Theorem 3.2].
-The proof is deep metrized-graph analysis; recorded as named data. -/
-public structure Lemma6Data {V E : Type*} [Fintype V] [Fintype E]
-    [DecidableEq V] [DecidableEq E] (inp : DegenerationInput V E)
-    (gd : GraphGreenData inp) where
-  /-- `g_Γ(K, A) = g_Γ(A, A) − c(Γ)`. -/
-  rel : ∀ s A, gK inp gd s A = gd.g s A A - cGamma inp gd s
-  /-- `g_Γ(K,K) ≥ c(Γ)·(2g−2)²/(2g−1)`. -/
-  est : ∀ s, gKK inp gd s
-    ≥ cGamma inp gd s * (2 * (inp.genusTotal : ℝ) - 2)^2 / (2 * (inp.genusTotal : ℝ) - 1)
+/-! Lemma 6 is NOT recorded here.  An earlier named structure `Lemma6Data`
+stated it with both signs flipped (`g_Γ(K,A) = g_Γ(A,A) - c(Γ)` and
+`g_Γ(K,K) ≥ c(Γ)(2g-2)²/(2g-1)`); it had no users and was deleted.  The
+correct statement (`g_Γ(K,A) = -g_Γ(A,A) - c(Γ)`, and
+`g_Γ(K,K) ≥ -c(Γ)(2g-2)²/(2g-1)` when every `K(v) ≥ 0`) is PROVED for actual
+finite graphs in `RequestProject/Faltings/Degenerating/Graph/Lemma6.lean`. -/
 
 end ArithCoh.Faltings.Degenerating

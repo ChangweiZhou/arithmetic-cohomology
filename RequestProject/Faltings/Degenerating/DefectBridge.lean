@@ -180,7 +180,7 @@ public def faltingsDefectOpenItems : List String :=
   [ "Fiberwise identification of the paper's δ(C_s) with MetricRelations.delta: REDUCED to verifying rel_F on each fiber (fiberDeltaBridge_of_relF)"
   , "Exact Faltings-correction = c_g + shift identification in degenerating families: needs FaltingsMetricComparison (Arakelov↔Faltings metric comparison, not in the 2021 paper)"
   , "The −6log|det Y| period term: EXACTLY IDENTIFIED, not absorbed — a uniform bound on δ − graphPart is FALSE (the loglog term grows like −log s, unbounded below). What IS uniform: (i) the defect after adding back 6·logDetY, via loglog_identified_in_defect (needs only Theorem7Data); (ii) domination by the linear s_e terms, via loglog_dominated_by_linear (needs + LogLogDominated)"
-  , "Discharging the named analytic inputs: Theorem7Data (§6 asymptotic analysis), Lemma6Data (Zhang [9] metrized-graph analysis), LogLogDominated (period-matrix loglog estimate p.83), GraphGreenData (§5 Green function construction)"
+  , "Discharging the named analytic inputs: Theorem7Data (§6 asymptotic analysis), LogLogDominated (period-matrix loglog estimate p.83), GraphGreenData (§5 Green function construction)"
   ]
 
 end ArithCoh.Faltings.Degenerating
