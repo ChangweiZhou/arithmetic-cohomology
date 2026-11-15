@@ -1,0 +1,113 @@
+Faltings talk §3, M4 receipt (2026-11-15): lower bound for log||dz||_Ar from an embedded disk
+Base: codex/mumford-branch at 63cc002ab (M3; origin had not moved at fetch time).
+
+Modules (new, RequestProject/FaltingsTalk/):
+  DiskBoundReal.lean      (176)  diskBoundConst, le_diskBoundConst (optimization over r),
+                                 diskBoundConst_eq (attained at r^2 = g/(g+2)), sqrt_ratio_mem,
+                                 talk_lt_diskBoundConst, hasSum_diskModes (Fourier-mode sum),
+                                 integral_diskBergmanKernel (disk Bergman kernel radial integral).
+  EmbeddedDisk.lean       (217)  EmbeddedUnitDisk (actual chart of X_sigma onto {|z|<1}, z(x)=0,
+                                 holomorphically compatible both ways with every frame chart),
+                                 diskDeriv, diskDeriv_ne_zero, diskLogNorm, diskResidue_tendsto,
+                                 affineDiskChart, exists_embeddedUnitDisk.
+  EmbeddedDiskBound.lean  (204)  diskLogWeight, diskLogIntegral, DiskGreenRotationBound (Prop),
+                                 DiskBergmanBound (Prop), canonDensity, embeddedDisk_logNorm_ge_radius,
+                                 embeddedDisk_logNorm_ge, embeddedDisk_logNorm_gt_talk,
+                                 MaximalEmbeddedDiskExists (Prop), maximalDisk_logNorm_ge.
+  Audit: RequestProject/Verification/FaltingsTalkM4Audit.lean (13 #print axioms).
+
+Normalizations (repo; from M1, re-checked here):
+  mu = mu_A / V (probability); mu_can = complexFibreArakelovAreaDensity = (1/g) sum |omega_j|^2 dxdy,
+  with omega_j orthonormal for <w,v> = (i/2) ∫ v ∧ conj w, so ∫|f_j|^2 dxdy = 1.
+  g_mu = -log G_A = Re u_A, dd^c g_mu(x,.)/(pi i) = delta_x - mu, ∫ g_mu(x,.) mu = 0;
+  dd^c/(pi i) = -(1/2pi) Laplacian dxdy.
+  ||dz_x||_A(x) = lim |z_x(q) - z_x(x)| / G_A(x,q) = exp Re R_A(x,x)   (arakelovOmegaResidue_tendsto).
+  For a disk coordinate z: diskLogNorm = Re R_A(x,x) + log|dz/dz_x|(x), and
+  diskResidue_tendsto proves |z(q)| / G_A(x,q) -> exp(diskLogNorm). So it IS log||dz||_A(x) for z.
+
+Derivation by hand (also in the EmbeddedDiskBound docstring):
+  (1) The function h = g_mu(x,.) + log|z| has Laplacian 2 pi rho on D. The Riesz formula gives
+      M_r(g_x) = log||dz|| - log r + I_r, with I_r = ∫_{|z|<r} log(r/|z|) dmu.
+      For the arc measure nu_r on |z|=r (the rotation average of delta_x):
+        E_mu(nu_r) = ∫∫ g_mu dnu_r dnu_r = M_r(g_x) + I_r >= 0   (energy of nu_r - mu).
+      Hence log||dz||(x) = log r - 2 I_r + E_mu(nu_r) >= log r - 2 I_r.
+  (2) mu = mu_can. Write omega_j|_D = sum_n a_jn z^n dz. Then sum_j |a_jn|^2 <= (n+1)/pi, so
+        I_r <= (1/g) sum_n r^(2n+2)/(2(n+1)) = -log(1-r^2)/(2g).
+      The pointwise Bergman bound rho <= 1/(pi g (1-|z|^2)^2) gives the same:
+      2 ∫_0^r s log(r/s)(1-s^2)^-2 ds = -(1/2) log(1-r^2).
+  (3) So log||dz||(x) >= log r + (1/g) log(1-r^2) for all r. The maximum is at r^2 = g/(g+2).
+
+EXACT FORM OF THE DISK BOUND (repo conventions):
+    log||dz||_Ar(x) >= (1/2) log(g/(g+2)) + (1/g) log(2/(g+2))  =: diskBoundConst g
+                     = -(1 + log g - log 2)/g + O(1/g^2).
+  This is STRICTLY stronger than the talk's -2(1+log g)/g for every g >= 1
+  (talk_lt_diskBoundConst). So the talk's inequality holds, with room (factor ~2 in the
+  constant). diskBoundConst is the best constant from steps (1)+(2): le_diskBoundConst.
+
+STATUS: CONDITIONAL on the two named Props (DiskGreenRotationBound at A = mu_can, and
+  DiskBergmanBound); step (3) and the comparison with the talk are proved.
+
+Verbatim final statements:
+  theorem embeddedDisk_logNorm_ge (P : ComplexFibreFiniteFramePartition C0 σ hSmooth O)
+      (hbpf : ComplexFibreHolomorphicOneFormsBasePointFree C0 σ hSmooth)
+      (hConnected : PreconnectedSpace Pt)
+      (hRot : DiskGreenRotationBound P (canonDensity hbpf) hConnected)
+      (hBerg : DiskBergmanBound P hbpf) {x : Pt} (ψ : EmbeddedUnitDisk C σ hSmooth x) :
+      diskBoundConst (complexFibreAnalyticGenus C0 σ hSmooth : ℝ) ≤
+        diskLogNorm P (canonDensity hbpf) hConnected ψ
+  theorem embeddedDisk_logNorm_gt_talk (same hypotheses) :
+      -2 * (1 + Real.log (complexFibreAnalyticGenus C0 σ hSmooth : ℝ)) /
+          (complexFibreAnalyticGenus C0 σ hSmooth : ℝ) <
+        diskLogNorm P (canonDensity hbpf) hConnected ψ
+  def diskBoundConst (g : ℝ) : ℝ := (1 / 2) * log (g / (g + 2)) + (1 / g) * log (2 / (g + 2))
+  theorem diskResidue_tendsto (P A hConnected) {x} (ψ : EmbeddedUnitDisk C σ hSmooth x) :
+      Tendsto (fun q => ‖ψ.chart q‖ / complexFibreMultiplicativeGreen C0 σ hSmooth P A hConnected x q)
+        (𝓝[≠] x) (𝓝 (Real.exp (diskLogNorm P A hConnected ψ)))
+  theorem exists_embeddedUnitDisk (x : Pt) : Nonempty (EmbeddedUnitDisk C σ hSmooth x)
+  def DiskGreenRotationBound P A hConnected : Prop := ∀ x (ψ : EmbeddedUnitDisk C σ hSmooth x) r,
+      0 < r → r < 1 → ENNReal.ofReal (Real.log r - diskLogNorm P A hConnected ψ) ≤ 2 * diskLogIntegral P A ψ r
+  def DiskBergmanBound P hbpf : Prop := ∀ x ψ r, 0 < r → r < 1 →
+      diskLogIntegral P (canonDensity hbpf) ψ r ≤
+        ENNReal.ofReal (-Real.log (1 - r ^ 2) / (2 * (complexFibreAnalyticGenus C0 σ hSmooth : ℝ)))
+  diskLogIntegral P A ψ r = ofReal (V⁻¹) * ∫⁻ q, 1_{q ∈ src, |z q| < r} ofReal(log(r/|z q|)) dμ_A.
+  (lintegral form, so no integrability junk value can make a Prop false or trivially true.)
+
+Named Props introduced (all with docstrings: statement, source, why not proved, anti-vacuity):
+  DiskGreenRotationBound  — talk §3 rotation-averaging step. TRUE for every density A (derivation (1)).
+      Not proved: needs transport of the repo's weak Laplacian and of μ_A to the disk coordinate
+      (the repo has no integral change of variables), a Riesz formula with a log weight, and energy
+      positivity for the singular arc measure. Estimated well over 1.5k lines.
+      Anti-vacuity: stated on the repo's R_A and μ_A. Disks exist. The inequality is not automatic:
+      it fails if the measure on the right is not the Green function's own μ.
+  DiskBergmanBound        — talk §3 Fourier step / Bergman comparison, on the actual μ_can. Not proved:
+      needs orthonormal forms in the disk coordinate, Parseval on circles, and change of variables.
+      Anti-vacuity: fails for densities concentrated near x. It is sharp for the disk's own Bergman
+      density (integral_diskBergmanKernel, hasSum_diskModes).
+  MaximalEmbeddedDiskExists — talk §3 remark (existence part). Not proved: needs Montel + Hurwitz
+      for maps into X_σ. Not trivially true: the genus-0 analogue fails (z ↦ Rz on P^1).
+  UNIQUENESS "up to rotation" is NOT stated. The Schwarz lemma gives it for NESTED disks only. For
+  non-nested maximal disks we found no precise argument, so the claim is recorded as unverified.
+
+Genus 1 sanity check (numerical, mpmath; the repo's TorusDelta: ||dz/√b|| = (2π)^-1 ||η||^-2,
+  i.e. ||dz|| = 1/(2π|η(τ)|²) on C/(Z+τZ)). Disk w = 2z (Euclidean radius 1/2, shortest vector 1):
+  tau        log||dw||   max_r(log r - 2 I_r)   P1 ok   P2 ok   >= diskBoundConst(1) = -0.95477
+  i          -0.617386   -0.725791              yes     yes     yes
+  e^{2πi/3}  -0.699891   -0.797712              yes     yes     yes
+  0.5+1.2i   -0.517473   -0.634631              yes     yes     yes
+  0.3+1.5i   -0.359382   -0.523059              yes     yes     yes
+  2i         -0.097525   -0.392915              yes     yes     yes
+  5i          1.473260   -0.157766              yes     yes     yes
+  (I_r = π r²/(8 Im τ) in w.) Both Props and the bound are consistent in genus 1. The torus model is
+  separate from X_σ in the repo; this is a numerical check only.
+
+Build commands (one at a time; PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH):
+  lake build RequestProject.FaltingsTalk.DiskBoundReal          exit 0 (8026 jobs)
+  lake build RequestProject.FaltingsTalk.EmbeddedDisk           exit 0 (9424 jobs)
+  lake build RequestProject.FaltingsTalk.EmbeddedDiskBound      exit 0 (9425 jobs)
+  lake build RequestProject.Verification.FaltingsTalkM4Audit    exit 0 (9426 jobs)
+  lake env lean RequestProject/Verification/FaltingsTalkM4Audit.lean exit 0
+Axioms: all 13 #print axioms = [propext, Classical.choice, Quot.sound].
+No warnings in the new files. No lake update / cache get; maxHeartbeats not raised.
+Scan (sorry/admit/axiom/unsafe/implemented_by/native_decide) of the new files: clean.
+No protected file edited.
+Disk: 4.6G free before and after.

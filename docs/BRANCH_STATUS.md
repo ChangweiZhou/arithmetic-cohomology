@@ -20,6 +20,22 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings talk §3, M4 (2026-11-15): embedded-disk lower bound for log‖dz‖_Ar
+
+Receipt: `verification/faltings-talk-M4-2026-11-15/RECEIPT.txt`.
+
+- `EmbeddedUnitDisk x`: an actual chart of `X_σ` onto `{|z|<1}` with `z(x)=0`, holomorphic
+  both ways against every frame chart. Disks exist (`exists_embeddedUnitDisk`).
+- `diskLogNorm` is the Arakelov log norm of the disk's `dz`. `diskResidue_tendsto` proves
+  `|z(q)|/G_A(x,q) → exp(diskLogNorm)`.
+- Exact bound in repo conventions: `log‖dz‖_Ar(x) ≥ ½log(g/(g+2)) + (1/g)log(2/(g+2))`
+  (`embeddedDisk_logNorm_ge`). It is strictly stronger than the talk's `−2(1+log g)/g`
+  (`embeddedDisk_logNorm_gt_talk`).
+- CONDITIONAL on two named Props: `DiskGreenRotationBound` (Riesz formula plus energy
+  positivity of the arc measure) and `DiskBergmanBound` (Fourier/Bergman step). The
+  optimization in `r` is proved. `MaximalEmbeddedDiskExists` is a named Prop; uniqueness is
+  not stated (only the nested case is clear).
+
 ## Faltings talk §2, M3 (2026-11-15): ω² is MAXIMAL at the Arakelov density
 
 Receipt: `verification/faltings-talk-M3-2026-11-15/RECEIPT.txt`.
