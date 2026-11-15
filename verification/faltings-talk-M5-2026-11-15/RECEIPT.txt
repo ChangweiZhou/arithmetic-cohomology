@@ -1,0 +1,82 @@
+Faltings talk §4, M5 receipt (2026-11-15): conditional package for the regular model of X₀(N)
+Base: codex/mumford-branch at 21c75faf2 (M4).
+
+Modules (new, RequestProject/FaltingsTalk/):
+  X0NModel.lean        (209)  fp, X0NArakelovModel (typed package), I, S, fibreN_eq, deg_fp_vertical,
+                              deg_fp_section, pair_fibreN, crossing', crossing_symm, pair_zsmul_left/right,
+                              C0_self, Cinf_self, twelve_ssCount.
+  X0NCusps.lean        (220)  cuspDiv, correctedCusp, deg_cuspDiv, deg_correctedCusp, pair_vertical_off_N,
+                              correctedCusp_perp, cls_torsion_of, vertical_mem_trivial, ogg_mem_trivial,
+                              maninDrinfeld, correctedCusp_torsion, correctedCusp_sq_zero, ssCount_pos,
+                              cuspDiv_sq, cusp_intersection, cusp_intersection_omega.
+  X0NAsymptotics.lean  (52)   X0NModelFamily, AbbesUllmoOmegaSqAsymptotic (named, cited Prop).
+  Audit: RequestProject/Verification/FaltingsTalkM5Audit.lean (13 #print axioms).
+  New lines about 480, far under the 3k guard. No new infrastructure was needed: the repo's surface
+  (FaltingsModuliSurface ℚ), pairing (faltingsModuliPairing / ArakelovPairingSpec.actual), actual
+  fibres (RR.actualRRFibreHodgeInput + faltingsHodgeFibreDegreeActual_holds), div̂ f
+  (RR.arakelovPrincipal + arakelovPrincipal_pair_eq_zero_unconditional), Pic⁰ (FaltingsHodgePic0 /
+  faltingsHodgeCls) and Theorem 4(c) radical (faltingsHodge_perp_square_zero_iff) were used directly.
+
+Talk §4 check: the talk states NO formula for ω² or the cusp intersections. None was invented or
+attributed to it. The identities below are derived in Lean from the package fields.
+
+Package fields (X0NArakelovModel Nrm N; all on the actual surface X, its primes and its pairing):
+  X : FaltingsModuliSurface ℚ; prime : N.Prime; one_mod_twelve : N % 12 = 1;
+  vN with Ideal.absNorm vN.asIdeal = N; C0 ≠ Cinf;
+  fibreN_components (vertical primes over N are exactly C0, Cinf);
+  fibreN_reduced (multiplicities 1 in the actual fibre); ssCount; crossing (C0,Cinf) = ssCount·log N;
+  irreducible_off_N; cusp0, cuspInf sections; cusp0_C0 = log N, cusp0_Cinf = 0,
+  cuspInf_Cinf = log N, cuspInf_C0 = 0;
+  ogg : ∃ f, (div̂ f).finite = (N−1)(∞ − 0) − 12 C0   [f = Δ(Nz)/Δ(z); Atkin–Lehner gives ord_{C0} f = −12];
+  atkinLehner_omega : (0, ω̂) = (∞, ω̂).
+  Sources: Deligne–Rapoport 1973 V.1, Mazur 1977 II.1 (fibre), Ogg 1974 (Δ(Nz)/Δ(z)).
+  Manin–Drinfeld is NOT a field: it is DERIVED (maninDrinfeld), order dividing N − 1.
+  Anti-vacuity: every field is on actual repo objects. The identification X_ℚ ≅ X₀(N) is
+  inexpressible (no modular curves in repo/Mathlib), so any surface with these properties
+  instantiates the package (stated in the docstring). Consistency check proved:
+  twelve_ssCount : 12·ssCount = N − 1, matching the classical ssCount = g+1, g = (N−13)/12.
+
+Why N ≡ 1 mod 12 (a correction to the talk's "two components" picture): for N ≢ 1 mod 12 there are
+  supersingular points with j = 0 or 1728. There the Deligne–Rapoport model has A_k singularities,
+  and the minimal regular model has extra components. "Regular model whose fibre at N is two copies
+  of X₀(1) meeting transversally" is exact only for N ≡ 1 mod 12.
+
+Verbatim main statements (M : X0NArakelovModel Nrm N, s = M.ssCount, D = (0) − (∞)):
+  theorem twelve_ssCount : 12 * (M.ssCount : ℝ) = N - 1
+  theorem C0_self : M.I.pair (fp M.X M.C0) (fp M.X M.C0) = -(M.ssCount * Real.log N)
+  theorem correctedCusp_perp : FaltingsHodgePerp Nrm M.X M.correctedCusp     -- s·D + C0 ⟂ all vertical primes
+  theorem maninDrinfeld : IsOfFinAddOrder (faltingsHodgeCls Nrm M.X M.cuspDiv)
+  theorem correctedCusp_sq_zero (T : FaltingsHodgeThetaData Nrm M.X) (h05 : FaltingsHodgeH05 T)
+      (h06 : FaltingsHodgeThetaIsometry T) (h07 : FaltingsHodgeNeronTate T) :
+      M.I.pair M.correctedCusp M.correctedCusp = 0
+  theorem cuspDiv_sq (T h05 h06 h07) : M.I.pair M.cuspDiv M.cuspDiv = -(12 * Real.log N) / (N - 1)
+  theorem cusp_intersection (T h05 h06 h07) :
+      M.I.pair (fp M.X M.cusp0) (fp M.X M.cuspInf) =
+        (M.I.pair (fp M.X M.cusp0) (fp M.X M.cusp0) + M.I.pair (fp M.X M.cuspInf) (fp M.X M.cuspInf)) / 2 +
+          6 * Real.log N / (N - 1)
+  theorem cusp_intersection_omega (T h05 h06 h07) (slot : FaltingsTheorem5CanonicalSlot Nrm M.X) :
+      M.I.pair (fp M.X M.cusp0) (fp M.X M.cuspInf) =
+        -M.I.pair (fp M.X M.cuspInf) (Nrm.omegaHat ℚ M.X) + 6 * Real.log N / (N - 1)
+  The hypotheses T, h05, h06, h07 (theta datum, H05/H06/H07) and slot (C02 adjunction for sections)
+  are the repo's own existing inputs to Theorem 4(c) and to faltingsTheorem5_section_adjunction. They
+  are passed through unchanged; no new Prop is introduced for them.
+
+Named Props introduced:
+  AbbesUllmoOmegaSqAsymptotic (fam : X0NModelFamily) — ω̂² = 3g log N + o(g log N) over primes
+    N ≡ 1 mod 12, for canonPair / faltingsCanonicalOmegaHat (M3's actual ω̂²) and g = genus.
+    Attributed to Abbes–Ullmo (Compositio 103, 1996) and Michel–Ullmo (Invent. Math. 131, 1998),
+    NOT to the talk; marked "FROM MEMORY, VERIFY". It is a predicate on the family, meaningful only
+    for the true family of X₀(N) models, which cannot be certified (stated in the docstring). It is
+    not trivially true: it fixes the constant 3 and fails for families with bounded ω̂².
+  No asymptotic for cusp intersections is stated: no formula could be checked.
+
+Build commands (one at a time; PATH=<scratchpad>/tc/lean-4.28.0-linux/bin:$PATH):
+  lake build RequestProject.FaltingsTalk.X0NModel            exit 0 (10673 jobs)
+  lake build RequestProject.FaltingsTalk.X0NCusps            exit 0 (10674 jobs)
+  lake build RequestProject.FaltingsTalk.X0NAsymptotics      exit 0 (10683 jobs)
+  lake build RequestProject.Verification.FaltingsTalkM5Audit exit 0 (10684 jobs)
+  lake env lean RequestProject/Verification/FaltingsTalkM5Audit.lean exit 0
+Axioms: all 13 #print axioms = [propext, Classical.choice, Quot.sound].
+No warnings in the new files. No lake update / cache get; maxHeartbeats not raised.
+Scan (sorry/admit/axiom/unsafe/implemented_by/native_decide) of the new files: clean.
+No protected file edited. Disk: 4.6G free before and after.

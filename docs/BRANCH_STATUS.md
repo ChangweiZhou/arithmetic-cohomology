@@ -20,6 +20,21 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
+## Faltings talk §4, M5 (2026-11-15): X₀(N) at prime N ≡ 1 mod 12, conditional package
+
+Receipt: `verification/faltings-talk-M5-2026-11-15/RECEIPT.txt`.
+
+- `X0NArakelovModel Nrm N` is a typed package on an actual `FaltingsModuliSurface ℚ`. Its
+  fields: the Deligne–Rapoport fibre at `N` (`C₀ + C_∞`, crossing `ssCount·log N`), irreducible
+  fibres off `N`, how the cusps meet the fibre, the Ogg divisor of `Δ(Nz)/Δ(z)`, and
+  Atkin–Lehner `(0,ω̂) = (∞,ω̂)`.
+- Proved: `12·ssCount = N−1` (consistency), and `s(0−∞)+C₀ ⟂` every vertical prime. Also proved:
+  **Manin–Drinfeld**, derived rather than assumed. Then `(D',D') = 0` via the repo's Theorem 4(c),
+  which gives `(0−∞)² = −12 log N/(N−1)` and
+  `(0,∞) = ((0,0)+(∞,∞))/2 + 6 log N/(N−1) = −(∞,ω̂) + 6 log N/(N−1)`.
+- Cited Prop: `AbbesUllmoOmegaSqAsymptotic` (Abbes–Ullmo / Michel–Ullmo, from memory, verify).
+  It is not attributed to the talk.
+
 ## Faltings talk §3, M4 (2026-11-15): embedded-disk lower bound for log‖dz‖_Ar
 
 Receipt: `verification/faltings-talk-M4-2026-11-15/RECEIPT.txt`.
