@@ -52,3 +52,51 @@ Proof route (as in the M4 docstring, step 2, pointwise version):
   <= (1/g)(-(1/2) log(1-r^2)).
 
 STATUS after milestone 1: the M4 bound is conditional ONLY on DiskGreenRotationBound.
+
+========================================================================================
+MILESTONE 2: DiskGreenRotationBound is PROVED for EVERY smooth positive density A
+(theorem diskGreenRotationBound); the M4 bound is now UNCONDITIONAL. Prop definitions unchanged.
+
+Modules (new, RequestProject/FaltingsTalk/):
+  DiskRadialProfile.lean (195)  rotRamp (smooth convex ramp ∫_0^y smoothTransition), rotPhi (scaled),
+                                rotProfile r λ u = Φ_λ(log r − log|u|): 0 ≤ τ ≤ log(r/|u|), τ = 0 for
+                                |u| ≥ r, τ = log r − λC − log|u| near 0; rotPhiC_laplacian (Hessian trace
+                                of Φ_λ∘Re is Φ_λ'' ≥ 0); rotProfile_eq_comp (τ = Φ_λ∘Re∘G, G holomorphic).
+  DiskChartSmooth.lean   (161)  manifold smoothness from disk/global-chart representatives;
+                                faltingsLaplacian_rotProfile: LF_A of a smooth germ equal to τ∘z is real ≤ 0
+                                (via the repo's hessTrace_comp_holomorphic and the chart formula of LF_A).
+  DiskGreenTest.lean     (213)  diskTau, diskTestFun f = u_x − τ∘z (value log‖dz‖ − c at x),
+                                diskTestFun_near_center (f = log|dslope(z∘z_x⁻¹)| + R_A(x,·) − c near x),
+                                diskTestFun_contMDiff, diskTestScalar, diskTestFun_im.
+  DiskGreenSign.lean     (131)  disk_center_nhdsNE_neBot, globalAreaMeasure_singleton (μ_A{x} = 0),
+                                diskTest_laplacian_sign (LF_A f + 1/V is real and ≥ 0 everywhere).
+  DiskRotationProof.lean (172)  diskTau_le_weight, diskRotation_lam, diskGreenRotationBound,
+                                embeddedDisk_logNorm_ge', embeddedDisk_logNorm_gt_talk'.
+
+Proof route (differs from the M4 docstring; no Green symmetry, no Riesz formula, no singular energy):
+  Weak Green identity (repo, complexFibreNormalizedLogPotential_faltings_weak_identity) with test f:
+    ∫ g_x LF f dμ_A = f(x) − ⟨f⟩.
+  Dirichlet positivity (repo M3, dirichletEnergy_nonneg): Re ∫ f LF f dμ_A ≥ 0.
+  f = g_x − τ a.e.; LF f + 1/V ≥ 0 (off-pole germ equation LF g_x = −1/V, plus Δτ ≥ 0); τ ≥ 0; so
+    0 ≤ (log‖dz‖ − c) + 2∫τ dμ, i.e. c − log‖dz‖(x) ≤ 2∫τ dμ ≤ 2 I_r, with c = log r − λC.
+  λ → 0⁺ gives DiskGreenRotationBound. (The smooth radial measure Δτ/2π replaces the arc measure.)
+
+Verbatim final statements (milestone 2):
+  theorem diskGreenRotationBound (P : ComplexFibreFiniteFramePartition C0 σ hSmooth O)
+      (A : ComplexFibreSmoothAreaDensity C0 σ hSmooth O) (hConnected : PreconnectedSpace Pt) :
+      DiskGreenRotationBound P A hConnected
+  theorem embeddedDisk_logNorm_ge' (P : ComplexFibreFiniteFramePartition C0 σ hSmooth O)
+      (hbpf : ComplexFibreHolomorphicOneFormsBasePointFree C0 σ hSmooth)
+      (hConnected : PreconnectedSpace Pt) {x : Pt} (ψ : EmbeddedUnitDisk C σ hSmooth x) :
+      diskBoundConst (complexFibreAnalyticGenus C0 σ hSmooth : ℝ) ≤
+        diskLogNorm P (canonDensity hbpf) hConnected ψ
+  theorem embeddedDisk_logNorm_gt_talk' (P : ComplexFibreFiniteFramePartition C0 σ hSmooth O)
+      (hbpf : ComplexFibreHolomorphicOneFormsBasePointFree C0 σ hSmooth)
+      (hConnected : PreconnectedSpace Pt) {x : Pt} (ψ : EmbeddedUnitDisk C σ hSmooth x) :
+      -2 * (1 + Real.log (complexFibreAnalyticGenus C0 σ hSmooth : ℝ)) /
+          (complexFibreAnalyticGenus C0 σ hSmooth : ℝ) <
+        diskLogNorm P (canonDensity hbpf) hConnected ψ
+
+Remaining named Props in EmbeddedDiskBound.lean: only MaximalEmbeddedDiskExists (stretch; not started).
+Hypotheses of the final theorems: P (finite frame partition), hbpf (base-point freeness of the
+holomorphic one-forms; the repo isolates it as ComplexFibreCanonicalBasePointFreeness), hConnected.

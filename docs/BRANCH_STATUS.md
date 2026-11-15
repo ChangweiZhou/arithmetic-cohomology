@@ -20,7 +20,7 @@ Updated 2026-10-28 for `codex/mumford-branch` (newest entry first; the 2026-10-1
 This page is the branch's current navigation and proof-boundary summary;
 dated reports remain historical evidence.
 
-## Faltings talk §3, M4b (2026-11-15): the Bergman step is proved
+## Faltings talk §3, M4b (2026-11-15): both Arakelov estimates proved; the disk bound is unconditional
 
 Receipt: `verification/faltings-talk-M4b-2026-11-15/RECEIPT.txt`. Modules:
 `RequestProject/FaltingsTalk/{DiskJacobian,DiskBergmanPoint,DiskBergmanRadial,DiskChartForm,DiskChartMeasure,DiskBergmanStep,DiskBergmanProof}.lean`.
@@ -29,8 +29,13 @@ Receipt: `verification/faltings-talk-M4b-2026-11-15/RECEIPT.txt`. Modules:
 - Reusable layer: `lintegral_image_holomorphic` (holomorphic change of variables) and
   `diskTransport` (repo partition chart integrals = Lebesgue integrals in an embedded-disk coordinate);
   `diskForm` (holomorphic forms in the disk coordinate); `bergman_pointwise`; `canonDensity_real_univ`.
-- The M4 bound is now conditional only on `DiskGreenRotationBound`
-  (`embeddedDisk_logNorm_ge_of_rotation`, `embeddedDisk_logNorm_gt_talk_of_rotation`).
+- `diskGreenRotationBound : DiskGreenRotationBound P A hConnected` for every smooth density `A`
+  (`DiskRadialProfile`, `DiskChartSmooth`, `DiskGreenTest`, `DiskGreenSign`, `DiskRotationProof`):
+  weak Green identity + Dirichlet positivity tested on the smooth `g_μ(x,·) − τ(z)`, `τ` a smooth
+  subharmonic radial profile; no Green symmetry or singular arc-measure energy is used.
+- Unconditional: `embeddedDisk_logNorm_ge'` (`log‖dz‖_Ar(x) ≥ ½log(g/(g+2)) + (1/g)log(2/(g+2))`)
+  and `embeddedDisk_logNorm_gt_talk'` (`> −2(1+log g)/g`). Only `MaximalEmbeddedDiskExists` remains
+  a named Prop in M4.
 
 ## Faltings (2021) graph layer, G3 (2026-11-15): Theorem 7 algebra and the p.83 examples
 

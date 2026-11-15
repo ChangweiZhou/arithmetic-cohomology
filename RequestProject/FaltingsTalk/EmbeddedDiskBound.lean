@@ -28,8 +28,12 @@ Fix an embedded disk `z : D ≅ {|z| < 1}` with `z(x) = 0`, and let `0 < r < 1`.
 
 Steps 1 and 2 are the named Props below, stated on actual objects of `X_σ`. Steps 3 and the
 comparison are proved: `embeddedDisk_logNorm_ge` and `embeddedDisk_logNorm_gt_talk`.
-Step 2 (`DiskBergmanBound`) is now PROVED: `diskBergmanBound` in `DiskBergmanProof.lean`
-(M4b), via the pointwise Bergman comparison and the chart-to-disk transport `diskTransport`.
+Both Props are now PROVED (M4b): step 2 is `diskBergmanBound` (`DiskBergmanProof.lean`), via the
+pointwise Bergman comparison and the chart-to-disk transport `diskTransport`; step 1 is
+`diskGreenRotationBound` (`DiskRotationProof.lean`, every density `A`), via the weak Green
+identity and Dirichlet positivity for the smooth test function `g_μ(x,·) − τ(z)`, `τ` a smooth
+subharmonic radial profile (this replaces the arc measure and needs no symmetry of `g_μ`).
+The unconditional bounds are `embeddedDisk_logNorm_ge'` and `embeddedDisk_logNorm_gt_talk'`.
 -/
 
 noncomputable section
@@ -64,17 +68,17 @@ def diskLogIntegral (P : ComplexFibreFiniteFramePartition C0 σ hSmooth O)
   ENNReal.ofReal (Measure.real (complexFibreGlobalAreaMeasure C0 σ hSmooth O P A) univ)⁻¹ *
     ∫⁻ q, diskLogWeight ψ r q ∂(complexFibreGlobalAreaMeasure C0 σ hSmooth O P A)
 
-/-- **Named Prop (talk §3, rotation-averaging step; NOT proved).** For the Green function of
+/-- **Named Prop (talk §3, rotation-averaging step; PROVED for every `A` as
+`diskGreenRotationBound` in `DiskRotationProof.lean`, M4b).** For the Green function of
 the density `A`, every embedded unit disk `z` at `x` and every `0 < r < 1`:
   `log r − log ‖dz‖_A(x) ≤ 2 ∫_{|z|<r} log(r/|z|) dμ`     (`μ = μ_A/V`).
 Source: the talk §3 ("after averaging over rotations"). The proof is reconstructed in the
 module docstring, step 1. It is the Riesz formula on `|z| < r` plus positivity of the
 `g_μ`-energy of `ν_r − μ`, with `ν_r` the arc measure on `|z| = r`.
-Why not proved here: the repo's Green function is characterized weakly, against smooth tests
-and in frame charts. The proof needs: transport of the weak Laplacian and of `μ_A` to the disk
-coordinate (the repo has no integral change of variables, see `ComplexFibreSmoothAreaDensity`);
-a Riesz/Green formula with a logarithmic weight; and energy positivity for the singular measure
-`ν_r`. Each of these is well beyond the 1.5k-line budget.
+Proof (M4b): test the weak Green identity and Dirichlet positivity against the smooth function
+`f = g_μ(x,·) − τ(z)`, where `τ = Φ_λ(log r − log|z|)` is a smooth subharmonic radial profile with
+`τ = c − log|z|` near `x`, `0 ≤ τ ≤ log⁺(r/|z|)`; this gives `c − log‖dz‖ ≤ 2∫τ dμ`, and
+`λ → 0` gives the Prop (`DiskGreenTest`, `DiskGreenSign`, `DiskRotationProof`).
 Anti-vacuity: the inequality is between actual quantities (the repo's `R_A(x,x)` and `μ_A`)
 and it is TRUE for every `A` (the derivation). It is not trivially true: the right side is a
 finite real for each `r` (an integrable log singularity), and the statement fails if `μ` is

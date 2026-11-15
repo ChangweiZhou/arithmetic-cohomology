@@ -1,4 +1,4 @@
-import RequestProject.FaltingsTalk.DiskBergmanProof
+import RequestProject.FaltingsTalk.DiskRotationProof
 
 /-! Axiom audit for Faltings talk §3, M4b: the fixed-curve Arakelov estimates of the
 embedded-disk bound. -/
@@ -26,3 +26,22 @@ open ArithCoh.FaltingsTalk
 #print axioms diskBergmanBound
 #print axioms embeddedDisk_logNorm_ge_of_rotation
 #print axioms embeddedDisk_logNorm_gt_talk_of_rotation
+
+-- Milestone 2: the rotation step and the unconditional bound.
+#check @diskGreenRotationBound
+#check @embeddedDisk_logNorm_ge'
+#check @embeddedDisk_logNorm_gt_talk'
+#print axioms rotRamp_contDiff
+#print axioms rotPhiC_laplacian
+#print axioms rotProfile_eq_comp
+#print axioms contMDiffAt_comp_disk
+#print axioms faltingsLaplacian_rotProfile
+#print axioms diskTestFun_near_center
+#print axioms diskTestFun_contMDiff
+#print axioms disk_center_nhdsNE_neBot
+#print axioms globalAreaMeasure_singleton
+#print axioms diskTest_laplacian_sign
+#print axioms diskRotation_lam
+#print axioms diskGreenRotationBound
+#print axioms embeddedDisk_logNorm_ge'
+#print axioms embeddedDisk_logNorm_gt_talk'
