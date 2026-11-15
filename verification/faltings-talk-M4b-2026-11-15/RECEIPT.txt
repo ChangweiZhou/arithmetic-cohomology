@@ -1,0 +1,54 @@
+Faltings talk §3, M4b receipt (2026-11-15): the fixed-curve Arakelov estimates of M4
+Base: codex/mumford-branch at cad2d7aea.
+
+MILESTONE 1: DiskBergmanBound is PROVED (theorem diskBergmanBound). The Prop definition is unchanged.
+
+Modules (new, RequestProject/FaltingsTalk/):
+  DiskJacobian.lean      (116)  det_complexSmulRight, lintegral_image_holomorphic (holomorphic change
+                                of variables, Jacobian |f'|^2); diskMobius (v+a)/(1+conj a v): maps the
+                                disk into itself, injective, derivative (1-|a|^2)/(1+conj a v)^2.
+  DiskBergmanPoint.lean  (141)  integral_circle_sq (circle mean of F^2), pi_normSq_le_lintegral_ball
+                                (pi|F(0)|^2 <= ∫_D |F|^2), bergman_pointwise
+                                (pi (1-|a|^2)^2 |F(a)|^2 <= ∫_D |F|^2, F holomorphic on D).
+  DiskBergmanRadial.lean (103)  lintegral_ball_bergmanLog:
+                                ∫_{|u|<r} log(r/|u|)/(pi(1-|u|^2)^2) = -(1/2) log(1-r^2).
+  DiskChartForm.lean     (143)  diskTrans (phi_k ∘ psi^-1), diskForm (coefficient of a holomorphic
+                                one-form in the disk coordinate), diskForm_eq (chart independence),
+                                diskForm_differentiableOn, linearity, partitionWeight_continuous.
+  DiskChartMeasure.lean  (137)  diskTransport: the reusable change-of-variables layer from the repo's
+                                partition chart sums (the integrals defining complexFibreGlobalAreaMeasure
+                                and the form pairing) to Lebesgue measure in the disk coordinate.
+  DiskBergmanStep.lean   (131)  diskForm_lintegral_le_norm_sq (∫_D |omega_psi|^2 <= ||omega||^2),
+                                diskForm_bergman, sum_norm_sq_le_of_bound (sup over the unit sphere),
+                                sum_diskForm_le (sum_j |omega_{j,psi}(u)|^2 <= 1/(pi(1-|u|^2)^2)).
+  DiskBergmanProof.lean  (168)  canonDensity_real_univ (mu_can has total mass 1), diskLogWeight_measurable,
+                                diskBergmanBound, embeddedDisk_logNorm_ge_of_rotation,
+                                embeddedDisk_logNorm_gt_talk_of_rotation.
+  Audit: RequestProject/Verification/FaltingsTalkM4bAudit.lean. Every #print axioms reports
+  [propext, Classical.choice, Quot.sound]. No sorry/admit/axiom.
+  EmbeddedDiskBound.lean: docstring wording only (DiskBergmanBound marked PROVED).
+
+Verbatim final statements:
+  theorem diskBergmanBound (P : ComplexFibreFiniteFramePartition C0 σ hSmooth O)
+      (hbpf : ComplexFibreHolomorphicOneFormsBasePointFree C0 σ hSmooth) :
+      DiskBergmanBound P hbpf
+  theorem embeddedDisk_logNorm_ge_of_rotation (P : ComplexFibreFiniteFramePartition C0 σ hSmooth O)
+      (hbpf : ComplexFibreHolomorphicOneFormsBasePointFree C0 σ hSmooth)
+      (hConnected : PreconnectedSpace Pt)
+      (hRot : DiskGreenRotationBound P (canonDensity hbpf) hConnected) {x : Pt}
+      (ψ : EmbeddedUnitDisk C σ hSmooth x) :
+      diskBoundConst (complexFibreAnalyticGenus C0 σ hSmooth : ℝ) ≤
+        diskLogNorm P (canonDensity hbpf) hConnected ψ
+  theorem embeddedDisk_logNorm_gt_talk_of_rotation (same hypotheses) :
+      -2 * (1 + Real.log (complexFibreAnalyticGenus C0 σ hSmooth : ℝ)) /
+          (complexFibreAnalyticGenus C0 σ hSmooth : ℝ) <
+        diskLogNorm P (canonDensity hbpf) hConnected ψ
+
+Proof route (as in the M4 docstring, step 2, pointwise version):
+  For omega holomorphic, ∫_D |omega_psi|^2 du <= ||omega||^2 (transport with F = 1_D). Sub-mean value of
+  |F|^2 at 0 plus the disk automorphism gives pi(1-|u|^2)^2 |omega_psi(u)|^2 <= ||omega||^2. Testing with
+  omega = sum_j conj(omega_{j,psi}(u)) omega_j gives sum_j |omega_{j,psi}(u)|^2 <= 1/(pi(1-|u|^2)^2).
+  mu_can has mass 1, and by transport I_r = (1/g) ∫_{|u|<r} sum_j |omega_{j,psi}|^2 log(r/|u|) du
+  <= (1/g)(-(1/2) log(1-r^2)).
+
+STATUS after milestone 1: the M4 bound is conditional ONLY on DiskGreenRotationBound.

@@ -28,6 +28,8 @@ Fix an embedded disk `z : D ≅ {|z| < 1}` with `z(x) = 0`, and let `0 < r < 1`.
 
 Steps 1 and 2 are the named Props below, stated on actual objects of `X_σ`. Steps 3 and the
 comparison are proved: `embeddedDisk_logNorm_ge` and `embeddedDisk_logNorm_gt_talk`.
+Step 2 (`DiskBergmanBound`) is now PROVED: `diskBergmanBound` in `DiskBergmanProof.lean`
+(M4b), via the pointwise Bergman comparison and the chart-to-disk transport `diskTransport`.
 -/
 
 noncomputable section
@@ -90,16 +92,18 @@ abbrev canonDensity (hbpf : ComplexFibreHolomorphicOneFormsBasePointFree C0 σ h
     ComplexFibreSmoothAreaDensity C0 σ hSmooth O :=
   complexFibreArakelovAreaDensity C0 σ hSmooth hbpf
 
-/-- **Named Prop (talk §3, Bergman/Fourier step; NOT proved).** For the repo's `μ_can`, genus
+/-- **Named Prop (talk §3, Bergman/Fourier step; PROVED as `diskBergmanBound` in
+`DiskBergmanProof.lean`, M4b).** For the repo's `μ_can`, genus
 `g = complexFibreAnalyticGenus`, every embedded unit disk and every `0 < r < 1`:
   `∫_{|z|<r} log(r/|z|) dμ_can ≤ −log(1 − r²)/(2g)`.
 Source: the talk §3 ("Fourier decomposition in the disk"). The proof is reconstructed in the
 module docstring, step 2: restrict an orthonormal basis of holomorphic forms to the disk and
 expand in powers of `z`. Equivalently, it is the pointwise Bergman comparison
 `μ_can ≤ (1/(πg))(1−|z|²)⁻² dx dy`, integrated with `integral_diskBergmanKernel`.
-Why not proved here: it needs the repo's orthonormal forms written in the disk coordinate,
-power-series/Parseval estimates on circles, and the integral change of variables from `μ_can`
-on `X_σ` to Lebesgue measure on the disk (absent from the repo). Estimated well over 1.5k lines.
+Proof (M4b, `DiskBergmanProof.lean`): the forms in the disk coordinate (`DiskChartForm`), the
+change of variables from `μ_can` on `X_σ` to Lebesgue measure on the disk (`DiskChartMeasure`),
+and the pointwise Bergman inequality by sub-mean value plus a disk automorphism
+(`DiskBergmanPoint`).
 Anti-vacuity: stated on the actual `μ_can` and actual disks (which exist,
 `exists_embeddedUnitDisk`). It is not trivially true: it fails for a probability density
 concentrated near `x`. It is sharp: equality holds in the limit for the Bergman density of
