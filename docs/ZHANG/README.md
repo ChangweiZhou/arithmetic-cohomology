@@ -67,6 +67,8 @@ proof of the input.
 | Thm 6.5 core, integer degrees | `additive_sq_sub_eq_zero_of_sum_square_zero`, `additive_sum_square_pos_of_torsion` | **proved** |
 | Smooth metrics = admissible metric · `e^{-f}` | `SmoothMetrics.lean`: `SmoothArakelovDivisor`, `SmoothFibreCalculus`, `smoothPairing` (symmetric, biadditive), `smoothPairing_admissible`, `smoothPairing_const_eq_fibre` | **proved** (algebra; analytic instance below) |
 | Thm 7.1 for smooth metrics | `smooth_selfIntersection_le`, `smooth_hodge_index`, `smooth_hodge_index_eq_zero_iff` | **proved** from Faltings's Hodge index (`D² ≤ 0` for `deg D = 0`) as hypothesis |
+| Smooth twists on the actual fibres `X_w(ℂ)` | `SmoothMetricsFibre.lean`: `smoothFibreCalculus` (average against `μ_A`, Dirichlet energy `Re ⟪∂̄f, ∂̄g⟫`), `smoothFibreEnergy_eq_laplacian` (Green's identity), `smoothFibreEnergy_self_eq_zero_iff` (zero energy ⇔ constant), `smoothFibre_laplacian_eq_zero_imp_const` | **proved** (premise `μ_w(X_w) ≠ 0`) |
+| Thm 2.1 route: `A := c₁(h)/deg`, `h` is `A`-Green up to constants | `Theorem21.lean`: `twistCurvature`, `curvature_admissible_iff`, `smoothPairing_eq_fibre_of_energy_zero`, `zhang_theorem_2_1_jensen_of_effectivity` | **proved** deduction; `twistCurvature = ∫ φ c₁(h)` is the weak Green equation (publication hold), the density `A` from `c₁(h)` is not constructed |
 | Thm 9.1 (Ihara–Serre–Tate) | hypothesis `hT` | input |
 
 ## Not yet formalized

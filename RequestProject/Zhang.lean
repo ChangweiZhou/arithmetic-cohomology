@@ -8,6 +8,8 @@ import RequestProject.Zhang.ArithmeticCurve
 import RequestProject.Zhang.NakaiReduction
 import RequestProject.Zhang.AdditiveDeductions
 import RequestProject.Zhang.SmoothMetrics
+import RequestProject.Zhang.SmoothMetricsFibre
+import RequestProject.Zhang.Theorem21
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

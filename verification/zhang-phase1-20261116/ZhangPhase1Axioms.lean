@@ -39,3 +39,12 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms smooth_selfIntersection_le
 #print axioms smooth_hodge_index
 #print axioms smooth_hodge_index_eq_zero_iff
+-- Phase 1, item B: smooth metrics on the actual complex fibres
+#print axioms smoothFibreCalculus
+#print axioms smoothFibreEnergy_eq_laplacian
+#print axioms smoothFibreEnergy_self_eq_zero_iff
+#print axioms smoothFibre_laplacian_eq_zero_imp_const
+-- Phase 1, item D: Theorem 2.1 route (algebra)
+#print axioms curvature_admissible_iff
+#print axioms smoothPairing_eq_fibre_of_energy_zero
+#print axioms zhang_theorem_2_1_jensen_of_effectivity

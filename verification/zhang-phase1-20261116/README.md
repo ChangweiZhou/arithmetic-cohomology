@@ -13,6 +13,10 @@ five Zhang commits of `origin/zhang/branch` cherry-picked.
   `lake env lean verification/zhang-phase1-20261116/ZhangPhase1Axioms.lean`
   — output in `AXIOMS.txt`: all 36 listed declarations depend only on
   `propext`, `Classical.choice`, `Quot.sound`.
+* Milestone 2 (smooth metrics on the actual fibres, Theorem 2.1 algebra):
+  `lake build RequestProject.Zhang` — `Build completed successfully (4518 jobs)`;
+  the axiom file now lists 43 declarations, all depending only on
+  `propext`, `Classical.choice`, `Quot.sound` (`AXIOMS.txt`).
 * `SOURCES.sha256` — hashes of the checked sources.
 
 This is a focused check of the Zhang modules and their imports, not a full
