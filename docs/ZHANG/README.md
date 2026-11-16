@@ -21,6 +21,12 @@ declared in the namespace `ArithCoh.Faltings.Calculus.MetrizedFractionalLine`
 so that dot notation works on the Faltings structure; all other Zhang
 declarations live in `ArithCoh.Zhang`.
 
+Phase 1 (branch `zhang/phase1`, on top of the Deligne branch
+`codex/mumford-branch`, 2026-11-16) adds the `ℤ`-module adapter for the
+Faltings pairing, Kronecker's theorem, smooth metrics and Theorem 7.1 for
+smooth metrics, and the Stacks inputs (`StacksInputs.lean`,
+[STACKS_PORT.md](STACKS_PORT.md)); see `verification/zhang-phase1-20261116/`.
+
 Nothing here adds axioms or `sorry`. Verified 2026-10-28 with Lean 4.28.0 /
 Mathlib v4.28.0: `lake build RequestProject.Zhang` succeeds and every main
 theorem depends only on `propext`, `Classical.choice`, `Quot.sound`
@@ -50,12 +56,17 @@ proof of the input.
 | Lemma 4.3 | `FibreTwist.lean`: `exists_positive_twist` | **proved** (numerical form, one connected fibre) |
 | Lemma 5.1 (induced-norm case) | `FiltrationLemma.lean`: `lam_le_lam_quotient_add` | **proved** |
 | §5, completion of Thm 1.5 | `Theorem15Estimate.lean`: `combine_subexponential`, `filtration_sum_le`, `eventually_lambda_lt_one` | estimates proved from (a),(b),(c), Lemma 5.1, RR |
-| §6, `d_∞` semipositive distance | `Heights.lean`: `dInf_nonneg`, `dInf_comm`, `dInf_triangle`, `dInf_eq_zero_of_torsion`, `dInf_mul_right` | **proved** (Kronecker converse open) |
+| §6, `d_∞` semipositive distance | `Heights.lean`: `dInf_nonneg`, `dInf_comm`, `dInf_triangle`, `dInf_eq_zero_of_torsion`, `dInf_mul_right` | **proved** |
+| §6, Kronecker: `d_∞(x, y) = 0 ⇔ x y⁻¹` torsion (number field) | `Heights.lean`: `exists_pow_eq_one_of_logHeight₁_eq_zero`, `torsion_of_dInf_eq_zero`, `dInf_eq_zero_iff_torsion` | **proved** (via Mathlib's `NumberField.Embeddings.pow_eq_one_of_norm_le_one`) |
 | Thm 6.2 from 6.3 + 6.5 | `IntersectionDeductions.lean`: `finite_small_points_of_selfIntersection_pos` | deduction proved |
 | Thm 6.3 | `IntersectionDeductions.lean`: `zhang_successive_minima`, `essentialMinimum`, `absoluteMinimum` | deduction proved from the §8 section inputs |
 | Thm 6.5 | `sum_square_nonneg`, `pairwise_zero_of_sum_square_zero`, `sq_sub_eq_zero_of_sum_square_zero`, `sum_square_pos_of_torsion` | algebraic core proved; Thm 7.1/9.1 inputs |
 | Thm 7.1 (Faltings–Hriljac), sign and equality | `faltingsHriljac_nonpos`, `faltingsHriljac_eq_zero_iff` | proved from the decomposition, reusing Faltings's fibre matrices |
-| §8, `L'·L' ≥ 0` | `selfIntersection_nonneg_of_twists` | **proved** from the Thm 2.1 consequence |
+| §8, `L'·L' ≥ 0` | `selfIntersection_nonneg_of_twists` (real bilinear form), numerical core `quadratic_twist_nonneg` | **proved** from the Thm 2.1 consequence |
+| §8 for a `ℤ`-module pairing (`AdditiveIntersection`, the Faltings divisor group) | `AdditiveDeductions.lean`: `additive_selfIntersection_nonneg_of_twists`, `nonneg_pair_of_effective_multiple`, `additive_selfIntersection_nonneg_of_effectivity`; nefness `ArakelovNef`, `arakelovNef_of_generators` | **proved** from an effectivity input of the shape of Faltings's Corollary |
+| Thm 6.5 core, integer degrees | `additive_sq_sub_eq_zero_of_sum_square_zero`, `additive_sum_square_pos_of_torsion` | **proved** |
+| Smooth metrics = admissible metric · `e^{-f}` | `SmoothMetrics.lean`: `SmoothArakelovDivisor`, `SmoothFibreCalculus`, `smoothPairing` (symmetric, biadditive), `smoothPairing_admissible`, `smoothPairing_const_eq_fibre` | **proved** (algebra; analytic instance below) |
+| Thm 7.1 for smooth metrics | `smooth_selfIntersection_le`, `smooth_hodge_index`, `smooth_hodge_index_eq_zero_iff` | **proved** from Faltings's Hodge index (`D² ≤ 0` for `deg D = 0`) as hypothesis |
 | Thm 9.1 (Ihara–Serre–Tate) | hypothesis `hT` | input |
 
 ## Not yet formalized
@@ -64,5 +75,4 @@ proof of the input.
   semipositive metrics, Deligne's intersection pairing, and the passage
   from geometric data to the numerical inputs above.
 * The general form of Lemma 5.1 (with comparison constants `ρ(Γᵢ)`).
-* Kronecker's theorem (`d_∞(x, y) = 0 ⇒ x y⁻¹` torsion).
 * Theorems 3.1/3.2 (Tian; Fubini–Study approximation) and 4.1.

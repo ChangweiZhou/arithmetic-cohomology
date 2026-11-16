@@ -57,20 +57,15 @@ theorem bilin_left_twist (L M : P) (a b : ℝ) :
     B L (b • L + a • M) = b * B L L + a * B L M := by
   simp [map_add, map_smul, smul_eq_mul]
 
-/-- **Zhang, §8, lower bound `L'·L' ≥ 0`.** Let `M` be ample, so
-`M·M > 0`, and `L'·M ≥ 0`. Theorem 2.1 (Faltings–Gillet–Soulé) applied to
-`L'' = L'^{⊗ b} ⊗ M^{⊗ a}` makes a power of `L''` effective whenever
-`L''·L'' > 0`; since `L'` is relatively and horizontally semipositive,
-this gives `L'·L'' ≥ 0`. That consequence is the hypothesis `h21`. -/
-theorem selfIntersection_nonneg_of_twists (hB : B.IsSymm) (L M : P)
-    (hMM : 0 < B M M) (hLM : 0 ≤ B L M)
-    (h21 : ∀ a b : ℕ, 0 < b →
-      0 < B ((b : ℝ) • L + (a : ℝ) • M) ((b : ℝ) • L + (a : ℝ) • M) →
-      0 ≤ B L ((b : ℝ) • L + (a : ℝ) • M)) :
-    0 ≤ B L L := by
-  set A := B L L with hA
-  set C := B L M with hC
-  set D := B M M with hD
+/-- **The numerical core of Zhang, §8.** Let `A = L·L`, `C = L·M`,
+`D = M·M` with `D > 0` and `C ≥ 0`. If for all positive integers `a, b`
+the positivity `(bL + aM)² = b²A + 2abC + a²D > 0` forces
+`L·(bL + aM) = bA + aC ≥ 0`, then `A ≥ 0`. Only `a, b > 0` are used. -/
+theorem quadratic_twist_nonneg (A C D : ℝ) (hMM : 0 < D) (hLM : 0 ≤ C)
+    (h21 : ∀ a b : ℕ, 0 < a → 0 < b →
+      0 < (b : ℝ) ^ 2 * A + 2 * a * b * C + (a : ℝ) ^ 2 * D →
+      0 ≤ (b : ℝ) * A + a * C) :
+    0 ≤ A := by
   by_contra hneg
   push_neg at hneg
   rcases hLM.lt_or_eq with hCpos | hC0
@@ -106,6 +101,7 @@ theorem selfIntersection_nonneg_of_twists (hB : B.IsSymm) (L M : P)
     set a : ℕ := q.num.toNat with ha
     set b : ℕ := q.den with hb
     have hbpos : 0 < b := q.den_pos
+    have hapos : 0 < a := by rw [ha]; omega
     have hqab : (q : ℝ) = (a : ℝ) / (b : ℝ) := by
       rw [ha, hb]
       have : ((q.num.toNat : ℕ) : ℝ) = (q.num : ℝ) := by
@@ -113,14 +109,12 @@ theorem selfIntersection_nonneg_of_twists (hB : B.IsSymm) (L M : P)
       rw [this]; exact_mod_cast (Rat.num_div_den q).symm
     have hbR : (0 : ℝ) < b := by exact_mod_cast hbpos
     have haR : (a : ℝ) = q * b := by rw [hqab]; field_simp
-    have hsq := bilin_twist_self B hB L M a b
-    have hlin := bilin_left_twist B L M a b
-    have key := h21 a b hbpos (by
-      rw [hsq, ← hA, ← hC, ← hD, haR]
+    have key := h21 a b hapos hbpos (by
+      rw [haR]
       have : (b : ℝ) ^ 2 * A + 2 * (q * b) * b * C + (q * b) ^ 2 * D =
           (b : ℝ) ^ 2 * p q := by simp only [hp]; ring
       rw [this]; positivity)
-    rw [hlin, ← hA, ← hC, haR] at key
+    rw [haR] at key
     have : A + q * C < 0 := by nlinarith
     nlinarith
   · -- `C = 0`: take `b = 1` and `a` large
@@ -128,17 +122,32 @@ theorem selfIntersection_nonneg_of_twists (hB : B.IsSymm) (L M : P)
     have haR : (1 : ℝ) ≤ a := by
       have : 0 ≤ -A / D := div_nonneg (by linarith) hMM.le
       linarith
-    have hsq := bilin_twist_self B hB L M a 1
-    have hlin := bilin_left_twist B L M a 1
-    have key := h21 a 1 one_pos (by
+    have hapos : 0 < a := by exact_mod_cast (lt_of_lt_of_le one_pos haR)
+    have key := h21 a 1 hapos one_pos (by
       push_cast
-      rw [hsq, ← hA, ← hC, ← hD, ← hC0]
+      rw [← hC0]
       have h1 : -A / D < a := by linarith
       rw [div_lt_iff₀ hMM] at h1
       nlinarith)
     push_cast at key
-    rw [hlin, ← hA, ← hC, ← hC0] at key
+    rw [← hC0] at key
     linarith
+
+/-- **Zhang, §8, lower bound `L'·L' ≥ 0`.** Let `M` be ample, so
+`M·M > 0`, and `L'·M ≥ 0`. Theorem 2.1 (Faltings–Gillet–Soulé) applied to
+`L'' = L'^{⊗ b} ⊗ M^{⊗ a}` makes a power of `L''` effective whenever
+`L''·L'' > 0`; since `L'` is relatively and horizontally semipositive,
+this gives `L'·L'' ≥ 0`. That consequence is the hypothesis `h21`. -/
+theorem selfIntersection_nonneg_of_twists (hB : B.IsSymm) (L M : P)
+    (hMM : 0 < B M M) (hLM : 0 ≤ B L M)
+    (h21 : ∀ a b : ℕ, 0 < b →
+      0 < B ((b : ℝ) • L + (a : ℝ) • M) ((b : ℝ) • L + (a : ℝ) • M) →
+      0 ≤ B L ((b : ℝ) • L + (a : ℝ) • M)) :
+    0 ≤ B L L := by
+  refine quadratic_twist_nonneg (B L L) (B L M) (B M M) hMM hLM fun a b _ hb hpos => ?_
+  have key := h21 a b hb (by rw [bilin_twist_self B hB]; linarith)
+  rw [bilin_left_twist] at key
+  exact key
 
 end Hodge
 
