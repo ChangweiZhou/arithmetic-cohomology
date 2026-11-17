@@ -133,3 +133,6 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms areaDensityToUnit_weight
 #print axioms curvatureAreaDensity
 #print axioms curvatureAreaDensity_weight
+-- Phase 5, item 3: unconditional sup-norm vs L² on X_σ
+#print axioms exists_margin_lipschitz
+#print axioms sup_le_L2_unconditional

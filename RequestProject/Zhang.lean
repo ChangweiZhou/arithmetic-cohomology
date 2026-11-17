@@ -27,6 +27,7 @@ import RequestProject.Zhang.DivisorSheafAdditivity
 import RequestProject.Zhang.Theorem41Actual
 import RequestProject.Zhang.AreaDensityTransport
 import RequestProject.Zhang.AreaDensityTransportFibre
+import RequestProject.Zhang.SupNormUnconditional
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization
