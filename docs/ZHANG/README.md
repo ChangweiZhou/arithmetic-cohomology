@@ -55,6 +55,9 @@ proof of the input.
 | Thm 4.1, Lemma 4.2 | hypotheses of `combine_subexponential` | input |
 | Lemma 4.3 | `FibreTwist.lean`: `exists_positive_twist` | **proved** (numerical form, one connected fibre) |
 | Lemma 5.1 (induced-norm case) | `FiltrationLemma.lean`: `lam_le_lam_quotient_add` | **proved** |
+| Lemma 5.1 (general filtration, comparison constants `ρ`) | `Lemma51General.lean`: `zhang_lemma_5_1` (`λ(Γ_N) ≤ Σ_k rank(gr_k) ρ_k λ'(gr_k)`), `zhang_lemma_5_1_general`, `lamQ_step`, `lam_le_mul_lam_map`, `lam_map_isometry`, `quotientQuotient_norm` | **proved** |
+| Lemma 4.3 on the actual fibres | `FibreTwistActual.lean`: `fibreDegreeMatrix_isFibreMatrix` (native degrees form a `FibreMatrix`), `nativeDegree_twist`, `zhang_lemma_4_3_actual` | **proved**, given the branch's `FaltingsHodgeFullFibreInput` and `FaltingsHodgeFibreConnected` |
+| `H¹(X, L^n ⊗ M) = 0` from the fibres (1.5 ⇒ 1.3) | `StacksFibreInputs.lean`: `subsingleton_of_le_prime_smul` (Nakayama over `𝓞_K`), `h1_vanishing_of_fibres`, `h1_vanishing_of_fibrewise_positive` | **proved** from Stacks inputs |
 | §5, completion of Thm 1.5 | `Theorem15Estimate.lean`: `combine_subexponential`, `filtration_sum_le`, `eventually_lambda_lt_one` | estimates proved from (a),(b),(c), Lemma 5.1, RR |
 | §6, `d_∞` semipositive distance | `Heights.lean`: `dInf_nonneg`, `dInf_comm`, `dInf_triangle`, `dInf_eq_zero_of_torsion`, `dInf_mul_right` | **proved** |
 | §6, Kronecker: `d_∞(x, y) = 0 ⇔ x y⁻¹` torsion (number field) | `Heights.lean`: `exists_pow_eq_one_of_logHeight₁_eq_zero`, `torsion_of_dInf_eq_zero`, `dInf_eq_zero_iff_torsion` | **proved** (via Mathlib's `NumberField.Embeddings.pow_eq_one_of_norm_le_one`) |
@@ -88,7 +91,14 @@ proof of the input.
 | Input | Stacks (commit `c496df0d9`) | Used by |
 |---|---|---|
 | `StacksSerreVanishingDivisor` (for `NumericallyPositiveDivisor` `D`: `Hᵠ(X, O(nD+E)) = 0`, `q > 0`, `n ≫ 0`) | 0B5T(4) `exists_isZero_Hgroup_tensorPowTwist`; 0B5Y; 0D2N; 01VK/01VH; 0AYR, 0BS0/0BS1; 03FD | `zhang_h1_vanishing_of_stacks` (`H¹ = 0` step of 1.5 ⇒ 1.3) |
-| `StacksProperCohomologyFinite` (`Hᵠ(X, O(E))` finite over `𝓞_K`) | 0B5T(3) `moduleFinite_cohomology`, 02O6 `moduleFinite_cohomology_of_isProper` | same |
+| `StacksProperCohomologyFinite` (`Hᵠ(X, O(E))` finite over `𝓞_K`) | 0B5T(3) `moduleFinite_cohomology`, 02O6 `moduleFinite_cohomology_of_isProper` | same; `h1_vanishing_of_fibres` |
+| `StacksFibreVanishingAboveDimension` (`Hᵠ(X_s, ·) = 0`, `q > 1`) | 02UZ `isZero_cohomologyOverField_of_topologicalKrullDim_le` | `fibreChi` |
+| `StacksFibreCohomologyFinite` | 02O6 over `κ(s)` | fibre Betti numbers |
+| `StacksFibreEulerConstant` (χ of fibres constant) | 0BDJ `isLocallyConstant_chiDerivedFibre`, 0B91 | `fibreChi_eq_generic` |
+| `StacksFibreBettiSemicontinuous` | 0BDN(2) `fibreBetti_baseChange_upperSemicontinuous_isLocallyConstructible` | — |
+| `StacksTopDegreeBaseChange` (`H¹(X_s) = 0 ⇒ H¹(X) = 𝔭H¹(X)`) | 0EX3(c) (TopDegreeBaseChange/; Stacks proves it from two further hypotheses) | `h1_vanishing_of_fibres` |
+| `StacksSerreVanishingFibres` (uniform `H¹(X_s, O(nD+E)_s) = 0`) | 0B5Y + 0D2N + 0B5T(4) + 0EX3 | `h1_vanishing_of_fibrewise_positive` |
+| `StacksFibreDegreeChi` (`χ(O(D)_v) − χ(O_v) = Σ a_c deg_c O(D)`) | 0AYR `invertibleCurveDegree`, 0BS0/0BS1 | Theorem 4.1 bookkeeping |
 
 ## Not yet formalized
 
