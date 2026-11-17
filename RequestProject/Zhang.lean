@@ -23,6 +23,8 @@ import RequestProject.Zhang.SupNormGlobal
 import RequestProject.Zhang.Theorem41
 import RequestProject.Zhang.SupNormFibre
 import RequestProject.Zhang.WeakGreenCurvature
+import RequestProject.Zhang.DivisorSheafAdditivity
+import RequestProject.Zhang.Theorem41Actual
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

@@ -100,6 +100,14 @@ proof of the input.
 | Chart comparison `hcomp` | `exists_pos_le_weight`, `chart_ball_integral_le_global`, `sup_le_L2_frameAtlas` (SupNormFibre.lean, from `complexFibreGlobalAreaMeasure_closedDisk_integral`) | **proved** |
 | Weak Green equation, curvature of admissible metrics | `admissibleLogNorm`, `admissible_logNorm_weak_identity` (WeakGreenCurvature.lean, from `complexFibreNormalizedLogPotential_faltings_weak_identity`) | **proved** |
 
+## Phase 5
+
+| Item | Lean | Status |
+|---|---|---|
+| `O(D + E) ≅ O(D) ⊗ O(E)` for `RR.divisorSheaf`; class independent of list order; `O(−P)` = ideal sheaf | `DivisorSheafAdditivity.lean`: `LineClass` (commutative monoid of line-bundle classes), `primeUnit`, `lineClass_divisorSheaf`, `divisorSheaf_add_iso`, `divisorSheaf_neg_prime_iso`, `divisorSheaf_sub_prime_iso`, `HR_subsingleton_of_iso` | **proved** |
+| Restriction to a prime divisor: `ker(O(E) → O(E)|_P) ≅ O(E − P)` | `Theorem41Actual.lean`: `primeRestriction`, `restriction_kernel_iso` (CUBE-H4 `twistDownIdealTensorIso` + additivity) | **proved** |
+| Thm 4.1 on the surface (`hvan` discharged) | `zhang_theorem_4_1_actual`: `h_n = 1` for `n ≫ 0`, subexponential | **proved** from `StacksSerreVanishingDivisor` |
+
 ## Stacks inputs (`StacksInputs.lean`, see [STACKS_PORT.md](STACKS_PORT.md))
 
 | Input | Stacks (commit `c496df0d9`) | Used by |
