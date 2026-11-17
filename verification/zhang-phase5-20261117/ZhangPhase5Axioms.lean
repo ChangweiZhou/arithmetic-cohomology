@@ -140,3 +140,7 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms exists_small_section_exp
 #print axioms normAtPlace_scale
 #print axioms lam_sectionLattice_le
+-- Phase 5 (continued): hyperplane twists and Serre vanishing
+#print axioms curveAmpleTwistMulIso
+#print axioms divisorSheaf_nsmul_iso_twist
+#print axioms h1_vanishing_of_hyperplane_multiple

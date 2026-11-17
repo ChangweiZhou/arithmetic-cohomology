@@ -109,6 +109,7 @@ proof of the input.
 | `A = c₁(h)/deg` on the atlas of `O_X` | `AreaDensityTransport.lean` (generic transport between holomorphic atlases: `transportFormula_indep`, `transportWeight_pos/_transition/_smooth`), `AreaDensityTransportFibre.lean`: `areaDensityToUnit`, `areaDensityToUnit_weight`, `curvatureAreaDensity` | **proved**; Gauss–Bonnet normalization and the removable-singularity identification of `h` with `e^{-f}h_A` remain |
 | Sup norm vs `L²` on `X_σ`, unconditional | `SupNormUnconditional.lean`: `exists_margin_lipschitz`, `sup_le_L2_unconditional` (`N(x) ≤ C n² ∫ N dμ_A`, `C, n₀` depending only on `P, A, h, ψ`) | **proved**; sections of `L^n ⊗ M` given by their frame coefficients (sheaf tensor powers with metric not constructed) |
 | Thm 2.2, `λ` form (source of `hlD`) | `ArithmeticCurveLambda.lean`: `exists_small_section_exp` (sections of norm `< e^{−cn}`), `sectionLattice`, `placeScale`, `lam_sectionLattice_le` (`λ(Γ(L̄^n)) ≤ B e^{−cn}`) | **proved** (weak Minkowski II: small section × integral basis) |
+| `O_X(m) ⊗ O_X(n) ≅ O_X(m+n)` on the surface; `H¹` Serre vanishing for `D` with `O(mD) ≅ O_X(1)` | `HyperplaneSerre.lean`: `curveAmpleTwistMulIso`, `divisorSheaf_nsmul_iso_twist`, `h1_vanishing_of_hyperplane_multiple` | **proved** (no Stacks input) |
 | Thm 4.1 on the surface (`hvan` discharged) | `zhang_theorem_4_1_actual`: `h_n = 1` for `n ≫ 0`, subexponential | **proved** from `StacksSerreVanishingDivisor` |
 
 ## Stacks inputs (`StacksInputs.lean`, see [STACKS_PORT.md](STACKS_PORT.md))

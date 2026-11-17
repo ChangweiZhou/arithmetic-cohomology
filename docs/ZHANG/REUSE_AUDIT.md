@@ -44,7 +44,11 @@ Status key:
 - **Divisor-sheaf additivity**: closed. `divisorSheaf_add_iso`, `divisorSheaf_neg_prime_iso`,
   `restriction_kernel_iso`, `zhang_theorem_4_1_actual` (`hvan` discharged, modulo
   `StacksSerreVanishingDivisor`).
-- **`StacksSerreVanishingDivisor` for general `D`**: not reduced to the very-ample case. The branch
+- **`StacksSerreVanishingDivisor` for general `D`**: the twist multiplication on the surface is now
+  proved (`curveAmpleTwistMulIso`), and so is `H¹` vanishing for every `D` with `O(mD) ≅ O_X(1)`
+  (`h1_vanishing_of_hyperplane_multiple`, no Stacks input). Still missing: a divisor `H` with
+  `RR.divisorSheaf H ≅ O_X(1)` (a hyperplane section as a Weil divisor), and the ampleness step
+  "numerically positive ⇒ some multiple is a hyperplane class". The old note follows: The branch
   has `O_X(m) ⊗ O_X(n) ≅ O_X(m+n)` only on `ℙ¹` (`P1SerreTargetComparison.lean`), and there is no
   identification of `O_X(1) = ι^*O(1)` with a divisor sheaf `RR.divisorSheaf H`. With both, the
   reduction "`mD ~ H + effective`" would follow from `serreVanishing_curveAmpleTwist` and additivity.
