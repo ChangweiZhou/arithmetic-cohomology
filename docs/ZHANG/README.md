@@ -71,10 +71,30 @@ proof of the input.
 | Thm 2.1 route: `A := c₁(h)/deg`, `h` is `A`-Green up to constants | `Theorem21.lean`: `twistCurvature`, `curvature_admissible_iff`, `smoothPairing_eq_fibre_of_energy_zero`, `zhang_theorem_2_1_jensen_of_effectivity` | **proved** deduction; `twistCurvature = ∫ φ c₁(h)` is the weak Green equation (publication hold), the density `A` from `c₁(h)` is not constructed |
 | Thm 9.1 (Ihara–Serre–Tate) | hypothesis `hT` | input |
 
+## Instances on the Deligne branch's Faltings pairing (`FaltingsInstances.lean`)
+
+| Statement | Lean | Inputs |
+|---|---|---|
+| Faltings's Corollary in Zhang's shape (`D² > 0`, `deg D > 0` ⇒ `nD + div̂ f` positive, `n > 0`), any density `A` | `faltings_effectivity` | those of `faltingsRRCorollary_closed_of_lowerBound`: `Γb` (GAGA), `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram`, `μ_w(X_w) = 1`, genus `> 0`, Theorem-2 lower bound `hlowSys` |
+| Principal divisors orthogonal to everything | `zhangPairing_principal` | none (branch's unconditional M5b) |
+| Fibre rule `D·Σc_wF_w = deg D Σ ε_w c_w` | `zhangPairing_fibre` | none |
+| §8, `L'·L' ≥ 0` on `actualRRIntersection` (Jensen-form effectivity suffices since `L'` is admissible) | `faltings_selfIntersection_nonneg` | as `faltings_effectivity`; `L'` nef on primes, `deg L' ≥ 0`, `M² > 0`, `deg M > 0`, `L'·M ≥ 0` |
+| Thm 2.1, Jensen form, smooth metric of curvature `deg · μ_A` | `zhang_theorem_2_1_jensen` | as `faltings_effectivity`; not formalized: building `A = c₁(h)/deg` from a curved metric, weak Green equation (publication hold) |
+| Thm 7.1 for smooth metrics on `faltingsModuliPairing` | `faltings_smooth_hodge_index`, `faltings_smooth_hodge_index_eq_zero_iff`, `faltings_hriljac_smooth` (`(D,f)² = −2[K:ℚ]ĥ(D) − κΣε_wE_w(f_w,f_w)`; `= 0` iff `D` torsion and all `f_w` constant) | `T`, H05, H06, H07 (as `faltingsHodge_index_nonpos_closed`, `faltingsHodge_theorem4c`); `μ_w(X_w) ≠ 0` |
+| Thm 6.3 | not instantiated | needs sup-norm small sections; Faltings's Corollary gives only the Jensen form, and the `L²`→sup comparison is not on the branch |
+
+## Stacks inputs (`StacksInputs.lean`, see [STACKS_PORT.md](STACKS_PORT.md))
+
+| Input | Stacks (commit `c496df0d9`) | Used by |
+|---|---|---|
+| `StacksSerreVanishingDivisor` (for `NumericallyPositiveDivisor` `D`: `Hᵠ(X, O(nD+E)) = 0`, `q > 0`, `n ≫ 0`) | 0B5T(4) `exists_isZero_Hgroup_tensorPowTwist`; 0B5Y; 0D2N; 01VK/01VH; 0AYR, 0BS0/0BS1; 03FD | `zhang_h1_vanishing_of_stacks` (`H¹ = 0` step of 1.5 ⇒ 1.3) |
+| `StacksProperCohomologyFinite` (`Hᵠ(X, O(E))` finite over `𝓞_K`) | 0B5T(3) `moduleFinite_cohomology`, 02O6 `moduleFinite_cohomology_of_isProper` | same |
+
 ## Not yet formalized
 
-* Arithmetic surfaces as schemes, hermitian line bundles with continuous
-  semipositive metrics, Deligne's intersection pairing, and the passage
-  from geometric data to the numerical inputs above.
+* Continuous semipositive metrics (only smooth twists of admissible metrics
+  are formalized), the curvature form of a smooth metric (so `A = c₁(h)/deg`
+  is not constructed), and the passage from geometric data to the remaining
+  numerical inputs above (Theorem 6.3's sup-norm sections).
 * The general form of Lemma 5.1 (with comparison constants `ρ(Γᵢ)`).
 * Theorems 3.1/3.2 (Tian; Fubini–Study approximation) and 4.1.

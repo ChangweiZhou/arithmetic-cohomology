@@ -10,6 +10,8 @@ import RequestProject.Zhang.AdditiveDeductions
 import RequestProject.Zhang.SmoothMetrics
 import RequestProject.Zhang.SmoothMetricsFibre
 import RequestProject.Zhang.Theorem21
+import RequestProject.Zhang.StacksInputs
+import RequestProject.Zhang.FaltingsInstances
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

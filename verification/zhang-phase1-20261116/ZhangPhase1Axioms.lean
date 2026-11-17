@@ -48,3 +48,14 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms curvature_admissible_iff
 #print axioms smoothPairing_eq_fibre_of_energy_zero
 #print axioms zhang_theorem_2_1_jensen_of_effectivity
+-- Phase 1: instances on the Deligne branch's actual Faltings pairing
+#print axioms zhangPairing_fibre
+#print axioms zhangPairing_principal
+#print axioms faltings_effectivity
+#print axioms faltings_selfIntersection_nonneg
+#print axioms zhang_theorem_2_1_jensen
+#print axioms faltings_smooth_hodge_index
+#print axioms faltings_smooth_hodge_index_eq_zero_iff
+#print axioms faltings_hriljac_smooth
+-- Phase 1: Stacks inputs (consumer)
+#print axioms zhang_h1_vanishing_of_stacks

@@ -17,6 +17,17 @@ five Zhang commits of `origin/zhang/branch` cherry-picked.
   `lake build RequestProject.Zhang` — `Build completed successfully (4518 jobs)`;
   the axiom file now lists 43 declarations, all depending only on
   `propext`, `Classical.choice`, `Quot.sound` (`AXIOMS.txt`).
+* Milestone 3 (instances on the actual Faltings pairing, Stacks inputs): the
+  FaltingsRR closure needed by `FaltingsInstances.lean`/`StacksInputs.lean`
+  was built from source (`lake build FaltingsPrincipalIsoGerm
+  FaltingsRRCorollaryClosed FaltingsHodgeTheorem4Closed FaltingsHodgeIndex
+  FaltingsIfaceModuli FaltingsRRFibreDivisorHodge FaltingsRRPublicNamesUnfold`
+  — `Build completed successfully (10852 jobs)`, across one container
+  restart); then `lake build RequestProject.Zhang` —
+  `Build completed successfully (10867 jobs)`; the axiom file lists 52
+  declarations, all depending only on `propext`, `Classical.choice`,
+  `Quot.sound` (`AXIOMS.txt`). The Stacks inputs are `Prop` definitions used
+  only as hypotheses; they add no axioms.
 * `SOURCES.sha256` — hashes of the checked sources.
 
 This is a focused check of the Zhang modules and their imports, not a full
