@@ -18,6 +18,9 @@ import RequestProject.Zhang.Lemma51General
 import RequestProject.Zhang.Theorem15
 import RequestProject.Zhang.Theorem13
 import RequestProject.Zhang.SupNormL2
+import RequestProject.Zhang.Curvature
+import RequestProject.Zhang.SupNormGlobal
+import RequestProject.Zhang.Theorem41
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

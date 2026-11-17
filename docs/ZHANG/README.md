@@ -53,6 +53,9 @@ proof of the input.
 | Thm 2.2 ("if", Minkowski step) | `ArithmeticCurve.lean`: `exists_isStrictlyEffective_of_deg_pos` | **proved**; spanning a full-rank sublattice not formalized |
 | Lemma 2.3 (RR on arithmetic curves) | `deg_eq_of_section`, `deg_pow` | degree identities proved; volume form not formalized |
 | Thm 3.1 (Tian), Thm 3.2 | Thm 3.2 enters `zhang_theorem_1_5` as `hρD : Subexponential ρD` | input |
+| Curvature form `c₁(L, h)` of a smooth line metric; `A = c₁(h)/deg` | `Curvature.lean`: `curvatureDensity` (`−(4π)⁻¹Δ log w_i`), `curvatureDensity_smooth`, `curvatureDensity_transition` (frame independence: `κ_i = |T'|² κ_j∘T`), `areaDensityOfCurvature` (a `ComplexFibreSmoothAreaDensity` on the frame atlas of `L`) | **proved**; transport to the atlas of `O_X` and the weak Green equation not done |
+| Sup norm vs `L²` on a finite atlas, sections of `L^n ⊗ M` | `SupNormGlobal.lean`: `norm_sq_le_ball_average'` (holomorphy on a disc only), `weighted_sup_le_L2_general`, `weighted_sup_le_L2_power`, `sup_le_L2_atlas` (`N(x) ≤ C n² ∫ N dμ`) | **proved** with the chart/area comparison `hcomp` as hypothesis |
+| Thm 4.1 | `Theorem41.lean`: `connectingImageOrder`, `ZhangTheorem41`, `connectingImageOrder_eq_one`, `zhang_theorem_4_1_of_eventual_vanishing` | statement; **proved** when `H¹(X, L^n ⊗ M(−D)) = 0` for `n ≫ 0` (hypothesis `hvan`); semipositive case not formalized |
 | Sup norm vs `L²`, polynomial in `n` (local, in a chart) | `SupNormL2.lean`: `norm_sq_le_ball_average` (sub-mean value of `|f|²`), `weighted_sup_le_L2` (`|f(x)|²e^{−nφ(x)} ≤ (n²/π) e^{L} ∫_{B(x,1/n)} |f|² e^{−nφ}`) | **proved**; globalization to `X_σ` (tensor powers of metrized complex-fibre lines, chart covering) not formalized |
 | Thm 4.1, Lemma 4.2 | hypotheses of `combine_subexponential` | input |
 | Lemma 4.3 | `FibreTwist.lean`: `exists_positive_twist` | **proved** (numerical form, one connected fibre) |
