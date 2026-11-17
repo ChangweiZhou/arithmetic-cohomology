@@ -87,3 +87,8 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 -- Phase 2, step 3: Theorem 1.3 from 1.5
 #print axioms cohomologicallyAmple_of_numericallyPositive
 #print axioms zhang_theorem_1_3
+-- Phase 2, step 4 (local analytic core): sup norm vs L², polynomial in n
+#print axioms norm_circleAverage_le
+#print axioms norm_sq_le_circle_integral
+#print axioms norm_sq_le_ball_average
+#print axioms weighted_sup_le_L2

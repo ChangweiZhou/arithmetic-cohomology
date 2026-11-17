@@ -52,7 +52,8 @@ proof of the input.
 | Thm 2.2 ("only if") | `ArithmeticCurve.lean`: `deg_pos_of_pow_isStrictlyEffective` | **proved** |
 | Thm 2.2 ("if", Minkowski step) | `ArithmeticCurve.lean`: `exists_isStrictlyEffective_of_deg_pos` | **proved**; spanning a full-rank sublattice not formalized |
 | Lemma 2.3 (RR on arithmetic curves) | `deg_eq_of_section`, `deg_pow` | degree identities proved; volume form not formalized |
-| Thm 3.1 (Tian), Thm 3.2 | — | input |
+| Thm 3.1 (Tian), Thm 3.2 | Thm 3.2 enters `zhang_theorem_1_5` as `hρD : Subexponential ρD` | input |
+| Sup norm vs `L²`, polynomial in `n` (local, in a chart) | `SupNormL2.lean`: `norm_sq_le_ball_average` (sub-mean value of `|f|²`), `weighted_sup_le_L2` (`|f(x)|²e^{−nφ(x)} ≤ (n²/π) e^{L} ∫_{B(x,1/n)} |f|² e^{−nφ}`) | **proved**; globalization to `X_σ` (tensor powers of metrized complex-fibre lines, chart covering) not formalized |
 | Thm 4.1, Lemma 4.2 | hypotheses of `combine_subexponential` | input |
 | Lemma 4.3 | `FibreTwist.lean`: `exists_positive_twist` | **proved** (numerical form, one connected fibre) |
 | Lemma 5.1 (induced-norm case) | `FiltrationLemma.lean`: `lam_le_lam_quotient_add` | **proved** |
@@ -107,5 +108,4 @@ proof of the input.
   are formalized), the curvature form of a smooth metric (so `A = c₁(h)/deg`
   is not constructed), and the passage from geometric data to the remaining
   numerical inputs above (Theorem 6.3's sup-norm sections).
-* The general form of Lemma 5.1 (with comparison constants `ρ(Γᵢ)`).
 * Theorems 3.1/3.2 (Tian; Fubini–Study approximation) and 4.1.

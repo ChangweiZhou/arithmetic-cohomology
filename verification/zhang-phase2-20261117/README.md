@@ -12,4 +12,7 @@ FaltingsRR closure was already built in phase 1).
 * Milestone 2: Theorem 1.5 assembly and Theorem 1.3 from 1.5.
   `lake build RequestProject.Zhang` — `Build completed successfully (10872 jobs)`;
   76 declarations audited, all `[propext, Classical.choice, Quot.sound]`.
+* Milestone 3: local sup-norm vs `L²` bound. `lake build RequestProject.Zhang`
+  — `Build completed successfully (10873 jobs)`; 80 declarations audited, all
+  `[propext, Classical.choice, Quot.sound]`.
 * `SOURCES.sha256` — hashes of the checked sources.
