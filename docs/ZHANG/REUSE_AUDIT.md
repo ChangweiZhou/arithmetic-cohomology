@@ -72,3 +72,39 @@ Status key:
   - The filtration by vanishing order and the decay `hσ`: absent.
 - **Theorem 3.2, Theorem 6.3 instance**: absent; they depend on the Theorem 1.5 data.
 - **Fibre comparison** (branch vertical fibre schemes vs Mathlib `C.f.fiber s`): not attempted.
+
+## Continuation (2026-11-17): additions and what remains
+
+Proved since the Phase 5 status above:
+- `lam_sectionLattice_le` — Theorem 2.2 in λ form (ArithmeticCurveLambda.lean).
+- `curveAmpleTwistMulIso`, `h1_vanishing_of_hyperplane_multiple` (HyperplaneSerre.lean).
+- `zhang_rank_growth` (RankGrowth.lean).
+
+Remaining, with exactly what is missing:
+- **A divisor `H` with `RR.divisorSheaf H ≅ O_X(1)`.** This needs a hyperplane section as a
+  Cartier divisor, and its decomposition into the branch's primes with multiplicities. No
+  section-to-divisor map `div(s)` for global sections of `O_X(1)` exists on the branch.
+- **Gauss–Bonnet `∫ c₁(h) = deg L`.** Absent. On the branch, Stokes/degree results exist only for
+  `ω` (`omegaResidue_curvature`, FaltingsTalk M2) and for principal divisors (M5b). Two routes:
+  - compare `c₁(h)` with `c₁(h_A) = deg·μ_A/V` (`admissible_logNorm_weak_identity` with the test
+    function `1`), which needs the same removable-singularity statement as below;
+  - prove the residue theorem for `∂̄ log w_i` on the frame atlas.
+- **Removable singularity of `log ‖1_D‖_h + Σ n_q g_A(·, q)`.**
+  - Mathlib has removable singularities only for holomorphic functions
+    (`Complex.differentiableOn_update_limUnder_of_bddAbove`).
+  - The repo's Weyl lemma (`RequestProject/Analysis/PlanarElliptic/Weyl.lean`) gives smoothness of
+    weakly harmonic functions. Combined with the weak identity it would give smoothness once the
+    difference is known to be locally integrable and weakly harmonic near `q`. That last fact
+    needs the local form `g_A(·, q) = −log|z| + smooth`, which is on the branch
+    (`complexFibreLogRegularPart`), plus the chart form of the frame coefficient of `1_D`.
+  - Estimated effort: several hundred lines. Not done.
+- **Theorem 1.5 lattices.** Not built:
+  - sup-norm `H⁰(X, O(ND+E))` from `FaltingsRRCorollaryLevel.lattice` / `frcONB` (under `Γb`,
+    `hdict`, `hreal`) and `sup_le_L2_unconditional`;
+  - the filtration by vanishing order along a section, and its comparison maps;
+  - the decay bound `hσ`;
+  - identifying the graded pieces with metrized lines on horizontal sections, to feed
+    `lam_sectionLattice_le` into `hlD`.
+- **Theorem 3.2 and the Theorem 6.3 instance.** Depend on the Theorem 1.5 lattices. Theorem 3.2
+  also needs an `L²` extension estimate.
+- **Fibre comparison for `StacksFibreCohomologyFinite`.** Not attempted.
