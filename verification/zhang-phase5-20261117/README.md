@@ -13,4 +13,6 @@ Lean 4.28.0, Mathlib v4.28.0. Besides Zhang modules, only
 * Milestone 3 (unconditional sup-norm vs `L²` bound): `lake build
   RequestProject.Zhang` succeeded; 117 declarations audited, all
   `[propext, Classical.choice, Quot.sound]`.
+* Milestone 4 (Theorem 2.2 in `λ` form): `Build completed successfully (10894 jobs)`;
+  120 declarations audited, all `[propext, Classical.choice, Quot.sound]`.
 * `SOURCES.sha256` — hashes of the checked sources.

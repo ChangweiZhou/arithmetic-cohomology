@@ -28,6 +28,7 @@ import RequestProject.Zhang.Theorem41Actual
 import RequestProject.Zhang.AreaDensityTransport
 import RequestProject.Zhang.AreaDensityTransportFibre
 import RequestProject.Zhang.SupNormUnconditional
+import RequestProject.Zhang.ArithmeticCurveLambda
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

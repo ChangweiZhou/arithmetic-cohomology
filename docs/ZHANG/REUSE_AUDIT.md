@@ -54,7 +54,10 @@ Status key:
   - the removable-singularity statement that `log ‖1_D‖_h + Σ n_q g_A(·, q)` is smooth across `D`.
 - **Tensor powers / sup bound**: the analytic bound is closed (`sup_le_L2_unconditional`). Metrized
   sheaf-level tensor powers are not constructed; sections are given by frame coefficients.
-- **Theorem 1.5 data**: still open.
+- **Theorem 1.5 data**: partial. The `λ` form of Theorem 2.2 on `Spec 𝓞_K` is now **proved**
+  (`lam_sectionLattice_le`, ArithmeticCurveLambda.lean), so the decay behind `hlD` holds for
+  metrized lines on arithmetic curves. Identifying the graded pieces `H⁰(D, L^k|_D)` with such lines
+  (for a horizontal section `D`) is not wired. The rest is still open:
   - The decay `hlD` needs the λ form of Theorem 2.2 on `Spec 𝓞_F`, i.e. small *independent*
     families rather than one small section. The planned route: the quantitative Minkowski step of
     `exists_isStrictlyEffective_of_deg_pos` with box `e^{−n s_v − cn}`, multiplied by an integral
