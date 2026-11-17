@@ -91,12 +91,21 @@ proof of the input.
 | Thm 7.1 for smooth metrics on `faltingsModuliPairing` | `faltings_smooth_hodge_index`, `faltings_smooth_hodge_index_eq_zero_iff`, `faltings_hriljac_smooth` (`(D,f)² = −2[K:ℚ]ĥ(D) − κΣε_wE_w(f_w,f_w)`; `= 0` iff `D` torsion and all `f_w` constant) | `T`, H05, H06, H07 (as `faltingsHodge_index_nonpos_closed`, `faltingsHodge_theorem4c`); `μ_w(X_w) ≠ 0` |
 | Thm 6.3 | not instantiated | needs sup-norm small sections; Faltings's Corollary gives only the Jensen form, and the `L²`→sup comparison is not on the branch |
 
+## Reuse (Phase 4, see [REUSE_AUDIT.md](REUSE_AUDIT.md))
+
+| Item | Lean | Status |
+|---|---|---|
+| Finiteness of `Hᵠ(X, O(E))` over `𝓞_K` | `stacksProperCohomologyFinite_holds` (from the branch's `curve_HR_finite`) | **proved**; `hFin` removed from `h1_vanishing_of_fibres`, `h1_vanishing_of_fibrewise_positive`, `zhang_theorem_1_3`, `zhang_h1_vanishing_of_stacks` |
+| Serre vanishing for the very ample twist | `serreVanishing_curveAmpleTwist` (from `arithmeticCurve_eventually_globallyGenerated_H1_vanishing`) | **proved** (special case of `StacksSerreVanishingDivisor`) |
+| Chart comparison `hcomp` | `exists_pos_le_weight`, `chart_ball_integral_le_global`, `sup_le_L2_frameAtlas` (SupNormFibre.lean, from `complexFibreGlobalAreaMeasure_closedDisk_integral`) | **proved** |
+| Weak Green equation, curvature of admissible metrics | `admissibleLogNorm`, `admissible_logNorm_weak_identity` (WeakGreenCurvature.lean, from `complexFibreNormalizedLogPotential_faltings_weak_identity`) | **proved** |
+
 ## Stacks inputs (`StacksInputs.lean`, see [STACKS_PORT.md](STACKS_PORT.md))
 
 | Input | Stacks (commit `c496df0d9`) | Used by |
 |---|---|---|
 | `StacksSerreVanishingDivisor` (for `NumericallyPositiveDivisor` `D`: `Hᵠ(X, O(nD+E)) = 0`, `q > 0`, `n ≫ 0`) | 0B5T(4) `exists_isZero_Hgroup_tensorPowTwist`; 0B5Y; 0D2N; 01VK/01VH; 0AYR, 0BS0/0BS1; 03FD | `zhang_h1_vanishing_of_stacks` (`H¹ = 0` step of 1.5 ⇒ 1.3) |
-| `StacksProperCohomologyFinite` (`Hᵠ(X, O(E))` finite over `𝓞_K`) | 0B5T(3) `moduleFinite_cohomology`, 02O6 `moduleFinite_cohomology_of_isProper` | same; `h1_vanishing_of_fibres` |
+| `StacksProperCohomologyFinite` (`Hᵠ(X, O(E))` finite over `𝓞_K`) — **discharged** by `stacksProperCohomologyFinite_holds` | 0B5T(3) `moduleFinite_cohomology`, 02O6 `moduleFinite_cohomology_of_isProper` | same; `h1_vanishing_of_fibres` |
 | `StacksFibreVanishingAboveDimension` (`Hᵠ(X_s, ·) = 0`, `q > 1`) | 02UZ `isZero_cohomologyOverField_of_topologicalKrullDim_le` | `fibreChi` |
 | `StacksFibreCohomologyFinite` | 02O6 over `κ(s)` | fibre Betti numbers |
 | `StacksFibreEulerConstant` (χ of fibres constant) | 0BDJ `isLocallyConstant_chiDerivedFibre`, 0B91 | `fibreChi_eq_generic` |

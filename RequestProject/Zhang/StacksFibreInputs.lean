@@ -181,16 +181,16 @@ theorem subsingleton_of_le_prime_smul {H : Type*} [AddCommGroup H] [Module (𝓞
 
 /-- **Zhang, proof of `1.5 ⇒ 1.3`, `H¹ = 0` from the fibres.** If
 `H¹(X_s, O(E)_s) = 0` at every closed point `s`, then `H¹(X, O(E)) = 0`.
-Inputs: finiteness over `𝓞_K` (0B5T(3)) and top-degree base change (0EX3).
+Input: top-degree base change (0EX3); finiteness over `𝓞_K` is proved on the
+branch (`stacksProperCohomologyFinite_holds`).
 This is Zhang's argument (`H¹` is finitely generated and divisible by every
 prime), with Nakayama over `𝓞_K` in place of `subsingleton_of_prime_smul_surjective`. -/
 theorem h1_vanishing_of_fibres
-    (hFin : StacksProperCohomologyFinite C hregular hdim)
     (hBC : StacksTopDegreeBaseChange C hregular hdim) (E : RR.Divisor C)
     (hfib : ∀ s : ZBase K, s.asIdeal ≠ ⊥ →
       Subsingleton (fibreH C s (RR.divisorSheaf C hregular hdim E) 1)) :
     Subsingleton (HR (baseHom C.f) (RR.divisorSheaf C hregular hdim E) 1) := by
-  haveI := hFin E 1
+  haveI := stacksProperCohomologyFinite_holds C hregular hdim E 1
   refine subsingleton_of_le_prime_smul (K := K) fun 𝔭 h𝔭 => ?_
   have hne : 𝔭 ≠ ⊥ := Ring.ne_bot_of_isMaximal_of_not_isField h𝔭
     (RingOfIntegers.not_isField K)
@@ -200,7 +200,6 @@ theorem h1_vanishing_of_fibres
 of positive degree on every vertical component and any `M = O(E)`, from the
 fibre inputs. -/
 theorem h1_vanishing_of_fibrewise_positive
-    (hFin : StacksProperCohomologyFinite C hregular hdim)
     (hBC : StacksTopDegreeBaseChange C hregular hdim)
     (hSerre : StacksSerreVanishingFibres C hregular hdim) (D E : RR.Divisor C)
     (hD : ∀ (p : RR.Prime C) (hp : (C.f p.1).asIdeal ≠ ⊥),
@@ -209,7 +208,7 @@ theorem h1_vanishing_of_fibrewise_positive
     ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       Subsingleton (HR (baseHom C.f) (RR.divisorSheaf C hregular hdim (n • D + E)) 1) := by
   obtain ⟨n₀, hn₀⟩ := hSerre D E hD
-  exact ⟨n₀, fun n hn => h1_vanishing_of_fibres C hregular hdim hFin hBC _ (hn₀ n hn)⟩
+  exact ⟨n₀, fun n hn => h1_vanishing_of_fibres C hregular hdim hBC _ (hn₀ n hn)⟩
 
 /-- **χ of a fibre equals χ of the generic fibre** (constancy of the Euler
 characteristic in the flat family, input 0BDJ): for every point `s`,

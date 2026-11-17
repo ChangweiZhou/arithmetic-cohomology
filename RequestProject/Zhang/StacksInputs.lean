@@ -1,6 +1,8 @@
 import FaltingsRRFibreDivisorHodge
 import FaltingsRRPublicNamesUnfold
 import RequestProject.Zhang.NakaiReduction
+import RequestProject.DRR.Divisor.CurveCrossEffect
+import RequestProject.DRR.Divisor.CurveSerreVanishing
 
 /-!
 # Zhang (1992): the algebraic-geometry inputs, cited from Axiom Math's Stacks library
@@ -133,6 +135,32 @@ def StacksProperCohomologyFinite : Prop :=
   ∀ (E : RR.Divisor C) (q : ℕ),
     Module.Finite (𝓞 K) (HR (baseHom C.f) (RR.divisorSheaf C hregular hdim E) q)
 
+/-- **`StacksProperCohomologyFinite` is proved on the branch** (no Stacks
+citation needed): `curve_HR_finite` (RequestProject/DRR/Divisor/CurveCrossEffect.lean,
+from `arithmeticCurve_Hq_finite`, RequestProject/ProjectiveFiniteness/ArithmeticCurve.lean)
+gives finiteness of `Hᵠ(X, L)` over `𝓞_K` for every line bundle `L` on the
+projective flat curve, via the closed embedding into `ℙᴺ_{𝓞_K}`. -/
+theorem stacksProperCohomologyFinite_holds : StacksProperCohomologyFinite C hregular hdim :=
+  fun E q => ArithCoh.DRR.Divisor.curve_HR_finite C _ (RR.divisorSheaf_locallyRankOne C hregular hdim E) q
+
+include hregular hdim in
+/-- **Serre vanishing for the very ample twist, proved on the branch.** For
+`O_X(n) = ι^* O(n)` (`curveAmpleTwist`, `ι` the closed embedding into
+`ℙᴺ_{𝓞_K}`) and every divisor `E`, `H¹(X, O(E) ⊗ O_X(n)) = 0` for `n ≫ 0`
+(`arithmeticCurve_eventually_globallyGenerated_H1_vanishing`,
+RequestProject/DRR/Divisor/CurveSerreVanishing.lean). This is the special case
+of `StacksSerreVanishingDivisor` for the hyperplane class, in degree one; the
+general numerically positive `D` still needs the Stacks input (and an
+identification `O(nD + E) ≅ O(E) ⊗ O(D)^{⊗ n}`, which the branch's
+list-ordered `RR.divisorSheaf` does not provide). -/
+theorem serreVanishing_curveAmpleTwist (E : RR.Divisor C) :
+    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      Subsingleton (HR (baseHom C.f) (ArithCoh.RelativeCanonical.sheafTensor
+        (RR.divisorSheaf C hregular hdim E) (ArithCoh.DRR.Divisor.curveAmpleTwist C n)) 1) := by
+  obtain ⟨n₀, hn₀⟩ := ArithCoh.DRR.Divisor.arithmeticCurve_eventually_globallyGenerated_H1_vanishing
+    C _ (RR.divisorSheaf_locallyRankOne C hregular hdim E)
+  exact ⟨n₀, fun n hn => (hn₀ n hn).2⟩
+
 /-- **Zhang, `1.5 ⇒ 1.3`, `H¹ = 0`, from the Stacks inputs.** For a
 numerically positive `D` and any `E`, `H¹(X, O(nD + E)) = 0` for `n ≫ 0`,
 and every such group is a finitely generated `𝓞_K`-module. Zhang deduces
@@ -140,13 +168,12 @@ the vanishing from fibrewise vanishing plus `subsingleton_of_prime_smul_surjecti
 with Stacks's Serre vanishing over `𝓞_K` it is immediate. -/
 theorem zhang_h1_vanishing_of_stacks
     (hSerre : StacksSerreVanishingDivisor C hregular hdim)
-    (hFin : StacksProperCohomologyFinite C hregular hdim)
     (D E : RR.Divisor C) (hD : NumericallyPositiveDivisor C hregular hdim D) :
     (∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
       Subsingleton (HR (baseHom C.f) (RR.divisorSheaf C hregular hdim (n • D + E)) 1)) ∧
     ∀ n : ℕ, Module.Finite (𝓞 K)
       (HR (baseHom C.f) (RR.divisorSheaf C hregular hdim (n • D + E)) 1) := by
   obtain ⟨n₀, hn₀⟩ := hSerre D E hD
-  exact ⟨⟨n₀, fun n hn => hn₀ n hn 1 one_pos⟩, fun n => hFin _ 1⟩
+  exact ⟨⟨n₀, fun n hn => hn₀ n hn 1 one_pos⟩, fun n => stacksProperCohomologyFinite_holds C hregular hdim _ 1⟩
 
 end ArithCoh.Zhang

@@ -1,0 +1,39 @@
+# Zhang: reuse audit of the remaining hypotheses (Phase 4, 2026-11-17)
+
+Scope: every hypothesis, named input and abstract datum left in
+`RequestProject/Zhang/*` after Phases 1–3.
+
+Refs searched: `zhang/phase1` (= `codex/mumford-branch` 6b8824497 + Zhang),
+`origin/main` (d6a030ec5), `origin/codex/wentworth-branch` (4b9e348c6) and
+`origin/muse-branch` (d5bb06967). The other refs in the brief (`jorgenson/branch`,
+`codex/drr-branch`, `codex/faltings-branch`, `claude/gifted-allen-66nogn`) are
+ancestors of `zhang/phase1`, so their content is already in the tree. For every
+item below, the non-ancestor refs contain nothing more advanced than
+`zhang/phase1`: either the same files or none at all.
+
+Docs read: `docs/BRANCH_STATUS.md`, receipts under `verification/faltings-talk-*`.
+
+Status key:
+- **closed** — the item is discharged in Phase 4;
+- **partial** — part of the item is available in the repo;
+- **absent** — nothing usable exists in the repo.
+
+| Item (Zhang Lean name) | Existing declaration(s): ref, path | Status | Wiring |
+|---|---|---|---|
+| `StacksProperCohomologyFinite` (finiteness of `Hᵠ(X, O(E))` over `𝓞_K`) | `curve_HR_finite` (RequestProject/DRR/Divisor/CurveCrossEffect.lean), from `arithmeticCurve_Hq_finite` (RequestProject/ProjectiveFiniteness/ArithmeticCurve.lean); zhang/phase1 | **closed** | `stacksProperCohomologyFinite_holds`; the hypothesis `hFin` is removed from `h1_vanishing_of_fibres`, `h1_vanishing_of_fibrewise_positive`, `zhang_theorem_1_3`, `zhang_h1_vanishing_of_stacks` |
+| `hcomp` in `sup_le_L2_atlas` (chart integral ≤ `C_A ∫ N dμ`) | `complexFibreGlobalAreaMeasure_closedDisk_integral`, `_compact_chart_integral` (RequestProject/Archimedean/ComplexFibreGlobalAreaCompactChart.lean); `complexFibreGlobalAreaMeasure_integrable`; FaltingsTalk `diskTransport` / `lintegral_image_holomorphic` (not needed) | **closed** | `exists_pos_le_weight`, `chart_ball_integral_le_global`, `sup_le_L2_frameAtlas` (SupNormFibre.lean). The remaining hypotheses are geometric data: a finite cover by chart pieces with a margin `r₀`, and the density bound `a` (which exists by `exists_pos_le_weight`) |
+| Weak Green equation (Theorem 2.1 route; `twistCurvature`) | `complexFibreNormalizedLogPotential_faltings_weak_identity` (RequestProject/Archimedean/ComplexFibreNormalizedGreenPotential.lean): `∫ g_q LF t dμ_A = t(q) − V⁻¹∫t`, for every smooth `A`; off-pole germ form `complexFibreNormalizedLogPotential_smooth_germ_laplacian`; used by FaltingsTalk M4b (`DiskRotationProof`) | **closed** (theorem with no hypotheses; its import closure carries the branch's documented publication holds on four chart modules) | `admissibleLogNorm`, `admissible_logNorm_weak_identity` (WeakGreenCurvature.lean): `dd^c Σ n_q g_q = D_σ − deg·μ_A/V` |
+| Atlas transport for `A = c₁(h)/deg` (frame atlas of `L` → atlas of `O_X`) | `xSigmaAreaToLine` (RequestProject/Archimedean/XSigmaLineHolAtlas.lean) gives the direction `O → L`; `xSigmaLineTransition_coe` (both atlases restrict the same global charts); `densityRatioScalar` (FaltingsTalk/PoissonExistence.lean) | **partial** (the reverse direction is absent) | medium: define the `O`-chart weights by `|T'|² κ_L ∘ T` on a covering `L`-chart, then prove well-definedness from `curvatureDensity_transition` and smoothness locally |
+| `hvan` in Theorem 4.1 (`H¹(X, L^n ⊗ M(−D)) = 0`) | CUBE-H4 `twistDownTensorIso` (RequestProject/DRR/Divisor/TwistTensorCore.lean): `ker(N → ι_*ι^*N) ≅ O(−D) ⊗ N`; `curve_HR_finite`; very ample Serre vanishing (below) | **partial** | large. What is missing is `O(−D) ⊗ O(E) ≅ RR.divisorSheaf (E − D)`. The branch's `RR.divisorSheaf` is a list-ordered tensor fold of prime powers and has no additivity isomorphism (`divisorSheaf (D + E) ≅ divisorSheaf D ⊗ divisorSheaf E`) |
+| `StacksSerreVanishingDivisor` (all numerically positive `D`) | `arithmeticCurve_eventually_globallyGenerated_H1_vanishing` (RequestProject/DRR/Divisor/CurveSerreVanishing.lean): `H¹(X, L ⊗ O_X(n)) = 0`, `n ≫ 0`, for the very ample `O_X(1) = ι^*O(1)` | **partial** | `serreVanishing_curveAmpleTwist`, wired in for the hyperplane class. General `D` needs the Stacks chain (0B5Y/0D2N/01VK/0B5T) plus the divisor-sheaf additivity above |
+| `StacksTopDegreeBaseChange`, `StacksSerreVanishingFibres`, `StacksFibreEulerConstant`, `StacksFibreBettiSemicontinuous`, `StacksFibreVanishingAboveDimension`, `StacksFibreCohomologyFinite`, `StacksFibreDegreeChi` | fibre cohomology finiteness over the residue field: `verticalFibre_cohomology_finite_over_residueField` (Faltings/Calculus/FibreResidueCohomologyFiniteCore.lean) and `originalVerticalComponent_cohomology_finite_over_baseResidueField` — for the branch's vertical fibre schemes, not Mathlib's `C.f.fiber s` | **partial** (finiteness only, on a different fibre object); base change and Euler-characteristic constancy are **absent** | medium for `StacksFibreCohomologyFinite` (needs a comparison of the fibre objects); the others stay Stacks inputs |
+| `StacksSerreVanishingDivisor` comparison `HR` ↔ Stacks `Hgroup` | — (in Stacks: 03FD) | absent in repo | stays as documented in STACKS_PORT.md |
+| Theorem 1.5 data: `hρD` (Thm 3.2), `hh` (Thm 4.1), `hlD` (Thm 2.2 on `D`), `hσ` (decay of `‖s‖^{N−k}`), lattices `Γ_N` with sup norms | `FaltingsRRCorollaryLevel.lattice` / `frcFrame`, `frcONB` (rr/FaltingsRRCorollaryClosed.lean): `H⁰(X, O(nD))` as a lattice in `Π_w ℂ^{rk}` with `L²(μ_w)` orthonormal frames via GAGA (inputs `Γb`, `hdict`, `hreal`); Minkowski `actualRRMinkowski` (rr/FaltingsRREffective.lean); Theorem 2.2 on `Spec 𝓞_F` (Zhang, ArithmeticCurve.lean) | **partial** (`L²` lattices exist under the GAGA inputs; sup norms, the filtration by vanishing order and the decay bounds are absent; Minkowski's *second* theorem for `λ` is absent in both the repo and Mathlib) | large |
+| Tensor powers `L^n ⊗ M` on `X_σ` with metrics | `sheafTensor` and line-coordinate tensor frames (RequestProject/RelativeCanonical/SheafTensor.lean, TensorLocalFramesCore.lean); `ComplexFibreChartTensor.lean`; no tensor of `ComplexFibreSmoothLineCoefficientMetric` | **partial** | medium/large. Phase 3/4 bypass this: `sup_le_L2_frameAtlas` only needs local data `nφ + ψ` |
+| `H⁰(X, O(ND + E))` with sup norms, conjugation-invariant | as for the Theorem 1.5 data (`L²` frames via GAGA); real structure `FaltingsGagaRealGram` is a named input on the branch | **partial** | large |
+| Restriction to horizontal divisors | `insertionSequence_shortExact`, `curveInsertionSheafSequence_shortExact`, `kernelCohomologyLinearSequence_exact`, `curve_restrict_H0_finite`, `curveInsertionQuotientH0_finite`; metrized restriction `actualRRMetrizedHorizontalRestriction` (rr/FaltingsRRActualRestrictionGreenFrame.lean) | **partial** (algebraic sequence and finiteness exist; the link to `RR.divisorSheaf` is the same missing additivity as `hvan`) | large |
+| Theorem 3.2 (restriction to finite point sets, loss `e^{nε}`) | — | absent | large (needs an `L²` extension estimate; Tian/Hörmander-type) |
+| Theorem 6.3 instance | needs sup-norm small sections | absent (blocked by Theorem 1.5 data) | — |
+| Faltings's inputs `Γb` (GAGA), `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram`, `hlowSys` / Jacobi–Abel (`XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated`) | still named Props on every ref (zhang/phase1 is the most advanced) | absent | — |
+| H05, H06, H07 (`FaltingsHodgeH05`, `FaltingsHodgeThetaIsometry`, `FaltingsHodgeNeronTate`) | named Props on every ref | absent | — |
+| `MaximalEmbeddedDiskExists` (Faltings talk M4) | named Prop | absent | not used by Zhang |

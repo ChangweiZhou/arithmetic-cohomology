@@ -21,6 +21,8 @@ import RequestProject.Zhang.SupNormL2
 import RequestProject.Zhang.Curvature
 import RequestProject.Zhang.SupNormGlobal
 import RequestProject.Zhang.Theorem41
+import RequestProject.Zhang.SupNormFibre
+import RequestProject.Zhang.WeakGreenCurvature
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

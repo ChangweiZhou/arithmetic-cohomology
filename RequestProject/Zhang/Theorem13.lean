@@ -108,11 +108,10 @@ their sup-normed real spans, with the §5 data and inputs of
    fibrewise Serre vanishing, finiteness, top-degree base change, Nakayama);
 3. for `N ≫ 0`, `H⁰(X, L^{⊗ N})` has a `ℤ`-basis of sections of sup norm `< 1`.
 
-Stacks inputs: `StacksSerreVanishingDivisor`, `StacksProperCohomologyFinite`,
-`StacksTopDegreeBaseChange`, `StacksSerreVanishingFibres`. -/
+Stacks inputs: `StacksSerreVanishingDivisor`, `StacksTopDegreeBaseChange`,
+`StacksSerreVanishingFibres` (finiteness of cohomology is proved on the branch). -/
 theorem zhang_theorem_1_3
     (hSerre : StacksSerreVanishingDivisor C hregular hdim)
-    (hFin : StacksProperCohomologyFinite C hregular hdim)
     (hBC : StacksTopDegreeBaseChange C hregular hdim)
     (hSerreFib : StacksSerreVanishingFibres C hregular hdim)
     (D : RR.Divisor C) (hD : NumericallyPositiveDivisor C hregular hdim D)
@@ -146,7 +145,7 @@ theorem zhang_theorem_1_3
       ∀ᶠ N : ℕ in atTop, ∃ e : Module.Basis (Fin (finrank ℤ (Γ N N))) ℤ (Γ N N),
         ∀ i, ‖(e i : V N)‖ < 1 :=
   ⟨cohomologicallyAmple_of_numericallyPositive C hregular hdim hSerre D hD,
-    fun M => h1_vanishing_of_fibrewise_positive C hregular hdim hFin hBC hSerreFib D M hD.1,
+    fun M => h1_vanishing_of_fibrewise_positive C hregular hdim hBC hSerreFib D M hD.1,
     zhang_theorem_1_5 Γ hmono h0 φ hφ ρ hρ0 hnorm Δ m hm0 hGΔ hsmul σ ρD c₁ c₂ hc₁ hσ hρ hρD
       h hm hh lD c hc hΔ hlD r a b hr hrk hrank hfull a' b' hrankN⟩
 
