@@ -38,3 +38,30 @@ Status key:
 | Faltings's inputs `Γb` (GAGA), `FaltingsGagaSectionDictionary`, `FaltingsGagaRealGram`, `hlowSys` / Jacobi–Abel (`XSigmaJacobiRepresentationDiv`, `XSigmaAbelPrincipal`, `XSigmaPrincipalPairGenerated`) | still named Props on every ref (zhang/phase1 is the most advanced) | absent | — |
 | H05, H06, H07 (`FaltingsHodgeH05`, `FaltingsHodgeThetaIsometry`, `FaltingsHodgeNeronTate`) | named Props on every ref | absent | — |
 | `MaximalEmbeddedDiskExists` (Faltings talk M4) | named Prop | absent | not used by Zhang |
+
+## Phase 5 status of the remaining items (2026-11-17)
+
+- **Divisor-sheaf additivity**: closed. `divisorSheaf_add_iso`, `divisorSheaf_neg_prime_iso`,
+  `restriction_kernel_iso`, `zhang_theorem_4_1_actual` (`hvan` discharged, modulo
+  `StacksSerreVanishingDivisor`).
+- **`StacksSerreVanishingDivisor` for general `D`**: not reduced to the very-ample case. The branch
+  has `O_X(m) ⊗ O_X(n) ≅ O_X(m+n)` only on `ℙ¹` (`P1SerreTargetComparison.lean`), and there is no
+  identification of `O_X(1) = ι^*O(1)` with a divisor sheaf `RR.divisorSheaf H`. With both, the
+  reduction "`mD ~ H + effective`" would follow from `serreVanishing_curveAmpleTwist` and additivity.
+- **Atlas transport of `A = c₁(h)/deg`**: closed (`curvatureAreaDensity`). For Theorem 2.1 with a
+  given `h`, two things remain:
+  - the Gauss–Bonnet normalization `∫ c₁(h) = deg`, needed for `μ_A(X_w) = 1`;
+  - the removable-singularity statement that `log ‖1_D‖_h + Σ n_q g_A(·, q)` is smooth across `D`.
+- **Tensor powers / sup bound**: the analytic bound is closed (`sup_le_L2_unconditional`). Metrized
+  sheaf-level tensor powers are not constructed; sections are given by frame coefficients.
+- **Theorem 1.5 data**: still open.
+  - The decay `hlD` needs the λ form of Theorem 2.2 on `Spec 𝓞_F`, i.e. small *independent*
+    families rather than one small section. The planned route: the quantitative Minkowski step of
+    `exists_isStrictlyEffective_of_deg_pos` with box `e^{−n s_v − cn}`, multiplied by an integral
+    basis `ω_j` of `𝓞_F` (`latticeBasis`). This is not written.
+  - The sup-norm lattices `H⁰(X, O(ND + E))` in `Π_σ H⁰(X_σ)` need the GAGA frames (`frcFrame`,
+    `frcONB`, under `Γb`, `hdict`, `hreal`), plus `sup_le_L2_unconditional` to compare with `L²`.
+    Not wired.
+  - The filtration by vanishing order and the decay `hσ`: absent.
+- **Theorem 3.2, Theorem 6.3 instance**: absent; they depend on the Theorem 1.5 data.
+- **Fibre comparison** (branch vertical fibre schemes vs Mathlib `C.f.fiber s`): not attempted.
