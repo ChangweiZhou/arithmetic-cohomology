@@ -124,3 +124,12 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms HR_subsingleton_of_iso
 #print axioms restriction_kernel_iso
 #print axioms zhang_theorem_4_1_actual
+-- Phase 5, item 2: transport of A = c₁(h)/deg to the atlas of O_X
+#print axioms transportFormula_indep
+#print axioms transportWeight_pos
+#print axioms transportWeight_transition
+#print axioms transportWeight_smooth
+#print axioms areaDensityToUnit
+#print axioms areaDensityToUnit_weight
+#print axioms curvatureAreaDensity
+#print axioms curvatureAreaDensity_weight

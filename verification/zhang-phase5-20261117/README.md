@@ -6,4 +6,8 @@ Lean 4.28.0, Mathlib v4.28.0. Besides Zhang modules, only
 * Milestone 1 (divisor-sheaf additivity, Theorem 4.1 on the surface):
   `lake build RequestProject.Zhang` — `Build completed successfully (10889 jobs)`;
   107 declarations audited, all `[propext, Classical.choice, Quot.sound]`.
+* Milestone 2 (transport of `A = c₁(h)/deg` to the atlas of `O_X`; also built
+  `RequestProject.Archimedean.XSigmaLineHolAtlas`, one module):
+  `Build completed successfully (10892 jobs)`; 115 declarations audited, all
+  `[propext, Classical.choice, Quot.sound]`.
 * `SOURCES.sha256` — hashes of the checked sources.

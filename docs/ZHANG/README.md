@@ -106,6 +106,7 @@ proof of the input.
 |---|---|---|
 | `O(D + E) ≅ O(D) ⊗ O(E)` for `RR.divisorSheaf`; class independent of list order; `O(−P)` = ideal sheaf | `DivisorSheafAdditivity.lean`: `LineClass` (commutative monoid of line-bundle classes), `primeUnit`, `lineClass_divisorSheaf`, `divisorSheaf_add_iso`, `divisorSheaf_neg_prime_iso`, `divisorSheaf_sub_prime_iso`, `HR_subsingleton_of_iso` | **proved** |
 | Restriction to a prime divisor: `ker(O(E) → O(E)|_P) ≅ O(E − P)` | `Theorem41Actual.lean`: `primeRestriction`, `restriction_kernel_iso` (CUBE-H4 `twistDownIdealTensorIso` + additivity) | **proved** |
+| `A = c₁(h)/deg` on the atlas of `O_X` | `AreaDensityTransport.lean` (generic transport between holomorphic atlases: `transportFormula_indep`, `transportWeight_pos/_transition/_smooth`), `AreaDensityTransportFibre.lean`: `areaDensityToUnit`, `areaDensityToUnit_weight`, `curvatureAreaDensity` | **proved**; Gauss–Bonnet normalization and the removable-singularity identification of `h` with `e^{-f}h_A` remain |
 | Thm 4.1 on the surface (`hvan` discharged) | `zhang_theorem_4_1_actual`: `h_n = 1` for `n ≫ 0`, subexponential | **proved** from `StacksSerreVanishingDivisor` |
 
 ## Stacks inputs (`StacksInputs.lean`, see [STACKS_PORT.md](STACKS_PORT.md))

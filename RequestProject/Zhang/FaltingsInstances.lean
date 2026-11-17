@@ -202,11 +202,14 @@ choice `A = c₁(h)/deg` for a positively curved `h`). If `deg D > 0` and
 with effective divisor and `∫ log ‖s‖_w dμ_A ≤ 0` at every place.
 
 Inputs: those of Faltings's Corollary at the density `A`
-(`faltings_effectivity`). Not formalized: the construction of the density
-`A = c₁(h)/deg` from a positively curved smooth metric (the branch has no
-curvature form of a `ComplexFibreSmoothLineCoefficientMetric`), and the
-identification of `twistCurvature` with `∫ φ c₁(h)`, which is the weak Green
-equation for the `A`-Green function (publication hold). -/
+(`faltings_effectivity`). The density `A = c₁(h)/deg` of a positively curved
+smooth metric `h` exists on the atlas of `O_X` (`curvatureAreaDensity`,
+AreaDensityTransportFibre.lean), and the weak Green equation behind
+`twistCurvature` is proved (`admissible_logNorm_weak_identity`). Still open:
+the normalization `μ_A(X_w) = 1` for `A = c₁(h)/deg` (Gauss–Bonnet
+`∫ c₁(h) = deg`) and the identification of a given `h` with `e^{-f} h_A`
+with `f` flat, which needs `log ‖1_D‖_h + Σ n_q g_A(·, q)` to extend smoothly
+across the points of `D` (a removable-singularity statement). -/
 theorem zhang_theorem_2_1_jensen (Γb : FrcGagaCitation C hregular hdim hSmooth P A hGI)
     (hμ1 : ∀ w, faltingsRRCorMeasure C hSmooth P A w Set.univ = 1)
     (hg : ∀ w : InfinitePlace K, 0 < complexFibreAnalyticGenus C.toProjectiveFlatRelativeCurve w.embedding hSmooth)
