@@ -144,3 +144,4 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms curveAmpleTwistMulIso
 #print axioms divisorSheaf_nsmul_iso_twist
 #print axioms h1_vanishing_of_hyperplane_multiple
+#print axioms zhang_rank_growth

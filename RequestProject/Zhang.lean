@@ -30,6 +30,7 @@ import RequestProject.Zhang.AreaDensityTransportFibre
 import RequestProject.Zhang.SupNormUnconditional
 import RequestProject.Zhang.ArithmeticCurveLambda
 import RequestProject.Zhang.HyperplaneSerre
+import RequestProject.Zhang.RankGrowth
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization
