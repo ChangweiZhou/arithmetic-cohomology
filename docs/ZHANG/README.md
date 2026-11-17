@@ -42,7 +42,8 @@ proof of the input.
 | Paper | Lean | Status |
 |---|---|---|
 | Def. 1.1, degree on an arithmetic curve | `Zhang/ArithmeticCurve.lean`: `sectionNorm`, `IsStrictlyEffective`, `deg_eq_of_section` | proved for actual `Spec O_K` lines |
-| Thm 1.3, 1.5 (arithmetic Nakai–Moishezon) | — | not formalized (needs arithmetic surfaces) |
+| Thm 1.5 (small bases of `H⁰(X, L^N)`) | `Theorem15.lean`: `zhang_theorem_1_5_lambda` (`λ(Γ_N) ≤ e^{−εN}`), `zhang_theorem_1_5` (basis of norm `< 1`), with `lam_le_of_smul_mem` (index ⇒ `λ`), `exists_small_basis_of_lam`, `eventually_lam_le_exp` | **checked deduction** from Lemma 5.1 (proved) and the §5 inputs as hypotheses: Thm 3.2 (`hρD : Subexponential ρD`), Thm 4.1 (`hh : Subexponential h`, index `m ≤ h`), Thm 2.2 on `D` (`hlD`), decay `‖s‖^{N−k}` (`hσ`), rank growth |
+| Thm 1.3 from 1.5 (arithmetic Nakai–Moishezon) | `Theorem13.lean`: `CohomologicallyAmpleDivisor` (Stacks 0B5U (2) as the ampleness notion), `cohomologicallyAmple_of_numericallyPositive`, `zhang_theorem_1_3` (ample, `H¹(X, L^n ⊗ M) = 0` via the fibres, small bases) | **checked deduction** from the Stacks inputs and the Thm 1.5 hypotheses; normalization/`D'_red`/base points and the construction of `H⁰(X, L^N)` with sup norms not formalized |
 | Proof 1.5 ⇒ 1.3, `H¹ = 0` step | `NakaiReduction.lean`: `subsingleton_of_prime_smul_surjective` | **proved** (algebraic step) |
 | Lemma 1.6, (2) ⇒ (1) | `Theorem15Estimate.lean`: `lemma_1_6_two_imp_one` | analytic step proved; `μ ≤ rank·λ` is supplied by Lemma 1.7 |
 | Lemma 1.7 | `BoundedBasis.lean`: `zhang_lemma_1_7` (+ `exists_index_of_finrank`, `exists_box_basis`) | **proved** |

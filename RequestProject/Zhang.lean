@@ -15,6 +15,8 @@ import RequestProject.Zhang.FaltingsInstances
 import RequestProject.Zhang.FibreTwistActual
 import RequestProject.Zhang.StacksFibreInputs
 import RequestProject.Zhang.Lemma51General
+import RequestProject.Zhang.Theorem15
+import RequestProject.Zhang.Theorem13
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

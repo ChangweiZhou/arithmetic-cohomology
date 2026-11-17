@@ -311,9 +311,10 @@ linear `φ_k : V ⧸ W_k → E` (e.g. the sup norm of sections on a divisor),
 with `‖x‖_quot ≤ ρ_k ‖φ_k x‖` on the span of the piece, then
 `λ(Γ_N) ≤ Σ_k r_k ρ_k λ'_k` where `λ'_k` is `λ` of the piece in `E`.
 Stated with `Γ₀ = 0` and the left side `λ(Γ_N)` read in `V ⧸ 0`. -/
-theorem zhang_lemma_5_1_comparison {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem zhang_lemma_5_1_comparison {E : ℕ → Type*} [∀ k, NormedAddCommGroup (E k)]
+    [∀ k, NormedSpace ℝ (E k)]
     (Γ : ℕ → Submodule ℤ V) (hmono : Monotone Γ) (N : ℕ)
-    (φ : ∀ k : ℕ, (V ⧸ span ℝ (Γ k : Set V)) →ₗ[ℝ] E) (hφ : ∀ k, Function.Injective (φ k))
+    (φ : ∀ k : ℕ, (V ⧸ span ℝ (Γ k : Set V)) →ₗ[ℝ] E k) (hφ : ∀ k, Function.Injective (φ k))
     (ρ : ℕ → ℝ) (hρ : ∀ k, 0 ≤ ρ k) (hnorm : ∀ k y, ‖y‖ ≤ ρ k * ‖φ k y‖) :
     lamQ (span ℝ (Γ 0 : Set V)) (Γ N) ≤
       ∑ k ∈ Finset.range N,
@@ -344,9 +345,10 @@ theorem lamQ_bot (Γ : Submodule ℤ V) : lamQ (⊥ : Submodule ℝ V) Γ = lam 
 /-- **Zhang, Lemma 5.1** for a filtration `0 = Γ₀ ≤ Γ₁ ≤ ⋯ ≤ Γ_N`, with
 comparison constants `ρ_k` for norms `‖·‖'` on the graded pieces:
 `λ(Γ_N) ≤ Σ_{k<N} rank(Γ_{k+1}/Γ_k) · ρ_k · λ'(Γ_{k+1}/Γ_k)`. -/
-theorem zhang_lemma_5_1 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem zhang_lemma_5_1 {E : ℕ → Type*} [∀ k, NormedAddCommGroup (E k)]
+    [∀ k, NormedSpace ℝ (E k)]
     (Γ : ℕ → Submodule ℤ V) (hmono : Monotone Γ) (h0 : Γ 0 = ⊥) (N : ℕ)
-    (φ : ∀ k : ℕ, (V ⧸ span ℝ (Γ k : Set V)) →ₗ[ℝ] E) (hφ : ∀ k, Function.Injective (φ k))
+    (φ : ∀ k : ℕ, (V ⧸ span ℝ (Γ k : Set V)) →ₗ[ℝ] E k) (hφ : ∀ k, Function.Injective (φ k))
     (ρ : ℕ → ℝ) (hρ : ∀ k, 0 ≤ ρ k) (hnorm : ∀ k y, ‖y‖ ≤ ρ k * ‖φ k y‖) :
     lam (Γ N) ≤
       ∑ k ∈ Finset.range N,

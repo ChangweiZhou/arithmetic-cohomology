@@ -77,3 +77,13 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms zhang_lemma_5_1_comparison
 #print axioms lamQ_bot
 #print axioms zhang_lemma_5_1
+-- Phase 2, step 2: Theorem 1.5 assembly, Lemma 1.6 with rank growth
+#print axioms lam_anti_of_span_eq
+#print axioms lam_le_of_smul_mem
+#print axioms exists_small_basis_of_lam
+#print axioms eventually_lam_le_exp
+#print axioms zhang_theorem_1_5_lambda
+#print axioms zhang_theorem_1_5
+-- Phase 2, step 3: Theorem 1.3 from 1.5
+#print axioms cohomologicallyAmple_of_numericallyPositive
+#print axioms zhang_theorem_1_3
