@@ -31,6 +31,7 @@ import RequestProject.Zhang.SupNormUnconditional
 import RequestProject.Zhang.ArithmeticCurveLambda
 import RequestProject.Zhang.HyperplaneSerre
 import RequestProject.Zhang.RankGrowth
+import RequestProject.Zhang.RemovableLog
 
 /-!
 Zhang (1992), *Positive line bundles on arithmetic surfaces*: formalization

@@ -111,6 +111,7 @@ proof of the input.
 | Thm 2.2, `λ` form (source of `hlD`) | `ArithmeticCurveLambda.lean`: `exists_small_section_exp` (sections of norm `< e^{−cn}`), `sectionLattice`, `placeScale`, `lam_sectionLattice_le` (`λ(Γ(L̄^n)) ≤ B e^{−cn}`) | **proved** (weak Minkowski II: small section × integral basis) |
 | `O_X(m) ⊗ O_X(n) ≅ O_X(m+n)` on the surface; `H¹` Serre vanishing for `D` with `O(mD) ≅ O_X(1)` | `HyperplaneSerre.lean`: `curveAmpleTwistMulIso`, `divisorSheaf_nsmul_iso_twist`, `h1_vanishing_of_hyperplane_multiple` | **proved** (no Stacks input) |
 | Rank growth `h⁰(X_K, O(nD)) ≤ an + b` | `RankGrowth.lean`: `zhang_rank_growth` (from `frrR08_rank_eventually_of_facts`; input closed by `frrZetaFacts_closed`) | **proved** |
+| Removable singularity, local form | `RemovableLog.lean`: `contDiffAt_log_norm_of_ne_zero`, `log_norm_sub_order_eventually`, `log_norm_add_order_smooth` | **proved**; global assembly blocked (see REUSE_AUDIT) |
 | Thm 4.1 on the surface (`hvan` discharged) | `zhang_theorem_4_1_actual`: `h_n = 1` for `n ≫ 0`, subexponential | **proved** from `StacksSerreVanishingDivisor` |
 
 ## Stacks inputs (`StacksInputs.lean`, see [STACKS_PORT.md](STACKS_PORT.md))

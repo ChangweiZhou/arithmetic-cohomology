@@ -108,3 +108,61 @@ Remaining, with exactly what is missing:
 - **Theorem 3.2 and the Theorem 6.3 instance.** Depend on the Theorem 1.5 lattices. Theorem 3.2
   also needs an `L²` extension estimate.
 - **Fibre comparison for `StacksFibreCohomologyFinite`.** Not attempted.
+
+## Final status of the coordinator's list (2026-11-17)
+
+1. **Removable singularity of `log ‖1_D‖_h + Σ n_q g_A(·, q)`.**
+   - Proved: the local analytic core, `log_norm_add_order_smooth` (RemovableLog.lean). For an
+     analytic `f` with a zero of order `n` at `c`, a smooth weight `w > 0` and a smooth `R`,
+     `log|f| + ½ log w − n log|z − c| + R` is smooth at `c`. Wired to the branch, the Green
+     function provides `R` and the `−log|z − c|`:
+     - `complexFibreGlobalCutoffNegLog_apply` and `chartCutoffNegLogPotential`, which equals
+       `−chartLogNormAt` near the pole by `chartLogCutoff_eventuallyEq_one`;
+     - `complexFibreNormalizedLogPotential = cutoff + complexFibreLogRegularPart`, the latter a
+       smooth scalar.
+   - **Missing input (blocked):** the frame coefficient of the canonical section `1_D` of
+     `RR.divisorSheaf D`, read through `complexFibreAlgebraicLineCoefficients` in a frame chart at a
+     point `c` of `D_σ`, is analytic with `analyticOrderAt = n_c`, the multiplicity of `c` in the
+     analytic divisor `actualRRDivisorAtPlace`. The branch's M5ce files
+     (`m5ce_listCoordinate`, `m5ce_log_listCoef`) compute `log ‖T‖` only for the Green metric. The
+     coefficient-order statement for an arbitrary frame is not on the branch. It also needs
+     relating the frame chart of `O(D)` to the unit chart of `O` at `c`, through the holomorphic
+     transition (`mixTransition_analytic`).
+2. **Gauss–Bonnet `∫ c₁(h) = deg L`.** Blocked on item 1. Available:
+   - `∫ LF f dμ = 0` for smooth `f` (`complexFibreSmoothScalarLaplacian_integral_zero`);
+   - the weak identity for `h_A` (`admissible_logNorm_weak_identity`).
+   Also missing: a definition of `∫_X c₁(h)` for `curvatureDensity` (a chart 2-form glued with
+   the partition of unity), and its comparison `c₁(h) = c₁(h_A) + dd^c f` once `f` (item 1) is
+   smooth. Theorem 2.1 for a given `h` therefore still needs items 1–2.
+3. **A divisor `H` with `RR.divisorSheaf H ≅ O_X(1)`.** Blocked. Missing:
+   - the divisor of a global section of `O_X(1)` as an element of `RR.Prime C →₀ ℤ` (orders along
+     the primes), together with an isomorphism `O(div s) ≅ O_X(1)`;
+   - CUBE-H4 relates ideal sheaves of closed immersions to kernels, but no `div(s)` for sections
+     of line bundles exists. M5b proves the principal case `O(div f) ≅ O` for rational
+     functions (`arakelovPrincipalIsoGerm_holds`); the analogue for sections of `O_X(1)` is the
+     missing input.
+   Proved meanwhile: `h1_vanishing_of_hyperplane_multiple` (any `D` with `O(mD) ≅ O_X(1)`).
+   "Numerically positive ⇒ a multiple is very ample" stays covered by `StacksSerreVanishingDivisor`.
+4. **Theorem 1.5 lattices.** Blocked. Proved pieces:
+   - `lam_sectionLattice_le` (λ decay on arithmetic curves);
+   - `zhang_rank_growth`;
+   - `sup_le_L2_unconditional`;
+   - `zhang_lemma_5_1`.
+   Missing:
+   - **(a)** `H⁰(X, O(ND+E))` as a ℤ-lattice in `Π_σ H⁰(X_σ)` with sup norms. The branch's
+     `FaltingsRRCorollaryLevel.lattice` lives in `Π_w ℂ^{rk}` with `L²` coordinates from `frcONB`
+     (under `Γb`, `hdict`, `hreal`). The map from the GAGA frames to pointwise section norms (frame
+     coefficients) is not exposed.
+   - **(b)** The filtration by vanishing order along `s ∈ H⁰(O(D))`, i.e. multiplication by
+     `s : O((N−1)D) → O(ND)` on `H⁰` and its cokernel in `H⁰(div s, ·)`; and the restriction of
+     `O(ND)` to a horizontal component as a `MetrizedFractionalLine` (needed to apply
+     `lam_sectionLattice_le`).
+   - **(c)** ℤ-rank: `rank_ℤ H⁰(X, O(nD)) = [K:ℚ]·h⁰(X_K, O(nD))`, i.e. `H⁰(X, ·) ⊗ K = H⁰(X_K, ·)`
+     (flat base change).
+   Without (a)–(c), `zhang_theorem_1_5` and `zhang_theorem_1_3` keep their abstract data.
+5. **Theorem 3.2 and the Theorem 6.3 instance.** Blocked on item 4, plus an `L²` extension estimate
+   (Hörmander/Tian-type), which is absent from the repo and Mathlib.
+6. **Fibre comparison for `StacksFibreCohomologyFinite`.** Blocked. The branch's
+   `verticalFibre_cohomology_finite_over_residueField` is for its own vertical fibre schemes; what
+   is missing is an isomorphism of these with Mathlib's `C.f.fiber s` over `κ(s)`, compatible with
+   pullback of modules and with `HR` over `κ(s)`.

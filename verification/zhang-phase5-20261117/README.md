@@ -20,4 +20,6 @@ Lean 4.28.0, Mathlib v4.28.0. Besides Zhang modules, only
   `[propext, Classical.choice, Quot.sound]`.
 * Milestone 6 (rank growth): `lake build RequestProject.Zhang` succeeded; 124
   declarations audited, all `[propext, Classical.choice, Quot.sound]`.
+* Milestone 7 (local removable singularity): `Build completed successfully
+  (10897 jobs)`; 127 declarations audited, all `[propext, Classical.choice, Quot.sound]`.
 * `SOURCES.sha256` — hashes of the checked sources.

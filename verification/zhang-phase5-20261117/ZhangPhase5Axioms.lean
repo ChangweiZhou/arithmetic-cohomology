@@ -145,3 +145,7 @@ open ArithCoh.Zhang ArithCoh.Faltings.Calculus
 #print axioms divisorSheaf_nsmul_iso_twist
 #print axioms h1_vanishing_of_hyperplane_multiple
 #print axioms zhang_rank_growth
+-- local removable singularity
+#print axioms contDiffAt_log_norm_of_ne_zero
+#print axioms log_norm_sub_order_eventually
+#print axioms log_norm_add_order_smooth
